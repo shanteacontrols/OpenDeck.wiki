@@ -1,1 +1,1 @@
-Welcome to the OpenDeck wiki!
+# Welcome to the OpenDeck wiki!
