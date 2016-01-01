@@ -5,13 +5,13 @@ settings can be applied either to single or to all parameters. All OpenDeck conf
 and parameter have their own SysEx ID, used to specifically identify wanted option.
 
 # Table of Contents
-1. [Example](#example)
-2. [Example2](#example2)
-3. [Third Example](#third-example)
+1. [Example](#1.1-example)
+2. [Example2](#1.2-example2)
+3. [Third Example](#1.3-third-example)
 
-## Example
-## Example2
-## Third Example
+## 1.1 Example
+## 1.2 Example2
+## 1.3 Third Example
 
   * [1. System Exclusive messages](#1.-system-exclusive-messages)
   * [1.1 Special SysEx messages](#1.1-special-sysex-messages)
