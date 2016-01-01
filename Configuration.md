@@ -4,6 +4,15 @@ Each section has a number of parameters which are possible to edit. Each paramet
 settings can be applied either to single or to all parameters. All OpenDeck configuration is done using MIDI SysEx messages. Each block, section
 and parameter have their own SysEx ID, used to specifically identify wanted option.
 
+# Table of Contents
+1. [Example](#example)
+2. [Example2](#example2)
+3. [Third Example](#third-example)
+
+## Example
+## Example2
+## Third Example
+
   * [1. System Exclusive messages](#1.-system-exclusive-messages)
   * [1.1 Special SysEx messages](#1.1-special-sysex-messages)
     * [1.1.1 Hello message](#1.1.1-hello-message)
