@@ -742,7 +742,7 @@ User wants to restore restore all button program change states back to default (
 
 ## Component info messages
 
-Component info message has similar structure as special message:
+Component info message has similar structure to special message:
 
 `START M_ID_0 M_ID_1 M_ID_2 SPECIAL_MESSAGE_ID BLOCK PARAMETER END`
 
