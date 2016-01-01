@@ -19,7 +19,7 @@ and parameter have their own SysEx ID, used to specifically identify wanted opti
     * [AMOUNT byte](#amount-byte)
       * [SINGLE](#single)
       * [ALL](#all)
-    * [BLOCK, SECTION, PARAMETER and NEW_PARAMETER bytes](#block,-section,-parameter-and-new_parameter-bytes)
+    * [Parameter configuration bytes](#parameter-configuration-bytes)
       * [MIDI block](#midi-block)
         * [Features](#features)
           * [Standard note off](#standard-note-off)
@@ -76,7 +76,6 @@ and parameter have their own SysEx ID, used to specifically identify wanted opti
     * [NEW_PARAMETER error](#new_parameter-error)
     * [Message length error](#message-length-error)
     * [EEPROM error](#eeprom-error)
-
 
 # System Exclusive messages
 
@@ -219,7 +218,9 @@ SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-### BLOCK, SECTION, PARAMETER and NEW_PARAMETER bytes
+### Parameter configuration bytes
+
+`BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes are used to manipulate specific parameter.
 
 `BLOCK` determines which part of the board user wants to configure. `BLOCK` byte comes after `AMOUNT` byte. There are five options available:
 
