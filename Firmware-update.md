@@ -1,4 +1,4 @@
-OpenDeck uses LUFA Mass storage bootloader to update the firmware on board. When new firmware version is relased, you can update your board easily using this bootloader which doesn't require any additional software on your PC.
+OpenDeck uses [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) to update the firmware on board. When new firmware version is relased, you can update your board easily using this bootloader which doesn't require any additional software on your PC.
 
 Bootloader mode is triggered by sending special SysEx command to OpenDeck board.
 
