@@ -6,20 +6,20 @@ and parameter have their own SysEx ID, used to specifically identify wanted opti
 
 ## Table of contents
 
-  * [System Exclusive messages](#system-exclusive-messages)
+* [System Exclusive messages](#system-exclusive-messages)
   * [Special SysEx messages](#special-sysex-messages)
     * [Hello message](#hello-message)
     * [Firmware update message](#firmware-update-message)
     * [Factory reset message](#factory-reset-message)
   * [Configuration messages](#configuration-messages)
-    * [`WISH` byte](#`wish`-byte)
-      * [`GET`](#`get`)
-      * [`SET`](#`set`)
-      * [`RESTORE`](#`restore`)
-    * [`AMOUNT` byte](#`amount`-byte)
-      * [`SINGLE`](#`single`)
-      * [`ALL`](#`all`)
-    * [`BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes](#`block`,-`section`,-`parameter`-and-`new_parameter`-bytes)
+    * [WISH byte](#wish-byte)
+      * [GET](#get)
+      * [SET](#set)
+      * [RESTORE](#restore)
+    * [AMOUNT byte](#amount-byte)
+      * [SINGLE](#single)
+      * [ALL](#all)
+    * [BLOCK, SECTION, PARAMETER and NEW_PARAMETER bytes](#block,-section,-parameter-and-new_parameter-bytes)
       * [MIDI block](#midi-block)
         * [Features](#features)
           * [Standard note off](#standard-note-off)
@@ -35,14 +35,14 @@ and parameter have their own SysEx ID, used to specifically identify wanted opti
         * [Program change state](#program-change-state)
         * [MIDI ID](#midi-id)
       * [Encoder configuration block](#encoder-configuration-block)
-        * [Enabled/disabled](#enabled/disabled)
+        * [Enable or disable](#enable-or-disable)
         * [Invert state](#invert-state)
         * [Encoding mode](#encoding-mode)
           * [7Fh01h encoding](#7fh01h-encoding)
           * [3Fh41h encoding](#3fh41h-encoding)
         * [MIDI ID](#midi-id)
       * [Analog configuration block](#analog-configuration-block)
-        * [Enabled/disabled](#enabled/disabled)
+        * [Enabled or disabled](#enabled-or-disabled)
         * [Invert](#invert)
         * [Type](#type)
           * [Potentiometer](#potentiometer)
@@ -59,25 +59,26 @@ and parameter have their own SysEx ID, used to specifically identify wanted opti
           * [Fade time](#fade-time)
         * [Activation note](#activation-note)
         * [Start-up number](#start-up-number)
-        * [RGB enabled/disabled](#rgb-enabled/disabled)
+        * [RGB enabled or disabled](#rgb-enabled-or-disabled)
         * [LED state testing](#led-state-testing)
     * [Configuration examples](#configuration-examples)
-      * [`GET` command](#`get`-command)
-      * [`SET` command](#`set`-command)
-      * [`RESTORE` command](#`restore`-command)
+      * [GET command](#get-command)
+      * [SET command](#set-command)
+      * [RESTORE command](#restore-command)
   * [Component info messages](#component-info-messages)
   * [Error messages](#error-messages)
     * [Handshake error](#handshake-error)
-    * [`WISH` error](#`wish`-error)
-    * [`AMOUNT` error](#`amount`-error)
-    * [`BLOCK` error](#`block`-error)
-    * [`SECTION` error](#`section`-error)
-    * [`PARAMETER` error](#`parameter`-error)
-    * [`NEW_PARAMETER` error](#`new_parameter`-error)
+    * [WISH error](#wish-error)
+    * [AMOUNT error](#amount-error)
+    * [BLOCK error](#block-error)
+    * [SECTION error](#section-error)
+    * [PARAMETER error](#parameter-error)
+    * [NEW_PARAMETER error](#new_parameter-error)
     * [Message length error](#message-length-error)
     * [EEPROM error](#eeprom-error)
 
-## System Exclusive messages
+
+# System Exclusive messages
 
 *Note: each byte in this section is written in hex notation.*
 
@@ -171,7 +172,7 @@ Configuration messages have the following structure:
 
 Items marked with asterisk aren't needed in certain scenarios.
 
-### `WISH` byte
+### WISH byte
 
 `WISH` byte comes after three manufacturer ID bytes. There are three options available:
 
@@ -181,44 +182,44 @@ Items marked with asterisk aren't needed in certain scenarios.
 
 3) `RESTORE`
 
-#### `GET`
+#### GET
 
 SysEx `WISH` ID: `0`
 
 Used to retrieve one or more parameters from the board.
 
-#### `SET`
+#### SET
 
 SysEx `WISH` ID: `1`
 
 Used to set one or more parameters to new value.
 
-#### `RESTORE`
+#### RESTORE
 
 SysEx `WISH` ID: `2`
 
 Used to restore one or more parameter to its default state.
 
-### `AMOUNT` byte
+### AMOUNT byte
 After `GET`, `SET` or `RESTORE` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
 
 1) `SINGLE`
 
 2) `ALL`
 
-#### `SINGLE`
+#### SINGLE
 
 SysEx `AMOUNT` ID: `0`
 
 Used to get, set or restore single parameter within block section.
 
-#### `ALL`
+#### ALL
 
 SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-### `BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes
+### BLOCK, SECTION, PARAMETER and NEW_PARAMETER bytes
 
 `BLOCK` determines which part of the board user wants to configure. `BLOCK` byte comes after `AMOUNT` byte. There are five options available:
 
@@ -352,7 +353,7 @@ This block has the following subsections:
 
 3) Encoding mode
 
-##### Enabled/disabled
+##### Enable or disable
 
 SysEx `SECTION` ID: `0`
 
@@ -407,7 +408,7 @@ This block has the following subsections:
 
 6) Upper CC limit
 
-##### Enabled/disabled
+##### Enabled or disabled
 
 SysEx `SECTION` ID: `0`
 
@@ -565,7 +566,7 @@ SysEx `SECTION` ID: `2`
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_PARAMETER` byte range between 0-47. `PARAMETER` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs).
 
-##### RGB enabled/disabled
+##### RGB enabled or disabled
 
 Enables or disabled RGB LED. Accepted values for `NEW_PARAMETER` byte are `1` (enabled) and `0` (disabled). `PARAMETER` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
 
@@ -609,7 +610,7 @@ This setting doesn't write anything to the board. Used only for testing LED stat
 
 ### Configuration examples
 
-#### `GET` command
+#### GET command
 
 *Note: All `GET` examples assume default board configuration.*
 
@@ -653,7 +654,7 @@ User wants to find out encoding mode for all encoders.
 
 Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
 
-#### `SET` command
+#### SET command
 
 Example 1:
 User wants to configure button 6 to send program change event instead of note event.
@@ -698,7 +699,7 @@ Example 2: User wants to set all MIDI channels to channel 5.
 
 When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
 
-#### `RESTORE` command
+#### RESTORE command
 
 Example 1:
 User wants to restore Program change channel back to default.
@@ -802,7 +803,7 @@ This error is returned when request is correct, but hello message hasn't been se
 
 Message: `F0 00 53 43 46 00 F7`
 
-### `WISH` error
+### WISH error
 
 Error code: `1`
 
@@ -810,7 +811,7 @@ This error is returned when `WISH` is anything other than `GET`, `SET` or `RESTO
 
 Message: `F0 00 53 43 46 01 F7`
 
-### `AMOUNT` error
+### AMOUNT error
 
 Error code: `2`
 
@@ -818,7 +819,7 @@ This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
 Message: `F0 00 53 43 46 02 F7`
 
-### `BLOCK` error
+### BLOCK error
 
 Error code: `3`
 
@@ -826,7 +827,7 @@ This error is returned when `BLOCK` byte is incorrect.
 
 Message: `F0 00 53 43 46 03 F7`
 
-### `SECTION` error
+### SECTION error
 
 Error code: `4`
 
@@ -834,7 +835,7 @@ This error is returned when `SECTION` byte is incorrect.
 
 Message: `F0 00 53 43 46 04 F7`
 
-### `PARAMETER` error
+### PARAMETER error
 
 Error code: `5`
 
@@ -842,7 +843,7 @@ This error is returned when wanted parameter is incorrect.
 
 Message: `F0 00 53 43 46 05 F7`
 
-### `NEW_PARAMETER` error
+### NEW_PARAMETER error
 
 Error code: `6`
 
