@@ -4,87 +4,7 @@ Each section has a number of parameters which are possible to edit. Each paramet
 settings can be applied either to single or to all parameters. All OpenDeck configuration is done using MIDI SysEx messages. Each block, section
 and parameter have their own SysEx ID, used to specifically identify wanted option.
 
-# Table of Contents
-1. [Example](#example)
-2. [Example2](#1.2-example2)
-3. [Third Example](#1.3-third-example)
-
-## Example
-## 1.2 Example2
-## 1.3 Third Example
-
-  * [1. System Exclusive messages](#1.-system-exclusive-messages)
-  * [1.1 Special SysEx messages](#1.1-special-sysex-messages)
-    * [1.1.1 Hello message](#1.1.1-hello-message)
-    * [1.1.2 Firmware update message](#1.1.2-firmware-update-message)
-    * [1.1.3 Factory reset message](#1.1.3-factory-reset-message)
-  * [1.2 Configuration messages](#1.2-configuration-messages)
-    * [1.2.1 `WISH` byte](#1.2.1-`wish`-byte)
-      * [1.2.1.1 `GET`](#1.2.1.1-`get`)
-      * [1.2.1.2 `SET`](#1.2.1.2-`set`)
-      * [1.2.1.3 `RESTORE`](#1.2.1.3-`restore`)
-    * [1.2.2 `AMOUNT` byte](#1.2.2-`amount`-byte)
-      * [1.2.2.1 `SINGLE`](#1.2.2.1-`single`)
-      * [1.2.2.2 `ALL`](#1.2.2.2-`all`)
-    * [1.2.3 `BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes](#1.2.3-`block`,-`section`,-`parameter`-and-`new_parameter`-bytes)
-      * [1.2.3.1 MIDI block](#1.2.3.1-midi-block)
-        * [1.2.3.1.1 Features](#1.2.3.1.1-features)
-          * [1.2.3.1.1.1 Standard note off](#1.2.3.1.1.1-standard-note-off)
-          * [1.2.3.1.1.2 Running status](#1.2.3.1.1.2-running-status)
-          * [1.2.3.1.1.3 DIN MIDI in to USB MIDI out](#1.2.3.1.1.3-din-midi-in-to-usb-midi-out)
-        * [1.2.3.1.2 Channels](#1.2.3.1.2-channels)
-          * [1.2.3.1.2.1 Note channel](#1.2.3.1.2.1-note-channel)
-          * [1.2.3.1.2.2 Program change channel](#1.2.3.1.2.2-program-change-channel)
-          * [1.2.3.1.2.3 Continuous change channel](#1.2.3.1.2.3-continuous-change-channel)
-          * [1.2.3.1.2.4 Input channel](#1.2.3.1.2.4-input-channel)
-      * [1.2.3.2 Button configuration block](#1.2.3.2-button-configuration-block)
-        * [1.2.3.2.1 Type](#1.2.3.2.1-type)
-        * [1.2.3.2.2 Program change state](#1.2.3.2.2-program-change-state)
-        * [1.2.3.2.3 MIDI ID](#1.2.3.2.3-midi-id)
-      * [1.2.3.3 Encoder configuration block](#1.2.3.3-encoder-configuration-block)
-        * [1.2.3.3.1 Enabled/disabled](#1.2.3.3.1-enabled/disabled)
-        * [1.2.3.3.2 Invert state](#1.2.3.3.2-invert-state)
-        * [1.2.3.3.3 Encoding mode](#1.2.3.3.3-encoding-mode)
-          * [1.2.3.3.3.1 7Fh01h encoding](#1.2.3.3.3.1-7fh01h-encoding)
-          * [1.2.3.3.3.2 3Fh41h encoding](#1.2.3.3.3.2-3fh41h-encoding)
-        * [1.2.3.3.4 MIDI ID](#1.2.3.3.4-midi-id)
-      * [1.2.3.4 Analog configuration block](#1.2.3.4-analog-configuration-block)
-        * [1.2.3.4.1 Enabled/disabled](#1.2.3.4.1-enabled/disabled)
-        * [1.2.3.4.2 Invert](#1.2.3.4.2-invert)
-        * [1.2.3.4.3 Type](#1.2.3.4.3-type)
-          * [1.2.3.4.3.1 Potentiometer](#1.2.3.4.3.1-potentiometer)
-          * [1.2.3.4.3.1 FSR](#1.2.3.4.3.1-fsr)
-        * [1.2.3.4.4 MIDI ID](#1.2.3.4.4-midi-id)
-        * [1.2.3.4.5 Lower CC limit](#1.2.3.4.5-lower-cc-limit)
-        * [1.2.3.4.6 Upper CC limit](#1.2.3.4.6-upper-cc-limit)
-      * [1.2.3.5 LED configuration block](#1.2.3.5-led-configuration-block)
-        * [1.2.3.5.1 Hardware parameters](#1.2.3.5.1-hardware-parameters)
-          * [1.2.3.5.1.1 Total LED number](#1.2.3.5.1.1-total-led-number)
-          * [1.2.3.5.1.2 Blink time](#1.2.3.5.1.2-blink-time)
-          * [1.2.3.5.1.3 Start-up switch time](#1.2.3.5.1.3-start-up-switch-time)
-          * [1.2.3.5.1.4 Start-up routine](#1.2.3.5.1.4-start-up-routine)
-          * [1.2.3.5.1.5 Fade time](#1.2.3.5.1.5-fade-time)
-        * [1.2.3.5.2 Activation note](#1.2.3.5.2-activation-note)
-        * [1.2.3.5.3 Start-up number](#1.2.3.5.3-start-up-number)
-        * [1.2.3.5.4 RGB enabled/disabled](#1.2.3.5.4-rgb-enabled/disabled)
-        * [1.2.3.5.5 LED state testing](#1.2.3.5.5-led-state-testing)
-    * [1.2.4 Configuration examples](#1.2.4-configuration-examples)
-      * [1.2.4.1 `GET` command](#1.2.4.1-`get`-command)
-      * [1.2.4.2 `SET` command](#1.2.4.2-`set`-command)
-      * [1.2.4.3 `RESTORE` command](#1.2.4.3-`restore`-command)
-  * [1.3 Component info messages](#1.3-component-info-messages)
-  * [1.4 Error messages](#1.4-error-messages)
-    * [1.4.1 Handshake error](#1.4.1-handshake-error)
-    * [1.4.2 `WISH` error](#1.4.2-`wish`-error)
-    * [1.4.3 `AMOUNT` error](#1.4.3-`amount`-error)
-    * [1.4.4 `BLOCK` error](#1.4.4-`block`-error)
-    * [1.4.5 `SECTION` error](#1.4.5-`section`-error)
-    * [1.4.6 `PARAMETER` error](#1.4.6-`parameter`-error)
-    * [1.4.7 `NEW_PARAMETER` error](#1.4.7-`new_parameter`-error)
-    * [1.4.8 Message length error](#1.4.8-message-length-error)
-    * [1.4.9 EEPROM error](#1.4.9-eeprom-error)
-
-## 1. System Exclusive messages
+## System Exclusive messages
 
 *Note: each byte in this section is written in hex notation.*
 
@@ -109,7 +29,7 @@ There are four types of SysEx messages on OpenDeck:
 
 4) Error messages
 
-## 1.1 Special SysEx messages
+## Special SysEx messages
 
 Special messages have the following structure:
 
@@ -125,7 +45,7 @@ There are three special SysEx messages:
 
 Special messages are differentiated by `SPECIAL_MESSAGE_ID` byte.
 
-### 1.1.1 Hello message
+### Hello message
 
 Hello message has `48` as `SPECIAL_MESSAGE_ID`.
 
@@ -148,19 +68,19 @@ Last byte is always SysEx `STOP` byte.
 After the board responds to hello message, user can continue with board configuration for 1 minute. If no SysEx message is sent for more
 than one minute, hello message needs to be sent again. Reasoning behind this is that while in SysEx configuration mode, board sends additional components IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, SysEx config gets disabled automatically after one minute.
 
-### 1.1.2 Firmware update message
+### Firmware update message
 
 This message has `7F` as `SPECIAL_MESSAGE_ID`. When this message is sent to board, the board will reboot into firmware update mode, showing on PC as "OPENDECK" FAT32 removeable drive. The board doesn't send response to this message.
 
 Firmware update message: `F0 00 53 43 7F F7`
 
-### 1.1.3 Factory reset message
+### Factory reset message
 
 This message has `44` as `SPECIAL_MESSAGE_ID`. When this message is sent to board, the board will restore all configurable parameters back to default value. After this process is complete, board will reboot. The board doesn't send response to this message.
 
 Factory reset message: `F0 00 53 43 44 F7`
 
-## 1.2 Configuration messages
+## Configuration messages
 
 Configuration messages have the following structure:
 
@@ -178,7 +98,7 @@ Configuration messages have the following structure:
 
 Items marked with asterisk aren't needed in certain scenarios.
 
-### 1.2.1 `WISH` byte
+### `WISH` byte
 
 `WISH` byte comes after three manufacturer ID bytes. There are three options available:
 
@@ -188,44 +108,44 @@ Items marked with asterisk aren't needed in certain scenarios.
 
 3) `RESTORE`
 
-#### 1.2.1.1 `GET`
+#### `GET`
 
 SysEx `WISH` ID: `0`
 
 Used to retrieve one or more parameters from the board.
 
-#### 1.2.1.2 `SET`
+#### `SET`
 
 SysEx `WISH` ID: `1`
 
 Used to set one or more parameters to new value.
 
-#### 1.2.1.3 `RESTORE`
+#### `RESTORE`
 
 SysEx `WISH` ID: `2`
 
 Used to restore one or more parameter to its default state.
 
-### 1.2.2 `AMOUNT` byte
+### `AMOUNT` byte
 After `GET`, `SET` or `RESTORE` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
 
 1) `SINGLE`
 
 2) `ALL`
 
-#### 1.2.2.1 `SINGLE`
+#### `SINGLE`
 
 SysEx `AMOUNT` ID: `0`
 
 Used to get, set or restore single parameter within block section.
 
-#### 1.2.2.2 `ALL`
+#### `ALL`
 
 SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-### 1.2.3 `BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes
+### `BLOCK`, `SECTION`, `PARAMETER` and `NEW_PARAMETER` bytes
 
 `BLOCK` determines which part of the board user wants to configure. `BLOCK` byte comes after `AMOUNT` byte. There are five options available:
 
@@ -244,7 +164,7 @@ Section is determined with `SECTION` byte.
 Inside section, `PARAMETER` byte must be specified to determine parameter user wants to manipulate.
 If `WISH` byte is `SET`, `NEW_PARAMETER` must be specified to set new value to selected parameter.
 
-#### 1.2.3.1 MIDI block
+#### MIDI block
 
 SysEx `BLOCK` ID: `0`
 
@@ -254,31 +174,31 @@ MIDI block has the following sections:
 
 2) Channels
 
-##### 1.2.3.1.1 Features
+##### Features
 
 SysEx `SECTION` ID: `0`
 
 By default, all MIDI features are disabled. Accepted values for `NEW_PARAMETER` byte are `1` (enabled) and `0` (disabled). These are configurable MIDI features (parameters):
 
-###### 1.2.3.1.1.1 Standard note off
+###### Standard note off
 
 SysEx `PARAMETER` ID: `0`
 
 When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
 
-###### 1.2.3.1.1.2 Running status
+###### Running status
 
 SysEx `PARAMETER` ID: `1`
 
 This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
 
-###### 1.2.3.1.1.3 DIN MIDI in to USB MIDI out
+###### DIN MIDI in to USB MIDI out
 
 SysEx `PARAMETER` ID: `2`
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
-##### 1.2.3.1.2 Channels
+##### Channels
 
 SysEx `SECTION` ID: `1`
 
@@ -293,31 +213,31 @@ There are several configurable MIDI channels (parameters):
 4) Input channel
 
 All channels are set to 1 by default. Accepted values for `NEW_PARAMETER` byte range between 1-16.
-###### 1.2.3.1.2.1 Note channel
+###### Note channel
 
 SysEx `PARAMETER` ID: `0`
 
 Used by buttons and analog inputs configured as FSR.
 
-###### 1.2.3.1.2.2 Program change channel
+###### Program change channel
 
 SysEx `PARAMETER` ID: `1`
 
 Used by buttons configured to send program change MIDI event instead of notes.
 
-###### 1.2.3.1.2.3 Continuous change channel
+###### Continuous change channel
 
 SysEx `PARAMETER` ID: `2`
 
 Used by analog inputs configured as potentiometers and encoders.
 
-###### 1.2.3.1.2.4 Input channel
+###### Input channel
 
 SysEx `PARAMETER` ID: `3`
 
 Listening channel on which board receives MIDI messages.
 
-#### 1.2.3.2 Button configuration block
+#### Button configuration block
 
 SysEx `BLOCK` ID: `1`
 
@@ -329,25 +249,25 @@ This block has the following subsections:
 
 3) MIDI ID
 
-##### 1.2.3.2.1 Type
+##### Type
 
 SysEx `SECTION` ID: `0`
 
 Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_PARAMETER` byte are `0` (momentary) and `1` (latching). `PARAMETER` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
-##### 1.2.3.2.2 Program change state
+##### Program change state
 
 SysEx `SECTION` ID: `1`
 
 When enabled, instead of notes, button will send program change event. This option is disabled by default for all buttons.  Acceptable values for `NEW_PARAMETER` byte are `0` (disabled) and `1` (enabled). `PARAMETER` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
-##### 1.2.3.2.3 MIDI ID
+##### MIDI ID
 
 SysEx `SECTION` ID: `2`
 
 Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_PARAMETER` byte range between 0-127. `PARAMETER` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
-#### 1.2.3.3 Encoder configuration block
+#### Encoder configuration block
 
 SysEx `BLOCK` ID: `2`
 
@@ -359,19 +279,19 @@ This block has the following subsections:
 
 3) Encoding mode
 
-##### 1.2.3.3.1 Enabled/disabled
+##### Enabled/disabled
 
 SysEx `SECTION` ID: `0`
 
 Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_PARAMETER` byte are `0` (disabled) and `1` (enabled). `PARAMETER` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
-##### 1.2.3.3.2 Invert state
+##### Invert state
 
 SysEx `SECTION` ID: `1`
 
 When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_PARAMETER` byte are `0` (not inverted) and `1` (inverted). `PARAMETER` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
-##### 1.2.3.3.3 Encoding mode
+##### Encoding mode
 
 SysEx `SECTION` ID: `2`
 
@@ -383,20 +303,20 @@ Denotes encoder encoding mode. There two options:
 
 Default option is 7Fh01h for all encoders. Acceptable values for `NEW_PARAMETER` byte are `0` (7Fh01h) and `1` (3Fh41h). `PARAMETER` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
-###### 1.2.3.3.3.1 7Fh01h encoding
+###### 7Fh01h encoding
 When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
 
-###### 1.2.3.3.3.2 3Fh41h encoding
+###### 3Fh41h encoding
 
 When this mode is active, encoder will send CC message with value 63 in one direction, and value 65 in other direction.
 
-##### 1.2.3.3.4 MIDI ID
+##### MIDI ID
 
 SysEx `SECTION` ID: `3`
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.  Acceptable values for `NEW_PARAMETER` byte range between 0-127. `PARAMETER` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
-#### 1.2.3.4 Analog configuration block
+#### Analog configuration block
 
 SysEx `BLOCK` ID: `3`
 
@@ -414,19 +334,19 @@ This block has the following subsections:
 
 6) Upper CC limit
 
-##### 1.2.3.4.1 Enabled/disabled
+##### Enabled/disabled
 
 SysEx `SECTION` ID: `0`
 
 Enables or disables analog input. By default, all analog inputs are disabled. Acceptable values for `NEW_PARAMETER` byte are `0` (disabled) and `1` (enabled). `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-##### 1.2.3.4.2 Invert
+##### Invert
 
 SysEx `SECTION` ID: `1`
 
 When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs. Acceptable values for `NEW_PARAMETER` byte are `0` (not inverted) and `1` (inverted). `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-##### 1.2.3.4.3 Type
+##### Type
 
 SysEx `SECTION` ID: `2`
 
@@ -438,37 +358,37 @@ Analog inputs can behave differently based on selected type. There are several a
 
 Default option is potentiometer for all analog inputs. Acceptable values for `NEW_PARAMETER` byte are `0` (potentiometer) and `1` (FSR). `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-###### 1.2.3.4.3.1 Potentiometer
+###### Potentiometer
 
 SysEx `PARAMETER` ID: `0`
 
 Most common analog input. Sends CC values in range 0-127 based on position.
 
-###### 1.2.3.4.3.1 FSR
+###### FSR
 
 SysEx `PARAMETER` ID: `1`
 
 Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on applied pressure.
 
-##### 1.2.3.4.4 MIDI ID
+##### MIDI ID
 
 SysEx `SECTION` ID: `3`
 
 Denotes MIDI CC number. Default value is analog ID. Acceptable values for `NEW_PARAMETER` byte range between 0-127. `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-##### 1.2.3.4.5 Lower CC limit
+##### Lower CC limit
 
 SysEx `SECTION` ID: `4`
 
 Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_PARAMETER` byte range between 0-127. `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-##### 1.2.3.4.6 Upper CC limit
+##### Upper CC limit
 
 SysEx `SECTION` ID: `5`
 
 Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_PARAMETER` byte range between 0-127. `PARAMETER` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
-#### 1.2.3.5 LED configuration block
+#### LED configuration block
 
 SysEx `BLOCK` ID: `4`
 
@@ -484,7 +404,7 @@ This block has the following sections:
 
 5) LED state test
 
-##### 1.2.3.5.1 Hardware parameters
+##### Hardware parameters
 
 SysEx `SECTION` ID: `0`
 
@@ -500,35 +420,35 @@ LED block has several hardware parameters which can be configured.
 
 5) Fade time
 
-###### 1.2.3.5.1.1 Total LED number
+###### Total LED number
 
 SysEx `PARAMETER` ID: `0`
 
 Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used. Acceptable values for `NEW_PARAMETER` byte range between 0-47 (board supports 48 LEDs).
 
-###### 1.2.3.5.1.2 Blink time
+###### Blink time
 
 SysEx `PARAMETER` ID: `1`
 
 Sets amount of time LED is on/off. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100mS. Default value is 0, which means LED blinking is disabled.
 
-###### 1.2.3.5.1.3 Start-up switch time
+###### Start-up switch time
 
 SysEx `PARAMETER` ID: `2`
 
 Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100mS rate. Must be specified if start-up routine is used.
 
-###### 1.2.3.5.1.4 Start-up routine
+###### Start-up routine
 
 Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. Maximum value for `NEW_PARAMETER` byte is 5 (there are 5 defined animations).
 
-###### 1.2.3.5.1.5 Fade time
+###### Fade time
 
 SysEx `PARAMETER` ID: `3`
 
 Speed at which LEDs transition between on and off state (PWM). Default value is 0, which means fading is disabled by default.
 
-##### 1.2.3.5.2 Activation note
+##### Activation note
 
 SysEx `SECTION` ID: `1`
 
@@ -566,17 +486,17 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 96-111 yellow
  - 112-127 green
 
-##### 1.2.3.5.3 Start-up number
+##### Start-up number
 
 SysEx `SECTION` ID: `2`
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_PARAMETER` byte range between 0-47. `PARAMETER` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs).
 
-##### 1.2.3.5.4 RGB enabled/disabled
+##### RGB enabled/disabled
 
 Enables or disabled RGB LED. Accepted values for `NEW_PARAMETER` byte are `1` (enabled) and `0` (disabled). `PARAMETER` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
 
-##### 1.2.3.5.5 LED state testing
+##### LED state testing
 
 SysEx `SECTION` ID: `3`
 
@@ -614,9 +534,9 @@ This setting doesn't write anything to the board. Used only for testing LED stat
 
 `PARAMETER` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
 
-### 1.2.4 Configuration examples
+### Configuration examples
 
-#### 1.2.4.1 `GET` command
+#### `GET` command
 
 *Note: All `GET` examples assume default board configuration.*
 
@@ -660,7 +580,7 @@ User wants to find out encoding mode for all encoders.
 
 Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
 
-#### 1.2.4.2 `SET` command
+#### `SET` command
 
 Example 1:
 User wants to configure button 6 to send program change event instead of note event.
@@ -705,7 +625,7 @@ Example 2: User wants to set all MIDI channels to channel 5.
 
 When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
 
-#### 1.2.4.3 `RESTORE` command
+#### `RESTORE` command
 
 Example 1:
 User wants to restore Program change channel back to default.
@@ -745,7 +665,7 @@ User wants to restore restore all button program change states back to default (
 * Response:
 `F0 00 53 43 41 F7`
 
-## 1.3 Component info messages
+## Component info messages
 
 Component info message has similar structure as special message:
 
@@ -775,7 +695,7 @@ Now, potentiometer sends CC 5. If your controller was already enclosed so that y
 
 The process is the same for buttons and encoders.
 
-## 1.4 Error messages
+## Error messages
 
 If user types wrong byte in message request, the board will return specific error code based on what the user did wrong. There are 9 possible errors that can happen while sending SysEx request:
 
@@ -801,7 +721,7 @@ Error message structure:
 
 `START M_ID_0 M_ID_1 M_ID_2 ERROR_CODE STOP`
 
-### 1.4.1 Handshake error
+### Handshake error
 
 Error code: `0`
 
@@ -809,7 +729,7 @@ This error is returned when request is correct, but hello message hasn't been se
 
 Message: `F0 00 53 43 46 00 F7`
 
-### 1.4.2 `WISH` error
+### `WISH` error
 
 Error code: `1`
 
@@ -817,7 +737,7 @@ This error is returned when `WISH` is anything other than `GET`, `SET` or `RESTO
 
 Message: `F0 00 53 43 46 01 F7`
 
-### 1.4.3 `AMOUNT` error
+### `AMOUNT` error
 
 Error code: `2`
 
@@ -825,7 +745,7 @@ This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
 Message: `F0 00 53 43 46 02 F7`
 
-### 1.4.4 `BLOCK` error
+### `BLOCK` error
 
 Error code: `3`
 
@@ -833,7 +753,7 @@ This error is returned when `BLOCK` byte is incorrect.
 
 Message: `F0 00 53 43 46 03 F7`
 
-### 1.4.5 `SECTION` error
+### `SECTION` error
 
 Error code: `4`
 
@@ -841,7 +761,7 @@ This error is returned when `SECTION` byte is incorrect.
 
 Message: `F0 00 53 43 46 04 F7`
 
-### 1.4.6 `PARAMETER` error
+### `PARAMETER` error
 
 Error code: `5`
 
@@ -849,7 +769,7 @@ This error is returned when wanted parameter is incorrect.
 
 Message: `F0 00 53 43 46 05 F7`
 
-### 1.4.7 `NEW_PARAMETER` error
+### `NEW_PARAMETER` error
 
 Error code: `6`
 
@@ -857,7 +777,7 @@ This error is returned when `NEW_PARAMETER` is incorrect.
 
 Message: `F0 00 53 43 46 06 F7`
 
-### 1.4.8 Message length error
+### Message length error
 
 Error code: `7`
 
@@ -865,7 +785,7 @@ This error is returned when request is too short.
 
 Message: `F0 00 53 43 46 07 F7`
 
-### 1.4.9 EEPROM error
+### EEPROM error
 
 Error code: `8`
 
