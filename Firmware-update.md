@@ -7,7 +7,7 @@ Bootloader mode is triggered by sending special SysEx command to OpenDeck board.
 Command:
 `F0 00 53 43 44 F7`
 
-*Note: hello message must be sent before sending any other SysEx commands. See `configuration.md` in `doc` directory.*
+*Note: hello message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/Configuration#hello-message).*
 
 Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After that, board will reboot and show on your PC as removable drive called "OPENDECK". When in bootloader mode, green LED on board will be active (BTLDR LED).
 
