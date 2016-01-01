@@ -4,6 +4,13 @@ Each section has a number of parameters which are possible to edit. Each paramet
 settings can be applied either to single or to all parameters. All OpenDeck configuration is done using MIDI SysEx messages. Each block, section
 and parameter have their own SysEx ID, used to specifically identify wanted option.
 
+# Table of Contents
+1. [Example](#example)
+2. [Example2](#example2)
+3. [Third Example](#third-example)
+
+
+
 ## **Table of contents**
 
 * [OpenDeck Configuration](#opendeck-configuration)
@@ -866,3 +873,7 @@ Error code: `8`
 This error is returned when writing new value to board has failed. If this occurs your board is damaged.
 
 Message: `F0 00 53 43 46 08 F7`
+
+## Example
+## Example2
+## Third Example
