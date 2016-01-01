@@ -1,5 +1,3 @@
-# OpenDeck Configuration
-
 OpenDeck board hosts large amount of configurable persistent parameters. 
 All configuration options are grouped in five blocks. Each block has its own sections.
 Each section has a number of parameters which are possible to edit. Each parameter can be set to new value with defined range. Within sections,
