@@ -27,4 +27,4 @@ When updating new firmware, several steps are neccessary:
 
 3) Copy new `FLASH.BIN` on drive. If any warnings appear, ignore them.
 
-4) Eject the drive - **Do not** just unplug the board from USB port because the firmware will not be updated that way. If using Windows, please use "Eject" command available when right-clicking the drive. When using other OS, use the appropriate command. If the green LED blinks four times and then turns off when clicking "Eject", the firmware update has been successful.
+4) Eject the drive - **Do not** just unplug the board from USB port because the firmware will not be updated that way. If using Windows, please use "Eject" command available when right-clicking the drive. When using other OS, use the appropriate command. If the green LED blinks five times and then turns off when clicking "Eject", the firmware update has been successful.
