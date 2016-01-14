@@ -507,13 +507,13 @@ Sets total amount of LEDs. Doesn't need to be specified if start-up animation is
 
 SysEx `PARAMETER` ID: `1`
 
-Sets amount of time LED is on/off. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100mS. Default value is 0, which means LED blinking is disabled.
+Sets amount of time LED is on/off. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100mS. Default value is 0, which means LED blinking is disabled. Acceptable values for `NEW_PARAMETER` byte range between 0-15.
 
 ###### Start-up switch time
 
 SysEx `PARAMETER` ID: `2`
 
-Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100mS rate. Must be specified if start-up routine is used.
+Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100mS rate. Must be specified if start-up routine is used. Acceptable values for `NEW_PARAMETER` byte range between 0-120.
 
 ###### Start-up routine
 
@@ -523,7 +523,7 @@ Start-up animation. There are 5 animations available. Default routine is 0, whic
 
 SysEx `PARAMETER` ID: `3`
 
-Speed at which LEDs transition between on and off state (PWM). Default value is 0, which means fading is disabled by default.
+Speed at which LEDs transition between on and off state (PWM). Default value is 0, which means fading is disabled by default. Acceptable values for `NEW_PARAMETER` byte range between 0-10.
 
 ##### Activation note
 
