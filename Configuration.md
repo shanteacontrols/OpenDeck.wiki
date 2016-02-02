@@ -336,7 +336,7 @@ Denotes button type. Type can be momentary, which means that note off is sent as
 
 SysEx `SECTION` ID: `1`
 
-When enabled, instead of notes, button will send program change event. This option is disabled by default for all buttons.  Acceptable values for `NEW_PARAMETER` byte are `0` (disabled) and `1` (enabled). `PARAMETER` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+When enabled, instead of notes, button will send program change event. When enabled, button sends program change on successive presses (momentary/latching modes are ignored). This option is disabled by default for all buttons. Acceptable values for `NEW_PARAMETER` byte are `0` (disabled) and `1` (enabled). `PARAMETER` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
 ##### MIDI ID
 
