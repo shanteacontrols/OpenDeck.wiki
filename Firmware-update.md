@@ -3,7 +3,7 @@ OpenDeck uses [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2
 Bootloader mode is triggered by sending special SysEx command to OpenDeck board.
 
 Command:
-`F0 00 53 43 44 F7`
+`F0 00 53 43 7F F7`
 
 *Note: hello message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/Configuration#hello-message).*
 
