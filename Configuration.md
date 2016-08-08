@@ -9,7 +9,6 @@ and parameter has its own SysEx ID, used to specifically identify wanted option.
 * [System Exclusive messages](#system-exclusive-messages)
   * [Special SysEx messages](#special-sysex-messages)
     * [Hello message](#hello-message)
-    * [Firmware update message](#firmware-update-message)
     * [Factory reset message](#factory-reset-message)
   * [Configuration messages](#configuration-messages)
     * [WISH byte](#wish-byte)
@@ -108,13 +107,11 @@ Special messages have the following structure:
 
 `START M_ID_0 M_ID_1 M_ID_2 SPECIAL_MESSAGE_ID END`
 
-There are three special SysEx messages:
+There are two special SysEx messages:
 
 1) Hello message
 
-2) Firmware update message
-
-3) Factory reset message
+2) Factory reset message
 
 Special messages are differentiated by `SPECIAL_MESSAGE_ID` byte.
 
@@ -140,14 +137,6 @@ Last byte is always SysEx `STOP` byte.
 
 After the board responds to hello message, user can continue with board configuration for 1 minute. If no SysEx message is sent for more
 than one minute, hello message needs to be sent again. Reasoning behind this is that while in SysEx configuration mode, board sends additional components IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, SysEx config gets disabled automatically after one minute.
-
-### Firmware update message
-
-This message has `7F` as `SPECIAL_MESSAGE_ID`. When this message is sent to board, the board will reboot into firmware update mode, showing on PC as "OPENDECK" FAT32 removeable drive. The board doesn't send response to this message.
-
-Firmware update message: `F0 00 53 43 7F F7`
-
-For more info on updating firmware, see [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update).
 
 ### Factory reset message
 
