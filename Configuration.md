@@ -2,107 +2,23 @@ OpenDeck board hosts large amount of configurable persistent parameters.
 All configuration options are grouped in five blocks. Each block has its own sections. Each section has a number of parameters which are possible to edit. Each parameter can be set to new value with defined range. Within sections,
 settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth SysEx protocol and how to configure the board using SysEx commands.
 
-- [Special requests](#special-requests)
-  - [Predefined requests](#predefined-requests)
-    - [Handshake request](#handshake-request)
-    - [Value size request](#value-size-request)
-    - [Values per message request](#values-per-message-request)
-  - [Custom requests](#custom-requests)
-    - [Firmware version](#firmware-version)
-    - [Hardware version](#hardware-version)
-    - [Reboot](#reboot)
-    - [Factory reset](#factory-reset)
-- [Configuration messages](#configuration-messages)
-  - [WISH byte](#wish-byte)
-    - [GET](#get)
-    - [SET](#set)
-    - [BACKUP](#backup)
-  - [AMOUNT byte](#amount-byte)
-    - [SINGLE](#single)
-    - [ALL](#all)
-  - [Parameter configuration bytes](#parameter-configuration-bytes)
-    - [MIDI block](#midi-block)
-      - [Features](#features)
-        - [Standard note off](#standard-note-off)
-        - [Running status](#running-status)
-        - [DIN MIDI in to USB MIDI out](#din-midi-in-to-usb-midi-out)
-      - [Channels](#channels)
-        - [Note channel](#note-channel)
-        - [Program change channel](#program-change-channel)
-        - [Continuous change channel](#continuous-change-channel)
-        - [Input channel](#input-channel)
-    - [Button configuration block](#button-configuration-block)
-      - [Type](#type)
-      - [MIDI message](#midi-message)
-      - [MIDI ID](#midi-id)
-    - [Encoder configuration block](#encoder-configuration-block)
-      - [Enable or disable](#enable-or-disable)
-      - [Invert state](#invert-state)
-      - [Encoding mode](#encoding-mode)
-        - [7Fh01h encoding](#7fh01h-encoding)
-        - [3Fh41h encoding](#3fh41h-encoding)
-      - [MIDI ID](#midi-id-1)
-    - [Analog configuration block](#analog-configuration-block)
-      - [Enabled or disabled](#enabled-or-disabled)
-      - [Invert](#invert)
-      - [Type](#type-1)
-        - [Potentiometer](#potentiometer)
-        - [FSR](#fsr)
-      - [MIDI ID](#midi-id-2)
-        - [Lower CC limit](#lower-cc-limit)
-      - [Upper CC limit](#upper-cc-limit)
-    - [LED configuration block](#led-configuration-block)
-      - [Hardware parameters](#hardware-parameters)
-        - [Total LED number](#total-led-number)
-        - [Blink time](#blink-time)
-        - [Start-up switch time](#start-up-switch-time)
-        - [Start-up routine](#start-up-routine)
-        - [Fade time](#fade-time)
-      - [Activation note](#activation-note)
-      - [Start-up number](#start-up-number)
-      - [RGB enabled or disabled](#rgb-enabled-or-disabled)
-      - [LED state testing](#led-state-testing)
-  - [Configuration examples](#configuration-examples)
-    - [GET command](#get-command)
-      - [SET command](#set-command)
-      - [BACKUP command](#backup-command)
-  - [Component info messages](#component-info-messages)
-  - [Status messages](#status-messages)
-    - [Request](#request)
-    - [Response (ACK)](#response-ack)
-    - [Status error](#status-error)
-    - [Handshake error](#handshake-error)
-    - [Wish error](#wish-error)
-    - [Amount error](#amount-error)
-    - [Block error](#block-error)
-    - [Section error](#section-error)
-    - [Part error](#part-error)
-    - [Index error](#index-error)
-    - [New value error](#new-value-error)
-    - [Message length error](#message-length-error)
-    - [Write error](#write-error)
-
 *Note: each byte in this section is written in hex notation.*
 
 Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F7`) byte. `START` byte is usually followed by manufacturer ID. OpenDeck uses three bytes for that ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
 
-1) `M_ID_0`: `00`
-2) `M_ID_1`: `53`
-3) `M_ID_2`: `43`
+1. `M_ID_0`: `00`
+2. `M_ID_1`: `53`
+3. `M_ID_2`: `43`
 
 If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
 
 There are five types of SysEx messages on OpenDeck:
 
-1) Special requests
-
-2) Custom messages
-
-3) Configuration messages
-
-4) Component info messages
-
-5) Status messages
+1. Special requests
+2. Custom messages
+3. Configuration messages
+4. Component info messages
+5. Status messages
 
 SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting section within block with larger amount of parameters. More on that later.
 
