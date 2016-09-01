@@ -95,9 +95,13 @@ If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respon
 There are five types of SysEx messages on OpenDeck:
 
 1) Special requests
+
 2) Custom messages
+
 3) Configuration messages
+
 4) Component info messages
+
 5) Status messages
 
 SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting section within block with larger amount of parameters. More on that later.
