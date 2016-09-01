@@ -1,3 +1,7 @@
+OpenDeck board hosts large amount of configurable persistent parameters. 
+All configuration options are grouped in five blocks. Each block has its own sections. Each section has a number of parameters which are possible to edit. Each parameter can be set to new value with defined range. Within sections,
+settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth SysEx protocol and how to configure the board using SysEx commands.
+
 - [Special requests](#special-requests)
   - [Predefined requests](#predefined-requests)
     - [Handshake request](#handshake-request)
@@ -77,12 +81,6 @@
     - [New value error](#new-value-error)
     - [Message length error](#message-length-error)
     - [Write error](#write-error)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
-OpenDeck board hosts large amount of configurable persistent parameters. 
-All configuration options are grouped in five blocks. Each block has its own sections. Each section has a number of parameters which are possible to edit. Each parameter can be set to new value with defined range. Within sections,
-settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth SysEx protocol and how to configure the board using SysEx commands.
 
 *Note: each byte in this section is written in hex notation.*
 
