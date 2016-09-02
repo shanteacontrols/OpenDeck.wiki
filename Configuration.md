@@ -25,8 +25,8 @@ SysEx messages differ from type to type, however, they all have several bytes in
 
 Special requests are split into two groups:
 
-1) Predefined requests
-2) Custom requests
+1. Predefined requests
+2. Custom requests
 
 Predefined requests are part of the core protocol, while custom requests are used-defined and can differ depending on implementation. Both groups have the same message structure:
 
@@ -36,9 +36,9 @@ Predefined requests are part of the core protocol, while custom requests are use
 
 There are three predefined requests:
 
-1) Handshake request
-2) Value size request
-3) Values per message request
+1. Handshake request
+2. Value size request
+3. Values per message request
 
 ### Handshake request
 
@@ -83,10 +83,10 @@ Response returns 32.
 
 Custom requests on OpenDeck board are:
 
-1) Firmware version
-2) Hardware version
-3) Reboot
-4) Factory reset
+1. Firmware version
+2. Hardware version
+3. Reboot
+4. Factory reset
 
 ### Firmware version
 
@@ -184,8 +184,8 @@ This option is used when user wants to backup selected parameters. When this req
 ## AMOUNT byte
 After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
 
-1) `SINGLE`
-2) `ALL`
+1. `SINGLE`
+2. `ALL`
 
 ### SINGLE
 
@@ -205,11 +205,11 @@ Used to get, set or restore all parameters within block section.
 
 `BLOCK` determines which part of the board user wants to configure. `BLOCK` byte comes after `AMOUNT` byte. There are five options available:
 
-1) MIDI
-2) Button
-3) Encoder
-4) Analog
-5) LED
+1. MIDI
+2. Button
+3. Encoder
+4. Analog
+5. LED
 
 Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
 
@@ -219,8 +219,8 @@ SysEx `BLOCK` ID: `0`
 
 MIDI block has the following sections:
 
-1) Features
-2) Channels
+1. Features
+2. Channels
 
 #### Features
 
@@ -252,10 +252,10 @@ SysEx `SECTION` ID: `1`
 
 There are several configurable MIDI channels (parameters):
 
-1) Note channel
-2) Program change channel
-3) Continuous change channel
-4) Input channel
+1. Note channel
+2. Program change channel
+3. Continuous change channel
+4. Input channel
 
 All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range between 1-16.
 
@@ -289,9 +289,9 @@ SysEx `BLOCK` ID: `1`
 
 This block has the following subsections:
 
-1) Type
-2) MIDI message
-3) MIDI ID
+1. Type
+2. MIDI message
+3. MIDI ID
 
 #### Type
 
@@ -317,9 +317,9 @@ SysEx `BLOCK` ID: `2`
 
 This block has the following subsections:
 
-1) Enabled/disabled
-2) Invert state
-3) Encoding mode
+1. Enabled/disabled
+2. Invert state
+3. Encoding mode
 
 #### Enable or disable
 
@@ -339,8 +339,8 @@ SysEx `SECTION` ID: `2`
 
 Denotes encoder encoding mode. There two options:
 
-1) 7Fh01h encoding
-2) 3Fh41h encoding
+1. 7Fh01h encoding
+2. 3Fh41h encoding
 
 Default option is 7Fh01h for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (7Fh01h) and `1` (3Fh41h). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
@@ -363,12 +363,12 @@ SysEx `BLOCK` ID: `3`
 
 This block has the following subsections:
 
-1) Enabled/disabled
-2) Invert state
-3) Type
-4) MIDI ID
-5) Lower CC limit
-6) Upper CC limit
+1. Enabled/disabled
+2. Invert state
+3. Type
+4. MIDI ID
+5. Lower CC limit
+6. Upper CC limit
 
 #### Enabled or disabled
 
@@ -388,8 +388,8 @@ SysEx `SECTION` ID: `2`
 
 Analog inputs can behave differently based on selected type. There are several analog types:
 
-1) Potentiometer
-2) FSR
+1. Potentiometer
+2. FSR
 
 Default option is potentiometer for all analog inputs. Acceptable values for `NEW_VALUE` byte are `0` (potentiometer) and `1` (FSR). `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
@@ -429,11 +429,11 @@ SysEx `BLOCK` ID: `4`
 
 This block has the following sections:
 
-1) Hardware parameters
-2) Activation note
-3) Start-up number
-4) RGB enabled/disabled
-5) LED state test
+1. Hardware parameters
+2. Activation note
+3. Start-up number
+4. RGB enabled/disabled
+5. LED state test
 
 #### Hardware parameters
 
@@ -441,11 +441,11 @@ SysEx `SECTION` ID: `0`
 
 LED block has several hardware parameters which can be configured.
 
-1) Total LED number
-2) Blink time
-3) Start-up switch time
-4) Start-up routine
-5) Fade time
+1. Total LED number
+2. Blink time
+3. Start-up switch time
+4. Start-up routine
+5. Fade time
 
 ##### Total LED number
 
@@ -481,7 +481,7 @@ SysEx `SECTION` ID: `1`
 
 Sets the note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
 
-1) Velocity table when blinking is enabled
+1. Velocity table when blinking is enabled
 * Constant state:
  - 0-7 off
  - 8-15 white
@@ -502,7 +502,7 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 112-119 yellow
  - 120-127 green
 
-2) Velocity table when blinking is disabled (constant state only)
+2. Velocity table when blinking is disabled (constant state only)
  - 0-15 off
  - 16-31 white
  - 32-47 cyan
@@ -612,7 +612,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: Button (`1`)
 * `SECTION`: Program change mode (`1`)
-* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
+* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36.
 * `NEW_VALUE`: Enabled (`1`)
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
