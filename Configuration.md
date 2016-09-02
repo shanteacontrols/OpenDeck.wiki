@@ -12,11 +12,10 @@ Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F
 
 If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
 
-There are five types of SysEx messages on OpenDeck:
+There are four types of SysEx messages on OpenDeck:
 
 1. Special requests
-2. Custom messages
-3. Configuration messages
+2. Configuration messages
 4. Component info messages
 5. Status messages
 
@@ -50,6 +49,7 @@ Before attempting to use SysEx messages to configure OpenDeck board, this messag
 Handshake request: `F0 00 53 43 00 00 00 F7`
 
 After handshake request has been sent, controller will respond with following message:
+
 `F0 00 53 43 01 00 F7`
 
 Like request, every response always has three manufacturer ID bytes after `START` byte. `01` is `ACK` byte and will always follow after manufacturer bytes if request was correct. `00` refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
@@ -63,8 +63,8 @@ Value size request has `1` as `SPECIAL_REQUEST_ID`.
 
 Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two bytes values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`.
 
-Request: `F0 00 53 43 00 00 01 F7`
-Response: `F0 00 53 43 01 00 01 F7`
+* Request: `F0 00 53 43 00 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 F7`
 
 Returned data from each request start after `MESSAGE_PART`.
 
@@ -74,8 +74,8 @@ Values per message request has `2` as `SPECIAL_REQUEST_ID`.
 
 SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in.
 
-Request: `F0 00 53 43 00 00 02 F7`
-Response: `F0 00 53 43 01 00 20 F7`
+* Request: `F0 00 53 43 00 00 02 F7`
+* Response: `F0 00 53 43 01 00 20 F7`
 
 Response returns 32.
 
@@ -94,8 +94,8 @@ Firmware version has `56` as `SPECIAL_REQUEST_ID`.
 
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
-Request: `F0 00 53 43 00 00 56 F7`
-Response: `F0 00 53 43 01 00 00 01 41 F7`
+* Request: `F0 00 53 43 00 00 56 F7`
+* Response: `F0 00 53 43 01 00 00 01 41 F7`
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v0.1.65.
 
@@ -105,8 +105,8 @@ Hardware version has `42` as `SPECIAL_REQUEST_ID`.
 
 This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
 
-Request: `F0 00 53 43 00 00 42 F7`
-Response: `F0 00 53 43 01 00 01 00 01 F7`
+* Request: `F0 00 53 43 00 00 42 F7`
+* Response: `F0 00 53 43 01 00 01 00 01 F7`
 
 Hardware version for current OpenDeck board reads as v1.0.1.
 
@@ -116,8 +116,8 @@ Reboot has `7F` as `SPECIAL_REQUEST_ID`.
 
 This request will simply reboot the board. All the LEDs that were on will slowly fade out after reboot.
 
-Request: `F0 00 53 43 00 00 7F F7`
-Response: No response
+* Request: `F0 00 53 43 00 00 7F F7`
+* Response: No response
 
 ### Factory reset
 
@@ -125,14 +125,26 @@ Factory reset has `44` as `SPECIAL_REQUEST_ID`.
 
 When this message is sent to board, the board will restore all configurable parameters back to default value. After this process is complete, board will slowly fade out all LEDs that were on and reboot.
 
-Request: `F0 00 53 43 00 00 44 F7`
-Response: No response
+* Request: `F0 00 53 43 00 00 44 F7`
+* Response: No response
 
 # Configuration messages
 
 Configuration messages have the following structure:
 
-`START M_ID_0 M_ID_1 M_ID_1 MESSAGE_STATUS MESSAGE_PART WISH AMOUNT BLOCK SECTION INDEX* NEW_VALUE* STOP`
+* `START`
+* `M_ID_0`
+* `M_ID_1`
+* `M_ID_1`
+* `MESSAGE_STATUS`
+* `MESSAGE_PART`
+* `WISH`
+* `AMOUNT`
+* `BLOCK`
+* `SECTION`
+* `INDEX`*
+* `NEW_VALUE`*
+* `STOP`
 
 `MESSAGE_PART` determines which section part we want to configure. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`).
 `WISH` determines what the user wants with selected parameter (get, set or backup).
@@ -490,8 +502,7 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 112-119 yellow
  - 120-127 green
 
-2) Velocity table when blinking is disabled
-*Constant state only:
+2) Velocity table when blinking is disabled (constant state only)
  - 0-15 off
  - 16-31 white
  - 32-47 cyan
@@ -509,29 +520,31 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 
 #### RGB enabled or disabled
 
+SysEx `SECTION` ID: `3`
+
 Enables or disabled RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
 
 #### LED state testing
 
-SysEx `SECTION` ID: `3`
+SysEx `SECTION` ID: `4`
 
 This setting doesn't write anything to the board. Used only for testing LED states. `NEW_VALUE` (state) can have the following values:
 
-1) `0` - turn LED off
-2) `1` - constant state, white color
-3) `2` - constant state, cyan color
-4) `3` - constant state, magenta color
-5) `4` - constant state, red color
-6) `5` - constant state, blue color
-7) `6` - constant state, yellow color
-8) `7` - constant state, green color
-9) `8` - blink state, white color
-10) `9` - blink state, cyan color
-11) `10` - blink state, magenta color
-12) `11` - blink state, red color
-13) `12` - blink state, blue color
-14) `13` - blink state, yellow color
-15) `13` - blink state, green color
+* `0` - turn LED off
+* `1` - constant state, white color
+* `2` - constant state, cyan color
+* `3` - constant state, magenta color
+* `4` - constant state, red color
+* `5` - constant state, blue color
+* `6` - constant state, yellow color
+* `7` - constant state, green color
+* `8` - blink state, white color
+* `9` - blink state, cyan color
+* `A` - blink state, magenta color
+* `B` - blink state, red color
+* `C` - blink state, blue color
+* `D` - blink state, yellow color
+* `E` - blink state, green color
 
 `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
 
@@ -544,90 +557,82 @@ This setting doesn't write anything to the board. Used only for testing LED stat
 Example #1:
 User wants to find out MIDI CC number for analog component 5.
 
-`MESSAGE_STATUS`: `0` (request)
-`MESSAGE_PART`: `0`
-`WISH`: `GET` (`0`)
-`AMOUNT`: `SINGLE` (`0`)
-`BLOCK`: Analog (`3`)
-`SECTION`: MIDI ID (`3`)
-`INDEX`: `5`
+* `MESSAGE_STATUS`: `0` (request)
+* `MESSAGE_PART`: `0`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: Analog (`3`)
+* `SECTION`: MIDI ID (`3`)
+* `INDEX`: `5`
 
-* Request:
-`F0 00 53 43 00 00 00 00 03 03 05 F7`
-* Response:
-`F0 00 53 43 01 00 05 F7`
+* Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
+* Response: `F0 00 53 43 01 00 05 F7`
 
 When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI CC number for analog component 5 is 5, therefore, last byte is 5.
 
 Example #2:
 User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
 
-`MESSAGE_STATUS`: `0`
-`MESSAGE_PART`: 0
-`WISH`: `GET` (`0`)
-`AMOUNT`: `ALL` (`1`)
-`BLOCK`: Encoder (`2`)
-`SECTION`: Encoding mode (`2`)
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: 0
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: Encoder (`2`)
+* `SECTION`: Encoding mode (`2`)
 
 `INDEX` byte doesn't need to be specified since `AMOUNT` is `ALL`.
 
-* Request:
-`F0 00 53 43 00 00 00 01 02 02 F7`
-* Response:
-`F0 00 53 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* Request: `F0 00 53 43 00 00 00 01 02 02 F7`
+* Response: `F0 00 53 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
 
 Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
 
 Example #3:
 User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
-`MESSAGE_STATUS`: `0`
-`MESSAGE_PART`: `7F`
-`WISH`: `GET` (`0`)
-`AMOUNT`: `ALL` (`1`)
-`BLOCK`: Buttons (`1`)
-`SECTION`: MIDI ID (`2`)
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `7F`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: Buttons (`1`)
+* `SECTION`: MIDI ID (`2`)
 
-Request:
-Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
-Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* Request: `F0 00 53 43 00 7F 00 01 01 02 F7`
+* Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
 
 #### SET command
 
 Example 1:
 User wants to configure button 36 to send program change event instead of note event.
 
-`MESSAGE_STATUS`: `0`
-`MESSAGE_PART`: `1`
-`WISH`: `SET` (`1`)
-`AMOUNT`: `SINGLE` (`0`)
-`BLOCK`: Button (`1`)
-`SECTION`: Program change mode (`1`)
-`INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
-`NEW_VALUE`: Enabled (`1`)
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: Button (`1`)
+* `SECTION`: Program change mode (`1`)
+* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
+* `NEW_VALUE`: Enabled (`1`)
 
-* Request:
-`F0 00 53 43 00 01 01 00 01 01 04 01 F7`
-* Response:
-`F0 00 53 43 01 01 F7`
+* Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
+* Response: `F0 00 53 43 01 01 F7`
 
 When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
 
 Example 2: User wants to set all MIDI channels to channel 5.
 
-`MESSAGE_STATUS`: `0`
-`MESSAGE_PART`: `0`
-`WISH`: `SET` (`1`)
-`AMOUNT`: `ALL` (`1`)
-`BLOCK`: MIDI (`0`)
-`SECTION`: MIDI channels (`1`)
-`INDEX` byte isn't needed since `WISH` is `SET` and `AMOUNT` is `ALL`.
-`NEW_VALUE`: 05 05 05 05
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `0`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: MIDI (`0`)
+* `SECTION`: MIDI channels (`1`)
+* `INDEX` byte isn't needed since `WISH` is `SET` and `AMOUNT` is `ALL`.
+* `NEW_VALUE`: 05 05 05 05
 
-* Request:
-`F0 00 53 43 00 00 01 01 00 01 05 05 05 05 F7`
-* Response:
-`F0 00 53 43 41 F7`
+* Request: `F0 00 53 43 00 00 01 01 00 01 05 05 05 05 F7`
+* Response: `F0 00 53 43 41 F7`
 
 When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
 
@@ -636,19 +641,17 @@ When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section 
 Example 1:
 User wants to backup all parameter values for LED block, Hardware parameters section.
 
-`MESSAGE_STATUS`: `0`
-`MESSAGE_PART`: `0`
-`WISH`: `BACKUP` (`2`)
-`AMOUNT`: `ALL` (`1`)
-`BLOCK`: LEDs (`4`)
-`SECTION`: Hardware parameters (`0`)
-`INDEX`: No index necessary
-`NEW_VALUE` No new value necessary
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `0`
+* `WISH`: `BACKUP` (`2`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: LEDs (`4`)
+* `SECTION`: Hardware parameters (`0`)
+* `INDEX`: No index necessary
+* `NEW_VALUE` No new value necessary
 
-* Request:
-`F0 00 53 43 00 00 02 01 04 00 F7`
-* Response:
-`F0 00 53 43 00 00 01 01 04 00 00 00 00 00 00 F7`
+* Request: `F0 00 53 43 00 00 02 01 04 00 F7`
+* Response: `F0 00 53 43 00 00 01 01 04 00 00 00 00 00 00 F7`
 
 Response can be sent back to board since it's converted to request.
 
@@ -668,15 +671,16 @@ Unlike all other special messages, this message isn't sent to board - it's recei
 
 Let's take a look at following scenario:
 
-User has enabled potentiometer 0 using this message: `F0 00 53 43 01 00 03 00 00 01 F7`
+User has enabled potentiometer 0 using this message:
+`F0 00 53 43 00 00 01 00 03 00 00 01 F7`
 
 When user moves potentiometer, `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and parameter will be 0, since user has enabled potentiometer 0.
 
-Message: `F0 00 53 43 49 03 00 F7`
+Message: `F0 00 00 00 53 43 49 03 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
-User wants to set CC number for potentiometer 0 to 5 using the following message: `F0 00 53 43 01 00 03 03 00 05 F7`
+User wants to set CC number for potentiometer 0 to 5 using the following message: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
 
 Now, potentiometer sends CC 5. If your controller was already enclosed so that you don't have easy access to board, and you wanted to change CC for that potentiometer again, you wouldn't know its ID without tracking cable from potentiometer to board. When SysEx is turned on, component info message sends the component ID.
 
@@ -686,19 +690,19 @@ The process is the same for buttons and encoders.
 
 Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. There are 9 possible errors that can happen while sending SysEx request:
 
-`0` - Request
-`1` - Response/ACK (request is valid)
-`2` - Status error
-`3` - Handshake error
-`4` - Wish error
-`5` - Amount error
-`6` - Block error
-`7` - Section error
-`8` - Part error
-`9` - Index error
-`A` - New value error
-`B` - Message length error
-`C` - Write error
+* `0` - Request
+* `1` - Response/ACK (request is valid)
+* `2` - Status error
+* `3` - Handshake error
+* `4` - Wish error
+* `5` - Amount error
+* `6` - Block error
+* `7` - Section error
+* `8` - Part error
+* `9` - Index error
+* `A` - New value error
+* `B` - Message length error
+* `C` - Write error
 
 ### Request
 
