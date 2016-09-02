@@ -159,9 +159,9 @@ Items marked with asterisk aren't needed in certain scenarios. For instance, if 
 
 There are three options available:
 
-1) `GET`
-2) `SET`
-3) `BACKUP`
+1. `GET`
+2. `SET`
+3. `BACKUP`
 
 ### GET
 
