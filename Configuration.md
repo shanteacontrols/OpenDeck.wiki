@@ -288,7 +288,7 @@ SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-# Parameter configuration bytes
+## Parameter configuration bytes
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter.
 
