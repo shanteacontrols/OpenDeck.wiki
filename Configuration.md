@@ -20,7 +20,7 @@
   - [AMOUNT byte](#amount-byte)
     - [SINGLE](#single)
     - [ALL](#all)
-- [Parameter configuration bytes](#parameter-configuration-bytes)
+  - [Parameter configuration bytes](#parameter-configuration-bytes)
     - [MIDI block](#midi-block)
       - [Features](#features)
         - [Standard note off](#standard-note-off)
@@ -303,3 +303,599 @@ Used to get, set or restore all parameters within block section.
 Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
 
 ### MIDI block
+
+SysEx `BLOCK` ID: `0`
+
+MIDI block has the following sections:
+
+1. Features
+2. Channels
+
+#### Features
+
+SysEx `SECTION` ID: `0`
+
+By default, all MIDI features are disabled. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). These are configurable MIDI features (parameters):
+
+##### Standard note off
+
+SysEx `INDEX` ID: `0`
+
+When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
+
+##### Running status
+
+SysEx `INDEX` ID: `1`
+
+This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
+
+##### DIN MIDI in to USB MIDI out
+
+SysEx `INDEX` ID: `2`
+
+When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
+
+#### Channels
+
+SysEx `SECTION` ID: `1`
+
+There are several configurable MIDI channels (parameters):
+
+1. Note channel
+2. Program change channel
+3. Continuous change channel
+4. Input channel
+
+All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range between 1-16.
+
+##### Note channel
+
+SysEx `INDEX` ID: `0`
+
+Used by buttons and analog inputs configured as FSR.
+
+##### Program change channel
+
+SysEx `INDEX` ID: `1`
+
+Used by buttons configured to send program change MIDI event instead of notes.
+
+##### Continuous change channel
+
+SysEx `INDEX` ID: `2`
+
+Used by analog inputs configured as potentiometers and encoders.
+
+##### Input channel
+
+SysEx `INDEX` ID: `3`
+
+Listening channel on which board receives MIDI messages.
+
+### Button configuration block
+
+SysEx `BLOCK` ID: `1`
+
+This block has the following subsections:
+
+1. Type
+2. MIDI message
+3. MIDI ID
+
+#### Type
+
+SysEx `SECTION` ID: `0`
+
+Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_VALUE` byte are `0` (momentary) and `1` (latching). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+
+#### MIDI message
+
+SysEx `SECTION` ID: `1`
+
+When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send Note MIDI events. All buttons are configured to send notes by default. Acceptable values for `NEW_VALUE` byte are `0` (notes) and `1` (program change). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+
+#### MIDI ID
+
+SysEx `SECTION` ID: `2`
+
+Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+
+### Encoder configuration block
+
+SysEx `BLOCK` ID: `2`
+
+This block has the following subsections:
+
+1. Enabled/disabled
+2. Invert state
+3. Encoding mode
+
+#### Enable or disable
+
+SysEx `SECTION` ID: `0`
+
+Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
+
+#### Invert state
+
+SysEx `SECTION` ID: `1`
+
+When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
+
+#### Encoding mode
+
+SysEx `SECTION` ID: `2`
+
+Denotes encoder encoding mode. There two options:
+
+1. 7Fh01h encoding
+2. 3Fh41h encoding
+
+Default option is 7Fh01h for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (7Fh01h) and `1` (3Fh41h). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
+
+##### 7Fh01h encoding
+When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
+
+##### 3Fh41h encoding
+
+When this mode is active, encoder will send CC message with value 63 in one direction, and value 65 in other direction.
+
+#### MIDI ID
+
+SysEx `SECTION` ID: `3`
+
+Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
+
+### Analog configuration block
+
+SysEx `BLOCK` ID: `3`
+
+This block has the following subsections:
+
+1. Enabled/disabled
+2. Invert state
+3. Type
+4. MIDI ID
+5. Lower CC limit
+6. Upper CC limit
+
+#### Enabled or disabled
+
+SysEx `SECTION` ID: `0`
+
+Enables or disables analog input. By default, all analog inputs are disabled. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+#### Invert
+
+SysEx `SECTION` ID: `1`
+
+When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted). `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+#### Type
+
+SysEx `SECTION` ID: `2`
+
+Analog inputs can behave differently based on selected type. There are several analog types:
+
+1. Potentiometer
+2. FSR
+
+Default option is potentiometer for all analog inputs. Acceptable values for `NEW_VALUE` byte are `0` (potentiometer) and `1` (FSR). `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+##### Potentiometer
+
+SysEx `INDEX` ID: `0`
+
+Most common analog input. Sends CC values in range 0-127 based on position.
+
+##### FSR
+
+SysEx `INDEX` ID: `1`
+
+Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on applied pressure.
+
+#### MIDI ID
+
+SysEx `SECTION` ID: `3`
+
+Denotes MIDI CC number. Default value is analog ID. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+##### Lower CC limit
+
+SysEx `SECTION` ID: `4`
+
+Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+#### Upper CC limit
+
+SysEx `SECTION` ID: `5`
+
+Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+
+### LED configuration block
+
+SysEx `BLOCK` ID: `4`
+
+This block has the following sections:
+
+1. Hardware parameters
+2. Activation note
+3. Start-up number
+4. RGB enabled/disabled
+5. LED state test
+
+#### Hardware parameters
+
+SysEx `SECTION` ID: `0`
+
+LED block has several hardware parameters which can be configured.
+
+1. Total LED number
+2. Blink time
+3. Start-up switch time
+4. Start-up routine
+5. Fade time
+
+##### Total LED number
+
+SysEx `INDEX` ID: `0`
+
+Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used. Acceptable values for `NEW_VALUE` byte range between 0-47 (board supports 48 LEDs).
+
+##### Blink time
+
+SysEx `INDEX` ID: `1`
+
+Sets amount of time LED is on/off. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled. Acceptable values for `NEW_VALUE` byte range between 0-15.
+
+##### Start-up switch time
+
+SysEx `INDEX` ID: `2`
+
+Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used. Acceptable values for `NEW_VALUE` byte range between 0-120.
+
+##### Start-up routine
+
+Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. Maximum value for `NEW_VALUE` byte is 5 (there are 5 defined animations).
+
+##### Fade time
+
+SysEx `INDEX` ID: `3`
+
+Speed at which LEDs transition between on and off state. Default value is 0, which means fading is disabled by default. Acceptable values for `NEW_VALUE` byte range between 0-10.
+
+#### Activation note
+
+SysEx `SECTION` ID: `1`
+
+Sets the note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
+
+1. Velocity table when blinking is enabled
+* Constant state:
+ - 0-7 off
+ - 8-15 white
+ - 16-23 cyan
+ - 24-31 magenta
+ - 32-39 red
+ - 40-47 blue
+ - 48-55 yellow
+ - 56-63 green
+
+* Blink state:
+ - 64-71 off
+ - 72-79 white
+ - 80-87 cyan
+ - 88-95 magenta
+ - 96-103 red
+ - 104-111 blue
+ - 112-119 yellow
+ - 120-127 green
+
+2. Velocity table when blinking is disabled (constant state only)
+ - 0-15 off
+ - 16-31 white
+ - 32-47 cyan
+ - 48-63 magenta
+ - 64-79 red
+ - 80-95 blue
+ - 96-111 yellow
+ - 112-127 green
+
+#### Start-up number
+
+SysEx `SECTION` ID: `2`
+
+Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_VALUE` byte range between 0-47. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs).
+
+#### RGB enabled or disabled
+
+SysEx `SECTION` ID: `3`
+
+Enables or disabled RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
+
+#### LED state testing
+
+SysEx `SECTION` ID: `4`
+
+This setting doesn't write anything to the board. Used only for testing LED states. `NEW_VALUE` (state) can have the following values:
+
+* `0` - turn LED off
+* `1` - constant state, white color
+* `2` - constant state, cyan color
+* `3` - constant state, magenta color
+* `4` - constant state, red color
+* `5` - constant state, blue color
+* `6` - constant state, yellow color
+* `7` - constant state, green color
+* `8` - blink state, white color
+* `9` - blink state, cyan color
+* `A` - blink state, magenta color
+* `B` - blink state, red color
+* `C` - blink state, blue color
+* `D` - blink state, yellow color
+* `E` - blink state, green color
+
+`INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
+
+## Configuration examples
+
+### GET command
+
+*Note: All `GET` examples assume default board configuration.*
+
+Example #1:
+User wants to find out MIDI CC number for analog component 5.
+
+* `MESSAGE_STATUS`: `0` (request)
+* `MESSAGE_PART`: `0`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: Analog (`3`)
+* `SECTION`: MIDI ID (`3`)
+* `INDEX`: `5`
+
+* Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
+* Response: `F0 00 53 43 01 00 05 F7`
+
+When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI CC number for analog component 5 is 5, therefore, last byte is 5.
+
+Example #2:
+User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: 0
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: Encoder (`2`)
+* `SECTION`: Encoding mode (`2`)
+
+`INDEX` byte doesn't need to be specified since `AMOUNT` is `ALL`.
+
+* Request: `F0 00 53 43 00 00 00 01 02 02 F7`
+* Response: `F0 00 53 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+
+Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
+
+Example #3:
+User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `7F`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: Buttons (`1`)
+* `SECTION`: MIDI ID (`2`)
+
+* Request: `F0 00 53 43 00 7F 00 01 01 02 F7`
+* Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+
+#### SET command
+
+Example 1:
+User wants to configure button 36 to send program change event instead of note event.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: Button (`1`)
+* `SECTION`: Program change mode (`1`)
+* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36.
+* `NEW_VALUE`: Enabled (`1`)
+
+* Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
+* Response: `F0 00 53 43 01 01 F7`
+
+When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
+
+Example 2: User wants to set all MIDI channels to channel 5.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `0`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: MIDI (`0`)
+* `SECTION`: MIDI channels (`1`)
+* `INDEX` byte isn't needed since `WISH` is `SET` and `AMOUNT` is `ALL`.
+* `NEW_VALUE`: 05 05 05 05
+
+* Request: `F0 00 53 43 00 00 01 01 00 01 05 05 05 05 F7`
+* Response: `F0 00 53 43 41 F7`
+
+When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
+
+#### BACKUP command
+
+Example 1:
+User wants to backup all parameter values for LED block, Hardware parameters section.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `0`
+* `WISH`: `BACKUP` (`2`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: LEDs (`4`)
+* `SECTION`: Hardware parameters (`0`)
+* `INDEX`: No index necessary
+* `NEW_VALUE` No new value necessary
+
+* Request: `F0 00 53 43 00 00 02 01 04 00 F7`
+* Response: `F0 00 53 43 00 00 01 01 04 00 00 00 00 00 00 F7`
+
+Response can be sent back to board since it's converted to request.
+
+## Component info messages
+
+Component info messages have similar structure to special requests:
+
+* `START`
+* `M_ID_0`
+* `M_ID_1`
+* `M_ID_2`
+* `SPECIAL_MESSAGE_ID`
+* `BLOCK`
+* `INDEX`
+* `END`
+
+`SPECIAL_MESSAGE_ID` is `49`.
+
+`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog/FSR (`3`).
+
+`INDEX` is the component ID.
+
+Unlike all other special messages, this message isn't sent to board - it's received from the board. This message is sent when SysEx configuration is enabled. It's used primarily for identifying component sending MIDI data.
+
+Let's take a look at following scenario:
+
+User has enabled potentiometer 0 using this message:
+`F0 00 53 43 00 00 01 00 03 00 00 01 F7`
+
+When user moves potentiometer, `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and parameter will be 0, since user has enabled potentiometer 0.
+
+Message: `F0 00 00 00 53 43 49 03 00 F7`
+
+This doesn't seem useful at first, but let's take a look at another example:
+
+User wants to set CC number for potentiometer 0 to 5 using the following message: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
+
+Now, potentiometer sends CC 5. If your controller was already enclosed so that you don't have easy access to board, and you wanted to change CC for that potentiometer again, you wouldn't know its ID without tracking cable from potentiometer to board. When SysEx is turned on, component info message sends the component ID.
+
+The process is the same for buttons and encoders.
+
+## Status messages
+
+Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. There are 9 possible errors that can happen while sending SysEx request:
+
+* `0` - Request
+* `1` - Response/ACK (request is valid)
+* `2` - Status error
+* `3` - Handshake error
+* `4` - Wish error
+* `5` - Amount error
+* `6` - Block error
+* `7` - Section error
+* `8` - Part error
+* `9` - Index error
+* `A` - New value error
+* `B` - Message length error
+* `C` - Write error
+
+### Request
+
+Code: `0`
+
+Each request to the board *must* contain `REQUEST` (`0`) value in `MESSAGE_STATUS` byte.
+
+### Response (ACK)
+
+Code: `1`
+
+Request was valid if response sets `MESSAGE_STATUS` to ACK (`1`).
+
+### Status error
+
+Code: `2`
+
+This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
+
+Message: `F0 00 53 43 02 MESSAGE_PART F7`
+
+### Handshake error
+
+Code: `3`
+
+This error is returned when request is correct, but handshake request hasn't been sent to board, or last SysEx request to the board happened more than 1 minute ago.
+
+Message: `F0 00 53 43 03 00 F7`
+
+### Wish error
+
+Code: `4`
+
+This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKUP`.
+
+Message: `F0 00 53 43 04 MESSAGE_PART F7`
+
+### Amount error
+
+Error code: `5`
+
+This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
+
+Message: `F0 00 53 43 05 MESSAGE_PART F7`
+
+### Block error
+
+Error code: `6`
+
+This error is returned when `BLOCK` byte is incorrect.
+
+Message: `F0 00 53 43 06 MESSAGE_PART F7`
+
+### Section error
+
+Error code: `7`
+
+This error is returned when `SECTION` byte is incorrect.
+
+Message: `F0 00 53 43 07 MESSAGE_PART F7`
+
+### Part error
+
+Code: `8`
+
+This error is returned when message part is incorrect.
+
+Message: `F0 00 53 43 08 MESSAGE_PART F7`
+
+### Index error
+
+Error code: `9`
+
+This error is returned when wanted parameter is incorrect.
+
+Message: `F0 00 53 43 09 MESSAGE_PART F7`
+
+### New value error
+
+Error code: `A`
+
+This error is returned when `NEW_VALUE` is incorrect.
+
+Message: `F0 00 53 43 0A MESSAGE_PART F7`
+
+### Message length error
+
+Error code: `B`
+
+This error is returned when request is too short.
+
+Message: `F0 00 53 43 0B MESSAGE_PART F7`
+
+### Write error
+
+Error code: `C`
+
+This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged (less likely) or if new value is incorrect (more likely).
+
+Message: `F0 00 53 43 0C MESSAGE_PART F7`
