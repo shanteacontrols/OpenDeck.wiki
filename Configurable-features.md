@@ -46,9 +46,3 @@
 * Invert encoder value
 * Encoding type
 * CC number
-
-### Data restoration
-
-* Restoration of single parameter back to default (ie. restore potentiometer 6 CC number to default)
-* Restoration of all parameters within message type (ie. restore all button notes to default)
-* Complete factory reset of all values
