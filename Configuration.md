@@ -1,25 +1,6 @@
-OpenDeck board hosts large amount of configurable persistent parameters. 
-All configuration options are grouped in five blocks. Each block has its own sections. Each section has a number of parameters which are possible to edit. Each parameter can be set to new value with defined range. Within sections,
-settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth SysEx protocol and how to configure the board using SysEx commands.
-
-*Note: each byte in this section is written in hex notation.*
-
-Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F7`) byte. `START` byte is usually followed by manufacturer ID. OpenDeck uses three bytes for that ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
-
-1. `M_ID_0`: `00`
-2. `M_ID_1`: `53`
-3. `M_ID_2`: `43`
-
-If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
-
-There are four types of SysEx messages on OpenDeck:
-
-1. Special requests
-2. Configuration messages
-4. Component info messages
-5. Status messages
-
-SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting section within block with larger amount of parameters. More on that later.
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Special requests](#special-requests)
   - [Predefined requests](#predefined-requests)
@@ -39,7 +20,7 @@ SysEx messages differ from type to type, however, they all have several bytes in
   - [AMOUNT byte](#amount-byte)
     - [SINGLE](#single)
     - [ALL](#all)
-  - [Parameter configuration bytes](#parameter-configuration-bytes)
+- [Parameter configuration bytes](#parameter-configuration-bytes)
     - [MIDI block](#midi-block)
       - [Features](#features)
         - [Standard note off](#standard-note-off)
@@ -101,6 +82,28 @@ SysEx messages differ from type to type, however, they all have several bytes in
     - [Message length error](#message-length-error)
     - [Write error](#write-error)
 
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
+
+*Note: each byte in this section is written in hex notation.*
+
+Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F7`) byte. `START` byte is usually followed by manufacturer ID. OpenDeck uses three bytes for manufacturer ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
+
+1. `M_ID_0`: `00`
+2. `M_ID_1`: `53`
+3. `M_ID_2`: `43`
+
+If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
+
+There are four types of SysEx messages on OpenDeck:
+
+1. Special requests
+2. Configuration messages
+4. Component info messages
+5. Status messages
+
+SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting parameter in section with larger amount of parameters. More on that later.
 
 # Special requests
 
@@ -111,7 +114,14 @@ Special requests are split into two groups:
 
 Predefined requests are part of the core protocol, while custom requests are used-defined and can differ depending on implementation. Both groups have the same message structure:
 
-`START M_ID_1 M_ID_2 M_ID_3 MESSAGE_STATUS MESSAGE_PART SPECIAL_REQUEST_ID END`
+* `START`
+* `M_ID_1`
+* `M_ID_2`
+* `M_ID_3`
+* `MESSAGE_STATUS`
+* `MESSAGE_PART`
+* `SPECIAL_REQUEST_ID`
+* `END`
 
 ## Predefined requests
 
@@ -129,25 +139,23 @@ Before attempting to use SysEx messages to configure OpenDeck board, this messag
 
 Handshake request: `F0 00 53 43 00 00 00 F7`
 
-After handshake request has been sent, controller will respond with following message:
+After handshake request has been sent, controller will respond with following message: `F0 00 53 43 01 00 F7`
 
-`F0 00 53 43 01 00 F7`
+Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
 
-Like request, every response always has three manufacturer ID bytes after `START` byte. `01` is `ACK` byte and will always follow after manufacturer bytes if request was correct. `00` refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
-
-After the board responds to hello message, user can continue with board configuration for 1 minute. If no SysEx message is sent for more
-than one minute, hello message needs to be sent again. Reasoning behind this is that while in SysEx configuration mode, board sends additional component IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, SysEx config gets disabled automatically after one minute.
+After the board responds to handshake request, user can continue with board configuration for 1 minute. If no SysEx message is sent for more
+than one minute, handshake message needs to be sent again. Reasoning behind this is that while in SysEx configuration mode, board sends additional component IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, SysEx config gets disabled automatically after one minute.
 
 ### Value size request
 
 Value size request has `1` as `SPECIAL_REQUEST_ID`.
 
-Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two bytes values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`.
+Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`.
 
 * Request: `F0 00 53 43 00 00 01 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
 
-Returned data from each request start after `MESSAGE_PART`.
+Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
 
 ### Values per message request
 
@@ -158,7 +166,7 @@ SysEx buffer takes relatively large amount of space in firmware. In order to red
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 20 F7`
 
-Response returns 32.
+Response returns 32 (`20` in hex notation).
 
 ## Custom requests
 
@@ -195,7 +203,7 @@ Hardware version for current OpenDeck board reads as v1.0.1.
 
 Reboot has `7F` as `SPECIAL_REQUEST_ID`.
 
-This request will simply reboot the board. All the LEDs that were on will slowly fade out after reboot.
+This request will simply reboot the board. All the LEDs that were on will slowly fade out after reboot request.
 
 * Request: `F0 00 53 43 00 00 7F F7`
 * Response: No response
@@ -280,7 +288,7 @@ SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-## Parameter configuration bytes
+# Parameter configuration bytes
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter.
 
@@ -738,9 +746,16 @@ Response can be sent back to board since it's converted to request.
 
 ## Component info messages
 
-Component info message has similar structure to special message:
+Component info messages have similar structure to special requests:
 
-`START M_ID_0 M_ID_1 M_ID_2 SPECIAL_MESSAGE_ID BLOCK INDEX END`
+* `START`
+* `M_ID_0`
+* `M_ID_1`
+* `M_ID_2`
+* `SPECIAL_MESSAGE_ID`
+* `BLOCK`
+* `INDEX`
+* `END`
 
 `SPECIAL_MESSAGE_ID` is `49`.
 
