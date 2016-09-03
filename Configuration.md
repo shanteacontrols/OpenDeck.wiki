@@ -288,7 +288,7 @@ SysEx `AMOUNT` ID: `1`
 
 Used to get, set or restore all parameters within block section.
 
-## Parameter configuration bytes
+### Parameter configuration bytes
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter.
 
@@ -302,7 +302,7 @@ Used to get, set or restore all parameters within block section.
 
 Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
 
-### MIDI block
+#### MIDI block
 
 SysEx `BLOCK` ID: `0`
 
@@ -311,31 +311,31 @@ MIDI block has the following sections:
 1. Features
 2. Channels
 
-#### Features
+##### Features
 
 SysEx `SECTION` ID: `0`
 
 By default, all MIDI features are disabled. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). These are configurable MIDI features (parameters):
 
-##### Standard note off
+###### Standard note off
 
 SysEx `INDEX` ID: `0`
 
 When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
 
-##### Running status
+###### Running status
 
 SysEx `INDEX` ID: `1`
 
 This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
 
-##### DIN MIDI in to USB MIDI out
+###### DIN MIDI in to USB MIDI out
 
 SysEx `INDEX` ID: `2`
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
-#### Channels
+##### Channels
 
 SysEx `SECTION` ID: `1`
 
@@ -348,13 +348,13 @@ There are several configurable MIDI channels (parameters):
 
 All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range between 1-16.
 
-##### Note channel
+###### Note channel
 
 SysEx `INDEX` ID: `0`
 
 Used by buttons and analog inputs configured as FSR.
 
-##### Program change channel
+###### Program change channel
 
 SysEx `INDEX` ID: `1`
 
