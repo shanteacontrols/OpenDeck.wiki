@@ -62,25 +62,31 @@
       - [Start-up number](#start-up-number)
       - [RGB enabled or disabled](#rgb-enabled-or-disabled)
       - [LED state testing](#led-state-testing)
-  - [Configuration examples](#configuration-examples)
-    - [GET command](#get-command)
-      - [SET command](#set-command)
-      - [BACKUP command](#backup-command)
-  - [Component info messages](#component-info-messages)
-  - [Status messages](#status-messages)
-    - [Request](#request)
-    - [Response (ACK)](#response-ack)
-    - [Status error](#status-error)
-    - [Handshake error](#handshake-error)
-    - [Wish error](#wish-error)
-    - [Amount error](#amount-error)
-    - [Block error](#block-error)
-    - [Section error](#section-error)
-    - [Part error](#part-error)
-    - [Index error](#index-error)
-    - [New value error](#new-value-error)
-    - [Message length error](#message-length-error)
-    - [Write error](#write-error)
+- [Configuration examples](#configuration-examples)
+  - [GET command](#get-command)
+    - [Example #1:](#example-1)
+    - [Example #2:](#example-2)
+    - [Example #3:](#example-3)
+  - [SET command](#set-command)
+    - [Example 1:](#example-1)
+    - [Example #2: User wants to set all MIDI channels to channel 5.](#example-2-user-wants-to-set-all-midi-channels-to-channel-5)
+  - [BACKUP command](#backup-command)
+    - [Example #1:](#example-1-1)
+- [Component info messages](#component-info-messages)
+- [Status messages](#status-messages)
+  - [Request](#request)
+  - [Response (ACK)](#response-ack)
+  - [Status error](#status-error)
+- [Handshake error](#handshake-error)
+  - [Wish error](#wish-error)
+  - [Amount error](#amount-error)
+  - [Block error](#block-error)
+  - [Section error](#section-error)
+  - [Part error](#part-error)
+  - [Index error](#index-error)
+  - [New value error](#new-value-error)
+  - [Message length error](#message-length-error)
+  - [Write error](#write-error)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -637,13 +643,13 @@ This setting doesn't write anything to the board. Used only for testing LED stat
 
 `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
 
-## Configuration examples
+# Configuration examples
 
-### GET command
+## GET command
 
 *Note: All `GET` examples assume default board configuration.*
 
-Example #1:
+### Example #1:
 User wants to find out MIDI CC number for analog component 5.
 
 * `MESSAGE_STATUS`: `0` (request)
@@ -659,7 +665,7 @@ User wants to find out MIDI CC number for analog component 5.
 
 When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI CC number for analog component 5 is 5, therefore, last byte is 5.
 
-Example #2:
+### Example #2:
 User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
 
 * `MESSAGE_STATUS`: `0`
@@ -676,7 +682,7 @@ User wants to find out encoding mode for all encoders. OpenDeck supports total o
 
 Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
 
-Example #3:
+### Example #3:
 User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
 * `MESSAGE_STATUS`: `0`
@@ -690,9 +696,9 @@ User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since the
 * Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
 * Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
 
-#### SET command
+## SET command
 
-Example 1:
+### Example 1:
 User wants to configure button 36 to send program change event instead of note event.
 
 * `MESSAGE_STATUS`: `0`
@@ -709,7 +715,7 @@ User wants to configure button 36 to send program change event instead of note e
 
 When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
 
-Example 2: User wants to set all MIDI channels to channel 5.
+### Example #2: User wants to set all MIDI channels to channel 5.
 
 * `MESSAGE_STATUS`: `0`
 * `MESSAGE_PART`: `0`
@@ -725,9 +731,9 @@ Example 2: User wants to set all MIDI channels to channel 5.
 
 When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
 
-#### BACKUP command
+## BACKUP command
 
-Example 1:
+### Example #1:
 User wants to backup all parameter values for LED block, Hardware parameters section.
 
 * `MESSAGE_STATUS`: `0`
@@ -744,7 +750,7 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 
 Response can be sent back to board since it's converted to request.
 
-## Component info messages
+# Component info messages
 
 Component info messages have similar structure to special requests:
 
@@ -782,7 +788,7 @@ Now, potentiometer sends CC 5. If your controller was already enclosed so that y
 
 The process is the same for buttons and encoders.
 
-## Status messages
+# Status messages
 
 Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. There are 9 possible errors that can happen while sending SysEx request:
 
@@ -800,19 +806,19 @@ Each request sent to board receives response (except for factory reset and reboo
 * `B` - Message length error
 * `C` - Write error
 
-### Request
+## Request
 
 Code: `0`
 
 Each request to the board *must* contain `REQUEST` (`0`) value in `MESSAGE_STATUS` byte.
 
-### Response (ACK)
+## Response (ACK)
 
 Code: `1`
 
 Request was valid if response sets `MESSAGE_STATUS` to ACK (`1`).
 
-### Status error
+## Status error
 
 Code: `2`
 
@@ -820,7 +826,7 @@ This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 Message: `F0 00 53 43 02 MESSAGE_PART F7`
 
-### Handshake error
+# Handshake error
 
 Code: `3`
 
@@ -828,7 +834,7 @@ This error is returned when request is correct, but handshake request hasn't bee
 
 Message: `F0 00 53 43 03 00 F7`
 
-### Wish error
+## Wish error
 
 Code: `4`
 
@@ -836,7 +842,7 @@ This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKU
 
 Message: `F0 00 53 43 04 MESSAGE_PART F7`
 
-### Amount error
+## Amount error
 
 Error code: `5`
 
@@ -844,7 +850,7 @@ This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
 Message: `F0 00 53 43 05 MESSAGE_PART F7`
 
-### Block error
+## Block error
 
 Error code: `6`
 
@@ -852,7 +858,7 @@ This error is returned when `BLOCK` byte is incorrect.
 
 Message: `F0 00 53 43 06 MESSAGE_PART F7`
 
-### Section error
+## Section error
 
 Error code: `7`
 
@@ -860,7 +866,7 @@ This error is returned when `SECTION` byte is incorrect.
 
 Message: `F0 00 53 43 07 MESSAGE_PART F7`
 
-### Part error
+## Part error
 
 Code: `8`
 
@@ -868,7 +874,7 @@ This error is returned when message part is incorrect.
 
 Message: `F0 00 53 43 08 MESSAGE_PART F7`
 
-### Index error
+## Index error
 
 Error code: `9`
 
@@ -876,7 +882,7 @@ This error is returned when wanted parameter is incorrect.
 
 Message: `F0 00 53 43 09 MESSAGE_PART F7`
 
-### New value error
+## New value error
 
 Error code: `A`
 
@@ -884,7 +890,7 @@ This error is returned when `NEW_VALUE` is incorrect.
 
 Message: `F0 00 53 43 0A MESSAGE_PART F7`
 
-### Message length error
+## Message length error
 
 Error code: `B`
 
@@ -892,7 +898,7 @@ This error is returned when request is too short.
 
 Message: `F0 00 53 43 0B MESSAGE_PART F7`
 
-### Write error
+## Write error
 
 Error code: `C`
 
