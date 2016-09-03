@@ -575,7 +575,7 @@ SysEx `SECTION` ID: `1`
 
 Sets the note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
 
-* Velocity table when blinking is enabled
+* Velocity table when blinking is enabled *
 1. Constant state:
  - 0-7 off
  - 8-15 white
@@ -596,7 +596,7 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 112-119 yellow
  - 120-127 green
 
-* Velocity table when blinking is disabled (constant state only)
+* Velocity table when blinking is disabled (constant state only) *
  - 0-15 off
  - 16-31 white
  - 32-47 cyan
