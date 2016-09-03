@@ -1,7 +1,6 @@
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+**Table of Contents**
 
+- [OpenDeck SysEx configuration protocol](#opendeck-sysex-configuration-protocol)
 - [Special requests](#special-requests)
   - [Predefined requests](#predefined-requests)
     - [Handshake request](#handshake-request)
@@ -77,7 +76,7 @@
   - [Request](#request)
   - [Response (ACK)](#response-ack)
   - [Status error](#status-error)
-- [Handshake error](#handshake-error)
+  - [Handshake error](#handshake-error)
   - [Wish error](#wish-error)
   - [Amount error](#amount-error)
   - [Block error](#block-error)
@@ -88,7 +87,7 @@
   - [Message length error](#message-length-error)
   - [Write error](#write-error)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+# OpenDeck SysEx configuration protocol
 
 OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
@@ -833,7 +832,7 @@ This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 Message: `F0 00 53 43 02 MESSAGE_PART F7`
 
-# Handshake error
+## Handshake error
 
 Code: `3`
 
