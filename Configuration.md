@@ -575,7 +575,7 @@ SysEx `SECTION` ID: `1`
 
 Sets the note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
 
-* Velocity table when blinking is enabled *
+*Velocity table when blinking is enabled:*
 1. Constant state:
  - 0-7 off
  - 8-15 white
@@ -596,7 +596,7 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 112-119 yellow
  - 120-127 green
 
-* Velocity table when blinking is disabled (constant state only) *
+*Velocity table when blinking is disabled (constant state only)*
  - 0-15 off
  - 16-31 white
  - 32-47 cyan
@@ -674,7 +674,9 @@ Message: `F0 00 00 00 53 43 49 03 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
-User wants to set CC number for potentiometer 0 to 5 using the following message: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
+User wants to set CC number for potentiometer 0 to 5 using the following message:
+
+`F0 00 53 43 00 00 01 00 03 03 00 05 F7`
 
 Now, potentiometer sends CC 5. If your controller was already enclosed so that you don't have easy access to board, and you wanted to change CC for that potentiometer again, you wouldn't know its ID without tracking cable from potentiometer to board. When SysEx is turned on, component info message sends the component ID.
 
