@@ -486,7 +486,7 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 
 SysEx `SECTION`: `2`
 
-Analog inputs can behave differently based on selected type. There are several analog types:
+Analog inputs can behave differently based on selected type. There are several types:
 
 1. Potentiometer
 2. FSR
@@ -510,7 +510,7 @@ Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on app
 
 SysEx `INDEX`: `2`
 
-Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Analog inputs cannot be configured as encoders.
+Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 65 (there are 64 button inputs on board). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
@@ -583,7 +583,7 @@ Start-up animation. There are 5 animations available. Default routine is 0, whic
 
 SysEx `INDEX`: `4`
 
-Speed at which LEDs transition between on and off state. Default value is 0, which means fading is disabled by default. Acceptable values for `NEW_VALUE` byte range between 0-10.
+Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default. Acceptable values for `NEW_VALUE` byte range between 0-10.
 
 #### Activation note
 
@@ -636,13 +636,17 @@ SysEx `SECTION`: `3`
 
 Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
 
-#### LED state testing
+#### Local LED control
 
 SysEx `SECTION`: `4`
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables to find out acceptable `NEW_VALUE` bytes.
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons connected to boards. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. Local LED control cannot be used to control blink state or RGB colors.
 
-`INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
+#### LED state testing
+
+SysEx `SECTION`: `5`
+
+This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables to find out acceptable `NEW_VALUE` bytes. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
 
 # Component info messages
 
@@ -657,7 +661,7 @@ Component info messages have similar structure to special requests:
 * `INDEX`
 * `END`
 
-`SPECIAL_MESSAGE_ID` is `49`.
+`SPECIAL_MESSAGE_ID`: `49`.
 
 `BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog/FSR (`3`).
 
@@ -670,7 +674,7 @@ Let's take a look at following scenario:
 User has enabled potentiometer 0 using this message:
 `F0 00 53 43 00 00 01 00 03 00 00 01 F7`
 
-When user moves potentiometer, `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and parameter will be 0, since user has enabled potentiometer 0.
+When user moves potentiometer, `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled potentiometer 0.
 
 Message: `F0 00 00 00 53 43 49 03 00 F7`
 
@@ -686,7 +690,7 @@ The process is the same for buttons and encoders.
 
 # Status messages
 
-Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. There are 9 possible errors that can happen while sending SysEx request:
+Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. `MESSAGE_STATUS` has 13 possible states:
 
 * `0` - Request
 * `1` - Response/ACK (request is valid)
@@ -720,7 +724,7 @@ Code: `2`
 
 This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
-Message: `F0 00 53 43 02 MESSAGE_PART F7`
+* Response: `F0 00 53 43 02 MESSAGE_PART F7`
 
 ## Handshake error
 
@@ -728,7 +732,7 @@ Code: `3`
 
 This error is returned when request is correct, but handshake request hasn't been sent to board, or last SysEx request to the board happened more than 1 minute ago.
 
-Message: `F0 00 53 43 03 00 F7`
+* Response: `F0 00 53 43 03 00 F7`
 
 ## Wish error
 
@@ -736,7 +740,7 @@ Code: `4`
 
 This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKUP`.
 
-Message: `F0 00 53 43 04 MESSAGE_PART F7`
+* Response: `F0 00 53 43 04 MESSAGE_PART F7`
 
 ## Amount error
 
@@ -744,7 +748,7 @@ Error code: `5`
 
 This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
-Message: `F0 00 53 43 05 MESSAGE_PART F7`
+* Response: `F0 00 53 43 05 MESSAGE_PART F7`
 
 ## Block error
 
@@ -752,7 +756,7 @@ Error code: `6`
 
 This error is returned when `BLOCK` byte is incorrect.
 
-Message: `F0 00 53 43 06 MESSAGE_PART F7`
+* Response: `F0 00 53 43 06 MESSAGE_PART F7`
 
 ## Section error
 
@@ -760,7 +764,7 @@ Error code: `7`
 
 This error is returned when `SECTION` byte is incorrect.
 
-Message: `F0 00 53 43 07 MESSAGE_PART F7`
+* Response: `F0 00 53 43 07 MESSAGE_PART F7`
 
 ## Part error
 
@@ -768,7 +772,7 @@ Code: `8`
 
 This error is returned when message part is incorrect.
 
-Message: `F0 00 53 43 08 MESSAGE_PART F7`
+* Response: `F0 00 53 43 08 MESSAGE_PART F7`
 
 ## Index error
 
@@ -776,7 +780,7 @@ Error code: `9`
 
 This error is returned when wanted parameter is incorrect.
 
-Message: `F0 00 53 43 09 MESSAGE_PART F7`
+* Response: `F0 00 53 43 09 MESSAGE_PART F7`
 
 ## New value error
 
@@ -784,7 +788,7 @@ Error code: `A`
 
 This error is returned when `NEW_VALUE` is incorrect.
 
-Message: `F0 00 53 43 0A MESSAGE_PART F7`
+* Response: `F0 00 53 43 0A MESSAGE_PART F7`
 
 ## Message length error
 
@@ -792,11 +796,11 @@ Error code: `B`
 
 This error is returned when request is too short.
 
-Message: `F0 00 53 43 0B MESSAGE_PART F7`
+* Response: `F0 00 53 43 0B MESSAGE_PART F7`
 
 ## Write error
 
-Error code: `C`
+* Response: `C`
 
 This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged (less likely) or if new value is incorrect (more likely).
 
