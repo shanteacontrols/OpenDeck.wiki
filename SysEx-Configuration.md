@@ -265,19 +265,19 @@ There are three options available:
 
 ### GET
 
-SysEx `WISH` ID: `0`
+SysEx `WISH`: `0`
 
 Used to retrieve one or more parameters from the board.
 
 ### SET
 
-SysEx `WISH` ID: `1`
+SysEx `WISH`: `1`
 
 Used to set one or more parameters to new value.
 
 ### BACKUP
 
-SysEx `WISH` ID: `2`
+SysEx `WISH`: `2`
 
 This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
 
@@ -289,13 +289,13 @@ After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amoun
 
 ### SINGLE
 
-SysEx `AMOUNT` ID: `0`
+SysEx `AMOUNT`: `0`
 
 Used to get, set or restore single parameter within block section.
 
 ### ALL
 
-SysEx `AMOUNT` ID: `1`
+SysEx `AMOUNT`: `1`
 
 Used to get, set or restore all parameters within block section.
 
@@ -315,7 +315,7 @@ Each block has its own sections for precise determination of parameter user want
 
 ### MIDI block
 
-SysEx `BLOCK` ID: `0`
+SysEx `BLOCK`: `0`
 
 MIDI block has the following sections:
 
@@ -324,7 +324,7 @@ MIDI block has the following sections:
 
 #### Features
 
-SysEx `SECTION` ID: `0`
+SysEx `SECTION`: `0`
 
 By default, all MIDI features are disabled. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). These are configurable MIDI features (parameters):
 
