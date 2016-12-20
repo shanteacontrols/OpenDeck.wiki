@@ -301,9 +301,9 @@ Used to get, set or restore all parameters within block section.
 
 ## Parameter configuration bytes
 
-`BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter.
+`BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
-`BLOCK` determines which part of the board user wants to configure. `BLOCK` byte comes after `AMOUNT` byte. There are five options available:
+`BLOCK` determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
 1. MIDI
 2. Button
@@ -330,25 +330,25 @@ By default, all MIDI features are disabled. Accepted values for `NEW_VALUE` byte
 
 ##### Standard note off
 
-SysEx `INDEX` ID: `0`
+SysEx `INDEX`: `0`
 
 When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
 
 ##### Running status
 
-SysEx `INDEX` ID: `1`
+SysEx `INDEX`: `1`
 
 This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
 
 ##### DIN MIDI in to USB MIDI out
 
-SysEx `INDEX` ID: `2`
+SysEx `INDEX`: `2`
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
 #### Channels
 
-SysEx `SECTION` ID: `1`
+SysEx `SECTION`: `1`
 
 There are several configurable MIDI channels (parameters):
 
@@ -361,31 +361,31 @@ All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range
 
 ##### Note channel
 
-SysEx `INDEX` ID: `0`
+SysEx `INDEX`: `0`
 
 Used by buttons and analog inputs configured as FSR.
 
 ##### Program change channel
 
-SysEx `INDEX` ID: `1`
+SysEx `INDEX`: `1`
 
 Used by buttons configured to send program change MIDI event instead of notes.
 
 ##### Continuous change channel
 
-SysEx `INDEX` ID: `2`
+SysEx `INDEX`: `2`
 
 Used by analog inputs configured as potentiometers and encoders.
 
 ##### Input channel
 
-SysEx `INDEX` ID: `3`
+SysEx `INDEX`: `3`
 
 Listening channel on which board receives MIDI messages.
 
 ### Button configuration block
 
-SysEx `BLOCK` ID: `1`
+SysEx `BLOCK`: `1`
 
 This block has the following subsections:
 
@@ -395,25 +395,25 @@ This block has the following subsections:
 
 #### Type
 
-SysEx `SECTION` ID: `0`
+SysEx `SECTION`: `0`
 
 Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_VALUE` byte are `0` (momentary) and `1` (latching). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
 #### MIDI message
 
-SysEx `SECTION` ID: `1`
+SysEx `SECTION`: `1`
 
 When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send Note MIDI events. All buttons are configured to send notes by default. Acceptable values for `NEW_VALUE` byte are `0` (notes) and `1` (program change). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
 #### MIDI ID
 
-SysEx `SECTION` ID: `2`
+SysEx `SECTION`: `2`
 
 Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
 
 ### Encoder configuration block
 
-SysEx `BLOCK` ID: `2`
+SysEx `BLOCK`: `2`
 
 This block has the following subsections:
 
@@ -423,19 +423,19 @@ This block has the following subsections:
 
 #### Enable or disable
 
-SysEx `SECTION` ID: `0`
+SysEx `SECTION`: `0`
 
 Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
 #### Invert state
 
-SysEx `SECTION` ID: `1`
+SysEx `SECTION`: `1`
 
 When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
 #### Encoding mode
 
-SysEx `SECTION` ID: `2`
+SysEx `SECTION`: `2`
 
 Denotes encoder encoding mode. There two options:
 
@@ -453,7 +453,7 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 
 #### MIDI ID
 
-SysEx `SECTION` ID: `3`
+SysEx `SECTION`: `3`
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
 
