@@ -143,9 +143,11 @@ Handshake request has `0` as `SPECIAL_REQUEST_ID`.
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Hanshake request enables SysEx configuration.
 
 Handshake request:
+
 `F0 00 53 43 00 00 00 F7`
 
 After handshake request has been sent, controller will respond with following message:
+
 `F0 00 53 43 01 00 F7`
 
 Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
