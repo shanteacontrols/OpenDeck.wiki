@@ -128,6 +128,8 @@ Predefined requests are part of the core protocol, while custom requests are use
 * `SPECIAL_REQUEST_ID`
 * `END`
 
+Values returned as a result of special requests are hardcoded and cannot be changed during runtime.
+
 ## Predefined requests
 
 There are three predefined requests:
@@ -138,7 +140,7 @@ There are three predefined requests:
 
 ### Handshake request
 
-Handshake request has `0` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `0`
 
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Hanshake request enables SysEx configuration.
 
@@ -152,9 +154,9 @@ than one minute, handshake message needs to be sent again. Reasoning behind this
 
 ### Value size request
 
-Value size request has `1` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `1`
 
-Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`.
+Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`. `2` is returned if board is configured to use two-byte protocol.
 
 * Request: `F0 00 53 43 00 00 01 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
@@ -163,7 +165,7 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 
 ### Values per message request
 
-Values per message request has `2` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `2`
 
 SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in.
 
@@ -183,7 +185,7 @@ Custom requests on OpenDeck board are:
 
 ### Firmware version
 
-Firmware version has `56` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `56`
 
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
@@ -194,7 +196,7 @@ When converted to decimal system, firmware version (as of date of this writing) 
 
 ### Hardware version
 
-Hardware version has `42` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `42`
 
 This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
 
@@ -205,7 +207,7 @@ Hardware version for current OpenDeck board reads as v1.0.1.
 
 ### Reboot
 
-Reboot has `7F` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `7F`
 
 This request will simply reboot the board. All the LEDs that were on will slowly fade out after reboot request.
 
@@ -214,7 +216,7 @@ This request will simply reboot the board. All the LEDs that were on will slowly
 
 ### Factory reset
 
-Factory reset has `44` as `SPECIAL_REQUEST_ID`.
+`SPECIAL_REQUEST_ID` : `44`
 
 When this message is sent to board, the board will restore all configurable parameters back to default value. After this process is complete, board will slowly fade out all LEDs that were on and reboot.
 
@@ -240,10 +242,15 @@ Configuration messages have the following structure:
 * `STOP`
 
 `MESSAGE_PART` determines which section part we want to configure. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`).
+
 `WISH` determines what the user wants with selected parameter (get, set or backup).
+
 `AMOUNT` determines how many parameters user wants to configure (single or all).
+
 `BLOCK` and `SECTION` determine parameter category.
+
 `INDEX` is the value user wants to manipulate.
+
 `NEW_VALUE` is the new value user wants to apply to specified index.
 
 Items marked with asterisk aren't needed in certain scenarios. For instance, if we want to get all parameters within section, index and new value bytes aren't needed and will be ignored if they're specified.
