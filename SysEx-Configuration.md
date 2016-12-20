@@ -89,7 +89,7 @@
 
 # OpenDeck SysEx configuration protocol
 
-OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx messages. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
+OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
 *Note: each byte in this document is written in hex notation.*
 
@@ -142,9 +142,11 @@ Handshake request has `0` as `SPECIAL_REQUEST_ID`.
 
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Hanshake request enables SysEx configuration.
 
-Handshake request: `F0 00 53 43 00 00 00 F7`
+Handshake request:
+`F0 00 53 43 00 00 00 F7`
 
-After handshake request has been sent, controller will respond with following message: `F0 00 53 43 01 00 F7`
+After handshake request has been sent, controller will respond with following message:
+`F0 00 53 43 01 00 F7`
 
 Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
 
