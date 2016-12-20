@@ -363,19 +363,19 @@ All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range
 
 SysEx `INDEX`: `0`
 
-Used by buttons and analog inputs configured as FSR.
+Used by buttons and analog inputs configured as FSR or buttons.
 
 ##### Program change channel
 
 SysEx `INDEX`: `1`
 
-Used by buttons configured to send program change MIDI event instead of notes.
+Used by buttons or analog inputs configured as buttons which are configured to send program change MIDI event instead of notes.
 
 ##### Continuous change channel
 
 SysEx `INDEX`: `2`
 
-Used by analog inputs configured as potentiometers and encoders.
+Used by analog inputs configured as potentiometers and buttons configured as encoders.
 
 ##### Input channel
 
@@ -425,7 +425,7 @@ This block has the following sections:
 
 SysEx `SECTION`: `0`
 
-Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders).
+Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders). Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
 
 #### Invert state
 
