@@ -532,7 +532,7 @@ Denotes minimum CC value. Default value is 0. If any other value is specified, C
 
 SysEx `SECTION` ID: `5`
 
-Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
 
 ### LED configuration block
 
@@ -593,7 +593,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 SysEx `SECTION`: `1`
 
-Sets the MIDI note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
+Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 #### Velocity table when blinking is enabled
 
@@ -632,19 +632,19 @@ Sets the MIDI note which turns the LED on. By default, activation note is "blank
 
 SysEx `SECTION`: `2`
 
-Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_VALUE` byte range between 0-47. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_VALUE` byte range between `0`-total number of LEDs (specified by user). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 #### RGB enabled or disabled
 
 SysEx `SECTION`: `3`
 
-Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between `0`-`F` (0-15) and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
+Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between `0`-`F` (0-15) and represents LED ID (total of 16 values for 16 RGB LEDs).
 
 #### Local LED control
 
 SysEx `SECTION`: `4`
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released. FSR velocity depends on initially applied pressure. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 #### LED state testing
 
