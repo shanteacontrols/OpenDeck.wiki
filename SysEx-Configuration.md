@@ -352,6 +352,7 @@ When enabled, all data received via DIN MIDI in port will be translated to USB M
 #### Channels
 
 SysEx `SECTION`: `1`
+
 `NEW_VALUE` range: `1`-`10` (1-16)
 
 There are several configurable MIDI channels (parameters):
