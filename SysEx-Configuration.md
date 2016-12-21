@@ -547,7 +547,7 @@ This block has the following sections:
 3. Start-up number
 4. RGB enabled/disabled
 5. Local LED control
-6. LED state test
+6. LED state testing
 
 #### Hardware parameters
 
