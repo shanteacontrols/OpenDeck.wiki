@@ -387,7 +387,7 @@ Listening channel on which board receives MIDI messages.
 
 SysEx `BLOCK`: `1`
 
-This block has the following subsections:
+This block has the following sections:
 
 1. Type
 2. MIDI message
@@ -421,11 +421,11 @@ This block has the following sections:
 2. Invert state
 3. Encoding mode
 
-#### Enable or disable
+#### Enabled or disabled
 
 SysEx `SECTION`: `0`
 
-Enables or disables encoder. All encoders are disabled by default. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders). Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
+Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between 0-31 and represents encoder ID (total of 32 values for 32 encoders). 
 
 #### Invert state
 
@@ -510,13 +510,13 @@ Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on app
 
 SysEx `INDEX`: `2`
 
-Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 65 (there are 64 button inputs on board). Analog inputs cannot be configured as encoders.
+Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
 SysEx `SECTION`: `3`
 
-Denotes MIDI CC number. Default value is analog ID. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
+Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-31 and represents analog ID (total of 32 values for 32 analog inputs).
 
 ##### Lower CC limit
 
@@ -589,9 +589,9 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 SysEx `SECTION`: `1`
 
-Sets the note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
+Sets the MIDI note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When local LED control is disabled (default option), LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on. Local LED control will just send velocity 0 to LED when button is released, or velocity 127 when button is pressed.
 
-*Velocity table when blinking is enabled:*
+#### Velocity table when blinking is enabled
 
 1. Constant state:
  - 0-7 off
@@ -613,7 +613,7 @@ Sets the note which turns the LED on. By default, activation note is "blank", wh
  - 112-119 yellow
  - 120-127 green
 
-*Velocity table when blinking is disabled (constant state only)*
+#### Velocity table when blinking is disabled (constant state only)*
 
  - 0-15 off
  - 16-31 white
@@ -640,7 +640,7 @@ Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabl
 
 SysEx `SECTION`: `4`
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons connected to boards. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. Local LED control cannot be used to control blink state or RGB colors.
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons connected to boards. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. 
 
 #### LED state testing
 
