@@ -899,7 +899,7 @@ User wants to find out MIDI CC number for analog component 5.
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: MIDI ID (`3`)
+* `SECTION`: [MIDI ID](#midi-id-2) (`3`)
 * `INDEX`: `5`
 
 * Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
@@ -916,7 +916,7 @@ User wants to find out encoding mode for all encoders. OpenDeck supports total o
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Encoder](#encoder-configuration-block)(`2`)
-* `SECTION`: Encoding mode (`2`)
+* `SECTION`: [Encoding mode](#encoding-mode) (`2`)
 
 `INDEX` byte doesn't need to be specified since `AMOUNT` is `ALL`.
 
@@ -933,8 +933,8 @@ User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since the
 * `MESSAGE_PART`: `7F`
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Buttons](#button-configuration-block)(`1`)
-* `SECTION`: MIDI ID (`2`)
+* `BLOCK`: [Buttons](#button-configuration-block) (`1`)
+* `SECTION`: [MIDI ID](#midi-id) (`2`)
 
 * Request: `F0 00 53 43 00 7F 00 01 01 02 F7`
 * Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
@@ -950,8 +950,8 @@ User wants to turn LED 1 (index 0) on.
 * `MESSAGE_PART`: `1`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [LEDs](#led-configuration-block)(`4`)
-* `SECTION`: LED state testing (`5`)
+* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
+* `SECTION`: [LED state testing](#led-state-testing) (`5`)
 * `INDEX`: `0` (LED 1)
 * `NEW_VALUE`: `7F` (127)
 
@@ -968,8 +968,8 @@ User wants to configure button 36 to send program change event instead of note e
 * `MESSAGE_PART`: `1`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Button](#button-configuration-block)(`1`)
-* `SECTION`: Program change mode (`1`)
+* `BLOCK`: [Button](#button-configuration-block) (`1`)
+* `SECTION`: [MIDI message](#midi-message) (`1`)
 * `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36.
 * `NEW_VALUE`: Enabled (`1`)
 
@@ -986,8 +986,8 @@ User wants to set all MIDI channels to channel 5.
 * `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [MIDI](#midi-configuration-block)(`0`)
-* `SECTION`: MIDI channels (`1`)
+* `BLOCK`: [MIDI](#midi-configuration-block) (`0`)
+* `SECTION`: [Channels](#channels) (`1`)
 * `INDEX` byte isn't needed since `WISH` is `SET` and `AMOUNT` is `ALL`.
 * `NEW_VALUE`: 05 05 05 05
 
@@ -1006,8 +1006,8 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * `MESSAGE_PART`: `0`
 * `WISH`: `BACKUP` (`2`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [LEDs](#led-configuration-block)(`4`)
-* `SECTION`: Hardware parameters (`0`)
+* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
+* `SECTION`: [Hardware parameters](#hardware-parameters) (`0`)
 * `INDEX`: No index necessary
 * `NEW_VALUE` No new value necessary
 
