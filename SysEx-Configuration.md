@@ -944,6 +944,24 @@ User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since the
 
 ### Example #1
 
+User wants to turn LED 1 (index 0) on.
+
+* `MESSAGE_STATUS`: `0`
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: LED (`4`)
+* `SECTION`: LED state testing (`5`)
+* `INDEX`: `0` (LED 1)
+* `NEW_VALUE`: `7F` (127)
+
+`NEW_VALUE` represents velocity sent to LED. Since both blinking and RGB LEDs are disabled by default, this will simply turn the LED on. To turn LED off, velocity 0 needs to be specified.
+
+* Request: `F0 00 53 43 00 01 01 00 04 05 00 7F F7`
+* Response: `F0 00 53 43 01 01 F7`
+
+### Example #1
+
 User wants to configure button 36 to send program change event instead of note event.
 
 * `MESSAGE_STATUS`: `0`
