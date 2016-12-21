@@ -395,6 +395,8 @@ This block has the following sections:
 2. MIDI message
 3. MIDI ID
 
+In total, there are 64 inputs on board for buttons, although additional 32 analog inputs can be converted to digital inputs (buttons), so total amount of buttons is 96.
+
 #### Type
 
 SysEx `SECTION`: `0`
