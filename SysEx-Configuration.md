@@ -911,7 +911,7 @@ When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In
 
 User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: 0
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
@@ -929,7 +929,7 @@ Response returned 32 values for 32 encoders. Since all encoders have default enc
 
 User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `7F`
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
@@ -946,7 +946,7 @@ User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since the
 
 User wants to turn LED 1 (index 0) on.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `1`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
@@ -964,7 +964,7 @@ User wants to turn LED 1 (index 0) on.
 
 User wants to configure button 36 to send program change event instead of note event.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `1`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
@@ -982,7 +982,7 @@ When `WISH` is `SET`, response contains only manufacturer ID bytes, message stat
 
 User wants to set all MIDI channels to channel 5.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `ALL` (`1`)
@@ -1002,7 +1002,7 @@ When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section 
 
 User wants to backup all parameter values for LED block, Hardware parameters section.
 
-* `MESSAGE_STATUS`: `0`
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `0`
 * `WISH`: `BACKUP` (`2`)
 * `AMOUNT`: `ALL` (`1`)
