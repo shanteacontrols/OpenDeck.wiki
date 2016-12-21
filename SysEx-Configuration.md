@@ -741,7 +741,7 @@ Component info messages have similar structure to special requests:
 
 `SPECIAL_MESSAGE_ID`: `49`.
 
-`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog/FSR (`3`).
+`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog (`3`).
 
 `INDEX` is the component ID.
 
