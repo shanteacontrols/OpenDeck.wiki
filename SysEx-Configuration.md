@@ -58,6 +58,8 @@
         - [Start-up routine](#start-up-routine)
         - [Fade time](#fade-time)
       - [Activation note](#activation-note)
+        - [Velocity table when blinking is enabled](#velocity-table-when-blinking-is-enabled)
+        - [Velocity table when blinking is disabled](#velocity-table-when-blinking-is-disabled)
       - [Start-up number](#start-up-number)
       - [RGB enabled or disabled](#rgb-enabled-or-disabled)
       - [LED state testing](#led-state-testing)
@@ -241,7 +243,7 @@ Configuration messages have the following structure:
 * `NEW_VALUE`*
 * `STOP`
 
-`MESSAGE_PART` determines which section part we want to configure. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`).
+`MESSAGE_PART` determines which part of the section we want to configure. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`).
 
 `WISH` determines what the user wants with selected parameter (get, set or backup).
 
@@ -613,7 +615,7 @@ Sets the MIDI note which turns the LED on. By default, activation note is "blank
  - 112-119 yellow
  - 120-127 green
 
-#### Velocity table when blinking is disabled (constant state only)
+#### Velocity table when blinking is disabled
 
  - 0-15 off
  - 16-31 white
