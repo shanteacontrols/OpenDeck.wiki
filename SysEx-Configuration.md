@@ -971,7 +971,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Button](#button-configuration-block) (`1`)
 * `SECTION`: [MIDI message](#midi-message) (`1`)
-* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36.
+* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
 * `NEW_VALUE`: Enabled (`1`)
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
