@@ -673,18 +673,18 @@ Unlike all other special messages, this message isn't sent to board - it's recei
 
 Let's take a look at following scenario:
 
-User has enabled potentiometer 0 using this message:
-`F0 00 53 43 00 00 01 00 03 00 00 01 F7`
+User has enabled analog input 1 (index 0).
+* Request: `F0 00 53 43 00 00 01 00 03 00 00 01 F7`
 
-When user moves potentiometer, `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled potentiometer 0.
+When user moves potentiometer (default option for analog input), `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled analog input 1 (index 0).
 
-Message: `F0 00 00 00 53 43 49 03 00 F7`
+* Component info message: `F0 00 00 00 53 43 49 03 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
-User wants to set CC number for potentiometer 0 to 5 using the following message:
+User wants to set CC number for potentiometer 1 (index 0) to 5.
 
-`F0 00 53 43 00 00 01 00 03 03 00 05 F7`
+* Request: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
 
 Now, potentiometer sends CC 5. If your controller was already enclosed so that you don't have easy access to board, and you wanted to change CC for that potentiometer again, you wouldn't know its ID without tracking cable from potentiometer to board. When SysEx is turned on, component info message sends the component ID.
 
