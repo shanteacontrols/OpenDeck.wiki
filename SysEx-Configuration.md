@@ -508,7 +508,7 @@ Most common analog input. Sends CC values with 0-127 value range based on positi
 
 SysEx `INDEX`: `1`
 
-Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on applied initial pressure.
+Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure.
 
 ##### Button
 
