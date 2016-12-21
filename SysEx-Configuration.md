@@ -328,7 +328,7 @@ MIDI block has the following sections:
 
 SysEx `SECTION`: `0`
 
-`NEW_VALUE` range: `0` (disabled)-`1` (disabled)
+`NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 By default, all MIDI features are disabled. These are configurable MIDI features (parameters):
 
@@ -393,7 +393,7 @@ Listening channel on which board receives MIDI messages.
 
 SysEx `BLOCK`: `1`
 
-`INDEX` range: `0`-`5F` (0-95)
+`INDEX` range: `0`-`5F` (0-95) - represents button ID
 
 This block has the following sections:
 
@@ -407,7 +407,7 @@ In total, there are 64 inputs on board for buttons, although additional 32 analo
 
 SysEx `SECTION`: `0`
 
-`NEW_VALUE` range: `0` (momentary)-`1` (latching)
+`NEW_VALUE` range: `0`-`1` (momentary/latching)
 
 Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default.
 
@@ -415,7 +415,7 @@ Denotes button type. Type can be momentary, which means that note off is sent as
 
 SysEx `SECTION`: `1`
 
-`NEW_VALUE` range: `0` (notes)-`1` (program change)
+`NEW_VALUE` range: `0`-`1` (notes/program change)
 
 When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default.
 
@@ -431,7 +431,7 @@ Denotes note/program change MIDI number. Default value is button number (button 
 
 SysEx `BLOCK`: `2`
 
-`INDEX` range: `0`-`1F` (0-31)
+`INDEX` range: `0`-`1F` (0-31) - represents encoder ID
 
 This block has the following sections:
 
@@ -444,25 +444,28 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 #### Enabled or disabled
 
 SysEx `SECTION`: `0`
+`NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
-Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled).
+Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
 
 #### Invert state
 
 SysEx `SECTION`: `1`
+`NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
-When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted).
+When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders.
 
 #### Encoding mode
 
 SysEx `SECTION`: `2`
+`NEW_VALUE` range: `0`-`1` (7Fh01h/3Fh41h)
 
 Denotes encoder encoding mode. There two options:
 
 1. 7Fh01h encoding
 2. 3Fh41h encoding
 
-Default option is 7Fh01h for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (7Fh01h) and `1` (3Fh41h).
+Default option is 7Fh01h for all encoders.
 
 ##### 7Fh01h encoding
 When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
@@ -474,12 +477,14 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 #### MIDI ID
 
 SysEx `SECTION`: `3`
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between `0`-`1F` and represents encoder ID (total of 32 values for 32 encoders).
+Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
 
 ### Analog configuration block
 
 SysEx `BLOCK`: `3`
+`INDEX` range: `0`-`1F` (0-31) - represents analog ID
 
 This block has the following sections:
 
@@ -490,21 +495,26 @@ This block has the following sections:
 5. Lower CC limit
 6. Upper CC limit
 
+Board has total of 32 analog inputs.
+
 #### Enabled or disabled
 
 SysEx `SECTION`: `0`
+`NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
-Enables or disables analog input. By default, all analog inputs are disabled. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Enables or disables analog input. By default, all analog inputs are disabled.
 
 #### Invert
 
 SysEx `SECTION`: `1`
+`NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
-When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs.
 
 #### Type
 
 SysEx `SECTION`: `2`
+`NEW_VALUE` range: `0`-`2` (potentiometer/FSR/button)
 
 Analog inputs can behave differently based on selected type. There are several types:
 
@@ -512,43 +522,46 @@ Analog inputs can behave differently based on selected type. There are several t
 2. FSR
 3. Button
 
-Default option is potentiometer for all analog inputs. Acceptable values for `NEW_VALUE` byte are `0` (potentiometer), `1` (FSR) and `2` (button). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Default option is potentiometer for all analog inputs.
 
 ##### Potentiometer
 
-SysEx `INDEX`: `0`
+SysEx `NEW_VALUE`: `0`
 
 Most common analog input. Sends CC values with 0-127 value range based on position.
 
 ##### FSR
 
-SysEx `INDEX`: `1`
+SysEx `NEW_VALUE`: `1`
 
 Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure.
 
 ##### Button
 
-SysEx `INDEX`: `2`
+SysEx `NEW_VALUE`: `2`
 
-Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders. `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
 SysEx `SECTION`: `3`
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc.
 
 ##### Lower CC limit
 
 SysEx `SECTION` ID: `4`
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
 
 #### Upper CC limit
 
 SysEx `SECTION` ID: `5`
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`1F` and represents analog ID (total of 32 values for 32 analog inputs).
+Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
 
 ### LED configuration block
 
@@ -563,9 +576,12 @@ This block has the following sections:
 5. Local LED control
 6. LED state testing
 
+Board supports up to 48 single color LEDs, or 16 RGB LEDs.
+
 #### Hardware parameters
 
 SysEx `SECTION`: `0`
+`INDEX` range: `0`-`4`
 
 LED block has several hardware parameters which can be configured.
 
@@ -578,38 +594,46 @@ LED block has several hardware parameters which can be configured.
 ##### Total LED number
 
 SysEx `INDEX`: `0`
+`NEW_VALUE` range: `0`-`30` (0-48)
 
-Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used. Acceptable values for `NEW_VALUE` byte range between `0`-`2F` (total of 48 values for 48 LEDs).
+Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used.
 
 ##### Blink time
 
 SysEx `INDEX`: `1`
+`NEW_VALUE` range: `0`-`F` (0-15)
 
-Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled. Acceptable values for `NEW_VALUE` byte range between `0`-`F` (0-15).
+Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled.
 
 ##### Start-up switch time
 
 SysEx `INDEX`: `2`
+`NEW_VALUE` range: `0`-`78` (0-120)
 
-Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used. Acceptable values for `NEW_VALUE` byte range between `0`-`78` (0-120).
+Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used.
 
 ##### Start-up routine
 
 SysEx `INDEX`: `3`
 
-Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. Maximum value for `NEW_VALUE` byte is `5` (there are 5 defined animations).
+`NEW_VALUE` range: `0`-`5`
+
+Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. There are total of 5 start-up routines available.
 
 ##### Fade time
 
 SysEx `INDEX`: `4`
+`NEW_VALUE` range: `0`-`A` (0-10)
 
-Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default. Acceptable values for `NEW_VALUE` byte range between `0`-`A` (0-10).
+Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
 
 #### Activation note
 
 SysEx `SECTION`: `1`
+`INDEX` range: `0`-`2F` (0-47)
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on. Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
 
 #### Velocity table when blinking is enabled
 
@@ -647,26 +671,34 @@ Sets the MIDI note which controls the LED. By default, activation note is "blank
 #### Start-up number
 
 SysEx `SECTION`: `2`
+`INDEX` range: `0`-`2F` (0-47)
+`NEW_VALUE` range: `0`-total number of LEDs (specified by user)
 
-Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting. Acceptable values for `NEW_VALUE` byte range between `0`-total number of LEDs (specified by user). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
 #### RGB enabled or disabled
 
 SysEx `SECTION`: `3`
+`INDEX` range: `0`-`F` (0-15)
+`NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
-Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between `0`-`F` (0-15) and represents LED ID (total of 16 values for 16 RGB LEDs).
+Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
 
 #### Local LED control
 
 SysEx `SECTION`: `4`
+`INDEX` range: `0`-`2F` (0-47)
+`NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
 
 #### LED state testing
 
 SysEx `SECTION`: `5`
+`INDEX` range: `0`-`2F` (0-47)
+`NEW_VALUE` range: `0`-`7F` (0-127)
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored.
 
 # Component info messages
 
