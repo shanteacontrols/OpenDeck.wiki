@@ -267,19 +267,19 @@ There are three options available:
 
 ### GET
 
-SysEx `WISH`: `0`
+`WISH`: `0`
 
 Used to retrieve one or more parameters from the board.
 
 ### SET
 
-SysEx `WISH`: `1`
+`WISH`: `1`
 
 Used to set one or more parameters to new value.
 
 ### BACKUP
 
-SysEx `WISH`: `2`
+`WISH`: `2`
 
 This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
 
@@ -291,13 +291,13 @@ After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amoun
 
 ### SINGLE
 
-SysEx `AMOUNT`: `0`
+`AMOUNT`: `0`
 
 Used to get, set or restore single parameter within block section.
 
 ### ALL
 
-SysEx `AMOUNT`: `1`
+`AMOUNT`: `1`
 
 Used to get, set or restore all parameters within block section.
 
@@ -317,7 +317,7 @@ Each block has its own sections for precise determination of parameter user want
 
 ### MIDI block
 
-SysEx `BLOCK`: `0`
+`BLOCK`: `0`
 
 MIDI block has the following sections:
 
@@ -326,7 +326,7 @@ MIDI block has the following sections:
 
 #### Features
 
-SysEx `SECTION`: `0`
+`SECTION`: `0`
 
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
@@ -334,25 +334,25 @@ By default, all MIDI features are disabled. These are configurable MIDI features
 
 ##### Standard note off
 
-SysEx `INDEX`: `0`
+`INDEX`: `0`
 
 When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
 
 ##### Running status
 
-SysEx `INDEX`: `1`
+`INDEX`: `1`
 
 This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
 
 ##### DIN MIDI in to USB MIDI out
 
-SysEx `INDEX`: `2`
+`INDEX`: `2`
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
 #### Channels
 
-SysEx `SECTION`: `1`
+`SECTION`: `1`
 
 `NEW_VALUE` range: `1`-`10` (1-16)
 
@@ -367,31 +367,31 @@ All channels are set to 1 by default.
 
 ##### Note channel
 
-SysEx `INDEX`: `0`
+`INDEX`: `0`
 
 Used by buttons and analog inputs configured as FSR or buttons.
 
 ##### Program change channel
 
-SysEx `INDEX`: `1`
+`INDEX`: `1`
 
 Used by buttons or analog inputs configured as buttons which are configured to send program change MIDI event instead of notes.
 
 ##### Continuous change channel
 
-SysEx `INDEX`: `2`
+`INDEX`: `2`
 
 Used by analog inputs configured as potentiometers and buttons configured as encoders.
 
 ##### Input channel
 
-SysEx `INDEX`: `3`
+`INDEX`: `3`
 
 Listening channel on which board receives MIDI messages.
 
 ### Button configuration block
 
-SysEx `BLOCK`: `1`
+`BLOCK`: `1`
 
 `INDEX` range: `0`-`5F` (0-95) - represents button ID
 
@@ -405,7 +405,7 @@ In total, there are 64 inputs on board for buttons, although additional 32 analo
 
 #### Type
 
-SysEx `SECTION`: `0`
+`SECTION`: `0`
 
 `NEW_VALUE` range: `0`-`1` (momentary/latching)
 
@@ -413,7 +413,7 @@ Denotes button type. Type can be momentary, which means that note off is sent as
 
 #### MIDI message
 
-SysEx `SECTION`: `1`
+`SECTION`: `1`
 
 `NEW_VALUE` range: `0`-`1` (notes/program change)
 
@@ -421,7 +421,7 @@ When set to `1`, instead of notes, button will send program change event on succ
 
 #### MIDI ID
 
-SysEx `SECTION`: `2`
+`SECTION`: `2`
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
@@ -429,7 +429,7 @@ Denotes note/program change MIDI number. Default value is button number (button 
 
 ### Encoder configuration block
 
-SysEx `BLOCK`: `2`
+`BLOCK`: `2`
 
 `INDEX` range: `0`-`1F` (0-31) - represents encoder ID
 
@@ -443,21 +443,21 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 
 #### Enabled or disabled
 
-SysEx `SECTION`: `0`
+`SECTION`: `0`
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
 
 #### Invert state
 
-SysEx `SECTION`: `1`
+`SECTION`: `1`
 `NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
 When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders.
 
 #### Encoding mode
 
-SysEx `SECTION`: `2`
+`SECTION`: `2`
 `NEW_VALUE` range: `0`-`1` (7Fh01h/3Fh41h)
 
 Denotes encoder encoding mode. There two options:
@@ -476,14 +476,14 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 
 #### MIDI ID
 
-SysEx `SECTION`: `3`
+`SECTION`: `3`
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
 
 ### Analog configuration block
 
-SysEx `BLOCK`: `3`
+`BLOCK`: `3`
 `INDEX` range: `0`-`1F` (0-31) - represents analog ID
 
 This block has the following sections:
@@ -499,21 +499,21 @@ Board has total of 32 analog inputs.
 
 #### Enabled or disabled
 
-SysEx `SECTION`: `0`
+`SECTION`: `0`
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables analog input. By default, all analog inputs are disabled.
 
 #### Invert
 
-SysEx `SECTION`: `1`
+`SECTION`: `1`
 `NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
 When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs.
 
 #### Type
 
-SysEx `SECTION`: `2`
+`SECTION`: `2`
 `NEW_VALUE` range: `0`-`2` (potentiometer/FSR/button)
 
 Analog inputs can behave differently based on selected type. There are several types:
@@ -526,46 +526,46 @@ Default option is potentiometer for all analog inputs.
 
 ##### Potentiometer
 
-SysEx `NEW_VALUE`: `0`
+`NEW_VALUE`: `0`
 
 Most common analog input. Sends CC values with 0-127 value range based on position.
 
 ##### FSR
 
-SysEx `NEW_VALUE`: `1`
+`NEW_VALUE`: `1`
 
 Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure.
 
 ##### Button
 
-SysEx `NEW_VALUE`: `2`
+`NEW_VALUE`: `2`
 
 Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
-SysEx `SECTION`: `3`
+`SECTION`: `3`
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc.
 
 ##### Lower CC limit
 
-SysEx `SECTION` ID: `4`
+`SECTION` ID: `4`
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
 
 #### Upper CC limit
 
-SysEx `SECTION` ID: `5`
+`SECTION` ID: `5`
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
 
 ### LED configuration block
 
-SysEx `BLOCK`: `4`
+`BLOCK`: `4`
 
 This block has the following sections:
 
@@ -580,7 +580,7 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 #### Hardware parameters
 
-SysEx `SECTION`: `0`
+`SECTION`: `0`
 `INDEX` range: `0`-`4`
 
 LED block has several hardware parameters which can be configured.
@@ -593,28 +593,28 @@ LED block has several hardware parameters which can be configured.
 
 ##### Total LED number
 
-SysEx `INDEX`: `0`
+`INDEX`: `0`
 `NEW_VALUE` range: `0`-`30` (0-48)
 
 Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used.
 
 ##### Blink time
 
-SysEx `INDEX`: `1`
+`INDEX`: `1`
 `NEW_VALUE` range: `0`-`F` (0-15)
 
 Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled.
 
 ##### Start-up switch time
 
-SysEx `INDEX`: `2`
+`INDEX`: `2`
 `NEW_VALUE` range: `0`-`78` (0-120)
 
 Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used.
 
 ##### Start-up routine
 
-SysEx `INDEX`: `3`
+`INDEX`: `3`
 
 `NEW_VALUE` range: `0`-`5`
 
@@ -622,14 +622,14 @@ Start-up animation. There are 5 animations available. Default routine is 0, whic
 
 ##### Fade time
 
-SysEx `INDEX`: `4`
+`INDEX`: `4`
 `NEW_VALUE` range: `0`-`A` (0-10)
 
 Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
 
 #### Activation note
 
-SysEx `SECTION`: `1`
+`SECTION`: `1`
 `INDEX` range: `0`-`2F` (0-47)
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
@@ -670,7 +670,7 @@ Sets the MIDI note which controls the LED. By default, activation note is "blank
 
 #### Start-up number
 
-SysEx `SECTION`: `2`
+`SECTION`: `2`
 `INDEX` range: `0`-`2F` (0-47)
 `NEW_VALUE` range: `0`-total number of LEDs (specified by user)
 
@@ -678,7 +678,7 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 
 #### RGB enabled or disabled
 
-SysEx `SECTION`: `3`
+`SECTION`: `3`
 `INDEX` range: `0`-`F` (0-15)
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
@@ -686,7 +686,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 #### Local LED control
 
-SysEx `SECTION`: `4`
+`SECTION`: `4`
 `INDEX` range: `0`-`2F` (0-47)
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
@@ -694,7 +694,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 #### LED state testing
 
-SysEx `SECTION`: `5`
+`SECTION`: `5`
 `INDEX` range: `0`-`2F` (0-47)
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
