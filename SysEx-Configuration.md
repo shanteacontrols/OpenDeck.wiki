@@ -399,19 +399,19 @@ This block has the following sections:
 
 SysEx `SECTION`: `0`
 
-Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_VALUE` byte are `0` (momentary) and `1` (latching). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_VALUE` byte are `0` (momentary) and `1` (latching). `INDEX` byte can range between 0-95 and represents button ID (total of 96 values for 96 buttons).
 
 #### MIDI message
 
 SysEx `SECTION`: `1`
 
-When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default. Acceptable values for `NEW_VALUE` byte are `0` (notes) and `1` (program change). `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default. Acceptable values for `NEW_VALUE` byte are `0` (notes) and `1` (program change). `INDEX` byte can range between 0-95 and represents button ID (total of 96 values for 96 buttons).
 
 #### MIDI ID
 
 SysEx `SECTION`: `2`
 
-Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-63 and represents button ID (total of 64 values for 64 buttons).
+Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-95 and represents button ID (total of 96 values for 96 buttons).
 
 ### Encoder configuration block
 
