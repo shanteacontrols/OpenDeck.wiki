@@ -593,7 +593,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 SysEx `SECTION`: `1`
 
-Sets the MIDI note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When local LED control is disabled (default option), LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on. Local LED control will just send velocity 0 to LED when button is released, or velocity 127 when button is pressed.
+Sets the MIDI note which turns the LED on. By default, activation note is "blank", which means it has to be specified by user. Acceptable values for `NEW_VALUE` byte range between 0-127. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
 
 #### Velocity table when blinking is enabled
 
@@ -644,13 +644,13 @@ Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabl
 
 SysEx `SECTION`: `4`
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons connected to boards. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. 
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will turn the LED on on press, and off on release (if button is configured as momentary). If button is configured as latching, successive presses will turn the LED on or off. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released. FSR velocity depends on initially applied pressure. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 #### LED state testing
 
 SysEx `SECTION`: `5`
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables to find out acceptable `NEW_VALUE` bytes. `INDEX` byte can range between 0-47 and represents LED ID (total of 48 values for 48 LEDs). When testing single color LED, color setting is ignored.
+This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 # Component info messages
 
