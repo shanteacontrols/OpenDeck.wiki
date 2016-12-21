@@ -327,6 +327,7 @@ MIDI block has the following sections:
 #### Features
 
 SysEx `SECTION`: `0`
+
 `NEW_VALUE` range: `0` (disabled)-`1` (disabled)
 
 By default, all MIDI features are disabled. These are configurable MIDI features (parameters):
