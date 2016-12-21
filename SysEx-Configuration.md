@@ -144,7 +144,7 @@ There are three predefined requests:
 
 `SPECIAL_REQUEST_ID` : `0`
 
-Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Hanshake request enables SysEx configuration.
+Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Handshake request enables SysEx configuration.
 
 * Request: `F0 00 53 43 00 00 00 F7`
 * Response: `F0 00 53 43 01 00 F7`
@@ -327,8 +327,9 @@ MIDI block has the following sections:
 #### Features
 
 SysEx `SECTION`: `0`
+`NEW_VALUE` range: `0` (disabled)-`1` (disabled)
 
-By default, all MIDI features are disabled. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). These are configurable MIDI features (parameters):
+By default, all MIDI features are disabled. These are configurable MIDI features (parameters):
 
 ##### Standard note off
 
@@ -351,6 +352,7 @@ When enabled, all data received via DIN MIDI in port will be translated to USB M
 #### Channels
 
 SysEx `SECTION`: `1`
+`NEW_VALUE` range: `1`-`10` (1-16)
 
 There are several configurable MIDI channels (parameters):
 
@@ -359,7 +361,7 @@ There are several configurable MIDI channels (parameters):
 3. Continuous change channel
 4. Input channel
 
-All channels are set to 1 by default. Accepted values for `NEW_VALUE` byte range between `1`-`10` (16 MIDI channels).
+All channels are set to 1 by default.
 
 ##### Note channel
 
