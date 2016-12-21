@@ -652,7 +652,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 SysEx `SECTION`: `5`
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled))to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
+This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored. `INDEX` byte can range between `0`-`2F` and represents LED ID (total of 48 values for 48 LEDs).
 
 # Component info messages
 
