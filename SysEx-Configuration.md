@@ -592,6 +592,7 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 #### Hardware parameters
 
 `SECTION`: `0`
+
 `INDEX` range: `0`-`4`
 
 LED block has several hardware parameters which can be configured.
@@ -605,6 +606,7 @@ LED block has several hardware parameters which can be configured.
 ##### Total LED number
 
 `INDEX`: `0`
+
 `NEW_VALUE` range: `0`-`30` (0-48)
 
 Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used.
@@ -612,6 +614,7 @@ Sets total amount of LEDs. Doesn't need to be specified if start-up animation is
 ##### Blink time
 
 `INDEX`: `1`
+
 `NEW_VALUE` range: `0`-`F` (0-15)
 
 Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled.
@@ -619,6 +622,7 @@ Sets amount of time LED is on/off when LED is blinking. Specified value gets mul
 ##### Start-up switch time
 
 `INDEX`: `2`
+
 `NEW_VALUE` range: `0`-`78` (0-120)
 
 Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used.
@@ -634,6 +638,7 @@ Start-up animation. There are 5 animations available. Default routine is 0, whic
 ##### Fade time
 
 `INDEX`: `4`
+
 `NEW_VALUE` range: `0`-`A` (0-10)
 
 Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
@@ -641,7 +646,9 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 #### Activation note
 
 `SECTION`: `1`
+
 `INDEX` range: `0`-`2F` (0-47)
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
@@ -682,7 +689,9 @@ Sets the MIDI note which controls the LED. By default, activation note is "blank
 #### Start-up number
 
 `SECTION`: `2`
+
 `INDEX` range: `0`-`2F` (0-47)
+
 `NEW_VALUE` range: `0`-total number of LEDs (specified by user)
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
@@ -690,7 +699,9 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 #### RGB enabled or disabled
 
 `SECTION`: `3`
+
 `INDEX` range: `0`-`F` (0-15)
+
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
@@ -698,7 +709,9 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 #### Local LED control
 
 `SECTION`: `4`
+
 `INDEX` range: `0`-`2F` (0-47)
+
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
@@ -706,7 +719,9 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 #### LED state testing
 
 `SECTION`: `5`
+
 `INDEX` range: `0`-`2F` (0-47)
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored.
