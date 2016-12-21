@@ -62,6 +62,7 @@
         - [Velocity table when blinking is disabled](#velocity-table-when-blinking-is-disabled)
       - [Start-up number](#start-up-number)
       - [RGB enabled or disabled](#rgb-enabled-or-disabled)
+      - [Local LED control](#local-led-control)
       - [LED state testing](#led-state-testing)
 - [Component info messages](#component-info-messages)
 - [Status messages](#status-messages)
