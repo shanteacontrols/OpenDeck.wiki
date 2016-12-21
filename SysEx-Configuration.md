@@ -692,7 +692,7 @@ Sets the MIDI note which controls the LED. By default, activation note is "blank
 
 `INDEX` range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-total number of LEDs (specified by user, see [Total LED number](#total-led-number))
+`NEW_VALUE` range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number)
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
