@@ -444,6 +444,7 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 #### Enabled or disabled
 
 `SECTION`: `0`
+
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
@@ -451,6 +452,7 @@ Enables or disables encoder. All encoders are disabled by default. Enabling enco
 #### Invert state
 
 `SECTION`: `1`
+
 `NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
 When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders.
@@ -458,6 +460,7 @@ When enabled, encoder will send inverted MIDI CC messages in different direction
 #### Encoding mode
 
 `SECTION`: `2`
+
 `NEW_VALUE` range: `0`-`1` (7Fh01h/3Fh41h)
 
 Denotes encoder encoding mode. There two options:
@@ -477,6 +480,7 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 #### MIDI ID
 
 `SECTION`: `3`
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
@@ -484,6 +488,7 @@ Denotes the MIDI CC number for each encoder. Default value is same as encoder ID
 ### Analog configuration block
 
 `BLOCK`: `3`
+
 `INDEX` range: `0`-`1F` (0-31) - represents analog ID
 
 This block has the following sections:
@@ -500,6 +505,7 @@ Board has total of 32 analog inputs.
 #### Enabled or disabled
 
 `SECTION`: `0`
+
 `NEW_VALUE` range: `0`-`1` (disabled/enabled)
 
 Enables or disables analog input. By default, all analog inputs are disabled.
@@ -507,6 +513,7 @@ Enables or disables analog input. By default, all analog inputs are disabled.
 #### Invert
 
 `SECTION`: `1`
+
 `NEW_VALUE` range: `0`-`1` (not inverted/inverted)
 
 When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs.
@@ -514,6 +521,7 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 #### Type
 
 `SECTION`: `2`
+
 `NEW_VALUE` range: `0`-`2` (potentiometer/FSR/button)
 
 Analog inputs can behave differently based on selected type. There are several types:
@@ -545,6 +553,7 @@ Standard button. Once analog input is configured as button, all settings that ca
 #### MIDI ID
 
 `SECTION`: `3`
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc.
@@ -552,6 +561,7 @@ Denotes MIDI CC number. Default value is analog ID, ie. first analog input (inde
 ##### Lower CC limit
 
 `SECTION` ID: `4`
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
@@ -559,6 +569,7 @@ Denotes minimum CC value. Default value is 0. If any other value is specified, C
 #### Upper CC limit
 
 `SECTION` ID: `5`
+
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
 Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
