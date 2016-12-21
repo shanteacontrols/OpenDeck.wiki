@@ -393,6 +393,8 @@ Listening channel on which board receives MIDI messages.
 
 SysEx `BLOCK`: `1`
 
+`INDEX` range: `0`-`5F` (0-95)
+
 This block has the following sections:
 
 1. Type
@@ -405,23 +407,31 @@ In total, there are 64 inputs on board for buttons, although additional 32 analo
 
 SysEx `SECTION`: `0`
 
-Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default. Acceptable values for `NEW_VALUE` byte are `0` (momentary) and `1` (latching). `INDEX` byte can range between `0`-`5F` and represents button ID (total of 96 values for 96 buttons).
+`NEW_VALUE` range: `0` (momentary)-`1` (latching)
+
+Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default.
 
 #### MIDI message
 
 SysEx `SECTION`: `1`
 
-When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default. Acceptable values for `NEW_VALUE` byte are `0` (notes) and `1` (program change). `INDEX` byte can range between `0`-`5F` and represents button ID (total of 96 values for 96 buttons).
+`NEW_VALUE` range: `0` (notes)-`1` (program change)
+
+When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default.
 
 #### MIDI ID
 
 SysEx `SECTION`: `2`
 
-Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).  Acceptable values for `NEW_VALUE` byte range between `0`-`7F` (0-127). `INDEX` byte can range between `0`-`5F` and represents button ID (total of 96 values for 96 buttons).
+`NEW_VALUE` range: `0`-`7F` (0-127)
+
+Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).
 
 ### Encoder configuration block
 
 SysEx `BLOCK`: `2`
+
+`INDEX` range: `0`-`1F` (0-31)
 
 This block has the following sections:
 
@@ -435,13 +445,13 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 
 SysEx `SECTION`: `0`
 
-Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled). `INDEX` byte can range between `0`-`1F` and represents encoder ID (total of 32 values for 32 encoders). 
+Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function. Acceptable values for `NEW_VALUE` byte are `0` (disabled) and `1` (enabled).
 
 #### Invert state
 
 SysEx `SECTION`: `1`
 
-When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted). `INDEX` byte can range between `0`-`1F` and represents encoder ID (total of 32 values for 32 encoders).
+When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (not inverted) and `1` (inverted).
 
 #### Encoding mode
 
@@ -452,7 +462,7 @@ Denotes encoder encoding mode. There two options:
 1. 7Fh01h encoding
 2. 3Fh41h encoding
 
-Default option is 7Fh01h for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (7Fh01h) and `1` (3Fh41h). `INDEX` byte can range between `0`-`1F` and represents encoder ID (total of 32 values for 32 encoders).
+Default option is 7Fh01h for all encoders. Acceptable values for `NEW_VALUE` byte are `0` (7Fh01h) and `1` (3Fh41h).
 
 ##### 7Fh01h encoding
 When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
