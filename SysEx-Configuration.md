@@ -86,6 +86,7 @@
   - [SET command](#set-command)
     - [Example #1](#example-1-1)
     - [Example #2](#example-2-1)
+    - [Example #3](#example-3-1)
   - [BACKUP command](#backup-command)
     - [Example #1](#example-1-2)
 
@@ -915,7 +916,7 @@ User wants to find out encoding mode for all encoders. OpenDeck supports total o
 * `MESSAGE_PART`: 0
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Encoder](#encoder-configuration-block)(`2`)
+* `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
 * `SECTION`: [Encoding mode](#encoding-mode) (`2`)
 
 `INDEX` byte doesn't need to be specified since `AMOUNT` is `ALL`.
@@ -960,7 +961,7 @@ User wants to turn LED 1 (index 0) on.
 * Request: `F0 00 53 43 00 01 01 00 04 05 00 7F F7`
 * Response: `F0 00 53 43 01 01 F7`
 
-### Example #1
+### Example #2
 
 User wants to configure button 36 to send program change event instead of note event.
 
@@ -978,7 +979,7 @@ User wants to configure button 36 to send program change event instead of note e
 
 When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
 
-### Example #2
+### Example #3
 
 User wants to set all MIDI channels to channel 5.
 
