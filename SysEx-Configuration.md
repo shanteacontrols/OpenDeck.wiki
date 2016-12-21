@@ -724,7 +724,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) to find out acceptable `NEW_VALUE` bytes. When testing single color LED, color setting is ignored.
+This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) for setting `NEW_VALUE` byte. When testing single color LED, color setting is ignored.
 
 # Component info messages
 
