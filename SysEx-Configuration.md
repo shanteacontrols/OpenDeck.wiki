@@ -94,7 +94,7 @@
 
 OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
-*Note: numbers written like `this` represents hex notation*
+*Note: numbers written like `this` represent hex notation*
 
 Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F7`) byte. `START` byte is usually followed by manufacturer ID. OpenDeck uses three bytes for manufacturer ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
 
