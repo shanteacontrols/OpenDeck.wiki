@@ -613,7 +613,7 @@ Sets the MIDI note which turns the LED on. By default, activation note is "blank
  - 112-119 yellow
  - 120-127 green
 
-#### Velocity table when blinking is disabled (constant state only)*
+#### Velocity table when blinking is disabled (constant state only)
 
  - 0-15 off
  - 16-31 white
@@ -634,7 +634,7 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 
 SysEx `SECTION`: `3`
 
-Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default.
+Enables or disables RGB LED. Accepted values for `NEW_VALUE` byte are `1` (enabled) and `0` (disabled). `INDEX` byte can range between 0-15 and represents LED ID (total of 16 values for 16 RGB LEDs). All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
 
 #### Local LED control
 
