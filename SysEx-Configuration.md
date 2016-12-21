@@ -894,7 +894,7 @@ Message: `F0 00 53 43 0C MESSAGE_PART F7`
 
 User wants to find out MIDI CC number for analog component 5.
 
-* `MESSAGE_STATUS`: `0` (request)
+* `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `0`
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
