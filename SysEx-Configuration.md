@@ -959,7 +959,7 @@ User wants to turn LED 1 (index 0) on.
 
 `NEW_VALUE` represents velocity sent to LED. Since both blinking and RGB LEDs are disabled by default, this will simply turn the LED on. To turn LED off, velocity 0 needs to be specified.
 
-* Request: `F0 00 53 43 00 01 01 00 04 05 00 7F F7`
+* Request: `F0 00 53 43 00 00 01 00 04 05 00 7F F7`
 * Response: `F0 00 53 43 01 01 F7`
 
 ### Example #2
