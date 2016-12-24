@@ -10,6 +10,7 @@
     - [Firmware version](#firmware-version)
     - [Hardware version](#hardware-version)
     - [Reboot](#reboot)
+    - [Bootloader mode](#bootloader-mode)
     - [Factory reset](#factory-reset)
 - [Configuration messages](#configuration-messages)
   - [WISH byte](#wish-byte)
@@ -217,6 +218,17 @@ This request will simply reboot the board. All the LEDs that were on will slowly
 
 * Request: `F0 00 53 43 00 00 7F F7`
 * Response: No response
+
+### Bootloader mode
+
+`SPECIAL_REQUEST_ID` : `55`
+
+This request will first reset the board, and then boot the board into bootloader mode. All the LEDs that were on will slowly fade out after bootloader request.
+
+* Request: `F0 00 53 43 00 00 55 F7`
+* Response: No response
+
+More info about bootloader mode and updating firmware on board can be found [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update).
 
 ### Factory reset
 
