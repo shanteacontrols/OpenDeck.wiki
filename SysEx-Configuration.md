@@ -81,7 +81,7 @@
   - [Write error](#write-error)
 - [Configuration examples](#configuration-examples)
   - [GET command](#get-command)
-    - [Example #1: MIDI CC number for analog component 5](#example-1)
+    - [Example #1: MIDI CC number for analog component 5](#example-1-midi-cc-number-for-analog-component-5)
     - [Example #2: Encoding mode for all encoders](#example-2)
     - [Example #3: Notes for all buttons](#example-3)
   - [SET command](#set-command)
