@@ -15,7 +15,7 @@
 ### Button configuration
 
 * Button type (momentary/latching)
-* Enable/disable program change send instead of notes
+* Message type (note/program change)
 * MIDI note
 
 ### Analog configuration
@@ -38,6 +38,7 @@
 * LED activation note
 * LED start-up number
 * Enable/disable RGB LED
+* Local LED control
 * Test LED state
 
 ### Encoder configuration
