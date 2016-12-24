@@ -892,7 +892,7 @@ Message: `F0 00 53 43 0C MESSAGE_PART F7`
 
 *Note: All `GET` examples assume default board configuration.*
 
-### Example #1
+### Example #1: MIDI CC number for analog component 5
 
 User wants to find out MIDI CC number for analog component 5.
 
@@ -909,7 +909,7 @@ User wants to find out MIDI CC number for analog component 5.
 
 When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI CC number for analog component 5 is 5, therefore, last byte is 5.
 
-### Example #2
+### Example #2: Encoding mode for all encoders
 
 User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
 
@@ -927,7 +927,7 @@ User wants to find out encoding mode for all encoders. OpenDeck supports total o
 
 Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
 
-### Example #3
+### Example #3: Notes for all buttons
 
 User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
@@ -944,7 +944,7 @@ User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since the
 
 ## SET command
 
-### Example #1
+### Example #1: Turn LED 1 on
 
 User wants to turn LED 1 (index 0) on.
 
@@ -962,7 +962,7 @@ User wants to turn LED 1 (index 0) on.
 * Request: `F0 00 53 43 00 00 01 00 04 05 00 7F F7`
 * Response: `F0 00 53 43 01 01 F7`
 
-### Example #2
+### Example #2: Send program change on button 36
 
 User wants to configure button 36 to send program change event instead of note event.
 
@@ -980,7 +980,7 @@ User wants to configure button 36 to send program change event instead of note e
 
 When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
 
-### Example #3
+### Example #3: MIDI channel 5 for all available channels
 
 User wants to set all MIDI channels to channel 5.
 
@@ -1000,7 +1000,7 @@ When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section 
 
 ## BACKUP command
 
-### Example #1
+### Example #1: All hardware parameters for LED block
 
 User wants to backup all parameter values for LED block, Hardware parameters section.
 
