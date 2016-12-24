@@ -1,6 +1,6 @@
 OpenDeck uses [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) to update the firmware on board. When new firmware version is relased, you can update your board easily without any additional software on your PC.
 
-Bootloader mode can be triggered in two ways - one is using software, other is using hardware. Software trigger is recommended in most cases, as hardware one requires MIDI cable. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. If firmware update has gone wrong, hardware method can always be used, as it doesn't rely on having the firmware already loaded.
+Bootloader mode can be triggered in two ways - one is using software, other is using hardware. Software trigger is recommended in most cases, as hardware one requires MIDI cable. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. If firmware update has gone wrong, hardware method can always be used, as it doesn't rely on having the firmware already loaded. Green LED on board (BTLDR) will light up when bootloader mode is triggered, no matter which trigger is used.
 
 ## Software bootloader trigger
 
@@ -10,7 +10,7 @@ To reset the board into bootloader mode, special SysEx request must be sent to t
 
 *Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).*
 
-Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After that, board will reboot and show on your PC as removable drive called "OpenDeck". When in bootloader mode, green LED on board will be active (BTLDR LED).
+Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After that, board will reboot and show on your PC as removable drive called "OpenDeck".
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
 _Windows OS showing the OpenDeck drive_
