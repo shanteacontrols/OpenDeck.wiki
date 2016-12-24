@@ -82,14 +82,14 @@
 - [Configuration examples](#configuration-examples)
   - [GET command](#get-command)
     - [Example #1: MIDI CC number for analog component 5](#example-1-midi-cc-number-for-analog-component-5)
-    - [Example #2: Encoding mode for all encoders](#example-2)
-    - [Example #3: Notes for all buttons](#example-3)
+    - [Example #2: Encoding mode for all encoders](#example-2-encoding-mode-for-all-encoders)
+    - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons)
   - [SET command](#set-command)
-    - [Example #1: Turn LED 1 on](#example-1-1)
-    - [Example #2: Send program change on button 36](#example-2-1)
-    - [Example #3: MIDI channel 5 for all available channels](#example-3-1)
+    - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on)
+    - [Example #2: Send program change on button 36](#example-2-send-program-change-on-button-36)
+    - [Example #3: MIDI channel 5 for all available channels](#example-3-midi-channel-5-for-all-available-channels)
   - [BACKUP command](#backup-command)
-    - [Example #1: All hardware parameters for LED block](#example-1-2)
+    - [Example #1: All hardware parameters for LED block](#example-1-all-hardware-parameters-for-led-block)
 
 # OpenDeck SysEx configuration protocol
 
