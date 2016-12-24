@@ -544,7 +544,7 @@ Most common analog input. Sends CC values with 0-127 value range based on positi
 
 `NEW_VALUE`: `1`
 
-Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure.
+Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure. CC number for analog ID used as FSR is used as MIDI note. Note MIDI channel is used.
 
 ##### Button
 
