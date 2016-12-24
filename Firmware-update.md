@@ -1,6 +1,8 @@
 OpenDeck uses [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) to update the firmware on board. When new firmware version is relased, you can update your board easily without any additional software on your PC.
 
-Bootloader mode is triggered by sending special SysEx command to OpenDeck board.
+Bootloader mode can be triggered in two ways - one is using software, other is using hardware. Software trigger is recommended in most cases, as hardware one requires MIDI cable. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. If firmware update has gone wrong, hardware method can always be used, as it doesn't rely on having the firmware already loaded.
+
+## Software bootloader trigger
 
 Command:
 `F0 00 53 43 00 00 55 F7`
