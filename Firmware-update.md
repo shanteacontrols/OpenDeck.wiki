@@ -4,8 +4,9 @@ Bootloader mode can be triggered in two ways - one is using software, other is u
 
 ## Software bootloader trigger
 
-Command:
-`F0 00 53 43 00 00 55 F7`
+To reset the board into bootloader mode, special SysEx request must be sent to the board.
+
+* Command: `F0 00 53 43 00 00 55 F7`
 
 *Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).*
 
