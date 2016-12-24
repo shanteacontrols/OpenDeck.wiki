@@ -12,7 +12,7 @@ To reset the board into bootloader mode, special SysEx request must be sent to t
 
 Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After that, board will reboot and show on your PC as removable drive called "OpenDeck". When in bootloader mode, green LED on board will be active (BTLDR LED).
 
-![Windows OS showing the OpenDeck drive.](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
+![Windows OS showing the OpenDeck drive](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
 
 The drive contains two files: `EEPROM.BIN` and `FLASH.BIN`.
 
