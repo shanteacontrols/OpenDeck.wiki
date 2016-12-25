@@ -16,7 +16,7 @@ In total, board has 64 digital inputs which can be used to connect buttons or en
 
 Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_diodes.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
 
 Note that row and column labels on PCB do not match the actual schematic, instead, they're labeled differently in order to simplify connections to the board. Difference is taken care of in software using [map](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/variant/v1.0.1/Map.h#L42).
 
@@ -27,3 +27,5 @@ Digital output section on board has total of 48 outputs. Those outputs can be us
 ![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
 
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
