@@ -18,3 +18,6 @@ Only one column is active at the time, which means matrix uses row-scanning. It 
 
 ## Digital outputs
 
+Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 8 rows and 8 columns. All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
+
+![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
