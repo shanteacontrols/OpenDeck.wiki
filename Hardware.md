@@ -12,4 +12,4 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilitises 8 rows and 8 columns.
 
-![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/input_matrix.png)
+![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
