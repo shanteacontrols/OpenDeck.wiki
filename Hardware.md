@@ -26,6 +26,10 @@ Digital output section on board has total of 48 outputs. Those outputs can be us
 
 ![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
 
+Additional voltage regulator is used to power the output matrix. Regulator has rated voltage output of 4.5V and 250mA maximum current.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_leds_vr.png)
+
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
