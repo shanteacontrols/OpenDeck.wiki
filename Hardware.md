@@ -42,4 +42,4 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
-Note that actual schematic and labels on board don't match. Instead, like in input and output matrices, names are simply given to simplify connections. Difference is taken care of in software using map.
+Note that actual schematic and labels on board don't match. Instead, like in input and output matrices, names are simply given to simplify connections. Difference is taken care of in software using [map](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/variant/v1.0.1/Map.h#L5).
