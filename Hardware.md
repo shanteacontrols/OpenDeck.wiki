@@ -14,4 +14,4 @@ In total, board has 64 digital inputs which can be used to connect buttons or en
 
 ![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
 
-Only one column is active at the time, which means matrix uses row-scanning during that time. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses.
+Only one column is active at the time, which means matrix uses row-scanning during that time. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. Note that row and column labels on PCB do not match the actual schematic, instead, they're labeled differently in order to simplify connections to the board. Difference is taken care of in software using [map](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/variant/v1.0.1/Map.h#L42).
