@@ -42,6 +42,10 @@ In total, board supports maximum of 32 analog inputs. Most common use of those i
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog.png)
 
+In order to stabilise analog values, voltage regulator is used to power multiplexors. Regulator has rated voltage output of 3.3V and 500mA current output.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_vr.png)
+
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
