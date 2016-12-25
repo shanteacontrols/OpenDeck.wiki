@@ -10,11 +10,15 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 ## Digital inputs
 
-In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns. All digital inputs on board use 2x8 pin headers labeled IH1-IH8.
+In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns.
 
 ![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
 
-Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each button. Note that row and column labels on PCB do not match the actual schematic, instead, they're labeled differently in order to simplify connections to the board. Difference is taken care of in software using [map](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/variant/v1.0.1/Map.h#L42).
+Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each button. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_diodes.png)
+
+Note that row and column labels on PCB do not match the actual schematic, instead, they're labeled differently in order to simplify connections to the board. Difference is taken care of in software using [map](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/variant/v1.0.1/Map.h#L42).
 
 ## Digital outputs
 
