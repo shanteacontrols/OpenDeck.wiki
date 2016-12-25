@@ -10,6 +10,8 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 ## Digital inputs
 
-In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilitises 8 rows and 8 columns.
+In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns.
 
 ![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
+
+Only one column is active at the time, which means matrix uses row-scanning during that time. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses.
