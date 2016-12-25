@@ -37,3 +37,9 @@ Like in input matrix, columns and rows labeled on PCB don't match with actual sc
 In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog.png)
+
+All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
+
+Note that actual schematic and labels on board don't match. Instead, like in input and output matrices, names are simply given to simplify connections. Difference is taken care of in software using map.
