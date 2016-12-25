@@ -14,7 +14,7 @@ In total, board has 64 digital inputs which can be used to connect buttons or en
 
 ![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
 
-Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 16kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
+Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_diodes.png)
 
@@ -22,6 +22,8 @@ Note that row and column labels on PCB do not match the actual schematic, instea
 
 ## Digital outputs
 
-Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 8 rows and 8 columns. All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
+Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 8 rows and 8 columns. Just like in input matrix, only one column is active at the time so row-scanning is used. Column is switched every 1.5ms, which translates to about 83Hz switching frequency. Although only 8 LEDs can actually be on at the time, due to the phenomenon called peristence of vision, human eye cannot detect such rapid switching. 
 
 ![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
+
+All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
