@@ -22,7 +22,7 @@
 
 * Enable/disable analog input
 * Invert analog value
-* Analog input type
+* Analog input type (potentiometer/FSR/button)
 * CC number
 * Lower CC limit
 * Upper CC limit
@@ -39,11 +39,11 @@
 * LED start-up number
 * Enable/disable RGB LED
 * Local LED control
-* Test LED state
+* Test LED state (off/on/blink)
 
 ### Encoder configuration
 
 * Enable/disable encoder
 * Invert encoder value
-* Encoding type
+* Encoding type (7Fh01h/3Fh41h)
 * CC number
