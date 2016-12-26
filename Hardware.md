@@ -2,11 +2,17 @@ OpenDeck PCB has the following hardware:
 
 * USB MIDI
 * DIN MIDI (in/out)
-* 64 inputs for buttons / 32 inputs for encoders
+* 64 digital inputs for buttons / 32 inputs for encoders
 * 32 analogue inputs
-* 48 outputs for single color LEDs / 16 RGB LEDs (RGB LED is actually three LEDs)
+* 48 digital outputs outputs for single color LEDs / 16 RGB LEDs (RGB LED is actually three LEDs)
 
 Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board.
+
+## USB MIDI
+
+All communication between the board and PCB is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
+
+ ![](sch_usb)
 
 ## Digital inputs
 
@@ -50,4 +56,4 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
