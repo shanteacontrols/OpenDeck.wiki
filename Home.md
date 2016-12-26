@@ -11,5 +11,5 @@ Wiki is grouped into four sections:
 
 1. [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
 2. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
-3. [SysEx protocol configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
+3. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 4. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
