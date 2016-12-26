@@ -8,7 +8,9 @@ OpenDeck hardware consists of printed circuit board (PCB) with various component
 * [Digital outputs](#digital-outputs)
 * [Analog inputs](#analog-inputs)
 
-Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board.
+Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
+
+Entire OpenDeck schematics is available [here](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/OpenDeck-r1.1.0.pdf).
 
 ## Microcontroller
 
