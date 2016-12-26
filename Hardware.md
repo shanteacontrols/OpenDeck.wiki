@@ -1,6 +1,6 @@
-OpenDeck PCB has the following hardware:
+OpenDeck hardware consists of printed circuit board (PCB) with various components and connectors. Hardware can be grouped into several sections:
 
-* Atmel AVR 8-bit microcontroller
+* [Atmel AVR 8-bit microcontroller](#microcontroller)
 * USB MIDI
 * DIN MIDI (in/out)
 * 64 digital inputs for buttons / 32 inputs for encoders
