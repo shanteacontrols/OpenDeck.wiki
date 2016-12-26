@@ -3,6 +3,7 @@ OpenDeck hardware consists of printed circuit board (PCB) with various component
 * [Microcontroller](#microcontroller)
 * [USB](#usb)
 * [DIN MIDI](#din-midi)
+* [LED indicators](#led-indicators)
 * [Digital inputs](#digital-inputs)
 * [Digital outputs](#digital-outputs)
 * [Analog inputs](#analog-inputs)
@@ -15,7 +16,7 @@ The brain of OpenDeck platform is 8-bit Atmel ATmega 32u4 AVR microcontroller.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
-Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024 of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ## USB
 
@@ -28,6 +29,21 @@ All communication between the board and PCB is done via USB-B connector on board
 Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+## LED indicators
+
+In total, the board has three LED indicators:
+
+* Power
+Power inidicator is an orange LED which is lighted up while board has power.
+
+* In
+In indicator is an green LED which is triggered when MIDI traffic is received, either from USB or in MIDI connector.
+
+* Out
+Out indicator is an yellow LED which is triggered when MIDI traffic is sent from board to USB or output MIDI connector
+
+Additional usage of in/out indicators is when board is in firmware update mode. In that case, both indicators are lighted up until firmware update mode is active.
 
 ## Digital inputs
 
