@@ -1,6 +1,6 @@
 OpenDeck hardware consists of printed circuit board (PCB) with various components and connectors. Hardware can be grouped into several sections:
 
-* [Atmel AVR 8-bit microcontroller](#microcontroller)
+* [Microcontroller](#microcontroller)
 * [USB](#usb)
 * [DIN MIDI](#din-midi)
 * [Digital inputs](#digital-inputs)
@@ -11,9 +11,11 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 ## Microcontroller
 
-The brain of OpenDeck platform is Atmel ATmega 32u4 AVR microcontroller running at 16MHz.
+The brain of OpenDeck platform is 8-bit Atmel ATmega 32u4 AVR microcontroller.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
+
+Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024 of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ## USB
 
