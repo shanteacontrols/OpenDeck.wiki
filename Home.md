@@ -10,16 +10,16 @@ Wiki is grouped into four sections:
 
 * [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
 
-This part explains the hardware present on OpenDeck board.
+This section explains the hardware present on OpenDeck board.
 
 * [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
-This part lists all possible configurable features on OpenDeck platform.
+This section lists all possible configurable features on OpenDeck platform.
 
 * [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 
-This part explains the custom SysEx protocol used to configure the OpenDeck platform.
+This section explains the custom SysEx protocol used to configure the OpenDeck platform.
 
 * [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
 
-This part explains firmware update process on OpenDeck board.
+This section explains firmware update process on OpenDeck board.
