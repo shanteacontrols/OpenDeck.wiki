@@ -45,3 +45,9 @@ In order to stabilise analog values, voltage regulator is used to power multiple
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
+
+## MIDI
+
+Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
