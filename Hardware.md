@@ -1,11 +1,11 @@
 OpenDeck hardware consists of printed circuit board (PCB) with various components and connectors. Hardware can be grouped into several sections:
 
 * [Atmel AVR 8-bit microcontroller](#microcontroller)
-* USB MIDI
-* DIN MIDI (in/out)
-* 64 digital inputs for buttons / 32 inputs for encoders
-* 32 analogue inputs
-* 48 digital outputs outputs for single color LEDs / 16 RGB LEDs (RGB LED is actually three LEDs)
+* [USB](#usb)
+* [DIN MIDI](#din-midi)
+* [Digital inputs](#digital-inputs)
+* [Digital outputs](#digital-outputs)
+* [Analog inputs](#analog-inputs)
 
 Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board.
 
@@ -15,11 +15,17 @@ The brain of OpenDeck platform is Atmel ATmega 32u4 AVR microcontroller running 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
-## USB MIDI
+## USB
 
 All communication between the board and PCB is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
- ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
+
+## DIN MIDI
+
+Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
 
 ## Digital inputs
 
@@ -58,9 +64,3 @@ In order to stabilise analog values, voltage regulator is used to power multiple
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
-
-## MIDI
-
-Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
