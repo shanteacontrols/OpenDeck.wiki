@@ -218,7 +218,7 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 ## FSRs
 
-FSR stands for Force Sensitive Resistor.
+FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
