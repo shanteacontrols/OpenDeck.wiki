@@ -9,6 +9,7 @@
   - [Custom requests](#custom-requests)
     - [Firmware version](#firmware-version)
     - [Hardware version](#hardware-version)
+    - [Number of supported components](#number-of-supported-components)
     - [Reboot](#reboot)
     - [Bootloader mode](#bootloader-mode)
     - [Factory reset](#factory-reset)
@@ -187,7 +188,7 @@ Custom requests on OpenDeck board are:
 
 1. Firmware version
 2. Hardware version
-3. Max components info
+3. Number of supported components
 4. Reboot
 5. Factory reset
 
@@ -213,18 +214,7 @@ This request will return current version of OpenDeck board in same format as fir
 
 Hardware version for current OpenDeck board reads as v1.0.1.
 
-### Hardware version
-
-`SPECIAL_REQUEST_ID` : `42`
-
-This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
-
-* Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 01 00 01 00 01 F7`
-
-Hardware version for current OpenDeck board reads as v1.0.1.
-
-### Max components info
+### Number of supported components
 
 `SPECIAL_REQUEST_ID` : `4D`
 
