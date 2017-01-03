@@ -88,7 +88,7 @@ Table below displays pins on which buttons should be connected on OpenDeck board
 | 62        | R8    | C7    | 
 | 63        | R8    | C8    | 
 
-Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it.
+Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
