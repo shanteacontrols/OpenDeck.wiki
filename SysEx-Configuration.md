@@ -187,8 +187,9 @@ Custom requests on OpenDeck board are:
 
 1. Firmware version
 2. Hardware version
-3. Reboot
-4. Factory reset
+3. Max components info
+4. Reboot
+5. Factory reset
 
 ### Firmware version
 
@@ -212,14 +213,32 @@ This request will return current version of OpenDeck board in same format as fir
 
 Hardware version for current OpenDeck board reads as v1.0.1.
 
-### Reboot
+### Hardware version
 
-`SPECIAL_REQUEST_ID` : `7F`
+`SPECIAL_REQUEST_ID` : `42`
 
-This request will simply reboot the board. All the LEDs that were on will slowly fade out after reboot request.
+This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
 
-* Request: `F0 00 53 43 00 00 7F F7`
-* Response: No response
+* Request: `F0 00 53 43 00 00 42 F7`
+* Response: `F0 00 53 43 01 00 01 00 01 F7`
+
+Hardware version for current OpenDeck board reads as v1.0.1.
+
+### Max components info
+
+`SPECIAL_REQUEST_ID` : `4D`
+
+This request is used to find out maximum number of supported components on OpenDeck board.
+
+* Request: `F0 00 53 43 00 00 4D F7`
+* Response: `F0 00 53 43 01 00 40 20 20 30 F7`
+
+Returned values start after 6th byte, in following order:
+
+* Maximum number of buttons (64)
+* Maximum number of encoders (32)
+* Maximum number of analog inputs (32)
+* Maximum number of LEDs (48)
 
 ### Bootloader mode
 
