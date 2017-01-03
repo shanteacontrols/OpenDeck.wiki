@@ -6,7 +6,7 @@ This section explains the hardware present on OpenDeck board.
 
 * [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 
-This section lists pin-outs for connecting all supported components.
+This section lists pin-outs for and correct way of connecting all supported components.
 
 * [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
