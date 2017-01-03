@@ -9,7 +9,7 @@ This section will explain how to connect various components to OpenDeck board.
 
 ## Buttons
 
-Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding, or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons [can be configured](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#type) to act as latching ones in software.
+Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons [can be configured](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#type) to act as latching ones in software.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
 
@@ -19,7 +19,7 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Buttons are connected to pin headers marker IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
+Buttons are connected to pin headers marked IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
@@ -325,7 +325,7 @@ RGB LED is a LED composed of three LEDs. Different combinations of three colors 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
-RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marker OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
 | RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
