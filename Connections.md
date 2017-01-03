@@ -128,6 +128,8 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 
 ## Encoders
 
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
+
 | Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
 | 0          | R1    | C1    | R2    | 
