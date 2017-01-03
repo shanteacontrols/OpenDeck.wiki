@@ -218,6 +218,10 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 ## FSRs
 
+FSR stands for Force Sensitive Resistor.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
+
 ## Single-color LEDs
 
 ## RGB LEDs
