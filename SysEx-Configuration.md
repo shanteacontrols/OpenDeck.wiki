@@ -44,7 +44,7 @@
         - [3Fh41h encoding](#3fh41h-encoding)
       - [MIDI ID](#midi-id-1)
     - [Analog configuration block](#analog-configuration-block)
-      - [Enabled or disabled](#enabled-or-disabled)
+      - [Enable or disable](#enable-or-disable)
       - [Invert](#invert)
       - [Type](#type-1)
         - [Potentiometer](#potentiometer)
@@ -64,7 +64,7 @@
         - [Velocity table when blinking is enabled](#velocity-table-when-blinking-is-enabled)
         - [Velocity table when blinking is disabled](#velocity-table-when-blinking-is-disabled)
       - [Start-up number](#start-up-number)
-      - [RGB enabled or disabled](#rgb-enabled-or-disabled)
+      - [RGB enable or disable](#rgb-enabled-or-disabled)
       - [Local LED control](#local-led-control)
       - [LED state testing](#led-state-testing)
 - [Component info messages](#component-info-messages)
@@ -467,7 +467,7 @@ This block has the following sections:
 
 Board supports up to 32 encoders. Two digital inputs are required to connect single encoder.
 
-#### Enabled or disabled
+#### Enable or disable
 
 `SECTION`: `0`
 
@@ -528,7 +528,7 @@ This block has the following sections:
 
 Board has total of 32 analog inputs.
 
-#### Enabled or disabled
+#### Enable or disable
 
 `SECTION`: `0`
 
@@ -722,7 +722,7 @@ Sets the MIDI note which controls the LED. By default, activation note is "blank
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
-#### RGB enabled or disabled
+#### RGB enable or disable
 
 `SECTION`: `3`
 
