@@ -222,7 +222,43 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
-FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground and signal pin. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
+FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground and signal pin. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR. Table below shows correct way of connecting FSRs to OpenDeck board.
+
+| FSR ID | Pin 1 | Pin 2 | Pin 2                | 
+|--------|-------|-------|----------------------| 
+| 0      | A+    | AS1   | GND with 1k resistor | 
+| 1      | A+    | AS2   | GND with 1k resistor | 
+| 2      | A+    | AS3   | GND with 1k resistor | 
+| 3      | A+    | AS4   | GND with 1k resistor | 
+| 4      | A+    | AS5   | GND with 1k resistor | 
+| 5      | A+    | AS6   | GND with 1k resistor | 
+| 6      | A+    | AS7   | GND with 1k resistor | 
+| 7      | A+    | AS8   | GND with 1k resistor | 
+| 8      | A+    | AS9   | GND with 1k resistor | 
+| 9      | A+    | AS10  | GND with 1k resistor | 
+| 10     | A+    | AS11  | GND with 1k resistor | 
+| 11     | A+    | AS12  | GND with 1k resistor | 
+| 12     | A+    | AS13  | GND with 1k resistor | 
+| 13     | A+    | AS14  | GND with 1k resistor | 
+| 14     | A+    | AS15  | GND with 1k resistor | 
+| 15     | A+    | AS16  | GND with 1k resistor | 
+| 16     | A+    | AS17  | GND with 1k resistor | 
+| 17     | A+    | AS18  | GND with 1k resistor | 
+| 18     | A+    | AS19  | GND with 1k resistor | 
+| 19     | A+    | AS20  | GND with 1k resistor | 
+| 20     | A+    | AS21  | GND with 1k resistor | 
+| 21     | A+    | AS22  | GND with 1k resistor | 
+| 22     | A+    | AS23  | GND with 1k resistor | 
+| 23     | A+    | AS24  | GND with 1k resistor | 
+| 24     | A+    | AS25  | GND with 1k resistor | 
+| 25     | A+    | AS26  | GND with 1k resistor | 
+| 26     | A+    | AS27  | GND with 1k resistor | 
+| 27     | A+    | AS28  | GND with 1k resistor | 
+| 28     | A+    | AS29  | GND with 1k resistor | 
+| 29     | A+    | AS30  | GND with 1k resistor | 
+| 30     | A+    | AS31  | GND with 1k resistor | 
+| 31     | A+    | AS32  | GND with 1k resistor | 
+
 
 ## Single-color LEDs
 
