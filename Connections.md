@@ -226,39 +226,38 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 
 | FSR ID | Pin 1 | Pin 2 | Pin 2                | 
 |--------|-------|-------|----------------------| 
-| 0      | A+    | AS1   | GND with 1k resistor | 
-| 1      | A+    | AS2   | GND with 1k resistor | 
-| 2      | A+    | AS3   | GND with 1k resistor | 
-| 3      | A+    | AS4   | GND with 1k resistor | 
-| 4      | A+    | AS5   | GND with 1k resistor | 
-| 5      | A+    | AS6   | GND with 1k resistor | 
-| 6      | A+    | AS7   | GND with 1k resistor | 
-| 7      | A+    | AS8   | GND with 1k resistor | 
-| 8      | A+    | AS9   | GND with 1k resistor | 
-| 9      | A+    | AS10  | GND with 1k resistor | 
-| 10     | A+    | AS11  | GND with 1k resistor | 
-| 11     | A+    | AS12  | GND with 1k resistor | 
-| 12     | A+    | AS13  | GND with 1k resistor | 
-| 13     | A+    | AS14  | GND with 1k resistor | 
-| 14     | A+    | AS15  | GND with 1k resistor | 
-| 15     | A+    | AS16  | GND with 1k resistor | 
-| 16     | A+    | AS17  | GND with 1k resistor | 
-| 17     | A+    | AS18  | GND with 1k resistor | 
-| 18     | A+    | AS19  | GND with 1k resistor | 
-| 19     | A+    | AS20  | GND with 1k resistor | 
-| 20     | A+    | AS21  | GND with 1k resistor | 
-| 21     | A+    | AS22  | GND with 1k resistor | 
-| 22     | A+    | AS23  | GND with 1k resistor | 
-| 23     | A+    | AS24  | GND with 1k resistor | 
-| 24     | A+    | AS25  | GND with 1k resistor | 
-| 25     | A+    | AS26  | GND with 1k resistor | 
-| 26     | A+    | AS27  | GND with 1k resistor | 
-| 27     | A+    | AS28  | GND with 1k resistor | 
-| 28     | A+    | AS29  | GND with 1k resistor | 
-| 29     | A+    | AS30  | GND with 1k resistor | 
-| 30     | A+    | AS31  | GND with 1k resistor | 
-| 31     | A+    | AS32  | GND with 1k resistor | 
-
+| 0      | A+    | AS1   | A- with 1k resistor | 
+| 1      | A+    | AS2   | A- with 1k resistor | 
+| 2      | A+    | AS3   | A- with 1k resistor | 
+| 3      | A+    | AS4   | A- with 1k resistor | 
+| 4      | A+    | AS5   | A- with 1k resistor | 
+| 5      | A+    | AS6   | A- with 1k resistor | 
+| 6      | A+    | AS7   | A- with 1k resistor | 
+| 7      | A+    | AS8   | A- with 1k resistor | 
+| 8      | A+    | AS9   | A- with 1k resistor | 
+| 9      | A+    | AS10  | A- with 1k resistor | 
+| 10     | A+    | AS11  | A- with 1k resistor | 
+| 11     | A+    | AS12  | A- with 1k resistor | 
+| 12     | A+    | AS13  | A- with 1k resistor | 
+| 13     | A+    | AS14  | A- with 1k resistor | 
+| 14     | A+    | AS15  | A- with 1k resistor | 
+| 15     | A+    | AS16  | A- with 1k resistor | 
+| 16     | A+    | AS17  | A- with 1k resistor | 
+| 17     | A+    | AS18  | A- with 1k resistor | 
+| 18     | A+    | AS19  | A- with 1k resistor | 
+| 19     | A+    | AS20  | A- with 1k resistor | 
+| 20     | A+    | AS21  | A- with 1k resistor | 
+| 21     | A+    | AS22  | A- with 1k resistor | 
+| 22     | A+    | AS23  | A- with 1k resistor | 
+| 23     | A+    | AS24  | A- with 1k resistor | 
+| 24     | A+    | AS25  | A- with 1k resistor | 
+| 25     | A+    | AS26  | A- with 1k resistor | 
+| 26     | A+    | AS27  | A- with 1k resistor | 
+| 27     | A+    | AS28  | A- with 1k resistor | 
+| 28     | A+    | AS29  | A- with 1k resistor | 
+| 29     | A+    | AS30  | A- with 1k resistor | 
+| 30     | A+    | AS31  | A- with 1k resistor | 
+| 31     | A+    | AS32  | A- with 1k resistor | 
 
 ## Single-color LEDs
 
