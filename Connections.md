@@ -321,7 +321,7 @@ Anode is usually longer of the two LED pins on which positive voltage should be 
 
 ## RGB LEDs
 
-RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enabled-or-disabled).
+RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable).
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
