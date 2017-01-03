@@ -128,7 +128,7 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 
 ## Rotary encoders
 
-Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to use encoders on OpenDeck boards, digital inputs are used. Two inputs are needed to connect single encoder. Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs.
+Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
 
