@@ -75,6 +75,38 @@ This section will explain how to connect various components to OpenDeck board.
 | 61        | R8    | C6    | 
 | 62        | R8    | C7    | 
 | 63        | R8    | C8    | 
+| 64        | AS1   | A+    | 
+| 65        | AS2   | A+    | 
+| 66        | AS3   | A+    | 
+| 67        | AS4   | A+    | 
+| 68        | AS5   | A+    | 
+| 69        | AS6   | A+    | 
+| 70        | AS7   | A+    | 
+| 71        | AS8   | A+    | 
+| 72        | AS9   | A+    | 
+| 73        | AS10  | A+    | 
+| 74        | AS11  | A+    | 
+| 75        | AS12  | A+    | 
+| 76        | AS13  | A+    | 
+| 77        | AS14  | A+    | 
+| 78        | AS15  | A+    | 
+| 79        | AS16  | A+    | 
+| 80        | AS17  | A+    | 
+| 81        | AS18  | A+    | 
+| 82        | AS19  | A+    | 
+| 83        | AS20  | A+    | 
+| 84        | AS21  | A+    | 
+| 85        | AS22  | A+    | 
+| 86        | AS23  | A+    | 
+| 87        | AS24  | A+    | 
+| 88        | AS25  | A+    | 
+| 89        | AS26  | A+    | 
+| 90        | AS27  | A+    | 
+| 91        | AS28  | A+    | 
+| 92        | AS29  | A+    | 
+| 93        | AS30  | A+    | 
+| 94        | AS31  | A+    | 
+| 95        | AS32  | A+    | 
 
 
 ## Encoders
