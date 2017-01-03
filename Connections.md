@@ -9,7 +9,7 @@ This section will explain how to connect various components to OpenDeck board.
 
 ## Buttons
 
-Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding, or "latching" will stay in same state until it's pressed or moved again.
+Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding, or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons [can be configured](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#type) to act as latching ones in software.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
 
