@@ -19,7 +19,7 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
+Buttons are connected to pin headers marker IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
@@ -88,7 +88,7 @@ Table below displays pins on which buttons should be connected on OpenDeck board
 | 62        | R8    | C7    | 
 | 63        | R8    | C8    | 
 
-Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs.
+Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
@@ -132,7 +132,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
 
-Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board. Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder.
+Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board. Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. Encoders are connected to same pin headers are buttons (IH1-IH8).
 
 | Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
@@ -178,7 +178,7 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
 
-Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between A- and signal of potentiometer in order to increase its stability. Table below shows correct way of connecting potentiometers to OpenDeck board.
+Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between A- and signal of potentiometer in order to increase its stability. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
 | Potentiometer ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
@@ -265,4 +265,83 @@ Single-color LED is a simple component which emits light when voltage is applied
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
 
+Anode is usually longer of the two LED pins on which positive voltage should be applied. Cathode is shorter leg which is connected to ground. OpenDeck boards already contains resistors for LEDs, so external ones aren't requires. All LED colors are supported. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
+
+| LED ID | Anode | Cathode | 
+|--------|-------|---------| 
+| 0      | R1    | C1      | 
+| 1      | R1    | C2      | 
+| 2      | R1    | C3      | 
+| 3      | R1    | C4      | 
+| 4      | R1    | C5      | 
+| 5      | R1    | C6      | 
+| 6      | R1    | C7      | 
+| 7      | R1    | C8      | 
+| 8      | R2    | C1      | 
+| 9      | R2    | C2      | 
+| 10     | R2    | C3      | 
+| 11     | R2    | C4      | 
+| 12     | R2    | C5      | 
+| 13     | R2    | C6      | 
+| 14     | R2    | C7      | 
+| 15     | R2    | C8      | 
+| 16     | R3    | C1      | 
+| 17     | R3    | C2      | 
+| 18     | R3    | C3      | 
+| 19     | R3    | C4      | 
+| 20     | R3    | C5      | 
+| 21     | R3    | C6      | 
+| 22     | R3    | C7      | 
+| 23     | R3    | C8      | 
+| 24     | R4    | C1      | 
+| 25     | R4    | C2      | 
+| 26     | R4    | C3      | 
+| 27     | R4    | C4      | 
+| 28     | R4    | C5      | 
+| 29     | R4    | C6      | 
+| 30     | R4    | C7      | 
+| 31     | R4    | C8      | 
+| 32     | R5    | C1      | 
+| 33     | R5    | C2      | 
+| 34     | R5    | C3      | 
+| 35     | R5    | C4      | 
+| 36     | R5    | C5      | 
+| 37     | R5    | C6      | 
+| 38     | R5    | C7      | 
+| 39     | R5    | C8      | 
+| 40     | R6    | C1      | 
+| 41     | R6    | C2      | 
+| 42     | R6    | C3      | 
+| 43     | R6    | C4      | 
+| 44     | R6    | C5      | 
+| 45     | R6    | C6      | 
+| 46     | R6    | C7      | 
+| 47     | R6    | C8      | 
+
+
 ## RGB LEDs
+
+RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
+
+RGB LEDs have four pins. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marker OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+
+| RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | R1          | R2            | R3           | C1      | 
+| 1          | R4          | R5            | R6           | C1      | 
+| 2          | R1          | R2            | R3           | C2      | 
+| 3          | R4          | R5            | R6           | C2      | 
+| 4          | R1          | R2            | R3           | C3      | 
+| 5          | R4          | R5            | R6           | C3      | 
+| 6          | R1          | R2            | R3           | C4      | 
+| 7          | R4          | R5            | R6           | C4      | 
+| 8          | R1          | R2            | R3           | C5      | 
+| 9          | R4          | R5            | R6           | C5      | 
+| 10         | R1          | R2            | R3           | C6      | 
+| 11         | R4          | R5            | R6           | C6      | 
+| 12         | R1          | R2            | R3           | C7      | 
+| 13         | R4          | R5            | R6           | C7      | 
+| 14         | R1          | R2            | R3           | C8      | 
+| 15         | R4          | R5            | R6           | C8      | 
