@@ -172,6 +172,12 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 
 ## Potentiometers
 
+Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_potentiometer.jpg)
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
+
 | Potentiometer ID | Pin 1    | Pin 2 | Pin 3    | 
 |------------------|----------|-------|----------| 
 | 0                | A- or A+ | AS1   | A+ or A- | 
