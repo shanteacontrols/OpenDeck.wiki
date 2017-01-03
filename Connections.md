@@ -178,7 +178,7 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
 
-Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between ground and signal of potentiometer in order to increase its stability. Table below shows correct way of connecting potentiometers to OpenDeck board.
+Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between A- and signal of potentiometer in order to increase its stability. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
 | Potentiometer ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
@@ -222,7 +222,7 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
-FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capactitor between FSR signal and GND for increased stability. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR. Table below shows correct way of connecting FSRs to OpenDeck board.
+FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground (A-) and signal pin. While not necessary, it is also recommended to connect external 10nF capactitor between FSR signal and ground (A-) for increased stability. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR. Table below shows correct way of connecting FSRs to OpenDeck board.
 
 | FSR ID | Pin 1 | Pin 2 | Pin 2                | 
 |--------|-------|-------|----------------------| 
