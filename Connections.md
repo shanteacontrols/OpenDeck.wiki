@@ -321,27 +321,28 @@ Anode is usually longer of the two LED pins on which positive voltage should be 
 
 ## RGB LEDs
 
-RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs.
+RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enabled-or-disabled).
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
-RGB LEDs have four pins. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marker OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marker OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
 | RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
 | 0          | R1          | R2            | R3           | C1      | 
-| 1          | R4          | R5            | R6           | C1      | 
-| 2          | R1          | R2            | R3           | C2      | 
-| 3          | R4          | R5            | R6           | C2      | 
-| 4          | R1          | R2            | R3           | C3      | 
-| 5          | R4          | R5            | R6           | C3      | 
-| 6          | R1          | R2            | R3           | C4      | 
-| 7          | R4          | R5            | R6           | C4      | 
-| 8          | R1          | R2            | R3           | C5      | 
-| 9          | R4          | R5            | R6           | C5      | 
-| 10         | R1          | R2            | R3           | C6      | 
-| 11         | R4          | R5            | R6           | C6      | 
-| 12         | R1          | R2            | R3           | C7      | 
-| 13         | R4          | R5            | R6           | C7      | 
-| 14         | R1          | R2            | R3           | C8      | 
+| 1          | R1          | R2            | R3           | C2      | 
+| 2          | R1          | R2            | R3           | C3      | 
+| 3          | R1          | R2            | R3           | C4      | 
+| 4          | R1          | R2            | R3           | C5      | 
+| 5          | R1          | R2            | R3           | C6      | 
+| 6          | R1          | R2            | R3           | C7      | 
+| 7          | R1          | R2            | R3           | C8      | 
+| 8          | R4          | R5            | R6           | C1      | 
+| 9          | R4          | R5            | R6           | C2      | 
+| 10         | R4          | R5            | R6           | C3      | 
+| 11         | R4          | R5            | R6           | C4      | 
+| 12         | R4          | R5            | R6           | C5      | 
+| 13         | R4          | R5            | R6           | C6      | 
+| 14         | R4          | R5            | R6           | C7      | 
 | 15         | R4          | R5            | R6           | C8      | 
+
