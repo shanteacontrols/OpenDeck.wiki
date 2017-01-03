@@ -149,39 +149,41 @@ This section will explain how to connect various components to OpenDeck board.
 
 ## Potentiometers
 
-Potentiometer ID	Pin 1	Pin 2	Pin 3
-0	A- or A+	AS1	A+ or A-
-1	A- or A+	AS2	A+ or A-
-2	A- or A+	AS3	A+ or A-
-3	A- or A+	AS4	A+ or A-
-4	A- or A+	AS5	A+ or A-
-5	A- or A+	AS6	A+ or A-
-6	A- or A+	AS7	A+ or A-
-7	A- or A+	AS8	A+ or A-
-8	A- or A+	AS9	A+ or A-
-9	A- or A+	AS10	A+ or A-
-10	A- or A+	AS11	A+ or A-
-11	A- or A+	AS12	A+ or A-
-12	A- or A+	AS13	A+ or A-
-13	A- or A+	AS14	A+ or A-
-14	A- or A+	AS15	A+ or A-
-15	A- or A+	AS16	A+ or A-
-16	A- or A+	AS17	A+ or A-
-17	A- or A+	AS18	A+ or A-
-18	A- or A+	AS19	A+ or A-
-19	A- or A+	AS20	A+ or A-
-20	A- or A+	AS21	A+ or A-
-21	A- or A+	AS22	A+ or A-
-22	A- or A+	AS23	A+ or A-
-23	A- or A+	AS24	A+ or A-
-24	A- or A+	AS25	A+ or A-
-25	A- or A+	AS26	A+ or A-
-26	A- or A+	AS27	A+ or A-
-27	A- or A+	AS28	A+ or A-
-28	A- or A+	AS29	A+ or A-
-29	A- or A+	AS30	A+ or A-
-30	A- or A+	AS31	A+ or A-
-31	A- or A+	AS32	A+ or A-
+| Potentiometer ID | Pin 1    | Pin 2 | Pin 3    | 
+|------------------|----------|-------|----------| 
+| 0                | A- or A+ | AS1   | A+ or A- | 
+| 1                | A- or A+ | AS2   | A+ or A- | 
+| 2                | A- or A+ | AS3   | A+ or A- | 
+| 3                | A- or A+ | AS4   | A+ or A- | 
+| 4                | A- or A+ | AS5   | A+ or A- | 
+| 5                | A- or A+ | AS6   | A+ or A- | 
+| 6                | A- or A+ | AS7   | A+ or A- | 
+| 7                | A- or A+ | AS8   | A+ or A- | 
+| 8                | A- or A+ | AS9   | A+ or A- | 
+| 9                | A- or A+ | AS10  | A+ or A- | 
+| 10               | A- or A+ | AS11  | A+ or A- | 
+| 11               | A- or A+ | AS12  | A+ or A- | 
+| 12               | A- or A+ | AS13  | A+ or A- | 
+| 13               | A- or A+ | AS14  | A+ or A- | 
+| 14               | A- or A+ | AS15  | A+ or A- | 
+| 15               | A- or A+ | AS16  | A+ or A- | 
+| 16               | A- or A+ | AS17  | A+ or A- | 
+| 17               | A- or A+ | AS18  | A+ or A- | 
+| 18               | A- or A+ | AS19  | A+ or A- | 
+| 19               | A- or A+ | AS20  | A+ or A- | 
+| 20               | A- or A+ | AS21  | A+ or A- | 
+| 21               | A- or A+ | AS22  | A+ or A- | 
+| 22               | A- or A+ | AS23  | A+ or A- | 
+| 23               | A- or A+ | AS24  | A+ or A- | 
+| 24               | A- or A+ | AS25  | A+ or A- | 
+| 25               | A- or A+ | AS26  | A+ or A- | 
+| 26               | A- or A+ | AS27  | A+ or A- | 
+| 27               | A- or A+ | AS28  | A+ or A- | 
+| 28               | A- or A+ | AS29  | A+ or A- | 
+| 29               | A- or A+ | AS30  | A+ or A- | 
+| 30               | A- or A+ | AS31  | A+ or A- | 
+| 31               | A- or A+ | AS32  | A+ or A- | 
+
 
 
 ## FSRs
