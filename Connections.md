@@ -19,7 +19,7 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins cannot be connected in the wrong way - pins 1 and 2 are interchangeable.
+Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
