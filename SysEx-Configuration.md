@@ -49,6 +49,7 @@
       - [Type](#type-1)
         - [Potentiometer](#potentiometer)
         - [FSR](#fsr)
+        - [Button](#button)
       - [MIDI ID](#midi-id-2)
         - [Lower CC limit](#lower-cc-limit)
       - [Upper CC limit](#upper-cc-limit)
