@@ -261,4 +261,8 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 
 ## Single-color LEDs
 
+Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
+
 ## RGB LEDs
