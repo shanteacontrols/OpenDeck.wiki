@@ -265,7 +265,7 @@ Single-color LED is a simple component which emits light when voltage is applied
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
 
-Anode is usually longer of the two LED pins on which positive voltage should be applied. Cathode is shorter leg which is connected to ground. OpenDeck boards already contains resistors for LEDs, so external ones aren't requires. All LED colors are supported. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
+Anode is usually longer of the two LED pins on which positive voltage should be applied. Cathode is shorter leg which is connected to ground. OpenDeck boards already contains resistors for LEDs, so external ones aren't required. All LED colors are supported. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
 
 | LED ID | Anode | Cathode | 
 |--------|-------|---------| 
