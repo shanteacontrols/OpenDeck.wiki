@@ -178,41 +178,42 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
 
-| Potentiometer ID | Pin 1    | Pin 2 | Pin 3    | 
-|------------------|----------|-------|----------| 
-| 0                | A- or A+ | AS1   | A+ or A- | 
-| 1                | A- or A+ | AS2   | A+ or A- | 
-| 2                | A- or A+ | AS3   | A+ or A- | 
-| 3                | A- or A+ | AS4   | A+ or A- | 
-| 4                | A- or A+ | AS5   | A+ or A- | 
-| 5                | A- or A+ | AS6   | A+ or A- | 
-| 6                | A- or A+ | AS7   | A+ or A- | 
-| 7                | A- or A+ | AS8   | A+ or A- | 
-| 8                | A- or A+ | AS9   | A+ or A- | 
-| 9                | A- or A+ | AS10  | A+ or A- | 
-| 10               | A- or A+ | AS11  | A+ or A- | 
-| 11               | A- or A+ | AS12  | A+ or A- | 
-| 12               | A- or A+ | AS13  | A+ or A- | 
-| 13               | A- or A+ | AS14  | A+ or A- | 
-| 14               | A- or A+ | AS15  | A+ or A- | 
-| 15               | A- or A+ | AS16  | A+ or A- | 
-| 16               | A- or A+ | AS17  | A+ or A- | 
-| 17               | A- or A+ | AS18  | A+ or A- | 
-| 18               | A- or A+ | AS19  | A+ or A- | 
-| 19               | A- or A+ | AS20  | A+ or A- | 
-| 20               | A- or A+ | AS21  | A+ or A- | 
-| 21               | A- or A+ | AS22  | A+ or A- | 
-| 22               | A- or A+ | AS23  | A+ or A- | 
-| 23               | A- or A+ | AS24  | A+ or A- | 
-| 24               | A- or A+ | AS25  | A+ or A- | 
-| 25               | A- or A+ | AS26  | A+ or A- | 
-| 26               | A- or A+ | AS27  | A+ or A- | 
-| 27               | A- or A+ | AS28  | A+ or A- | 
-| 28               | A- or A+ | AS29  | A+ or A- | 
-| 29               | A- or A+ | AS30  | A+ or A- | 
-| 30               | A- or A+ | AS31  | A+ or A- | 
-| 31               | A- or A+ | AS32  | A+ or A- | 
+Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
+| Potentiometer ID | Pin 1 | Pin 2 | Pin 3 | 
+|------------------|-------|-------|-------| 
+| 0                | A-    | AS1   | A+    | 
+| 1                | A-    | AS2   | A+    | 
+| 2                | A-    | AS3   | A+    | 
+| 3                | A-    | AS4   | A+    | 
+| 4                | A-    | AS5   | A+    | 
+| 5                | A-    | AS6   | A+    | 
+| 6                | A-    | AS7   | A+    | 
+| 7                | A-    | AS8   | A+    | 
+| 8                | A-    | AS9   | A+    | 
+| 9                | A-    | AS10  | A+    | 
+| 10               | A-    | AS11  | A+    | 
+| 11               | A-    | AS12  | A+    | 
+| 12               | A-    | AS13  | A+    | 
+| 13               | A-    | AS14  | A+    | 
+| 14               | A-    | AS15  | A+    | 
+| 15               | A-    | AS16  | A+    | 
+| 16               | A-    | AS17  | A+    | 
+| 17               | A-    | AS18  | A+    | 
+| 18               | A-    | AS19  | A+    | 
+| 19               | A-    | AS20  | A+    | 
+| 20               | A-    | AS21  | A+    | 
+| 21               | A-    | AS22  | A+    | 
+| 22               | A-    | AS23  | A+    | 
+| 23               | A-    | AS24  | A+    | 
+| 24               | A-    | AS25  | A+    | 
+| 25               | A-    | AS26  | A+    | 
+| 26               | A-    | AS27  | A+    | 
+| 27               | A-    | AS28  | A+    | 
+| 28               | A-    | AS29  | A+    | 
+| 29               | A-    | AS30  | A+    | 
+| 30               | A-    | AS31  | A+    | 
+| 31               | A-    | AS32  | A+    | 
 
 
 ## FSRs
