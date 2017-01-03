@@ -111,6 +111,42 @@ This section will explain how to connect various components to OpenDeck board.
 
 ## Encoders
 
+| Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
+|------------|-------|-------|-------| 
+| 0          | R1    | C1    | R2    | 
+| 1          | R3    | C1    | R4    | 
+| 2          | R5    | C1    | R6    | 
+| 3          | R7    | C1    | R8    | 
+| 4          | R1    | C2    | R2    | 
+| 5          | R3    | C2    | R4    | 
+| 6          | R5    | C2    | R6    | 
+| 7          | R7    | C2    | R8    | 
+| 8          | R1    | C3    | R2    | 
+| 9          | R3    | C3    | R4    | 
+| 10         | R5    | C3    | R6    | 
+| 11         | R7    | C3    | R8    | 
+| 12         | R1    | C4    | R2    | 
+| 13         | R3    | C4    | R4    | 
+| 14         | R5    | C4    | R6    | 
+| 15         | R7    | C4    | R8    | 
+| 16         | R1    | C5    | R2    | 
+| 17         | R3    | C5    | R4    | 
+| 18         | R5    | C5    | R6    | 
+| 19         | R7    | C5    | R8    | 
+| 20         | R1    | C6    | R2    | 
+| 21         | R3    | C6    | R4    | 
+| 22         | R5    | C6    | R6    | 
+| 23         | R7    | C6    | R8    | 
+| 24         | R1    | C7    | R2    | 
+| 25         | R3    | C7    | R4    | 
+| 26         | R5    | C7    | R6    | 
+| 27         | R7    | C7    | R8    | 
+| 28         | R1    | C8    | R2    | 
+| 29         | R3    | C8    | R4    | 
+| 30         | R5    | C8    | R6    | 
+| 31         | R7    | C8    | R8    | 
+
+
 ## Potentiometers
 
 ## FSRs
