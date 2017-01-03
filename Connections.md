@@ -19,7 +19,7 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Buttons are connected to pin headers marked IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
+Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
@@ -172,7 +172,7 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 
 ## Potentiometers
 
-Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
+Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer. OpenDeck supports a total of 32 potentiometers.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_potentiometer.jpg)
 
@@ -218,7 +218,7 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 ## FSRs
 
-FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it. FSR is the only component which requires external component when connecting it to OpenDeck board.
+FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it. FSR is the only component which requires external component when connecting it to OpenDeck board. OpenDeck supports a total of 32 FSRs.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
@@ -261,7 +261,7 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 
 ## Single-color LEDs
 
-Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
+Single-color LED is a simple component which emits light when voltage is applied through anode and cathode. OpenDeck supports a total of 48 single-color LEDs.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
 
