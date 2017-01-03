@@ -1,7 +1,7 @@
 This section will explain how to connect various components to OpenDeck board.
 
 * [Buttons](#buttons)
-* [Encoders](#encoders)
+* [Rotary encoders](#rotary-encoders)
 * [Potentiometers](#potentiometers)
 * [FSRs](#fsrs)
 * [Single-color LEDs](#single-color-leds)
@@ -126,9 +126,13 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 | 95        | AS32  | A+    | 
 
 
-## Encoders
+## Rotary encoders
+
+Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. Basically, encoder acts like two switches, so in order to use encoders on OpenDeck boards, digital inputs are used. Two inputs are needed to connect single encoder. Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
+
+Rotary encoder has three pins: A and B (left and right) and ground connection in the middle. Table below shows pins used to connect encoder on OpenDeck board.
 
 | Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
