@@ -132,7 +132,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
 
-Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board.
+Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board. Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder.
 
 | Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
