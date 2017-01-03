@@ -1,6 +1,7 @@
 Contents
 
 1. [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
-2. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
-3. [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
-4. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
+3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
+4. [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
+5. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
