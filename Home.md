@@ -4,6 +4,10 @@ OpenDeck wiki is grouped into four sections:
 
 This section explains the hardware present on OpenDeck board.
 
+*[Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
+
+This section lists pin-outs for connecting all supported components.
+
 * [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
 This section lists all possible configurable features on OpenDeck platform.
