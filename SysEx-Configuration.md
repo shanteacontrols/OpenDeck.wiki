@@ -145,17 +145,19 @@ There are three predefined requests:
 
 ### Handshake request
 
-`SPECIAL_REQUEST_ID` : `0`
+`SPECIAL_REQUEST_ID` : `1`
 
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Handshake request enables SysEx configuration.
 
-* Request: `F0 00 53 43 00 00 00 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Request: `F0 00 53 43 00 00 01 F7`
+* Response: `F0 00 53 43 01 01 F7`
 
 Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
 
-After the board responds to handshake request, user can continue with board configuration for 1 minute. If no SysEx message is sent for more
-than one minute, handshake message needs to be sent again. Reasoning behind this is that while in SysEx configuration mode, board sends additional component IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, SysEx config gets disabled automatically after one minute.
+After the board responds to handshake request, user can continue with board configuration. While in SysEx configuration mode, board sends additional component IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, it is recommended to disable SysEx configuration after configuration is finished. To close SysEx connection, following message should be used:
+
+* Request: `F0 00 53 43 00 00 00 F7`
+* Response: `F0 00 53 43 01 00 F7`
 
 ### Value size request
 
