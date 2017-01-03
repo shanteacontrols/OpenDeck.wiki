@@ -325,7 +325,7 @@ RGB LED is a LED composed of three LEDs. Different combinations of three colors 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
-RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH2 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
 | RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
