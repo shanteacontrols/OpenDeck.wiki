@@ -13,7 +13,7 @@ Button is a very simple device which has only two states: on or off. Two of the 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_switch.jpg)
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
