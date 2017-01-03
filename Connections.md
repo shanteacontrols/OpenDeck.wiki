@@ -13,7 +13,13 @@ Button is a very simple device which has only two states: on or off. Two of the 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
 
+Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides.
+
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_switch.jpg)
+
+Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
+
+Table below displays pins on which buttons should be connected on OpenDeck board.
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
