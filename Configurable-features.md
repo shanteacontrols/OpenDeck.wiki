@@ -26,7 +26,7 @@ Various components on OpenDeck board have different types of MIDI messages they 
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
-* Enable/disable standard note off - When enabled, note off with MIDI note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
+* Enable/disable standard note off - When enabled, Note off with MIDI Note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
 * Enable/disable running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
 * Enable/disable DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI.
 
@@ -55,8 +55,8 @@ Analog block is used to configure components connected to analog section of Open
 * Invert analog value - Potentiometers connected to OpenDeck board send CC values 0-127, depending on their position. This setting can invert that range for any analog input. Disabled by default.
 * Analog input type - Various components can be connected to analog input. Those components are potentiometer, FSR or button. Potentiometer type sends CC values 0-127 depending on applied voltage, that is, potentiometer position. FSR type is used for FSR sensors. This type sends MIDI Note on event with velocity being applied pressure on FSR. Button type transforms analog input to standard digital input. Default option is potentiometer for all analog inputs.
 * CC number - All analog inputs can have any CC number between 0-127. When button or FSR type is used, this number is used as MIDI Note value.
-* Lower CC limit - Default lower CC limit is 0. When any other lower limit is used, CC range 0-127 gets scaled.
-* Upper CC limit - Default upper CC limit is 127. When any other upper limit is used, CC range 0-127 gets scaled.
+* Lower CC limit - Default lower CC limit is 0. When any other lower limit is used, default CC range 0-127 gets scaled.
+* Upper CC limit - Default upper CC limit is 127. When any other upper limit is used, default CC range 0-127 gets scaled.
 
 ## LED block
 
@@ -64,12 +64,12 @@ This block is used to configure LEDs connected to OpenDeck board. This block has
 
 * Hardware parameters: This section be used to configure various global settings related to LEDs. Those settings are:
   - Total LED number: This must be set only if start-up animation is used. Default value is 0.
-  - Blink time - Sets speed at which LEDs blink.
-  - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine.
-  - Start-up animation routine - Sets one of 5 available start-up routines.
+  - Blink time - Sets speed at which LEDs blink. Default value is 0, which means that blinking is disabled.
+  - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
+  - Start-up animation routine - Sets one of 5 available start-up routines. Default value is 0, which means that animation is disabled.
   - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
 * LED activation note - Sets activation note which will control the LED.
 * LED start-up number - Used to set index for start-up animation. Start-up animation turns LEDs on one-by-one. That order can be changed using this section.
 * Enable/disable RGB LED - Enables or disables RGB LED. Enabling RGB LED disabled 3 single-color LEDs. All RGB LEDs are disabled by default.
-* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED.
+* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead.
 * Test LED state - LED can be controlled manually using this section. Possible states are off, on and blink.
