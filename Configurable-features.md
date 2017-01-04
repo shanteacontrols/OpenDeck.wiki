@@ -54,22 +54,22 @@ Analog block is used to configure components connected to analog section of Open
 * Enable/disable analog input - All analog inputs are disabled by default. Before using any component connected to analog input, input must be enabled first.
 * Invert analog value - Potentiometers connected to OpenDeck board send CC values 0-127, depending on their position. This setting can invert that range for any analog input. Disabled by default.
 * Analog input type - Various components can be connected to analog input. Those components are potentiometer, FSR or button. Potentiometer type sends CC values 0-127 depending on applied voltage, that is, potentiometer position. FSR type is used for FSR sensors. This type sends MIDI Note on event with velocity being applied pressure on FSR. Button type transforms analog input to standard digital input. Default option is potentiometer for all analog inputs.
-* CC number - 
-* Lower CC limit
-* Upper CC limit
+* CC number - All analog inputs can have any CC number between 0-127. When button or FSR type is used, this number is used as MIDI Note value.
+* Lower CC limit - Default lower CC limit is 0. When any other lower limit is used, CC range 0-127 gets scaled.
+* Upper CC limit - Default upper CC limit is 127. When any other upper limit is used, CC range 0-127 gets scaled.
 
 ## LED block
 
 This block is used to configure LEDs connected to OpenDeck board. This block has following sections:
 
-* Hardware parameters:
-  - total LED number
-  - blink time
-  - start-up LED switch time
-  - start-up animation routine
-  - fade speed
-* LED activation note
-* LED start-up number
-* Enable/disable RGB LED
-* Local LED control
-* Test LED state (off/on/blink)
+* Hardware parameters: This section be used to configure various global settings related to LEDs. Those settings are:
+  - Total LED number: This must be set only if start-up animation is used. Default value is 0.
+  - Blink time - Sets speed at which LEDs blink.
+  - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine.
+  - Start-up animation routine - Sets one of 5 available start-up routines.
+  - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
+* LED activation note - Sets activation note which will control the LED.
+* LED start-up number - Used to set index for start-up animation. Start-up animation turns LEDs on one-by-one. That order can be changed using this section.
+* Enable/disable RGB LED - Enables or disables RGB LED. Enabling RGB LED disabled 3 single-color LEDs. All RGB LEDs are disabled by default.
+* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED.
+* Test LED state - LED can be controlled manually using this section. Possible states are off, on and blink.
