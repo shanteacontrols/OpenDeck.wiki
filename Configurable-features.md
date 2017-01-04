@@ -71,5 +71,5 @@ This block is used to configure LEDs connected to OpenDeck board. This block has
 * LED activation note - Sets activation note which will control the LED.
 * LED start-up number - Used to set index for start-up animation. Start-up animation turns LEDs on one-by-one. That order can be changed using this section.
 * Enable/disable RGB LED - Enables or disables RGB LED. Enabling RGB LED disabled 3 single-color LEDs. All RGB LEDs are disabled by default.
-* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead.
+* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
 * Test LED state - LED can be controlled manually using this section. Possible states are off, on and blink.
