@@ -1,4 +1,4 @@
-All configurable features on OpenDeck board are grouped into several blocks. Each block has one or more sections.
+All configurable features on OpenDeck board are grouped into several blocks. Each block has one or more sections. This section lists all possible configurable features. For more details on how to actually configure those features, see [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration).
 
 - [MIDI block](#midi-block)
   - [Channels](#channels)
