@@ -62,7 +62,7 @@ Analog block is used to configure components connected to analog section of Open
 
 This block is used to configure LEDs connected to OpenDeck board. This block has following sections:
 
-* Hardware parameters: This section be used to configure various global settings related to LEDs. Those settings are:
+* Hardware parameters: This section is used to configure various global settings related to LEDs. Those settings are:
   - Total LED number: This must be set only if start-up animation is used. Default value is 0.
   - Blink time - Sets speed at which LEDs blink. Default value is 0, which means that blinking is disabled.
   - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
