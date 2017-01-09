@@ -640,9 +640,9 @@ Sets total amount of LEDs. Doesn't need to be specified if start-up animation is
 
 `INDEX`: `1`
 
-`NEW_VALUE` range: `0`-`F` (0-15)
+`NEW_VALUE` range: `2`-`F` (2-15)
 
-Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 0, which means LED blinking is disabled.
+Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 2, that is, 200ms.
 
 ##### Start-up switch time
 
