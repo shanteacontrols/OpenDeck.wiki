@@ -61,8 +61,7 @@
         - [Start-up routine](#start-up-routine)
         - [Fade time](#fade-time)
       - [Activation note](#activation-note)
-        - [Velocity table when blinking is enabled](#velocity-table-when-blinking-is-enabled)
-        - [Velocity table when blinking is disabled](#velocity-table-when-blinking-is-disabled)
+        - [Velocity table](#velocity-table)
       - [Start-up number](#start-up-number)
       - [RGB enable or disable](#rgb-enabled-or-disabled)
       - [Local LED control](#local-led-control)
@@ -677,31 +676,9 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity and blink time parameter, that is, whether blinking is enabled or disabled. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will turn the LED on.
+Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
 
-#### Velocity table when blinking is enabled
-
-1. Constant state:
- - 0-7 off
- - 8-15 white
- - 16-23 cyan
- - 24-31 magenta
- - 32-39 red
- - 40-47 blue
- - 48-55 yellow
- - 56-63 green
-
-2. Blink state:
- - 64-71 off
- - 72-79 white
- - 80-87 cyan
- - 88-95 magenta
- - 96-103 red
- - 104-111 blue
- - 112-119 yellow
- - 120-127 green
-
-#### Velocity table when blinking is disabled
+#### Velocity table
 
  - 0-15 off
  - 16-31 white
