@@ -119,8 +119,8 @@ SysEx messages differ from type to type, however, they all have several bytes in
 * `AMOUNT`
 * `BLOCK`
 * `SECTION`
-* `INDEX`*
-* `NEW_VALUE`*
+* `INDEX`
+* `NEW_VALUE`
 * `STOP`
 
 ## `START` byte
