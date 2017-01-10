@@ -1,4 +1,4 @@
-OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
+All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
 *Note: numbers written like `this` represent hex notation*
 
@@ -340,6 +340,22 @@ When this message is sent to board, the board will restore all configurable para
 * Response: No response
 
 ## Configuration messages
+
+OpenDeck board hosts large amount of configurable persistent parameters. Configuration messages are used to configure those parameters and they have the following structure: 
+
+* `START`
+* `M_ID_0`
+* `M_ID_1`
+* `M_ID_1`
+* `MESSAGE_STATUS`
+* `MESSAGE_PART`
+* `WISH`
+* `AMOUNT`
+* `BLOCK`
+* `SECTION`
+* `INDEX`*
+* `NEW_VALUE`*
+* `STOP`
 
 `BLOCK` determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
