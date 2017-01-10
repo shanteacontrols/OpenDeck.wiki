@@ -611,7 +611,8 @@ This block has the following sections:
 3. Start-up number
 4. RGB enabled/disabled
 5. Local LED control
-6. LED state testing
+6. LED color testing
+7. LED blink testing
 
 Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
