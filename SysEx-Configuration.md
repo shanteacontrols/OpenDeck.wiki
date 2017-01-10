@@ -62,6 +62,7 @@
         - [Fade time](#fade-time)
       - [Activation note and CC number](#activation-note-and-cc-number)
         - [Velocity table](#velocity-table)
+        - [CC value table](#cc-value-table)
       - [Start-up number](#start-up-number)
       - [RGB enable or disable](#rgb-enabled-or-disabled)
       - [Local LED control](#local-led-control)
