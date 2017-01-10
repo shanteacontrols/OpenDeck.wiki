@@ -740,7 +740,7 @@ This setting doesn't write anything to the board. Used only for testing LED colo
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect.
+This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect. Any value larger than 0 will enable blinking. Value 0 will disable it.
 
 # Component info messages
 
