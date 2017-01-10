@@ -62,7 +62,6 @@
         - [Fade time](#fade-time)
       - [Activation note and CC number](#activation-note-and-cc-number)
         - [Velocity table](#velocity-table)
-        - [CC value table](#cc-value-table)
       - [Start-up number](#start-up-number)
       - [RGB enable or disable](#rgb-enabled-or-disabled)
       - [Local LED control](#local-led-control)
@@ -679,7 +678,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-Sets the MIDI note which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received velocity. If RGB LED is enabled, different velocity values will control different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
+Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received note and velocity. If RGB LED is enabled, different velocity values will control different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on. CC number/values are used to control LED blinking. CC number is same as activation note. Any CC value larger than 0 will enable blinking on LED with corresponding activation note/CC number. Blinking has no effect if LED isn't turned on.
 
 #### Velocity table
 
