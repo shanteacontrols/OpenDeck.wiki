@@ -676,7 +676,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-Sets the MIDI note which controls the LED. By default, activation note is "blank", which means it has to be specified by user. LED state depends on received velocity. Velocity also triggers color on RGB LED (if enabled). LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
+Sets the MIDI note which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received velocity. If RGB LED is enabled, different velocity values will controll different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
 
 #### Velocity table
 
