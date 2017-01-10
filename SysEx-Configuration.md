@@ -1,5 +1,3 @@
-# OpenDeck SysEx configuration protocol
-
 OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
 *Note: numbers written like `this` represent hex notation*
