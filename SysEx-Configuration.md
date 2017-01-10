@@ -100,14 +100,6 @@ OpenDeck board hosts large amount of configurable persistent parameters. All con
 
 *Note: numbers written like `this` represent hex notation*
 
-Each MIDI SysEx message starts with `START` (`F0`) byte and ends with `STOP` (`F7`) byte. `START` byte is usually followed by manufacturer ID. OpenDeck uses three bytes for manufacturer ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
-
-1. `M_ID_0`: `00`
-2. `M_ID_1`: `53`
-3. `M_ID_2`: `43`
-
-If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
-
 There are four types of SysEx messages on OpenDeck:
 
 1. Special requests
@@ -115,7 +107,94 @@ There are four types of SysEx messages on OpenDeck:
 4. Component info messages
 5. Status messages
 
-SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything).
+# Message structure
+
+SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes:
+
+* `START`
+* `M_ID_0`
+* `M_ID_1`
+* `M_ID_1`
+* `MESSAGE_STATUS`
+* `MESSAGE_PART`
+* `WISH`
+* `SPECIAL_ID`
+* `AMOUNT`
+* `BLOCK`
+* `SECTION`
+* `INDEX`*
+* `NEW_VALUE`*
+* `STOP`
+
+## `START` byte
+
+`START` byte always has value `F0` and denotes start of SysEx message.
+
+## Manufacturer bytes
+
+OpenDeck uses three bytes for manufacturer ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
+
+1. `M_ID_0`: `00`
+2. `M_ID_1`: `53`
+3. `M_ID_2`: `43`
+
+If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
+
+## `MESSAGE_STATUS` byte
+
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is 0 in response if request was valid. 
+
+## `MESSAGE_PART` byte
+
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to ALL. In those cases, board will return values for all message parts.
+
+## WISH byte
+
+There are three options available:
+
+1. `GET`
+2. `SET`
+3. `BACKUP`
+
+### GET
+
+`WISH`: `0`
+
+Used to retrieve one or more parameters from the board.
+
+### SET
+
+`WISH`: `1`
+
+Used to set one or more parameters to new value.
+
+### BACKUP
+
+`WISH`: `2`
+
+This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
+
+## AMOUNT byte
+After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
+
+1. `SINGLE`
+2. `ALL`
+
+### SINGLE
+
+`AMOUNT`: `0`
+
+Used to get, set or restore single parameter within block section.
+
+### ALL
+
+`AMOUNT`: `1`
+
+Used to get, set or restore all parameters within block section.
+
+## Parameter configuration bytes
+
+`BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
 # Special requests
 
@@ -251,93 +330,9 @@ When this message is sent to board, the board will restore all configurable para
 
 # Configuration messages
 
-Configuration messages have the following structure:
 
-* `START`
-* `M_ID_0`
-* `M_ID_1`
-* `M_ID_1`
-* `MESSAGE_STATUS`
-* `MESSAGE_PART`
-* `WISH`
-* `AMOUNT`
-* `BLOCK`
-* `SECTION`
-* `INDEX`*
-* `NEW_VALUE`*
-* `STOP`
 
-`MESSAGE_STATUS` is the status of the request and response.
 
-`MESSAGE_PART` determines which part of the section we want to configure.
-
-`WISH` determines what the user wants with selected parameter (get, set or backup).
-
-`AMOUNT` determines how many parameters user wants to configure (single or all).
-
-`BLOCK` and `SECTION` determine parameter category.
-
-`INDEX` is the value user wants to manipulate.
-
-`NEW_VALUE` is the new value user wants to apply to specified index.
-
-Items marked with asterisk aren't needed in certain scenarios. For instance, if we want to get all parameters within section, index and new value bytes aren't needed and will be ignored if they're specified.
-
-## MESSAGE_STATUS byte
-
-When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid.
-
-## MESSAGE_PART byte
-
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special MESSAGE_PART value can be set to `7F` when WISH byte is GET or BACKUP and AMOUNT byte is set to ALL. In those cases, board will return values for all message parts.
-
-## WISH byte
-
-There are three options available:
-
-1. `GET`
-2. `SET`
-3. `BACKUP`
-
-### GET
-
-`WISH`: `0`
-
-Used to retrieve one or more parameters from the board.
-
-### SET
-
-`WISH`: `1`
-
-Used to set one or more parameters to new value.
-
-### BACKUP
-
-`WISH`: `2`
-
-This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
-
-## AMOUNT byte
-After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
-
-1. `SINGLE`
-2. `ALL`
-
-### SINGLE
-
-`AMOUNT`: `0`
-
-Used to get, set or restore single parameter within block section.
-
-### ALL
-
-`AMOUNT`: `1`
-
-Used to get, set or restore all parameters within block section.
-
-## Parameter configuration bytes
-
-`BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
 `BLOCK` determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
