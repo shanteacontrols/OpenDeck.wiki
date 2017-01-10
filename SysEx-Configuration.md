@@ -65,7 +65,8 @@
       - [Start-up number](#start-up-number)
       - [RGB enable or disable](#rgb-enabled-or-disabled)
       - [Local LED control](#local-led-control)
-      - [LED state testing](#led-state-testing)
+      - [LED color testing](#led-color-testing)
+      - [LED blink testing](#led-blink-testing)
 - [Component info messages](#component-info-messages)
 - [Status messages](#status-messages)
   - [Request](#request)
@@ -689,6 +690,7 @@ Sets the MIDI note which controls the LED. By default, activation note is same a
  - 96-111 yellow
  - 112-127 green
 
+
 #### Start-up number
 
 `SECTION`: `2`
@@ -719,7 +721,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
 
-#### LED state testing
+#### LED color testing
 
 `SECTION`: `5`
 
@@ -727,7 +729,17 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-This setting doesn't write anything to the board. Used only for testing LED states. Refer to velocity tables ([table 1](#velocity-table-when-blinking-is-enabled), [table 2](#velocity-table-when-blinking-is-disabled)) for setting `NEW_VALUE` byte. When testing single color LED, color setting is ignored.
+This setting doesn't write anything to the board. Used only for testing LED color. Refer to [velocity table](#velocity-table) for setting `NEW_VALUE` byte. When testing single color LED, color setting is ignored.
+
+#### LED blink testing
+
+`SECTION`: `6`
+
+`INDEX` range: `0`-`2F` (0-47)
+
+`NEW_VALUE` range: `0`-`7F` (0-127)
+
+This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect.
 
 # Component info messages
 
