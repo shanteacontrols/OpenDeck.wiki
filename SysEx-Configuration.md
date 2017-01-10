@@ -267,6 +267,8 @@ Configuration messages have the following structure:
 * `NEW_VALUE`*
 * `STOP`
 
+`MESSAGE_STATUS` is the status of the request and response.
+
 `MESSAGE_PART` determines which part of the section we want to configure.
 
 `WISH` determines what the user wants with selected parameter (get, set or backup).
@@ -283,7 +285,7 @@ Items marked with asterisk aren't needed in certain scenarios. For instance, if 
 
 ## MESSAGE_STATUS byte
 
-When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting parameter in section with larger amount of parameters. More on that later.
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid.
 
 ## MESSAGE_PART byte
 
