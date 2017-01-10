@@ -60,7 +60,7 @@
         - [Start-up switch time](#start-up-switch-time)
         - [Start-up routine](#start-up-routine)
         - [Fade time](#fade-time)
-      - [Activation note](#activation-note)
+      - [Activation note and CC number](#activation-note-and-cc-number)
         - [Velocity table](#velocity-table)
       - [Start-up number](#start-up-number)
       - [RGB enable or disable](#rgb-enabled-or-disabled)
@@ -670,7 +670,7 @@ Start-up animation. There are 5 animations available. Default routine is 0, whic
 
 Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
 
-#### Activation note
+#### Activation note and CC number
 
 `SECTION`: `1`
 
@@ -678,7 +678,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 `NEW_VALUE` range: `0`-`7F` (0-127)
 
-Sets the MIDI note which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received velocity. If RGB LED is enabled, different velocity values will controll different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
+Sets the MIDI note which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received velocity. If RGB LED is enabled, different velocity values will control different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on.
 
 #### Velocity table
 
