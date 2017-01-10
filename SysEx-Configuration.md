@@ -115,7 +115,7 @@ There are four types of SysEx messages on OpenDeck:
 4. Component info messages
 5. Status messages
 
-SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting parameter in section with larger amount of parameters. More on that later.
+SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything).
 
 # Special requests
 
@@ -280,6 +280,10 @@ Configuration messages have the following structure:
 `NEW_VALUE` is the new value user wants to apply to specified index.
 
 Items marked with asterisk aren't needed in certain scenarios. For instance, if we want to get all parameters within section, index and new value bytes aren't needed and will be ignored if they're specified.
+
+## MESSAGE_STATUS byte
+
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. `MESSAGE_PART` needs to be set to `0` unless getting or setting parameter in section with larger amount of parameters. More on that later.
 
 ## MESSAGE_PART byte
 
