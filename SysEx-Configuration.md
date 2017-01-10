@@ -15,7 +15,7 @@ SysEx messages differ from type to type, however, they all have several bytes in
 * `MESSAGE_STATUS`
 * `MESSAGE_PART`
 * `WISH`
-* `SPECIAL_ID`
+* `SPECIAL_REQUEST_ID`
 * `AMOUNT`
 * `BLOCK`
 * `SECTION`
@@ -45,6 +45,10 @@ When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When rec
 
 SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to ALL. In those cases, board will return values for all message parts.
 
+## `SPECIAL_REQUEST_ID`
+
+This byte is used on special messages to perform specific task.
+
 ## WISH byte
 
 There are three options available:
@@ -55,23 +59,24 @@ There are three options available:
 
 ### GET
 
-`WISH`: `0`
+Value: `0`
 
 Used to retrieve one or more parameters from the board.
 
 ### SET
 
-`WISH`: `1`
+Value: `1`
 
 Used to set one or more parameters to new value.
 
 ### BACKUP
 
-`WISH`: `2`
+Value: `2`
 
 This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
 
 ## AMOUNT byte
+
 After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
 
 1. `SINGLE`
@@ -79,13 +84,13 @@ After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amoun
 
 ### SINGLE
 
-`AMOUNT`: `0`
+Value: `0`
 
 Used to get, set or restore single parameter within block section.
 
 ### ALL
 
-`AMOUNT`: `1`
+Value: `1`
 
 Used to get, set or restore all parameters within block section.
 
@@ -647,7 +652,7 @@ This setting doesn't write anything to the board. Used only for testing LED colo
 
 This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect. If `NEW_VALUE` is larger than 0, blinking will be enabled. Value 0 will disable it.
 
-# Component info messages
+## Component info messages
 
 Component info messages have similar structure to special requests:
 
@@ -687,7 +692,7 @@ Now, potentiometer sends CC 5. If your controller was already enclosed so that y
 
 The process is the same for buttons and encoders.
 
-# Status messages
+## Status messages
 
 Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. `MESSAGE_STATUS` has 13 possible states:
 
@@ -705,19 +710,19 @@ Each request sent to board receives response (except for factory reset and reboo
 * `B` - Message length error
 * `C` - Write error
 
-## Request
+### Request
 
 Code: `0`
 
 Each request to the board *must* contain `REQUEST` (`0`) value in `MESSAGE_STATUS` byte.
 
-## Response (ACK)
+### Response (ACK)
 
 Code: `1`
 
 Request was valid if response sets `MESSAGE_STATUS` to ACK (`1`).
 
-## Status error
+### Status error
 
 Code: `2`
 
@@ -725,7 +730,7 @@ This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 * Response: `F0 00 53 43 02 MESSAGE_PART F7`
 
-## Handshake error
+### Handshake error
 
 Code: `3`
 
@@ -733,7 +738,7 @@ This error is returned when request is correct, but handshake request hasn't bee
 
 * Response: `F0 00 53 43 03 00 F7`
 
-## Wish error
+### Wish error
 
 Code: `4`
 
@@ -741,7 +746,7 @@ This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKU
 
 * Response: `F0 00 53 43 04 MESSAGE_PART F7`
 
-## Amount error
+### Amount error
 
 Error code: `5`
 
@@ -749,7 +754,7 @@ This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
 * Response: `F0 00 53 43 05 MESSAGE_PART F7`
 
-## Block error
+### Block error
 
 Error code: `6`
 
@@ -757,7 +762,7 @@ This error is returned when `BLOCK` byte is incorrect.
 
 * Response: `F0 00 53 43 06 MESSAGE_PART F7`
 
-## Section error
+### Section error
 
 Error code: `7`
 
@@ -765,7 +770,7 @@ This error is returned when `SECTION` byte is incorrect.
 
 * Response: `F0 00 53 43 07 MESSAGE_PART F7`
 
-## Part error
+### Part error
 
 Code: `8`
 
@@ -773,7 +778,7 @@ This error is returned when message part is incorrect.
 
 * Response: `F0 00 53 43 08 MESSAGE_PART F7`
 
-## Index error
+### Index error
 
 Error code: `9`
 
@@ -781,7 +786,7 @@ This error is returned when wanted parameter is incorrect.
 
 * Response: `F0 00 53 43 09 MESSAGE_PART F7`
 
-## New value error
+### New value error
 
 Error code: `A`
 
@@ -789,7 +794,7 @@ This error is returned when `NEW_VALUE` is incorrect.
 
 * Response: `F0 00 53 43 0A MESSAGE_PART F7`
 
-## Message length error
+### Message length error
 
 Error code: `B`
 
@@ -797,7 +802,7 @@ This error is returned when request is too short.
 
 * Response: `F0 00 53 43 0B MESSAGE_PART F7`
 
-## Write error
+### Write error
 
 * Response: `C`
 
