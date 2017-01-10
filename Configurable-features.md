@@ -64,7 +64,7 @@ This block is used to configure LEDs connected to OpenDeck board. This block has
 
 * Hardware parameters: This section is used to configure various global settings related to LEDs. Those settings are:
   - Total LED number: This must be set only if start-up animation is used. Default value is 0.
-  - Blink time - Sets speed at which LEDs blink. Default value is 0, which means that blinking is disabled.
+  - Blink time - Sets speed at which LEDs blink. Default value is 200ms.
   - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
   - Start-up animation routine - Sets one of 5 available start-up routines. Default value is 0, which means that animation is disabled.
   - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
@@ -72,4 +72,5 @@ This block is used to configure LEDs connected to OpenDeck board. This block has
 * LED start-up number - Used to set index for start-up animation. Start-up animation turns LEDs on one-by-one. That order can be changed using this section.
 * Enable/disable RGB LED - Enables or disables RGB LED. Enabling RGB LED disabled 3 single-color LEDs. All RGB LEDs are disabled by default.
 * Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
-* Test LED state - LED can be controlled manually using this section. Possible states are off, on and blink.
+* Test LED color
+* Test LED blinking
