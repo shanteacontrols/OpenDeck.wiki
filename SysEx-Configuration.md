@@ -176,8 +176,6 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 
 `SPECIAL_REQUEST_ID` : `2`
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in.
-
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 20 F7`
 
@@ -269,7 +267,7 @@ Configuration messages have the following structure:
 * `NEW_VALUE`*
 * `STOP`
 
-`MESSAGE_PART` determines which part of the section we want to configure. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`).
+`MESSAGE_PART` determines which part of the section we want to configure.
 
 `WISH` determines what the user wants with selected parameter (get, set or backup).
 
@@ -282,6 +280,10 @@ Configuration messages have the following structure:
 `NEW_VALUE` is the new value user wants to apply to specified index.
 
 Items marked with asterisk aren't needed in certain scenarios. For instance, if we want to get all parameters within section, index and new value bytes aren't needed and will be ignored if they're specified.
+
+## MESSAGE_PART byte
+
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special MESSAGE_PART value can be set to `7F` when WISH byte is GET or BACKUP and AMOUNT byte is set to ALL. In those cases, board will return values for all message parts.
 
 ## WISH byte
 
