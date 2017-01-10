@@ -1,111 +1,8 @@
-**Table of Contents**
-
-- [OpenDeck SysEx configuration protocol](#opendeck-sysex-configuration-protocol)
-- [Special requests](#special-requests)
-  - [Predefined requests](#predefined-requests)
-    - [Handshake request](#handshake-request)
-    - [Value size request](#value-size-request)
-    - [Values per message request](#values-per-message-request)
-  - [Custom requests](#custom-requests)
-    - [Firmware version](#firmware-version)
-    - [Hardware version](#hardware-version)
-    - [Number of supported components](#number-of-supported-components)
-    - [Reboot](#reboot)
-    - [Bootloader mode](#bootloader-mode)
-    - [Factory reset](#factory-reset)
-- [Configuration messages](#configuration-messages)
-  - [WISH byte](#wish-byte)
-    - [GET](#get)
-    - [SET](#set)
-    - [BACKUP](#backup)
-  - [AMOUNT byte](#amount-byte)
-    - [SINGLE](#single)
-    - [ALL](#all)
-  - [Parameter configuration bytes](#parameter-configuration-bytes)
-    - [MIDI block](#midi-block)
-      - [Features](#features)
-        - [Standard note off](#standard-note-off)
-        - [Running status](#running-status)
-        - [DIN MIDI in to USB MIDI out](#din-midi-in-to-usb-midi-out)
-      - [Channels](#channels)
-        - [Note channel](#note-channel)
-        - [Program change channel](#program-change-channel)
-        - [Continuous change channel](#continuous-change-channel)
-        - [Input channel](#input-channel)
-    - [Button configuration block](#button-configuration-block)
-      - [Type](#type)
-      - [MIDI message](#midi-message)
-      - [MIDI ID](#midi-id)
-    - [Encoder configuration block](#encoder-configuration-block)
-      - [Enable or disable](#enable-or-disable)
-      - [Invert state](#invert-state)
-      - [Encoding mode](#encoding-mode)
-        - [7Fh01h encoding](#7fh01h-encoding)
-        - [3Fh41h encoding](#3fh41h-encoding)
-      - [MIDI ID](#midi-id-1)
-    - [Analog configuration block](#analog-configuration-block)
-      - [Enable or disable](#enable-or-disable)
-      - [Invert](#invert)
-      - [Type](#type-1)
-        - [Potentiometer](#potentiometer)
-        - [FSR](#fsr)
-        - [Button](#button)
-      - [MIDI ID](#midi-id-2)
-        - [Lower CC limit](#lower-cc-limit)
-      - [Upper CC limit](#upper-cc-limit)
-    - [LED configuration block](#led-configuration-block)
-      - [Hardware parameters](#hardware-parameters)
-        - [Total LED number](#total-led-number)
-        - [Blink time](#blink-time)
-        - [Start-up switch time](#start-up-switch-time)
-        - [Start-up routine](#start-up-routine)
-        - [Fade time](#fade-time)
-      - [Activation note and CC number](#activation-note-and-cc-number)
-        - [Velocity table](#velocity-table)
-      - [Start-up number](#start-up-number)
-      - [RGB enable or disable](#rgb-enabled-or-disabled)
-      - [Local LED control](#local-led-control)
-      - [LED color testing](#led-color-testing)
-      - [LED blink testing](#led-blink-testing)
-- [Component info messages](#component-info-messages)
-- [Status messages](#status-messages)
-  - [Request](#request)
-  - [Response (ACK)](#response-ack)
-  - [Status error](#status-error)
-  - [Handshake error](#handshake-error)
-  - [Wish error](#wish-error)
-  - [Amount error](#amount-error)
-  - [Block error](#block-error)
-  - [Section error](#section-error)
-  - [Part error](#part-error)
-  - [Index error](#index-error)
-  - [New value error](#new-value-error)
-  - [Message length error](#message-length-error)
-  - [Write error](#write-error)
-- [Configuration examples](#configuration-examples)
-  - [GET command](#get-command)
-    - [Example #1: MIDI CC number for analog component 5](#example-1-midi-cc-number-for-analog-component-5)
-    - [Example #2: Encoding mode for all encoders](#example-2-encoding-mode-for-all-encoders)
-    - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons)
-  - [SET command](#set-command)
-    - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on)
-    - [Example #2: Send program change on button 36](#example-2-send-program-change-on-button-36)
-    - [Example #3: MIDI channel 5 for all available channels](#example-3-midi-channel-5-for-all-available-channels)
-  - [BACKUP command](#backup-command)
-    - [Example #1: All hardware parameters for LED block](#example-1-all-hardware-parameters-for-led-block)
-
 # OpenDeck SysEx configuration protocol
 
 OpenDeck board hosts large amount of configurable persistent parameters. All configuration options are grouped in five blocks. Each block has its own sections and each section has a number of parameters which are possible to edit. Depending on implementation, parameters in section can have defined range of values which are possible to assign. Within sections, settings can be applied either to single or to all parameters. All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
 
 *Note: numbers written like `this` represent hex notation*
-
-There are four types of SysEx messages on OpenDeck:
-
-1. Special requests
-2. Configuration messages
-4. Component info messages
-5. Status messages
 
 # Message structure
 
@@ -196,7 +93,16 @@ Used to get, set or restore all parameters within block section.
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
-# Special requests
+# Message types
+
+There are four types of SysEx messages on OpenDeck:
+
+1. Special requests
+2. Configuration messages
+4. Component info messages
+5. Status messages
+
+## Special requests
 
 Special requests are split into two groups:
 
@@ -216,7 +122,7 @@ Predefined requests are part of the core protocol, while custom requests are use
 
 Values returned as a result of special requests are hardcoded and cannot be changed during runtime.
 
-## Predefined requests
+### Predefined requests
 
 There are three predefined requests:
 
@@ -224,7 +130,7 @@ There are three predefined requests:
 2. Value size request
 3. Values per message request
 
-### Handshake request
+#### Handshake request
 
 `SPECIAL_REQUEST_ID` : `1`
 
@@ -240,7 +146,7 @@ After the board responds to handshake request, user can continue with board conf
 * Request: `F0 00 53 43 00 00 00 F7`
 * Response: `F0 00 53 43 01 00 F7`
 
-### Value size request
+#### Value size request
 
 `SPECIAL_REQUEST_ID` : `1`
 
@@ -251,7 +157,7 @@ Depending on how the protocol is configured, requested and new values can have e
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
 
-### Values per message request
+#### Values per message request
 
 `SPECIAL_REQUEST_ID` : `2`
 
@@ -260,7 +166,7 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 
 Response returns 32 (`20` in hex notation).
 
-## Custom requests
+### Custom requests
 
 Custom requests on OpenDeck board are:
 
@@ -270,7 +176,7 @@ Custom requests on OpenDeck board are:
 4. Reboot
 5. Factory reset
 
-### Firmware version
+#### Firmware version
 
 `SPECIAL_REQUEST_ID` : `56`
 
@@ -281,7 +187,7 @@ This request will return firmware version currently running on board using three
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v0.1.65.
 
-### Hardware version
+#### Hardware version
 
 `SPECIAL_REQUEST_ID` : `42`
 
@@ -292,7 +198,7 @@ This request will return current version of OpenDeck board in same format as fir
 
 Hardware version for current OpenDeck board reads as v1.0.1.
 
-### Number of supported components
+#### Number of supported components
 
 `SPECIAL_REQUEST_ID` : `4D`
 
@@ -308,7 +214,7 @@ Returned values start after 6th byte, in following order:
 * Maximum number of analog inputs (32)
 * Maximum number of LEDs (48)
 
-### Bootloader mode
+#### Bootloader mode
 
 `SPECIAL_REQUEST_ID` : `55`
 
@@ -319,7 +225,7 @@ This request will first reset the board, and then boot the board into bootloader
 
 More info about bootloader mode and updating firmware on board can be found [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update).
 
-### Factory reset
+#### Factory reset
 
 `SPECIAL_REQUEST_ID` : `44`
 
@@ -328,11 +234,7 @@ When this message is sent to board, the board will restore all configurable para
 * Request: `F0 00 53 43 00 00 44 F7`
 * Response: No response
 
-# Configuration messages
-
-
-
-
+## Configuration messages
 
 `BLOCK` determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
