@@ -506,7 +506,7 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
-Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
+Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Encoders.cpp#L35) function.
 
 #### Invert state
 
@@ -744,7 +744,7 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
-Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
+Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBaddress](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/LEDs.cpp#L16) function.
 
 #### Local LED control
 
