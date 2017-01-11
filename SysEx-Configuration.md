@@ -362,7 +362,7 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * `NEW_VALUE`*
 * `STOP`
 
-_Bytes marked with asterisk aren't needed in certain scenarios._
+_Note: Bytes marked with asterisk aren't needed in certain scenarios._
 
 `BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
