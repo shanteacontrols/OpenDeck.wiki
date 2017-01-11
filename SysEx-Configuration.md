@@ -858,7 +858,7 @@ This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 Code: `3`
 
-This error is returned when request is correct, but handshake request hasn't been sent to board, or last SysEx request to the board happened more than 1 minute ago.
+This error is returned when request is correct, but handshake request hasn't been sent to board (or SysEx connection has been closed).
 
 * Response: `F0 00 53 43 03 00 F7`
 
