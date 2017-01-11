@@ -30,6 +30,7 @@ Table of Contents
             * [Firmware version](#firmware-version)
             * [Hardware version](#hardware-version)
             * [Number of supported components](#number-of-supported-components)
+            * [Reboot](#reboot)
             * [Bootloader mode](#bootloader-mode)
             * [Factory reset](#factory-reset)
       * [Configuration messages](#configuration-messages)
@@ -285,7 +286,8 @@ Custom requests on OpenDeck board are:
 2. Hardware version
 3. Number of supported components
 4. Reboot
-5. Factory reset
+5. Bootloader mode
+6. Factory reset
 
 #### Firmware version
 
@@ -324,6 +326,12 @@ Returned values start after 6th byte, in following order:
 * Maximum number of encoders (32)
 * Maximum number of analog inputs (32)
 * Maximum number of LEDs (48)
+
+#### Reboot
+
+`SPECIAL_REQUEST_ID` : `7F`
+
+This request will simply reboot the board.
 
 #### Bootloader mode
 
