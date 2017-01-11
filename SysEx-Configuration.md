@@ -104,6 +104,7 @@ Table of Contents
          * [Example #3: MIDI channel 5 for all available channels](#example-3-midi-channel-5-for-all-available-channels)
       * [BACKUP command](#backup-command)
          * [Example #1: All hardware parameters for LED block](#example-1-all-hardware-parameters-for-led-block)
+         * [Example #2: Full backup](#full-backup)
 
 # Message structure
 
@@ -1065,3 +1066,49 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * Response: `F0 00 53 43 00 00 01 01 04 00 00 00 00 00 00 F7`
 
 Response can be sent back to board since it's converted to request.
+
+### Example #2: Full backup
+
+In this example, user wants to backup entire board configuration. To achieve this, a backup command must be requested for each block and section. Messages below can be used as an script to perform full backup:
+
+* //handshake
+* f0 00 53 43 00 00 01 f7
+* //backup midi features
+* F0 00 53 43 00 00 02 01 00 00 F7
+* //backup midi channels
+* F0 00 53 43 00 00 02 01 00 01 F7
+* //backup button types
+* F0 00 53 43 00 7F 02 01 01 00 F7
+* //backup button midi message types
+* F0 00 53 43 00 7F 02 01 01 01 F7
+* //backup button midi ids
+* F0 00 53 43 00 7F 02 01 01 02 F7
+* //backup encoder enabled
+* F0 00 53 43 00 7F 02 01 02 00 F7
+* //backup encoder invert state
+* F0 00 53 43 00 7F 02 01 02 01 F7
+* //backup encoder encoding
+* F0 00 53 43 00 7F 02 01 02 02 F7
+* //backup analog enabled
+* F0 00 53 43 00 7F 02 01 03 00 F7
+* //backup analog invert state
+* F0 00 53 43 00 7F 02 01 03 01 F7
+* //backup analog type
+* F0 00 53 43 00 7F 02 01 03 02 F7
+* //backup analog midi id
+* F0 00 53 43 00 7F 02 01 03 03 F7
+* //backup analog lower cc limit
+* F0 00 53 43 00 7F 02 01 03 04 F7
+* //backup analog upper cc limit
+* F0 00 53 43 00 7F 02 01 03 05 F7
+* //backup led hardware parameters
+* F0 00 53 43 00 7F 02 01 04 00 F7
+* //backup led activation note
+* F0 00 53 43 00 7F 02 01 04 01 F7
+* //backup led start-up number
+* F0 00 53 43 00 7F 02 01 04 02 F7
+* //backup led rgb enabled
+* F0 00 53 43 00 7F 02 01 04 03 F7
+* //backup led local led control
+* F0 00 53 43 00 7F 02 01 04 04 F7
+
