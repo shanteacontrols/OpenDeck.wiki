@@ -187,13 +187,13 @@ After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amoun
 
 `AMOUNT` value: `0`
 
-Used to get, set or restore single parameter within block section.
+Used to get, set or backup single parameter within block section.
 
 ### ALL
 
 `AMOUNT` value: `1`
 
-Used to get, set or restore all parameters within block section.
+Used to get, set or backup all parameters within block section.
 
 ## Parameter configuration bytes
 
