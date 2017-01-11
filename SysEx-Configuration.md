@@ -1,4 +1,4 @@
-All OpenDeck configuration is done using custom protocol written using MIDI SysEx commands. This document will explain in depth OpenDeck SysEx protocol and how to configure the board using SysEx commands.
+All OpenDeck configuration is done using custom protocol written using MIDI System Exclusive commands. This document will explain in depth OpenDeck System Exclusive protocol and how to configure the board using System Exclusive commands.
 
 *Note: numbers written like `this` represent hex notation*
 
@@ -107,7 +107,7 @@ Table of Contents
 
 # Message structure
 
-System Exclusive (further: SysEx) is a special part of MIDI protocol. All MIDI messages have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are START (F0) and END (F7). Any bytes in-between START and END are arbitrary and meaning of message depends purely on user which is implementing it. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
+System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on user which is implementing it. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
 
 * `START`
 * `M_ID_0`
@@ -160,19 +160,19 @@ There are three options available:
 
 ### GET
 
-Value: `0`
+`WISH` value: `0`
 
 Used to retrieve one or more parameters from the board.
 
 ### SET
 
-Value: `1`
+`WISH` value: `1`
 
 Used to set one or more parameters to new value.
 
 ### BACKUP
 
-Value: `2`
+`WISH` value: `2`
 
 This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
 
@@ -185,13 +185,13 @@ After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amoun
 
 ### SINGLE
 
-Value: `0`
+`AMOUNT` value: `0`
 
 Used to get, set or restore single parameter within block section.
 
 ### ALL
 
-Value: `1`
+`AMOUNT` value: `1`
 
 Used to get, set or restore all parameters within block section.
 
