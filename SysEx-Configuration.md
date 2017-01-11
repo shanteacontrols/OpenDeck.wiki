@@ -104,7 +104,7 @@ Table of Contents
          * [Example #3: MIDI channel 5 for all available channels](#example-3-midi-channel-5-for-all-available-channels)
       * [BACKUP command](#backup-command)
          * [Example #1: All hardware parameters for LED block](#example-1-all-hardware-parameters-for-led-block)
-         * [Example #2: Full backup](#full-backup)
+         * [Example #2: Full backup](#example-2-full-backup)
 
 # Message structure
 
