@@ -145,7 +145,7 @@ When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When rec
 
 ## `MESSAGE_PART` byte
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to ALL. In those cases, board will return values for all message parts.
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to ALL. In those cases, board will return values for all message parts, after which will return entire request with the difference on changed status byte (will be set to `1`). This way, user can know when the request is done processing.
 
 ## `SPECIAL_REQUEST_ID`
 
@@ -1054,7 +1054,7 @@ When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section 
 User wants to backup all parameter values for LED block, Hardware parameters section.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `0`
+* `MESSAGE_PART`: `7F` (All parts)
 * `WISH`: `BACKUP` (`2`)
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [LEDs](#led-configuration-block) (`4`)
@@ -1062,53 +1062,102 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * `INDEX`: No index necessary
 * `NEW_VALUE` No new value necessary
 
-* Request: `F0 00 53 43 00 00 02 01 04 00 F7`
-* Response: `F0 00 53 43 00 00 01 01 04 00 00 02 00 00 00 F7`
+* Request: `F0 00 53 43 00 7F 02 01 04 00 F7`
+* Response 1: `F0 00 53 43 00 00 01 01 04 00 00 02 00 00 00 F7`
+* Response 2: `F0 00 53 43 01 7F 00 01 04 00 F7`
 
-Response can be sent back to board since it's converted to request.
+Response 1 can be sent back to board since it's converted to request. Response 2 marks the end of message processing since `MESSAGE_PART` byte was set to value `7F`
 
 ### Example #2: Full backup
 
 In this example, user wants to backup entire board configuration. To achieve this, a backup command must be requested for each block and section. Messages below can be used as an script to perform full backup:
 
 * //handshake
-* f0 00 53 43 00 00 01 f7
+* `F0 00 53 43 00 00 01 F7`
 * //backup midi features
-* F0 00 53 43 00 00 02 01 00 00 F7
+* `F0 00 53 43 00 00 02 01 00 00 F7`
 * //backup midi channels
-* F0 00 53 43 00 00 02 01 00 01 F7
+* `F0 00 53 43 00 00 02 01 00 01 F7`
 * //backup button types
-* F0 00 53 43 00 7F 02 01 01 00 F7
+* `F0 00 53 43 00 7F 02 01 01 00 F7`
 * //backup button midi message types
-* F0 00 53 43 00 7F 02 01 01 01 F7
+* `F0 00 53 43 00 7F 02 01 01 01 F7`
 * //backup button midi ids
-* F0 00 53 43 00 7F 02 01 01 02 F7
+* `F0 00 53 43 00 7F 02 01 01 02 F7`
 * //backup encoder enabled
-* F0 00 53 43 00 7F 02 01 02 00 F7
+* `F0 00 53 43 00 7F 02 01 02 00 F7`
 * //backup encoder invert state
-* F0 00 53 43 00 7F 02 01 02 01 F7
+* `F0 00 53 43 00 7F 02 01 02 01 F7`
 * //backup encoder encoding
-* F0 00 53 43 00 7F 02 01 02 02 F7
+* `F0 00 53 43 00 7F 02 01 02 02 F7`
 * //backup analog enabled
-* F0 00 53 43 00 7F 02 01 03 00 F7
+* `F0 00 53 43 00 7F 02 01 03 00 F7`
 * //backup analog invert state
-* F0 00 53 43 00 7F 02 01 03 01 F7
+* `F0 00 53 43 00 7F 02 01 03 01 F7`
 * //backup analog type
-* F0 00 53 43 00 7F 02 01 03 02 F7
+* `F0 00 53 43 00 7F 02 01 03 02 F7`
 * //backup analog midi id
-* F0 00 53 43 00 7F 02 01 03 03 F7
+* `F0 00 53 43 00 7F 02 01 03 03 F7`
 * //backup analog lower cc limit
-* F0 00 53 43 00 7F 02 01 03 04 F7
+* `F0 00 53 43 00 7F 02 01 03 04 F7`
 * //backup analog upper cc limit
-* F0 00 53 43 00 7F 02 01 03 05 F7
+* `F0 00 53 43 00 7F 02 01 03 05 F7`
 * //backup led hardware parameters
-* F0 00 53 43 00 7F 02 01 04 00 F7
+* `F0 00 53 43 00 7F 02 01 04 00 F7`
 * //backup led activation note
-* F0 00 53 43 00 7F 02 01 04 01 F7
+* `F0 00 53 43 00 7F 02 01 04 01 F7`
 * //backup led start-up number
-* F0 00 53 43 00 7F 02 01 04 02 F7
+* `F0 00 53 43 00 7F 02 01 04 02 F7`
 * //backup led rgb enabled
-* F0 00 53 43 00 7F 02 01 04 03 F7
+* `F0 00 53 43 00 7F 02 01 04 03 F7`
 * //backup led local led control
-* F0 00 53 43 00 7F 02 01 04 04 F7
+* `F0 00 53 43 00 7F 02 01 04 04 F7`
 
+Response (default board configuration):
+
+* `F0 00 53 43 01 00 F7`
+* `F0 00 53 43 00 00 01 01 00 00 00 00 00 F7`
+* `F0 00 53 43 00 00 01 01 00 01 01 01 01 01 F7`
+* `F0 00 53 43 00 00 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 00 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 00 02 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 01 00 F7`
+* `F0 00 53 43 00 00 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 00 01 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 00 02 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 01 01 F7`
+* `F0 00 53 43 00 00 01 01 01 02 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* `F0 00 53 43 00 01 01 01 01 02 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* `F0 00 53 43 00 02 01 01 01 02 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
+* `F0 00 53 43 01 7F 00 01 01 02 F7`
+* `F0 00 53 43 00 00 01 01 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 02 00 F7`
+* `F0 00 53 43 00 00 01 01 02 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 02 01 F7`
+* `F0 00 53 43 00 00 01 01 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 02 02 F7`
+* `F0 00 53 43 00 00 01 01 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 03 00 F7`
+* `F0 00 53 43 00 00 01 01 03 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 03 01 F7`
+* `F0 00 53 43 00 00 01 01 03 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 03 02 F7`
+* `F0 00 53 43 00 00 01 01 03 03 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* `F0 00 53 43 01 7F 00 01 03 03 F7`
+* `F0 00 53 43 00 00 01 01 03 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 03 04 F7`
+* `F0 00 53 43 00 00 01 01 03 05 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F 7F F7`
+* `F0 00 53 43 01 7F 00 01 03 05 F7`
+* `F0 00 53 43 00 00 01 01 04 00 00 02 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 04 00 F7`
+* `F0 00 53 43 00 00 01 01 04 01 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* `F0 00 53 43 00 01 01 01 04 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F F7`
+* `F0 00 53 43 01 7F 00 01 04 01 F7`
+* `F0 00 53 43 00 00 01 01 04 02 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* `F0 00 53 43 00 01 01 01 04 02 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F F7`
+* `F0 00 53 43 01 7F 00 01 04 02 F7`
+* `F0 00 53 43 00 00 01 01 04 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 04 03 F7`
+* `F0 00 53 43 00 00 01 01 04 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 00 01 01 01 04 04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* `F0 00 53 43 01 7F 00 01 04 04 F7`
