@@ -140,7 +140,7 @@ If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respon
 
 ## `MESSAGE_STATUS` byte
 
-When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is 0 in response if request was valid. See [here](#backup).
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is `0` in response if request was valid. See [here](#backup).
 
 ## `MESSAGE_PART` byte
 
