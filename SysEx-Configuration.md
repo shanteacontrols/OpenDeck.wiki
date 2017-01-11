@@ -148,7 +148,7 @@ SysEx buffer takes relatively large amount of space in firmware. In order to red
 
 ## `SPECIAL_REQUEST_ID`
 
-This byte is used on special messages to perform specific task.
+This byte is used on special messages to perform specific task. See [here](#special-requests).
 
 ## WISH byte
 
@@ -251,7 +251,7 @@ Before attempting to use SysEx messages to configure OpenDeck board, this messag
 
 Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
 
-After the board responds to handshake request, user can continue with board configuration. While in SysEx configuration mode, board sends additional component IDs which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, it is recommended to disable SysEx configuration after configuration is finished. To close SysEx connection, following message should be used:
+After the board responds to handshake request, user can continue with board configuration. While in SysEx configuration mode, board sends additional component IDs (see [here](#component-info-messages)) which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, it is recommended to disable SysEx configuration after configuration is finished. To close SysEx connection, following message should be used:
 
 * Request: `F0 00 53 43 00 00 00 F7`
 * Response: `F0 00 53 43 01 00 F7`
@@ -328,7 +328,7 @@ Returned values start after 6th byte, in following order:
 
 `SPECIAL_REQUEST_ID` : `55`
 
-This request will first reset the board, and then boot the board into bootloader mode. All the LEDs that were on will slowly fade out after bootloader request.
+This request will first reset the board, and then boot the board into bootloader mode.
 
 * Request: `F0 00 53 43 00 00 55 F7`
 * Response: No response
@@ -339,7 +339,7 @@ More info about bootloader mode and updating firmware on board can be found [her
 
 `SPECIAL_REQUEST_ID` : `44`
 
-When this message is sent to board, the board will restore all configurable parameters back to default value. After this process is complete, board will slowly fade out all LEDs that were on and reboot.
+When this message is sent to board, the board will restore all configurable parameters back to default value and reboot cycle will be performed.
 
 * Request: `F0 00 53 43 00 00 44 F7`
 * Response: No response
@@ -372,7 +372,7 @@ _Bytes marked with asterisk aren't needed in certain scenarios._
 4. Analog
 5. LED
 
-Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
+Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
 
 ### MIDI block
 
@@ -395,7 +395,7 @@ By default, all MIDI features are disabled. These are configurable MIDI features
 
 `INDEX` value: `0`
 
-When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
+When disabled, Note On with velocity 0 will be sent as note off. If enabled, Note Off event will be sent instead.
 
 ##### Running status
 
@@ -530,6 +530,7 @@ Denotes encoder encoding mode. There two options:
 Default option is 7Fh01h for all encoders.
 
 ##### 7Fh01h encoding
+
 When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
 
 ##### 3Fh41h encoding
@@ -615,7 +616,7 @@ Standard button. Once analog input is configured as button, all settings that ca
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc.
+Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. If type is set to FSR or potentiometer, MIDI note with same value will be used instead.
 
 ##### Lower CC limit
 
@@ -731,7 +732,7 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 `INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` value range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number)
+`NEW_VALUE` value range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number).
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
@@ -817,7 +818,7 @@ The process is the same for buttons and encoders.
 
 ## Status messages
 
-Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid, or other value if request was invalid. `MESSAGE_STATUS` has 13 possible states:
+Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid (or `0` if `WISH` byte is `BACKUP`), or other value if request was invalid. `MESSAGE_STATUS` has 13 possible states:
 
 * `0` - Request
 * `1` - Response/ACK (request is valid)
