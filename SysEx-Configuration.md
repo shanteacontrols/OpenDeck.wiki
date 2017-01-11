@@ -134,9 +134,9 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 
 Although not strictly required, most MIDI manufacturers which implement its own SysEx protocol use up to three manufacturer bytes. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses three bytes for manufacturer ID:
 
-1. `M_ID_0`: `00`
-2. `M_ID_1`: `53`
-3. `M_ID_2`: `43`
+1. `M_ID_0` value: `00`
+2. `M_ID_1` value: `53`
+3. `M_ID_2` value: `43`
 
 If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond. Each message *must* contain those bytes after `START` byte. 
 
@@ -244,7 +244,7 @@ There are three predefined requests:
 
 #### Handshake request
 
-`SPECIAL_REQUEST_ID` : `1`
+`SPECIAL_REQUEST_ID` value : `1`
 
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Handshake request enables SysEx configuration.
 
@@ -260,7 +260,7 @@ After the board responds to handshake request, user can continue with board conf
 
 #### Value size request
 
-`SPECIAL_REQUEST_ID` : `1`
+`SPECIAL_REQUEST_ID` value : `1`
 
 Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`. `2` is returned if board is configured to use two-byte protocol.
 
@@ -271,7 +271,7 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 
 #### Values per message request
 
-`SPECIAL_REQUEST_ID` : `2`
+`SPECIAL_REQUEST_ID` value : `2`
 
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 20 F7`
@@ -291,7 +291,7 @@ Custom requests on OpenDeck board are:
 
 #### Firmware version
 
-`SPECIAL_REQUEST_ID` : `56`
+`SPECIAL_REQUEST_ID` value : `56`
 
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
@@ -302,7 +302,7 @@ When converted to decimal system, firmware version (as of date of this writing) 
 
 #### Hardware version
 
-`SPECIAL_REQUEST_ID` : `42`
+`SPECIAL_REQUEST_ID` value : `42`
 
 This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
 
@@ -313,7 +313,7 @@ Hardware version for current OpenDeck board reads as v1.0.1.
 
 #### Number of supported components
 
-`SPECIAL_REQUEST_ID` : `4D`
+`SPECIAL_REQUEST_ID` value : `4D`
 
 This request is used to find out maximum number of supported components on OpenDeck board.
 
@@ -329,13 +329,13 @@ Returned values start after 6th byte, in following order:
 
 #### Reboot
 
-`SPECIAL_REQUEST_ID` : `7F`
+`SPECIAL_REQUEST_ID` value : `7F`
 
 This request will simply reboot the board.
 
 #### Bootloader mode
 
-`SPECIAL_REQUEST_ID` : `55`
+`SPECIAL_REQUEST_ID` value : `55`
 
 This request will first reset the board, and then boot the board into bootloader mode.
 
@@ -346,7 +346,7 @@ More info about bootloader mode and updating firmware on board can be found [her
 
 #### Factory reset
 
-`SPECIAL_REQUEST_ID` : `44`
+`SPECIAL_REQUEST_ID` value : `44`
 
 When this message is sent to board, the board will restore all configurable parameters back to default value and reboot cycle will be performed.
 
