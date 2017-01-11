@@ -19,6 +19,7 @@ Table of Contents
          * [SINGLE](#single)
          * [ALL](#all)
       * [Parameter configuration bytes](#parameter-configuration-bytes)
+      * [END byte](#end-byte)
    * [Message types](#message-types)
       * [Special requests](#special-requests)
          * [Predefined requests](#predefined-requests)
@@ -106,7 +107,7 @@ Table of Contents
 
 # Message structure
 
-SysEx messages differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes:
+System Exclusive (further: SysEx) is a special part of MIDI protocol. All MIDI messages have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are START (F0) and END (F7). Any bytes in-between START and END are arbitrary and meaning of message depends purely on user which is implementing it. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
 
 * `START`
 * `M_ID_0`
@@ -129,17 +130,17 @@ SysEx messages differ from type to type, however, they all have several bytes in
 
 ## Manufacturer bytes
 
-OpenDeck uses three bytes for manufacturer ID and each message *must* contain those bytes after `START` byte. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses following bytes for manufacturer ID:
+Although not strictly required, most MIDI manufacturers which implement its own SysEx protocol use up to three manufacturer bytes. Manufacturer bytes ensure that SysEx message doesn't end up on wrong MIDI controller. OpenDeck uses three bytes for manufacturer ID:
 
 1. `M_ID_0`: `00`
 2. `M_ID_1`: `53`
 3. `M_ID_2`: `43`
 
-If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond.
+If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond. Each message *must* contain those bytes after `START` byte. 
 
 ## `MESSAGE_STATUS` byte
 
-When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is 0 in response if request was valid. 
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is 0 in response if request was valid. See [here](#backup).
 
 ## `MESSAGE_PART` byte
 
@@ -198,6 +199,10 @@ Used to get, set or restore all parameters within block section.
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
+## END byte
+
+End byte denotes end of SysEx message and its value is always `F7`.
+
 # Message types
 
 There are four types of SysEx messages on OpenDeck:
@@ -225,7 +230,7 @@ Predefined requests are part of the core protocol, while custom requests are use
 * `SPECIAL_REQUEST_ID`
 * `END`
 
-Values returned as a result of special requests are hardcoded and cannot be changed during runtime.
+Values returned as a result of special requests are hardcoded and cannot be changed during runtime (no `SET` or `BACKUP` is available).
 
 ### Predefined requests
 
@@ -357,7 +362,9 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * `NEW_VALUE`*
 * `STOP`
 
-`BLOCK` determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
+_Bytes marked with asterisk aren't needed in certain scenarios._
+
+`BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
 
 1. MIDI
 2. Button
@@ -369,7 +376,7 @@ Each block has its own sections for precise determination of parameter user want
 
 ### MIDI block
 
-`BLOCK`: `0`
+`BLOCK` value: `0`
 
 MIDI block has the following sections:
 
@@ -378,35 +385,35 @@ MIDI block has the following sections:
 
 #### Features
 
-`SECTION`: `0`
+`SECTION` value: `0`
 
-`NEW_VALUE` range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
 By default, all MIDI features are disabled. These are configurable MIDI features (parameters):
 
 ##### Standard note off
 
-`INDEX`: `0`
+`INDEX` value: `0`
 
 When disabled, Note On with velocity 0 will be sent as note off. If enabled, true Note Off event will be sent instead.
 
 ##### Running status
 
-`INDEX`: `1`
+`INDEX` value: `1`
 
 This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
 
 ##### DIN MIDI in to USB MIDI out
 
-`INDEX`: `2`
+`INDEX` value: `2`
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
 #### Channels
 
-`SECTION`: `1`
+`SECTION` value: `1`
 
-`NEW_VALUE` range: `1`-`10` (1-16)
+`NEW_VALUE` value range: `1`-`10` (1-16)
 
 There are several configurable MIDI channels (parameters):
 
@@ -419,33 +426,33 @@ All channels are set to 1 by default.
 
 ##### Note channel
 
-`INDEX`: `0`
+`INDEX` value: `0`
 
 Used by buttons and analog inputs configured as FSR or buttons.
 
 ##### Program change channel
 
-`INDEX`: `1`
+`INDEX` value: `1`
 
 Used by buttons or analog inputs configured as buttons which are configured to send program change MIDI event instead of notes.
 
 ##### Continuous change channel
 
-`INDEX`: `2`
+`INDEX` value: `2`
 
 Used by analog inputs configured as potentiometers and buttons configured as encoders.
 
 ##### Input channel
 
-`INDEX`: `3`
+`INDEX` value: `3`
 
 Listening channel on which board receives MIDI messages.
 
 ### Button configuration block
 
-`BLOCK`: `1`
+`BLOCK` value: `1`
 
-`INDEX` range: `0`-`5F` (0-95) - represents button ID
+`INDEX` value range: `0`-`5F` (0-95) - represents button ID
 
 This block has the following sections:
 
@@ -457,33 +464,33 @@ In total, there are 64 inputs on board for buttons, although additional 32 analo
 
 #### Type
 
-`SECTION`: `0`
+`SECTION` value: `0`
 
-`NEW_VALUE` range: `0`-`1` (momentary/latching)
+`NEW_VALUE` value range: `0`-`1` (momentary/latching)
 
 Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default.
 
 #### MIDI message
 
-`SECTION`: `1`
+`SECTION` value: `1`
 
-`NEW_VALUE` range: `0`-`1` (notes/program change)
+`NEW_VALUE` value range: `0`-`1` (notes/program change)
 
 When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default.
 
 #### MIDI ID
 
-`SECTION`: `2`
+`SECTION` value: `2`
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).
 
 ### Encoder configuration block
 
-`BLOCK`: `2`
+`BLOCK` value: `2`
 
-`INDEX` range: `0`-`1F` (0-31) - represents encoder ID
+`INDEX` value range: `0`-`1F` (0-31) - represents encoder ID
 
 This block has the following sections:
 
@@ -495,25 +502,25 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 
 #### Enable or disable
 
-`SECTION`: `0`
+`SECTION` value: `0`
 
-`NEW_VALUE` range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
 Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L196) function.
 
 #### Invert state
 
-`SECTION`: `1`
+`SECTION` value: `1`
 
-`NEW_VALUE` range: `0`-`1` (not inverted/inverted)
+`NEW_VALUE` value range: `0`-`1` (not inverted/inverted)
 
 When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders.
 
 #### Encoding mode
 
-`SECTION`: `2`
+`SECTION` value: `2`
 
-`NEW_VALUE` range: `0`-`1` (7Fh01h/3Fh41h)
+`NEW_VALUE` value range: `0`-`1` (7Fh01h/3Fh41h)
 
 Denotes encoder encoding mode. There two options:
 
@@ -531,17 +538,17 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 
 #### MIDI ID
 
-`SECTION`: `3`
+`SECTION` value: `3`
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
 
 ### Analog configuration block
 
-`BLOCK`: `3`
+`BLOCK` value: `3`
 
-`INDEX` range: `0`-`1F` (0-31) - represents analog ID
+`INDEX` value range: `0`-`1F` (0-31) - represents analog ID
 
 This block has the following sections:
 
@@ -556,25 +563,25 @@ Board has total of 32 analog inputs.
 
 #### Enable or disable
 
-`SECTION`: `0`
+`SECTION` value: `0`
 
-`NEW_VALUE` range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
 Enables or disables analog input. By default, all analog inputs are disabled.
 
 #### Invert
 
-`SECTION`: `1`
+`SECTION` value: `1`
 
-`NEW_VALUE` range: `0`-`1` (not inverted/inverted)
+`NEW_VALUE` value range: `0`-`1` (not inverted/inverted)
 
 When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs.
 
 #### Type
 
-`SECTION`: `2`
+`SECTION` value: `2`
 
-`NEW_VALUE` range: `0`-`2` (potentiometer/FSR/button)
+`NEW_VALUE` value range: `0`-`2` (potentiometer/FSR/button)
 
 Analog inputs can behave differently based on selected type. There are several types:
 
@@ -586,49 +593,49 @@ Default option is potentiometer for all analog inputs.
 
 ##### Potentiometer
 
-`NEW_VALUE`: `0`
+`NEW_VALUE` value: `0`
 
 Most common analog input. Sends CC values with 0-127 value range based on position.
 
 ##### FSR
 
-`NEW_VALUE`: `1`
+`NEW_VALUE` value: `1`
 
 Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure. CC number for analog ID used as FSR is used as MIDI note. Note MIDI channel is used.
 
 ##### Button
 
-`NEW_VALUE`: `2`
+`NEW_VALUE` value: `2`
 
 Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
-`SECTION`: `3`
+`SECTION` value: `3`
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc.
 
 ##### Lower CC limit
 
-`SECTION` ID: `4`
+`SECTION` value ID: `4`
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
 
 #### Upper CC limit
 
-`SECTION` ID: `5`
+`SECTION` value ID: `5`
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
 
 ### LED configuration block
 
-`BLOCK`: `4`
+`BLOCK` value: `4`
 
 This block has the following sections:
 
@@ -644,9 +651,9 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 #### Hardware parameters
 
-`SECTION`: `0`
+`SECTION` value: `0`
 
-`INDEX` range: `0`-`4`
+`INDEX` value range: `0`-`4`
 
 LED block has several hardware parameters which can be configured.
 
@@ -658,51 +665,51 @@ LED block has several hardware parameters which can be configured.
 
 ##### Total LED number
 
-`INDEX`: `0`
+`INDEX` value: `0`
 
-`NEW_VALUE` range: `0`-`30` (0-48)
+`NEW_VALUE` value range: `0`-`30` (0-48)
 
 Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used.
 
 ##### Blink time
 
-`INDEX`: `1`
+`INDEX` value: `1`
 
-`NEW_VALUE` range: `2`-`F` (2-15)
+`NEW_VALUE` value range: `2`-`F` (2-15)
 
 Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 2, that is, 200ms.
 
 ##### Start-up switch time
 
-`INDEX`: `2`
+`INDEX` value: `2`
 
-`NEW_VALUE` range: `0`-`78` (0-120)
+`NEW_VALUE` value range: `0`-`78` (0-120)
 
 Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used.
 
 ##### Start-up routine
 
-`INDEX`: `3`
+`INDEX` value: `3`
 
-`NEW_VALUE` range: `0`-`5`
+`NEW_VALUE` value range: `0`-`5`
 
 Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. There are total of 5 start-up routines available.
 
 ##### Fade time
 
-`INDEX`: `4`
+`INDEX` value: `4`
 
-`NEW_VALUE` range: `0`-`A` (0-10)
+`NEW_VALUE` value range: `0`-`A` (0-10)
 
 Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
 
 #### Activation note and CC number
 
-`SECTION`: `1`
+`SECTION` value: `1`
 
-`INDEX` range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received note and velocity. If RGB LED is enabled, different velocity values will control different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on. CC number/values are used to control LED blinking. CC number is same as activation note. Any CC value larger than 0 will enable blinking on LED with corresponding activation note/CC number. Blinking has no effect if LED isn't turned on.
 
@@ -720,51 +727,51 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 #### Start-up number
 
-`SECTION`: `2`
+`SECTION` value: `2`
 
-`INDEX` range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number)
+`NEW_VALUE` value range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number)
 
 Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
 #### RGB enable or disable
 
-`SECTION`: `3`
+`SECTION` value: `3`
 
-`INDEX` range: `0`-`F` (0-15)
+`INDEX` value range: `0`-`F` (0-15)
 
-`NEW_VALUE` range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
 Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Board.cpp#L755) function.
 
 #### Local LED control
 
-`SECTION`: `4`
+`SECTION` value: `4`
 
-`INDEX` range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
 Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
 
 #### LED color testing
 
-`SECTION`: `5`
+`SECTION` value: `5`
 
-`INDEX` range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 This setting doesn't write anything to the board. Used only for testing LED color. Refer to [velocity table](#velocity-table) for setting `NEW_VALUE` byte. When testing single color LED, color setting is ignored.
 
 #### LED blink testing
 
-`SECTION`: `6`
+`SECTION` value: `6`
 
-`INDEX` range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7F` (0-127)
 
 This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect. If `NEW_VALUE` is larger than 0, blinking will be enabled. Value 0 will disable it.
 
@@ -781,7 +788,7 @@ Component info messages have similar structure to special requests:
 * `INDEX`
 * `END`
 
-`SPECIAL_MESSAGE_ID`: `49`.
+`SPECIAL_MESSAGE_ID` value: `49`.
 
 `BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog (`3`).
 
