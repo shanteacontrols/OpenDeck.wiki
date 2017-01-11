@@ -150,7 +150,7 @@ SysEx buffer takes relatively large amount of space in firmware. In order to red
 
 This byte is used on special messages to perform specific task. See [here](#special-requests).
 
-## WISH byte
+## `WISH` byte
 
 There are three options available:
 
@@ -158,38 +158,38 @@ There are three options available:
 2. `SET`
 3. `BACKUP`
 
-### GET
+### `GET`
 
 `WISH` value: `0`
 
 Used to retrieve one or more parameters from the board.
 
-### SET
+### `SET`
 
 `WISH` value: `1`
 
 Used to set one or more parameters to new value.
 
-### BACKUP
+### `BACKUP`
 
 `WISH` value: `2`
 
 This option is used when user wants to backup selected parameters. When this request is sent to board, board doesn't send usual response, but formats it to look like `SET` command instead. Using backup command it's easy to create a backup script.
 
-## AMOUNT byte
+## `AMOUNT` byte
 
 After `GET` or `SET` command, `AMOUNT` byte is needed. `AMOUNT` determines amount of parameters user wants to manipulate. There are two choices for `AMOUNT` byte:
 
 1. `SINGLE`
 2. `ALL`
 
-### SINGLE
+### `SINGLE`
 
 `AMOUNT` value: `0`
 
 Used to get, set or backup single parameter within block section.
 
-### ALL
+### `ALL`
 
 `AMOUNT` value: `1`
 
@@ -199,7 +199,7 @@ Used to get, set or backup all parameters within block section.
 
 `BLOCK`, `SECTION`, `INDEX` and `NEW_VALUE` bytes are used to manipulate specific parameter (or parameters).
 
-## END byte
+## `END` byte
 
 End byte denotes end of SysEx message and its value is always `F7`.
 
