@@ -1063,7 +1063,7 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * `NEW_VALUE` No new value necessary
 
 * Request: `F0 00 53 43 00 00 02 01 04 00 F7`
-* Response: `F0 00 53 43 00 00 01 01 04 00 00 00 00 00 00 F7`
+* Response: `F0 00 53 43 00 00 01 01 04 00 00 02 00 00 00 F7`
 
 Response can be sent back to board since it's converted to request.
 
