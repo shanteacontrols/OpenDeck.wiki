@@ -73,7 +73,6 @@ Table of Contents
                * [Start-up routine](#start-up-routine)
                * [Fade time](#fade-time)
             * [Activation note and CC number](#activation-note-and-cc-number)
-            * [Velocity table](#velocity-table)
             * [Start-up number](#start-up-number)
             * [RGB enable or disable](#rgb-enable-or-disable)
             * [Local LED control](#local-led-control)
