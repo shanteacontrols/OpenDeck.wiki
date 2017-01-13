@@ -721,19 +721,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. LED state (color) depends on received note and velocity. If RGB LED is enabled, different velocity values will control different colors. LED color is ignored when dealing with single-color LEDs, so any velocity that doesn't turn the LED off will simply turn the LED on. CC number/values are used to control LED blinking. CC number is same as activation note. Any CC value larger than 0 will enable blinking on LED with corresponding activation note/CC number. Blinking has no effect if LED isn't turned on.
-
-#### Velocity table
-
- - 0-15 off
- - 16-31 white
- - 32-47 cyan
- - 48-63 magenta
- - 64-79 red
- - 80-95 blue
- - 96-111 yellow
- - 112-127 green
-
+Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, see here.
 
 #### Start-up number
 
@@ -771,9 +759,23 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 `INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`7` (0-7)
 
-This setting doesn't write anything to the board. Used only for testing LED color. Refer to [velocity table](#velocity-table) for setting `NEW_VALUE` byte. When testing single color LED, color setting is ignored.
+This setting isn't persistent, that is, when board is rebooted all LEDs are off. `NEW_VALUE` byte represents LED color. Table below shows correct values for specific colors.
+
+| `NEW_VALUE` | LED color      |
+|-------------|----------------|
+| 0           | Off (no color) |
+| 1           | Red            |
+| 2           | Green          |
+| 3           | Yellow         |
+| 4           | Blue           |
+| 5           | Magenta        |
+| 6           | Cyan           |
+| 7           | White          |
+
+
+When testing single color LED, color setting is ignored.
 
 #### LED blink testing
 
@@ -781,9 +783,9 @@ This setting doesn't write anything to the board. Used only for testing LED colo
 
 `INDEX` value range: `0`-`2F` (0-47)
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+`NEW_VALUE` value range: `0`-`1` (0-1)
 
-This setting doesn't write anything to the board. Used only for testing of LED blinking. LED must be turned on for this setting to take any effect. If `NEW_VALUE` is larger than 0, blinking will be enabled. Value 0 will disable it.
+This setting isn't persistent, that is, when board is rebooted all LEDs are off. LED must be turned on for this setting to take any effect.
 
 ## Component info messages
 
