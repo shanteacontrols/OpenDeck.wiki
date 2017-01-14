@@ -736,7 +736,7 @@ Start-up animation switches the LEDs one-by-one in user-defined order. Change LE
 
 `SECTION` value: `3`
 
-`INDEX` value range: `0`-`F` (0-15)
+`INDEX` value range: `0`-`2F` (0-47)
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
