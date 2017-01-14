@@ -774,7 +774,7 @@ This setting isn't persistent, that is, when board is rebooted all LEDs are off.
 | 7           | White          |
 
 
-When testing single color LED, color setting is ignored.
+When testing single color LED, color setting is ignored. When using GET message in this section for single color LED, Red color is returned (value `1`).
 
 #### LED blink testing
 
