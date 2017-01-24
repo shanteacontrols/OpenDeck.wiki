@@ -67,13 +67,10 @@ Table of Contents
             * [Upper CC limit](#upper-cc-limit)
          * [LED configuration block](#led-configuration-block)
             * [Hardware parameters](#hardware-parameters)
-               * [Total LED number](#total-led-number)
                * [Blink time](#blink-time)
-               * [Start-up switch time](#start-up-switch-time)
-               * [Start-up routine](#start-up-routine)
                * [Fade time](#fade-time)
+               * [Startup animation](#startup-animation)
             * [Activation note and CC number](#activation-note-and-cc-number)
-            * [Start-up number](#start-up-number)
             * [RGB enable or disable](#rgb-enable-or-disable)
             * [Local LED control](#local-led-control)
             * [LED color testing](#led-color-testing)
@@ -666,51 +663,33 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 LED block has several hardware parameters which can be configured.
 
-1. Total LED number
-2. Blink time
-3. Start-up switch time
-4. Start-up routine
-5. Fade time
-
-##### Total LED number
-
-`INDEX` value: `0`
-
-`NEW_VALUE` value range: `0`-`30` (0-48)
-
-Sets total amount of LEDs. Doesn't need to be specified if start-up animation isn't used.
+1. Blink time
+2. Fade time
+3. Start-up animation
 
 ##### Blink time
 
-`INDEX` value: `1`
+`INDEX` value: `0`
 
 `NEW_VALUE` value range: `2`-`F` (2-15)
 
 Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 2, that is, 200ms.
 
-##### Start-up switch time
-
-`INDEX` value: `2`
-
-`NEW_VALUE` value range: `0`-`78` (0-120)
-
-Denotes the speed at which LEDs are turning on or off one by one in start-up animation. Specified value gets multiplied by 10, ie. if specified value is 10, LEDs get switched at 100 ms rate. Must be specified if start-up routine is used.
-
-##### Start-up routine
-
-`INDEX` value: `3`
-
-`NEW_VALUE` value range: `0`-`5`
-
-Start-up animation. There are 5 animations available. Default routine is 0, which means that LED animation is disabled. There are total of 5 start-up routines available.
-
 ##### Fade time
 
-`INDEX` value: `4`
+`INDEX` value: `1`
 
 `NEW_VALUE` value range: `0`-`A` (0-10)
 
 Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
+
+##### Start-up animation
+
+`INDEX` value: `2`
+
+`NEW_VALUE` value range: `0`-`1` (enabled/disabled)
+
+Start-up animation. When enabled, all connected LEDs will slowly turn on and then turn off. Default value is `0` (disabled).
 
 #### Activation note and CC number
 
@@ -722,19 +701,10 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, see here.
 
-#### Start-up number
-
-`SECTION` value: `2`
-
-`INDEX` value range: `0`-`2F` (0-47)
-
-`NEW_VALUE` value range: `0`-total number of LEDs specified by user, see [Total LED number](#total-led-number).
-
-Start-up animation switches the LEDs one-by-one in user-defined order. Change LED order with this setting.
 
 #### RGB enable or disable
 
-`SECTION` value: `3`
+`SECTION` value: `2`
 
 `INDEX` value range: `0`-`2F` (0-47)
 
@@ -744,7 +714,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 #### Local LED control
 
-`SECTION` value: `4`
+`SECTION` value: `3`
 
 `INDEX` value range: `0`-`2F` (0-47)
 
@@ -754,7 +724,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 #### LED color testing
 
-`SECTION` value: `5`
+`SECTION` value: `4`
 
 `INDEX` value range: `0`-`2F` (0-47)
 
@@ -778,7 +748,7 @@ When testing single color LED, color setting is ignored. When using `GET` messag
 
 #### LED blink testing
 
-`SECTION` value: `6`
+`SECTION` value: `5`
 
 `INDEX` value range: `0`-`2F` (0-47)
 
