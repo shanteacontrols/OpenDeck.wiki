@@ -984,7 +984,7 @@ User wants to turn LED 1 (index 0) on.
 * `INDEX`: `0` (LED 1)
 * `NEW_VALUE`: `1`
 
-`NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing). To turn LED off, velocity 0 needs to be specified.
+`NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing)). To turn LED off, velocity 0 needs to be specified.
 
 * Request: `F0 00 53 43 00 00 01 00 04 04 00 71 F7`
 * Response: `F0 00 53 43 01 01 F7`
