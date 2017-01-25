@@ -980,13 +980,13 @@ User wants to turn LED 1 (index 0) on.
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [LED state testing](#led-state-testing) (`5`)
+* `SECTION`: [LED state testing](#led-state-testing) (`4`)
 * `INDEX`: `0` (LED 1)
-* `NEW_VALUE`: `7F` (127)
+* `NEW_VALUE`: `1`
 
-`NEW_VALUE` represents velocity sent to LED. Since both blinking and RGB LEDs are disabled by default, this will simply turn the LED on. To turn LED off, velocity 0 needs to be specified.
+`NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing). To turn LED off, velocity 0 needs to be specified.
 
-* Request: `F0 00 53 43 00 00 01 00 04 05 00 7F F7`
+* Request: `F0 00 53 43 00 00 01 00 04 04 00 71 F7`
 * Response: `F0 00 53 43 01 01 F7`
 
 ### Example #2: Send program change on button 36
@@ -1041,7 +1041,7 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * `NEW_VALUE` No new value necessary
 
 * Request: `F0 00 53 43 00 7F 02 01 04 00 F7`
-* Response 1: `F0 00 53 43 00 00 01 01 04 00 00 02 00 00 00 F7`
+* Response 1: `F0 00 53 43 00 00 01 01 04 00 02 00 00 F7`
 * Response 2: `F0 00 53 43 01 7F 00 01 04 00 F7`
 
 Response 1 can be sent back to board since it's converted to request. Response 2 marks the end of message processing since `MESSAGE_PART` byte was set to value `7F`
