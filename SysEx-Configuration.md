@@ -658,7 +658,7 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 `SECTION` value: `0`
 
-`INDEX` value range: `0`-`4`
+`INDEX` value range: `0`-`2`
 
 LED block has several hardware parameters which can be configured.
 
