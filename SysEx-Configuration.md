@@ -698,7 +698,7 @@ Start-up animation. When enabled, all connected LEDs will slowly turn on and the
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, see here.
+Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, [see here](https://github.com/paradajz/OpenDeck/wiki/LED-control).
 
 
 #### RGB enable or disable
