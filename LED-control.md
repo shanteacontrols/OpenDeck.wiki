@@ -3,6 +3,7 @@
 LEDs connected to OpenDeck board can be controlled in two ways:
 
 1) Using received note velocity and CC parameter (MIDI In control)
+
 2) Local control
 
 Both ways have one thing in common: [activation note parameter](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#activation-note-and-cc-number). When LEDs aren't controlled locally, the board listens to incoming MIDI note events. If received MIDI note matches specified activation note, action then depends on received velocity. Table below shows correlation of velocity and LED state/color:
