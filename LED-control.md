@@ -1,5 +1,3 @@
-# LED control
-
 LEDs connected to OpenDeck board can be controlled in two ways:
 
 1) Using received note velocity and CC parameter (MIDI In control)
