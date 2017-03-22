@@ -110,7 +110,7 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 * `START`
 * `M_ID_0`
 * `M_ID_1`
-* `M_ID_1`
+* `M_ID_2`
 * `MESSAGE_STATUS`
 * `MESSAGE_PART`
 * `WISH`
