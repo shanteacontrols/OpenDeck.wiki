@@ -7,7 +7,7 @@ This section will explain how to connect various components to OpenDeck board.
 * [Single-color LEDs](#single-color-leds)
 * [RGB LEDs](#rgb-leds)
 
-_Note: When configuring components using SysEx, component ID is number specified in one of the tables below diminished by 1. Ie, to SysEx index for Button # 1 is 0._
+_Note: When configuring components using SysEx, component ID is number specified in one of the tables below diminished by 1, ie. SysEx index for Button # 1 is 0._
 
 ## Buttons
 
