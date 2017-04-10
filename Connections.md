@@ -21,7 +21,7 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 
 Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
 
-| Button ID | Pin 1 | Pin 2 | 
+| Button # | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
 | 1         | R1    | C1    | 
 | 2         | R1    | C2    | 
@@ -90,7 +90,7 @@ Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 butt
 
 Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
 
-| Button ID | Pin 1 | Pin 2 | 
+| Button # | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
 | 65        | AS1   | A+    | 
 | 66        | AS2   | A+    | 
@@ -134,7 +134,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board. Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. Encoders are connected to same pin headers are buttons (IH1-IH8).
 
-| Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
 | 1          | R1    | C1    | R2    | 
 | 2          | R1    | C2    | R2    | 
@@ -180,7 +180,7 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 
 Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between A- and signal of potentiometer in order to increase its stability. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
-| Potentiometer ID | Pin 1 | Pin 2 | Pin 3 | 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
 | 1                | A-    | AS1   | A+    | 
 | 2                | A-    | AS2   | A+    | 
@@ -224,7 +224,7 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 
 FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground (A-) and signal pin. While not necessary, it is also recommended to connect external 10nF capactitor between FSR signal and ground (A-) for increased stability. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR. Table below shows correct way of connecting FSRs to OpenDeck board.
 
-| FSR ID | Pin 1 | Pin 2 | Pin 2                | 
+| FSR # | Pin 1 | Pin 2 | Pin 2                | 
 |--------|-------|-------|----------------------| 
 | 1      | A+    | AS1   | A- with 1k resistor | 
 | 2      | A+    | AS2   | A- with 1k resistor | 
@@ -267,7 +267,7 @@ Single-color LED is a simple component which emits light when voltage is applied
 
 Anode is usually longer of the two LED pins on which positive voltage should be applied. Cathode is shorter leg which is connected to ground. OpenDeck board already contains resistors for LEDs, so external ones aren't required. All LED colors are supported. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
 
-| LED ID | Anode | Cathode | 
+| LED # | Anode | Cathode | 
 |--------|-------|---------| 
 | 1      | R1    | C1      | 
 | 2      | R1    | C2      | 
@@ -327,7 +327,7 @@ RGB LED is a LED composed of three LEDs. Different combinations of three colors 
 
 RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
-| RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
 | 1          | R1          | R2            | R3           | C1      | 
 | 2          | R1          | R2            | R3           | C2      | 
