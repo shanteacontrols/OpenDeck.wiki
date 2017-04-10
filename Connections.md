@@ -92,38 +92,38 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 
 | Button ID | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
-| 64        | AS1   | A+    | 
-| 65        | AS2   | A+    | 
-| 66        | AS3   | A+    | 
-| 67        | AS4   | A+    | 
-| 68        | AS5   | A+    | 
-| 69        | AS6   | A+    | 
-| 70        | AS7   | A+    | 
-| 71        | AS8   | A+    | 
-| 72        | AS9   | A+    | 
-| 73        | AS10  | A+    | 
-| 74        | AS11  | A+    | 
-| 75        | AS12  | A+    | 
-| 76        | AS13  | A+    | 
-| 77        | AS14  | A+    | 
-| 78        | AS15  | A+    | 
-| 79        | AS16  | A+    | 
-| 80        | AS17  | A+    | 
-| 81        | AS18  | A+    | 
-| 82        | AS19  | A+    | 
-| 83        | AS20  | A+    | 
-| 84        | AS21  | A+    | 
-| 85        | AS22  | A+    | 
-| 86        | AS23  | A+    | 
-| 87        | AS24  | A+    | 
-| 88        | AS25  | A+    | 
-| 89        | AS26  | A+    | 
-| 90        | AS27  | A+    | 
-| 91        | AS28  | A+    | 
-| 92        | AS29  | A+    | 
-| 93        | AS30  | A+    | 
-| 94        | AS31  | A+    | 
-| 95        | AS32  | A+    | 
+| 65        | AS1   | A+    | 
+| 66        | AS2   | A+    | 
+| 67        | AS3   | A+    | 
+| 68        | AS4   | A+    | 
+| 69        | AS5   | A+    | 
+| 70        | AS6   | A+    | 
+| 71        | AS7   | A+    | 
+| 72        | AS8   | A+    | 
+| 73        | AS9   | A+    | 
+| 74        | AS10  | A+    | 
+| 75        | AS11  | A+    | 
+| 76        | AS12  | A+    | 
+| 77        | AS13  | A+    | 
+| 78        | AS14  | A+    | 
+| 79        | AS15  | A+    | 
+| 80        | AS16  | A+    | 
+| 81        | AS17  | A+    | 
+| 82        | AS18  | A+    | 
+| 83        | AS19  | A+    | 
+| 84        | AS20  | A+    | 
+| 85        | AS21  | A+    | 
+| 86        | AS22  | A+    | 
+| 87        | AS23  | A+    | 
+| 88        | AS24  | A+    | 
+| 89        | AS25  | A+    | 
+| 90        | AS26  | A+    | 
+| 91        | AS27  | A+    | 
+| 92        | AS28  | A+    | 
+| 93        | AS29  | A+    | 
+| 94        | AS30  | A+    | 
+| 95        | AS31  | A+    | 
+| 96        | AS32  | A+    | 
 
 
 ## Rotary encoders
@@ -136,38 +136,38 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 
 | Encoder ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
-| 0          | R1    | C1    | R2    | 
-| 1          | R1    | C2    | R2    | 
-| 2          | R1    | C3    | R2    | 
-| 3          | R1    | C4    | R2    | 
-| 4          | R1    | C5    | R2    | 
-| 5          | R1    | C6    | R2    | 
-| 6          | R1    | C7    | R2    | 
-| 7          | R1    | C8    | R2    | 
-| 8          | R3    | C1    | R4    | 
-| 9          | R3    | C2    | R4    | 
-| 10         | R3    | C3    | R4    | 
-| 11         | R3    | C4    | R4    | 
-| 12         | R3    | C5    | R4    | 
-| 13         | R3    | C6    | R4    | 
-| 14         | R3    | C7    | R4    | 
-| 15         | R3    | C8    | R4    | 
-| 16         | R5    | C1    | R6    | 
-| 17         | R5    | C2    | R6    | 
-| 18         | R5    | C3    | R6    | 
-| 19         | R5    | C4    | R6    | 
-| 20         | R5    | C5    | R6    | 
-| 21         | R5    | C6    | R6    | 
-| 22         | R5    | C7    | R6    | 
-| 23         | R5    | C8    | R6    | 
-| 24         | R7    | C1    | R8    | 
-| 25         | R7    | C2    | R8    | 
-| 26         | R7    | C3    | R8    | 
-| 27         | R7    | C4    | R8    | 
-| 28         | R7    | C5    | R8    | 
-| 29         | R7    | C6    | R8    | 
-| 30         | R7    | C7    | R8    | 
-| 31         | R7    | C8    | R8    | 
+| 1          | R1    | C1    | R2    | 
+| 2          | R1    | C2    | R2    | 
+| 3          | R1    | C3    | R2    | 
+| 4          | R1    | C4    | R2    | 
+| 5          | R1    | C5    | R2    | 
+| 6          | R1    | C6    | R2    | 
+| 7          | R1    | C7    | R2    | 
+| 8          | R1    | C8    | R2    | 
+| 9          | R3    | C1    | R4    | 
+| 10         | R3    | C2    | R4    | 
+| 11         | R3    | C3    | R4    | 
+| 12         | R3    | C4    | R4    | 
+| 13         | R3    | C5    | R4    | 
+| 14         | R3    | C6    | R4    | 
+| 15         | R3    | C7    | R4    | 
+| 16         | R3    | C8    | R4    | 
+| 17         | R5    | C1    | R6    | 
+| 18         | R5    | C2    | R6    | 
+| 19         | R5    | C3    | R6    | 
+| 20         | R5    | C4    | R6    | 
+| 21         | R5    | C5    | R6    | 
+| 22         | R5    | C6    | R6    | 
+| 23         | R5    | C7    | R6    | 
+| 24         | R5    | C8    | R6    | 
+| 25         | R7    | C1    | R8    | 
+| 26         | R7    | C2    | R8    | 
+| 27         | R7    | C3    | R8    | 
+| 28         | R7    | C4    | R8    | 
+| 29         | R7    | C5    | R8    | 
+| 30         | R7    | C6    | R8    | 
+| 31         | R7    | C7    | R8    | 
+| 32         | R7    | C8    | R8    | 
 
 
 ## Potentiometers
@@ -182,38 +182,38 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 | Potentiometer ID | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
-| 0                | A-    | AS1   | A+    | 
-| 1                | A-    | AS2   | A+    | 
-| 2                | A-    | AS3   | A+    | 
-| 3                | A-    | AS4   | A+    | 
-| 4                | A-    | AS5   | A+    | 
-| 5                | A-    | AS6   | A+    | 
-| 6                | A-    | AS7   | A+    | 
-| 7                | A-    | AS8   | A+    | 
-| 8                | A-    | AS9   | A+    | 
-| 9                | A-    | AS10  | A+    | 
-| 10               | A-    | AS11  | A+    | 
-| 11               | A-    | AS12  | A+    | 
-| 12               | A-    | AS13  | A+    | 
-| 13               | A-    | AS14  | A+    | 
-| 14               | A-    | AS15  | A+    | 
-| 15               | A-    | AS16  | A+    | 
-| 16               | A-    | AS17  | A+    | 
-| 17               | A-    | AS18  | A+    | 
-| 18               | A-    | AS19  | A+    | 
-| 19               | A-    | AS20  | A+    | 
-| 20               | A-    | AS21  | A+    | 
-| 21               | A-    | AS22  | A+    | 
-| 22               | A-    | AS23  | A+    | 
-| 23               | A-    | AS24  | A+    | 
-| 24               | A-    | AS25  | A+    | 
-| 25               | A-    | AS26  | A+    | 
-| 26               | A-    | AS27  | A+    | 
-| 27               | A-    | AS28  | A+    | 
-| 28               | A-    | AS29  | A+    | 
-| 29               | A-    | AS30  | A+    | 
-| 30               | A-    | AS31  | A+    | 
-| 31               | A-    | AS32  | A+    | 
+| 1                | A-    | AS1   | A+    | 
+| 2                | A-    | AS2   | A+    | 
+| 3                | A-    | AS3   | A+    | 
+| 4                | A-    | AS4   | A+    | 
+| 5                | A-    | AS5   | A+    | 
+| 6                | A-    | AS6   | A+    | 
+| 7                | A-    | AS7   | A+    | 
+| 8                | A-    | AS8   | A+    | 
+| 9                | A-    | AS9   | A+    | 
+| 10               | A-    | AS10  | A+    | 
+| 11               | A-    | AS11  | A+    | 
+| 12               | A-    | AS12  | A+    | 
+| 13               | A-    | AS13  | A+    | 
+| 14               | A-    | AS14  | A+    | 
+| 15               | A-    | AS15  | A+    | 
+| 16               | A-    | AS16  | A+    | 
+| 17               | A-    | AS17  | A+    | 
+| 18               | A-    | AS18  | A+    | 
+| 19               | A-    | AS19  | A+    | 
+| 20               | A-    | AS20  | A+    | 
+| 21               | A-    | AS21  | A+    | 
+| 22               | A-    | AS22  | A+    | 
+| 23               | A-    | AS23  | A+    | 
+| 24               | A-    | AS24  | A+    | 
+| 25               | A-    | AS25  | A+    | 
+| 26               | A-    | AS26  | A+    | 
+| 27               | A-    | AS27  | A+    | 
+| 28               | A-    | AS28  | A+    | 
+| 29               | A-    | AS29  | A+    | 
+| 30               | A-    | AS30  | A+    | 
+| 31               | A-    | AS31  | A+    | 
+| 32               | A-    | AS32  | A+    | 
 
 
 ## FSRs
@@ -226,38 +226,38 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 
 | FSR ID | Pin 1 | Pin 2 | Pin 2                | 
 |--------|-------|-------|----------------------| 
-| 0      | A+    | AS1   | A- with 1k resistor | 
-| 1      | A+    | AS2   | A- with 1k resistor | 
-| 2      | A+    | AS3   | A- with 1k resistor | 
-| 3      | A+    | AS4   | A- with 1k resistor | 
-| 4      | A+    | AS5   | A- with 1k resistor | 
-| 5      | A+    | AS6   | A- with 1k resistor | 
-| 6      | A+    | AS7   | A- with 1k resistor | 
-| 7      | A+    | AS8   | A- with 1k resistor | 
-| 8      | A+    | AS9   | A- with 1k resistor | 
-| 9      | A+    | AS10  | A- with 1k resistor | 
-| 10     | A+    | AS11  | A- with 1k resistor | 
-| 11     | A+    | AS12  | A- with 1k resistor | 
-| 12     | A+    | AS13  | A- with 1k resistor | 
-| 13     | A+    | AS14  | A- with 1k resistor | 
-| 14     | A+    | AS15  | A- with 1k resistor | 
-| 15     | A+    | AS16  | A- with 1k resistor | 
-| 16     | A+    | AS17  | A- with 1k resistor | 
-| 17     | A+    | AS18  | A- with 1k resistor | 
-| 18     | A+    | AS19  | A- with 1k resistor | 
-| 19     | A+    | AS20  | A- with 1k resistor | 
-| 20     | A+    | AS21  | A- with 1k resistor | 
-| 21     | A+    | AS22  | A- with 1k resistor | 
-| 22     | A+    | AS23  | A- with 1k resistor | 
-| 23     | A+    | AS24  | A- with 1k resistor | 
-| 24     | A+    | AS25  | A- with 1k resistor | 
-| 25     | A+    | AS26  | A- with 1k resistor | 
-| 26     | A+    | AS27  | A- with 1k resistor | 
-| 27     | A+    | AS28  | A- with 1k resistor | 
-| 28     | A+    | AS29  | A- with 1k resistor | 
-| 29     | A+    | AS30  | A- with 1k resistor | 
-| 30     | A+    | AS31  | A- with 1k resistor | 
-| 31     | A+    | AS32  | A- with 1k resistor | 
+| 1      | A+    | AS1   | A- with 1k resistor | 
+| 2      | A+    | AS2   | A- with 1k resistor | 
+| 3      | A+    | AS3   | A- with 1k resistor | 
+| 4      | A+    | AS4   | A- with 1k resistor | 
+| 5      | A+    | AS5   | A- with 1k resistor | 
+| 6      | A+    | AS6   | A- with 1k resistor | 
+| 7      | A+    | AS7   | A- with 1k resistor | 
+| 8      | A+    | AS8   | A- with 1k resistor | 
+| 9      | A+    | AS9   | A- with 1k resistor | 
+| 10     | A+    | AS10  | A- with 1k resistor | 
+| 11     | A+    | AS11  | A- with 1k resistor | 
+| 12     | A+    | AS12  | A- with 1k resistor | 
+| 13     | A+    | AS13  | A- with 1k resistor | 
+| 14     | A+    | AS14  | A- with 1k resistor | 
+| 15     | A+    | AS15  | A- with 1k resistor | 
+| 16     | A+    | AS16  | A- with 1k resistor | 
+| 17     | A+    | AS17  | A- with 1k resistor | 
+| 18     | A+    | AS18  | A- with 1k resistor | 
+| 19     | A+    | AS19  | A- with 1k resistor | 
+| 20     | A+    | AS20  | A- with 1k resistor | 
+| 21     | A+    | AS21  | A- with 1k resistor | 
+| 22     | A+    | AS22  | A- with 1k resistor | 
+| 23     | A+    | AS23  | A- with 1k resistor | 
+| 24     | A+    | AS24  | A- with 1k resistor | 
+| 25     | A+    | AS25  | A- with 1k resistor | 
+| 26     | A+    | AS26  | A- with 1k resistor | 
+| 27     | A+    | AS27  | A- with 1k resistor | 
+| 28     | A+    | AS28  | A- with 1k resistor | 
+| 29     | A+    | AS29  | A- with 1k resistor | 
+| 30     | A+    | AS30  | A- with 1k resistor | 
+| 31     | A+    | AS31  | A- with 1k resistor | 
+| 32     | A+    | AS32  | A- with 1k resistor | 
 
 ## Single-color LEDs
 
@@ -269,54 +269,54 @@ Anode is usually longer of the two LED pins on which positive voltage should be 
 
 | LED ID | Anode | Cathode | 
 |--------|-------|---------| 
-| 0      | R1    | C1      | 
-| 1      | R1    | C2      | 
-| 2      | R1    | C3      | 
-| 3      | R1    | C4      | 
-| 4      | R1    | C5      | 
-| 5      | R1    | C6      | 
-| 6      | R1    | C7      | 
-| 7      | R1    | C8      | 
-| 8      | R2    | C1      | 
-| 9      | R2    | C2      | 
-| 10     | R2    | C3      | 
-| 11     | R2    | C4      | 
-| 12     | R2    | C5      | 
-| 13     | R2    | C6      | 
-| 14     | R2    | C7      | 
-| 15     | R2    | C8      | 
-| 16     | R3    | C1      | 
-| 17     | R3    | C2      | 
-| 18     | R3    | C3      | 
-| 19     | R3    | C4      | 
-| 20     | R3    | C5      | 
-| 21     | R3    | C6      | 
-| 22     | R3    | C7      | 
-| 23     | R3    | C8      | 
-| 24     | R4    | C1      | 
-| 25     | R4    | C2      | 
-| 26     | R4    | C3      | 
-| 27     | R4    | C4      | 
-| 28     | R4    | C5      | 
-| 29     | R4    | C6      | 
-| 30     | R4    | C7      | 
-| 31     | R4    | C8      | 
-| 32     | R5    | C1      | 
-| 33     | R5    | C2      | 
-| 34     | R5    | C3      | 
-| 35     | R5    | C4      | 
-| 36     | R5    | C5      | 
-| 37     | R5    | C6      | 
-| 38     | R5    | C7      | 
-| 39     | R5    | C8      | 
-| 40     | R6    | C1      | 
-| 41     | R6    | C2      | 
-| 42     | R6    | C3      | 
-| 43     | R6    | C4      | 
-| 44     | R6    | C5      | 
-| 45     | R6    | C6      | 
-| 46     | R6    | C7      | 
-| 47     | R6    | C8      | 
+| 1      | R1    | C1      | 
+| 2      | R1    | C2      | 
+| 3      | R1    | C3      | 
+| 4      | R1    | C4      | 
+| 5      | R1    | C5      | 
+| 6      | R1    | C6      | 
+| 7      | R1    | C7      | 
+| 8      | R1    | C8      | 
+| 9      | R2    | C1      | 
+| 10     | R2    | C2      | 
+| 11     | R2    | C3      | 
+| 12     | R2    | C4      | 
+| 13     | R2    | C5      | 
+| 14     | R2    | C6      | 
+| 15     | R2    | C7      | 
+| 16     | R2    | C8      | 
+| 17     | R3    | C1      | 
+| 18     | R3    | C2      | 
+| 19     | R3    | C3      | 
+| 20     | R3    | C4      | 
+| 21     | R3    | C5      | 
+| 22     | R3    | C6      | 
+| 23     | R3    | C7      | 
+| 24     | R3    | C8      | 
+| 25     | R4    | C1      | 
+| 26     | R4    | C2      | 
+| 27     | R4    | C3      | 
+| 28     | R4    | C4      | 
+| 29     | R4    | C5      | 
+| 30     | R4    | C6      | 
+| 31     | R4    | C7      | 
+| 32     | R4    | C8      | 
+| 33     | R5    | C1      | 
+| 34     | R5    | C2      | 
+| 35     | R5    | C3      | 
+| 36     | R5    | C4      | 
+| 37     | R5    | C5      | 
+| 38     | R5    | C6      | 
+| 39     | R5    | C7      | 
+| 40     | R5    | C8      | 
+| 41     | R6    | C1      | 
+| 42     | R6    | C2      | 
+| 43     | R6    | C3      | 
+| 44     | R6    | C4      | 
+| 45     | R6    | C5      | 
+| 46     | R6    | C6      | 
+| 47     | R6    | C7      | 
+| 48     | R6    | C8      | 
 
 
 ## RGB LEDs
@@ -329,20 +329,20 @@ RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is c
 
 | RGB LED ID | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 0          | R1          | R2            | R3           | C1      | 
-| 1          | R1          | R2            | R3           | C2      | 
-| 2          | R1          | R2            | R3           | C3      | 
-| 3          | R1          | R2            | R3           | C4      | 
-| 4          | R1          | R2            | R3           | C5      | 
-| 5          | R1          | R2            | R3           | C6      | 
-| 6          | R1          | R2            | R3           | C7      | 
-| 7          | R1          | R2            | R3           | C8      | 
-| 8          | R4          | R5            | R6           | C1      | 
-| 9          | R4          | R5            | R6           | C2      | 
-| 10         | R4          | R5            | R6           | C3      | 
-| 11         | R4          | R5            | R6           | C4      | 
-| 12         | R4          | R5            | R6           | C5      | 
-| 13         | R4          | R5            | R6           | C6      | 
-| 14         | R4          | R5            | R6           | C7      | 
-| 15         | R4          | R5            | R6           | C8      | 
+| 1          | R1          | R2            | R3           | C1      | 
+| 2          | R1          | R2            | R3           | C2      | 
+| 3          | R1          | R2            | R3           | C3      | 
+| 4          | R1          | R2            | R3           | C4      | 
+| 5          | R1          | R2            | R3           | C5      | 
+| 6          | R1          | R2            | R3           | C6      | 
+| 7          | R1          | R2            | R3           | C7      | 
+| 8          | R1          | R2            | R3           | C8      | 
+| 9          | R4          | R5            | R6           | C1      | 
+| 10         | R4          | R5            | R6           | C2      | 
+| 11         | R4          | R5            | R6           | C3      | 
+| 12         | R4          | R5            | R6           | C4      | 
+| 13         | R4          | R5            | R6           | C5      | 
+| 14         | R4          | R5            | R6           | C6      | 
+| 15         | R4          | R5            | R6           | C7      | 
+| 16         | R4          | R5            | R6           | C8      | 
 
