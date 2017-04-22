@@ -32,3 +32,7 @@ When updating new firmware, several steps are neccessary:
 3) Copy new `FLASH.BIN` on drive. If any warnings appear, ignore them.
 
 4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command. If the in and out LEDs blink two times and then turn off when clicking "Eject", the firmware update has been successful.
+
+## Mac OS X Finder
+
+If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal or some other file manager.
