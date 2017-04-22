@@ -59,7 +59,8 @@ Table of Contents
             * [Enable or disable](#enable-or-disable-1)
             * [Invert](#invert)
             * [Type](#type-1)
-               * [Potentiometer](#potentiometer)
+               * [Potentiometer/CC](#potentiometer-cc)
+               * [Potentiometer/Note](#potentiometer-note)
                * [FSR](#fsr)
                * [Button](#button)
             * [MIDI ID](#midi-id-2)
@@ -587,31 +588,38 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 
 `SECTION` value: `2`
 
-`NEW_VALUE` value range: `0`-`2` (potentiometer/FSR/button)
+`NEW_VALUE` value range: `0`-`3` (potentiometer cc/potentiometer note/FSR/button)
 
 Analog inputs can behave differently based on selected type. There are several types:
 
-1. Potentiometer
-2. FSR
-3. Button
+1. Potentiometer with CC message
+2. Potentiometer with Note message
+3. FSR
+4. Button
 
-Default option is potentiometer for all analog inputs.
+Default option is potentiometer with CC message for all analog inputs.
 
-##### Potentiometer
+##### Potentiometer with CC message
 
 `NEW_VALUE` value: `0`
 
 Most common analog input. Sends CC values with 0-127 value range based on position.
 
-##### FSR
+##### Potentiometer with Note message
 
 `NEW_VALUE` value: `1`
+
+Same as potentiometer with CC message, except that it sends MIDI note with changing velocity instead of CC messages.
+
+##### FSR
+
+`NEW_VALUE` value: `2`
 
 Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure. CC number for analog ID used as FSR is used as MIDI note. Note MIDI channel is used.
 
 ##### Button
 
-`NEW_VALUE` value: `2`
+`NEW_VALUE` value: `3`
 
 Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
 
