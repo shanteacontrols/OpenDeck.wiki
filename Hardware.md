@@ -11,7 +11,7 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 
 Hardware on this board is grouped into several sections:
 
-    * [Microcontroller](#microcontroller)
+* [Microcontroller](#microcontroller)
 * [USB](#usb)
 * [DIN MIDI](#din-midi)
 * [LED indicators](#led-indicators)
