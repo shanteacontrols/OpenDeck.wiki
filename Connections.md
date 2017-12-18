@@ -1,4 +1,4 @@
-This section will explain how to connect various components to OpenDeck board.
+This section will explain how to connect various components to OpenDeck boards.
 
 * [Buttons](#buttons)
 * [Rotary encoders](#rotary-encoders)
