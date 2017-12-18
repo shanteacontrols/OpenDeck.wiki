@@ -8,4 +8,4 @@ OpenDeck wiki is grouped into four sections:
 
 * [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration): Explains the custom SysEx protocol used to configure the OpenDeck platform.
 
-* [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update): Explains firmware update process on OpenDeck board.
+* [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update): Explains firmware update process on OpenDeck boards.
