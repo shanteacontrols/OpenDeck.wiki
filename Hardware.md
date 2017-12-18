@@ -8,7 +8,12 @@ Hardware for official OpenDeck board consists of printed circuit board (PCB) wit
 * [Digital outputs](#digital-outputs)
 * [Analog inputs](#analog-inputs)
 
-* [Official OpenDeck board](#message-structure)
+This section describes hardware for every board compatible with OpenDeck firmware.
+
+* [Official OpenDeck board](#official-opendeck-board)
+* [Arduino Pro Micro board](#arduino-pro-micro-board)
+* [Arduino Leonardo board](#arduino-leonarod-board)
+* [Arduino Mega2560 board](#arduino-mega2560-board)
 
 # Official OpenDeck board
 
