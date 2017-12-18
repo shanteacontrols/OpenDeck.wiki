@@ -90,3 +90,5 @@ In order to stabilise analog values, voltage regulator is used to power multiple
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
+
+# Arduino Pro Micro board
