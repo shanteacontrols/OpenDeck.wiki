@@ -25,7 +25,7 @@ Entire schematic is available [here](https://github.com/paradajz/OpenDeck/blob/m
 
 ## Microcontroller
 
-This board is based on 8-bit Atmel ATmega 32u4 AVR microcontroller.
+This board is based on 8-bit Atmel [ATmega 32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
@@ -92,3 +92,7 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
 # Arduino Pro Micro board
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduino_promicro.jpg)
+
+[Arduino Pro Micro](https://www.sparkfun.com/products/12640) is a development board developed by [Sparkfun](https://www.sparkfun.com/) designed to be compatible with official Arduino software framework. Board is actually [Arduino Leonardo](https://store.arduino.cc/arduino-leonardo-with-headers) in a smaller, breadboard-friendly package. Pro Micro board uses [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) microcontroller, same MCU as in official OpenDeck board. It runs on 16MHz and has 1024kB of EEPROM memory for storing configuration data.
