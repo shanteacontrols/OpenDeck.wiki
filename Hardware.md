@@ -19,11 +19,11 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 
 Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
 
-Entire OpenDeck schematic is available [here](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/OpenDeck-r1.1.0.pdf).
+Entire schematic is available [here](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/OpenDeck-r1.1.0.pdf).
 
 ## Microcontroller
 
-The brain of OpenDeck platform is 8-bit Atmel ATmega 32u4 AVR microcontroller.
+This board is based on 8-bit Atmel ATmega 32u4 AVR microcontroller.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
