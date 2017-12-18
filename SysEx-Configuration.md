@@ -1,8 +1,8 @@
 All OpenDeck configuration is done using custom protocol written using MIDI System Exclusive commands. This document will explain in depth OpenDeck System Exclusive protocol and how to configure the board using System Exclusive commands.
 
-*Note: numbers written like `this` represent hex notation*
+*Note 1: numbers written like `this` represent hex notation*
 
-*Note2: this documentation uses official OpenDeck board for examples of values*
+*Note 2: this documentation uses official OpenDeck board for examples of values*
 
 Table of Contents
 =================
