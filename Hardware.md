@@ -1,12 +1,4 @@
-Hardware for official OpenDeck board consists of printed circuit board (PCB) with various components and connectors. Hardware is grouped into several sections:
-
-* [Microcontroller](#microcontroller)
-* [USB](#usb)
-* [DIN MIDI](#din-midi)
-* [LED indicators](#led-indicators)
-* [Digital inputs](#digital-inputs)
-* [Digital outputs](#digital-outputs)
-* [Analog inputs](#analog-inputs)
+Hardware for official OpenDeck boards consists of printed circuit board (PCB) with various components and connectors. 
 
 This section describes hardware for every board compatible with OpenDeck firmware.
 
@@ -16,6 +8,16 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 * [Arduino Mega2560 board](#arduino-mega2560-board)
 
 # Official OpenDeck board
+
+Hardware on this board is grouped into several sections:
+
+* [Microcontroller](#microcontroller)
+* [USB](#usb)
+* [DIN MIDI](#din-midi)
+* [LED indicators](#led-indicators)
+* [Digital inputs](#digital-inputs)
+* [Digital outputs](#digital-outputs)
+* [Analog inputs](#analog-inputs)
 
 Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
 
