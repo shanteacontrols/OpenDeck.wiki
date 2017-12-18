@@ -101,5 +101,5 @@ Pro Micro schematic is freely available on Sparkfun's site.
 
 When flashed with OpenDeck firmware, board offers:
 * 6 analog inputs
-* 6 digital outputs (PWM isn't supported on this board)
+* 6 digital outputs (PWM isn't supported on this board) - resistors are required for LEDs!
 * 8 digital inputs
