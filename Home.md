@@ -1,6 +1,6 @@
 OpenDeck wiki is grouped into four sections:
 
-* [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware): Explains the hardware present on official OpenDeck board.
+* [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware): Explains the hardware present on OpenDeck boards.
 
 * [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections): Lists pin-outs and correct way of connecting all supported components.
 
