@@ -1,47 +1,61 @@
 This section describes hardware for every board compatible with OpenDeck firmware.
 
-- [Microcontroller](#microcontroller)
+- [Power](#power)
   * [Official OpenDeck board](#official-opendeck-board)
   * [Arduino Uno](#arduino-uno)
   * [Arduino Pro Micro](#arduino-pro-micro)
   * [Arduino Leonardo](#arduino-leonardo)
   * [Arduino Mega2560](#arduino-mega2560)
-- [USB](#usb)
+- [Microcontroller](#microcontroller)
   * [Official OpenDeck board](#official-opendeck-board-1)
   * [Arduino Uno](#arduino-uno-1)
   * [Arduino Pro Micro](#arduino-pro-micro-1)
   * [Arduino Leonardo](#arduino-leonardo-1)
   * [Arduino Mega2560](#arduino-mega2560-1)
-- [DIN MIDI](#din-midi)
+- [USB](#usb)
   * [Official OpenDeck board](#official-opendeck-board-2)
   * [Arduino Uno](#arduino-uno-2)
   * [Arduino Pro Micro](#arduino-pro-micro-2)
   * [Arduino Leonardo](#arduino-leonardo-2)
   * [Arduino Mega2560](#arduino-mega2560-2)
-- [LED indicators](#led-indicators)
+- [DIN MIDI](#din-midi)
   * [Official OpenDeck board](#official-opendeck-board-3)
   * [Arduino Uno](#arduino-uno-3)
   * [Arduino Pro Micro](#arduino-pro-micro-3)
   * [Arduino Leonardo](#arduino-leonardo-3)
   * [Arduino Mega2560](#arduino-mega2560-3)
-- [Digital inputs](#digital-inputs)
+- [LED indicators](#led-indicators)
   * [Official OpenDeck board](#official-opendeck-board-4)
   * [Arduino Uno](#arduino-uno-4)
   * [Arduino Pro Micro](#arduino-pro-micro-4)
   * [Arduino Leonardo](#arduino-leonardo-4)
   * [Arduino Mega2560](#arduino-mega2560-4)
-- [Digital outputs](#digital-outputs)
+- [Digital inputs](#digital-inputs)
   * [Official OpenDeck board](#official-opendeck-board-5)
   * [Arduino Uno](#arduino-uno-5)
   * [Arduino Pro Micro](#arduino-pro-micro-5)
   * [Arduino Leonardo](#arduino-leonardo-5)
   * [Arduino Mega2560](#arduino-mega2560-5)
-- [Analog inputs](#analog-inputs)
+- [Digital outputs](#digital-outputs)
   * [Official OpenDeck board](#official-opendeck-board-6)
   * [Arduino Uno](#arduino-uno-6)
   * [Arduino Pro Micro](#arduino-pro-micro-6)
   * [Arduino Leonardo](#arduino-leonardo-6)
   * [Arduino Mega2560](#arduino-mega2560-6)
+- [Analog inputs](#analog-inputs)
+  * [Official OpenDeck board](#official-opendeck-board-7)
+  * [Arduino Uno](#arduino-uno-7)
+  * [Arduino Pro Micro](#arduino-pro-micro-7)
+  * [Arduino Leonardo](#arduino-leonardo-7)
+  * [Arduino Mega2560](#arduino-mega2560-7)
+
+## Power
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
 
