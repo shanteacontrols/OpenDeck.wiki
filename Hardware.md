@@ -2,11 +2,6 @@ Hardware for official OpenDeck boards consists of printed circuit board (PCB) wi
 
 This section describes hardware for every board compatible with OpenDeck firmware.
 
-* [Official OpenDeck board](#official-opendeck-board)
-* [Arduino Pro Micro board](#arduino-pro-micro-board)
-* [Arduino Leonardo board](#arduino-leonarod-board)
-* [Arduino Mega2560 board](#arduino-mega2560-board)
-
 # Official OpenDeck board
 
 Hardware on this board is grouped into several sections:
@@ -31,17 +26,35 @@ This board is based on 8-bit Atmel [ATmega 32u4](www.atmel.com/Images/Atmel-7766
 
 Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 ## USB
 
 All communication between the board and PCB is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 ## DIN MIDI
 
 Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 ## LED indicators
 
@@ -53,6 +66,12 @@ In total, the board has three LED indicators: power, in and out.
 
 Additional usage of in/out indicators is when board is in [firmware update mode](https://github.com/paradajz/OpenDeck/wiki/Firmware-update). In that case, both indicators are lighted up while firmware update mode is active.
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 ## Digital inputs
 
 In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns.
@@ -62,6 +81,12 @@ In total, board has 64 digital inputs which can be used to connect buttons or en
 Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 ## Digital outputs
 
@@ -77,6 +102,12 @@ All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 ## Analog inputs
 
 In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
@@ -91,15 +122,8 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
-# Arduino Pro Micro board
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduino_promicro.jpg)
-
-[Arduino Pro Micro](https://www.sparkfun.com/products/12640) is a development board developed by [Sparkfun](https://www.sparkfun.com/) designed to be compatible with official Arduino software framework. Board is actually [Arduino Leonardo](https://store.arduino.cc/arduino-leonardo-with-headers) in a smaller, breadboard-friendly package. Pro Micro board uses [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) microcontroller, same MCU as in official OpenDeck board. It runs on 16MHz and has 1024kB of EEPROM memory for storing configuration data.
-
-Pro Micro schematic is freely available on Sparkfun's site.
-
-When flashed with OpenDeck firmware, board offers:
-* 6 analog inputs
-* 6 digital outputs (PWM isn't supported on this board) - note that resistors are required for LEDs (220ohm value is recommended)
-* 8 digital inputs
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
