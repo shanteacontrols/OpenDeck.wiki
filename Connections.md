@@ -45,13 +45,15 @@ Button is a very simple device which has only two states: on or off. Two of the 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
 
-Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides.
+Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides. Note that button pins are interchangeable and can be connected in any order.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_switch.jpg)
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. Note that button pins are interchangeable and can be connected in any order.
+### Official OpenDeck board
+
+Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. 
 
 | Button # | Pin 1 | Pin 2 | 
 |-----------|-------|-------| 
@@ -157,20 +159,20 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 | 95        | AS31  | A+    | 
 | 96        | AS32  | A+    | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
 
-
 ## Rotary encoders
 
-Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs.
+Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
 
-Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Table below shows pins used to connect encoder on OpenDeck board. Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. Encoders are connected to same pin headers are buttons (IH1-IH8).
+### Official OpenDeck board
+
+Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoder on OpenDeck board. Encoders are connected to same pin headers are buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
@@ -207,7 +209,6 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 | 31         | R7    | C7    | R8    | 
 | 32         | R7    | C8    | R8    | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
@@ -216,13 +217,19 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 
 ## Potentiometers
 
-Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer. OpenDeck supports a total of 32 potentiometers.
+Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_potentiometer.jpg)
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
 
-Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. When using potentiometers, it is recommended to use external 10nF capacitor between A- and signal of potentiometer in order to increase its stability. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
+Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout.
+
+### Official OpenDeck board
+
+OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
+
+ 
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
@@ -259,7 +266,6 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 | 31               | A-    | AS31  | A+    | 
 | 32               | A-    | AS32  | A+    | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
