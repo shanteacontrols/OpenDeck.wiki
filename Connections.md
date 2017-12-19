@@ -273,11 +273,15 @@ OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inp
 
 ## FSRs
 
-FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it. FSR is the only component which requires external component when connecting it to OpenDeck board. OpenDeck supports a total of 32 FSRs.
+FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
-FSR has two pins. One pin should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. FSR also requires 1k resistor connected between ground (A-) and signal pin. While not necessary, it is also recommended to connect external 10nF capactitor between FSR signal and ground (A-) for increased stability. While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR. Table below shows correct way of connecting FSRs to OpenDeck board.
+While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
+
+### Official OpenDeck board
+
+OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground (A-) for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2                | 
 |--------|-------|-------|----------------------| 
@@ -314,7 +318,6 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 | 31     | A+    | AS31  | A- with 1k resistor | 
 | 32     | A+    | AS32  | A- with 1k resistor | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
