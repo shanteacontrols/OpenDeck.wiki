@@ -127,6 +127,12 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 | 95        | AS31  | A+    | 
 | 96        | AS32  | A+    | 
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 
 ## Rotary encoders
 
@@ -170,6 +176,12 @@ Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground co
 | 30         | R7    | C6    | R8    | 
 | 31         | R7    | C7    | R8    | 
 | 32         | R7    | C8    | R8    | 
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 
 ## Potentiometers
@@ -217,6 +229,11 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 | 31               | A-    | AS31  | A+    | 
 | 32               | A-    | AS32  | A+    | 
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 ## FSRs
 
@@ -260,6 +277,12 @@ FSR has two pins. One pin should be connected to positive voltage on analog inpu
 | 30     | A+    | AS30  | A- with 1k resistor | 
 | 31     | A+    | AS31  | A- with 1k resistor | 
 | 32     | A+    | AS32  | A- with 1k resistor | 
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
 ## Single-color LEDs
 
@@ -320,6 +343,12 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. OpenDeck
 | 47     | R6    | C7      | 
 | 48     | R6    | C8      | 
 
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
 
 ## RGB LEDs
 
@@ -347,4 +376,10 @@ RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is c
 | 14         | R4          | R5            | R6           | C6      | 
 | 15         | R4          | R5            | R6           | C7      | 
 | 16         | R4          | R5            | R6           | C8      | 
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
 
