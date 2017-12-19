@@ -325,11 +325,15 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 
 ## Single-color LEDs
 
-Single-color LED is a simple component which emits light when voltage is applied through anode and cathode. OpenDeck supports a total of 48 single-color LEDs.
+Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
 
-Anode is usually longer of the two LED pins and cathode is shorter leg. OpenDeck board already contains resistors for LEDs, so external ones aren't required. All LED colors are supported. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
+Anode is usually longer of the two LED pins and cathode is shorter leg. All LED colors are supported.
+
+### Official OpenDeck board
+
+OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contains resistors for LEDs, so external ones aren't required. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
 
 | LED # | Anode | Cathode | 
 |--------|-------|---------| 
@@ -382,7 +386,6 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. OpenDeck
 | 47     | R6    | C7      | 
 | 48     | R6    | C8      | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
@@ -391,11 +394,15 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. OpenDeck
 
 ## RGB LEDs
 
-RGB LED is a LED composed of three LEDs. Different combinations of three colors are used to produce a new color. Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable).
+RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable).
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
-RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+RGB LEDs have four pins.
+
+### Official OpenDeck board
+
+Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -416,7 +423,6 @@ RGB LEDs have four pins. Note that RGB LEDs come in two configurations: one is c
 | 15         | R4          | R5            | R6           | C7      | 
 | 16         | R4          | R5            | R6           | C8      | 
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
