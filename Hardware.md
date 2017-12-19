@@ -2,8 +2,6 @@ Hardware for official OpenDeck boards consists of printed circuit board (PCB) wi
 
 This section describes hardware for every board compatible with OpenDeck firmware.
 
-# Official OpenDeck board
-
 Hardware on this board is grouped into several sections:
 
 * [Microcontroller](#microcontroller)
