@@ -48,18 +48,23 @@ This section describes hardware for every board compatible with OpenDeck firmwar
   * [Arduino Pro Micro](#arduino-pro-micro-7)
   * [Arduino Leonardo](#arduino-leonardo-7)
   * [Arduino Mega2560](#arduino-mega2560-7)
+- [Schematic](#schematic)
+  * [Official OpenDeck board](#official-opendeck-board-8)
+  * [Arduino Uno](#arduino-uno-8)
+  * [Arduino Pro Micro](#arduino-pro-micro-8)
+  * [Arduino Leonardo](#arduino-leonardo-8)
+  * [Arduino Mega2560](#arduino-mega2560-8)
 
 ## Power
 
 ### Official OpenDeck board
+
+Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
+
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
-
-Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone MIDI board. 
-
-Entire schematic is available [here](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/OpenDeck-r1.1.0.pdf).
 
 ## Microcontroller
 
@@ -164,6 +169,14 @@ In order to stabilise analog values, voltage regulator is used to power multiple
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
+
+### Official OpenDeck board
+### Arduino Uno
+### Arduino Pro Micro
+### Arduino Leonardo
+### Arduino Mega2560
+
+## Schematic
 
 ### Official OpenDeck board
 ### Arduino Uno
