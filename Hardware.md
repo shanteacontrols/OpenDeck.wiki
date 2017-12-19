@@ -68,13 +68,14 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 ## Microcontroller
 
+### Official OpenDeck board
+
 This board is based on 8-bit Atmel [ATmega 32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
 Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
@@ -82,11 +83,12 @@ Microcontroller runs at 16MHz and it's responsible for communication and hardwar
 
 ## USB
 
+### Official OpenDeck board
+
 All communication between the board and PCB is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
@@ -94,17 +96,20 @@ All communication between the board and PCB is done via USB-B connector on board
 
 ## DIN MIDI
 
+### Official OpenDeck board
+
 Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
 
 ## LED indicators
+
+### Official OpenDeck board
 
 In total, the board has three LED indicators: power, in and out.
 
@@ -114,13 +119,14 @@ In total, the board has three LED indicators: power, in and out.
 
 Additional usage of in/out indicators is when board is in [firmware update mode](https://github.com/paradajz/OpenDeck/wiki/Firmware-update). In that case, both indicators are lighted up while firmware update mode is active.
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
 
 ## Digital inputs
+
+### Official OpenDeck board
 
 In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns.
 
@@ -130,13 +136,14 @@ Only one column is active at the time, which means matrix uses row-scanning. It 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
 
 ## Digital outputs
+
+### Official OpenDeck board
 
 Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 8 rows and 8 columns. Just like in input matrix, only one column is active at the time so row-scanning is used. Column is switched every 1.5ms, which translates to about 83Hz switching frequency. Although only 8 LEDs can actually be on at the time, due to the phenomenon called [peristence of vision](https://en.wikipedia.org/wiki/Persistence_of_vision), human eye cannot detect such rapid switching. Each row has connected resistor, so external resistors aren't required.
 
@@ -149,14 +156,14 @@ Additional voltage regulator is used to power the output matrix. Regulator has r
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
-
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
 
 ## Analog inputs
+
+### Official OpenDeck board
 
 In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
 
@@ -170,7 +177,6 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
-### Official OpenDeck board
 ### Arduino Uno
 ### Arduino Pro Micro
 ### Arduino Leonardo
