@@ -12,6 +12,8 @@ All configurable features on OpenDeck boards are grouped into several blocks. Ea
 
 MIDI block has two sections: channels and features. This block allows configuration of various settings related to MIDI protocol itself.
 
+*Note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
+
 ### Channels
 
 Various components on OpenDeck boards have different types of MIDI messages they can send. Each message type has its own channel, which can be configured using this section. Input channel is used to receive data from PC or other MIDI device. Below is a list of all possible configurable channels. Each MIDI channel can be set to any value between 1-16.
@@ -25,8 +27,6 @@ Various components on OpenDeck boards have different types of MIDI messages they
 ### Features
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
-
-*Note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
 
 * Enable/disable standard note off - When enabled, Note off with MIDI Note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
 * Enable/disable running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
