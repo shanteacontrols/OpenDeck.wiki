@@ -37,7 +37,7 @@ This section allows configuration of several features related to sending and rec
 Button block is used to configure buttons connected to OpenDeck boards. This block has following sections:
 
 * Button type - Buttons can be configured as momentary or latching. When momentary mode is set, MIDI note on is sent when button is pressed, and note off is sent on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Default mode is momentary.
-* Message type - Buttons can send either Note event or Program change event. Default option is Note event.
+* Message type - Buttons can send Notes, Program change and CC events. Default option is Note event.
 * MIDI note - Each button can be assigned any MIDI note between 0-127.
 
 ## Encoder block
