@@ -41,7 +41,7 @@ Button block is used to configure buttons connected to OpenDeck boards. This blo
   * Notes (default setting)
   * Program change
   * CC (sent on press only - button type is ignored)
-  * CC with 0 reset (on release CC with 0 controller value will be sent - depends on button type)
+  * CC with 0 reset (on release CC with controller value 0 will be sent - depends on button type)
   * MMC Play (sent on press only - button type is ignored)
   * MMC Stop (sent on press only - button type is ignored)
   * MMC Pause (sent on press only - button type is ignored)
@@ -79,7 +79,7 @@ This block is used to configure LEDs connected to OpenDeck boards. This block ha
   - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
   - Start-up animation - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
   - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
-* LED activation ID - Sets activation ID (MIDI note or CC index) which will control the LED.
+* LED activation ID - Sets activation ID (MIDI note or CC number) which will control the LED.
 * RGB LED - Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default.
 * Local LED control - When enabled, any button or FSR which sends note or CC set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
 * LED activation velocity - note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
