@@ -36,18 +36,18 @@ This section allows configuration of several features related to sending and rec
 
 Button block is used to configure buttons connected to OpenDeck boards. This block has following sections:
 
-* Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if Note message type is used, on press, Note on will be sent with selected velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default mode is momentary.
-* Message type - Buttons can send following messages:
- - Notes
- - Program change
- - CC (sent on press only - momentary and latching mode is ignored)
- - CC with 0 reset (on release CC with 0 controller value will be sent - depends on button type)
- - MMC Play (sent on press only - momentary and latching mode is ignored)
- - MMC Stop (sent on press only - momentary and latching mode is ignored)
- - MMC Pause (sent on press only - momentary and latching mode is ignored)
- - MMC Record (recording will be started on first release and stopped on second - momentary and latching mode is ignored)
-* MIDI note - Each button can be assigned any MIDI note between 0-127.
-* MIDI On velocity/control value - Each button can be assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0).
+- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if Note message type is used, on press, Note on will be sent with selected velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default mode is momentary.
+- Message type - Buttons can send following messages:
+ * Notes
+ * Program change
+ * CC (sent on press only - momentary and latching mode is ignored)
+ * CC with 0 reset (on release CC with 0 controller value will be sent - depends on button type)
+ * MMC Play (sent on press only - momentary and latching mode is ignored)
+ * MMC Stop (sent on press only - momentary and latching mode is ignored)
+ * MMC Pause (sent on press only - momentary and latching mode is ignored)
+ * MMC Record (recording will be started on first release and stopped on second - momentary and latching mode is ignored)
+- MIDI note - Each button can be assigned any MIDI note between 0-127.
+- MIDI On velocity/control value - Each button can be assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0).
 
 ## Encoder block
 
