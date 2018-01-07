@@ -18,7 +18,7 @@ MIDI block has two sections: channels and features. This block allows configurat
 
 Various components on OpenDeck boards have different types of MIDI messages they can send. Each message type has its own channel, which can be configured using this section. Input channel is used to receive data from PC or other MIDI device. Below is a list of all possible configurable channels. Each MIDI channel can be set to any value between 1-16.
 
-* note
+* Note
 * Program change
 * Control change
 * Pitch bend
