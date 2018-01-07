@@ -12,13 +12,13 @@ All configurable features on OpenDeck boards are grouped into several blocks. Ea
 
 MIDI block has two sections: channels and features. This block allows configuration of various settings related to MIDI protocol itself.
 
-*Note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
+*note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
 
 ### Channels
 
 Various components on OpenDeck boards have different types of MIDI messages they can send. Each message type has its own channel, which can be configured using this section. Input channel is used to receive data from PC or other MIDI device. Below is a list of all possible configurable channels. Each MIDI channel can be set to any value between 1-16.
 
-* Note
+* note
 * Program change
 * Control change
 * Pitch bend
@@ -28,7 +28,7 @@ Various components on OpenDeck boards have different types of MIDI messages they
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
-* Standard note off - When enabled, Note off with MIDI Note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
+* Standard note off - When enabled, note off with MIDI note off channel will be sent. If disabled, note off is sent as note on event with velocity 0.
 * Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
 * DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI.
 
@@ -36,7 +36,7 @@ This section allows configuration of several features related to sending and rec
 
 Button block is used to configure buttons connected to OpenDeck boards. This block has following sections:
 
-- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if Note message type is used, on press, Note on will be sent with configured velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default type is momentary.
+- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if note message type is used, on press, note on will be sent with configured velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default type is momentary.
 - Message type - Buttons can send following messages:
   * Notes (default setting)
   * Program change
@@ -46,7 +46,7 @@ Button block is used to configure buttons connected to OpenDeck boards. This blo
   * MMC Stop (sent on press only - button type is ignored)
   * MMC Pause (sent on press only - button type is ignored)
   * MMC Record (recording will be started on first release and stopped on second - button type is ignored)
-- MIDI note - Each button can have assigned any MIDI note between 0-127. By default, button has same MIDI note as its index (button 0 sends Note 0, button 1 sends Note 1 etc.)
+- MIDI note - Each button can have assigned any MIDI note between 0-127. By default, button has same MIDI note as its index (button 0 sends note 0, button 1 sends note 1 etc.)
 - MIDI On velocity/control value - Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0 and it isn't configurable).
 
 ## Encoder block
@@ -64,8 +64,8 @@ Analog block is used to configure components connected to analog section of Open
 
 * Enable/disable analog input - All analog inputs are disabled by default. Before using any component connected to analog input, input must be enabled first.
 * Invert analog value - Potentiometers connected to OpenDeck boards send CC values 0-127, depending on their position. This setting can invert that range for any analog input. Disabled by default.
-* Analog input type - Various components can be connected to analog input. Those components are potentiometer, FSR or button. Potentiometer type sends CC values 0-127 depending on applied voltage, that is, potentiometer position. FSR type is used for FSR sensors. This type sends MIDI Note on event with velocity being applied pressure on FSR. Button type transforms analog input to standard digital input. Default option is potentiometer for all analog inputs.
-* CC number - All analog inputs can have any CC number between 0-127. When button or FSR type is used, this number is used as MIDI Note value. By default, analog input has same CC number as its index (analog input 0 sends CC 0, analog input 1 sends CC 1 etc.)
+* Analog input type - Various components can be connected to analog input. Those components are potentiometer, FSR or button. Potentiometer type sends CC values 0-127 depending on applied voltage, that is, potentiometer position. FSR type is used for FSR sensors. This type sends MIDI note on event with velocity being applied pressure on FSR. Button type transforms analog input to standard digital input. Default option is potentiometer for all analog inputs.
+* CC number - All analog inputs can have any CC number between 0-127. When button or FSR type is used, this number is used as MIDI note value. By default, analog input has same CC number as its index (analog input 0 sends CC 0, analog input 1 sends CC 1 etc.)
 * Lower CC limit - Default lower CC limit is 0. When any other lower limit is used, default CC range 0-127 gets scaled.
 * Upper CC limit - Default upper CC limit is 127. When any other upper limit is used, default CC range 0-127 gets scaled.
 
@@ -82,4 +82,4 @@ This block is used to configure LEDs connected to OpenDeck boards. This block ha
 * LED activation ID - Sets activation ID (MIDI note or CC index) which will control the LED.
 * RGB LED - Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default.
 * Local LED control - When enabled, any button or FSR which sends note or CC set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
-* LED activation velocity - Note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
+* LED activation velocity - note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
