@@ -67,7 +67,7 @@ Analog block is used to configure components connected to analog section on Open
 - Analog input type - Analog input can be configured as following type:
   * Potentiometer: Sends CC values 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
   * FSR: Used for FSR sensors. This type sends MIDI note on event with velocity being applied pressure on FSR.
-  * Button: Acts like normal button. When analog input is set to this type, further configuration is done in button block.
+  * Button: Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
 - CC number - All analog inputs can have any CC number between 0-127. When button or FSR type is used, this number is used as MIDI note value. By default, analog input has same CC number as its index (analog input 0 sends CC 0, analog input 1 sends CC 1 etc.)
 * Lower CC limit - Default lower CC limit is 0. When any other lower limit is used, default CC range 0-127 gets scaled.
 * Upper CC limit - Default upper CC limit is 127. When any other upper limit is used, default CC range 0-127 gets scaled.
