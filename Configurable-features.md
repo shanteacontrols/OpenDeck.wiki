@@ -36,7 +36,7 @@ This section allows configuration of several features related to sending and rec
 
 Button block is used to configure buttons connected to OpenDeck boards. This block has following sections:
 
-- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if note message type is used, on press, note on will be sent with configured velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default type is momentary.
+- Button type - Buttons can be configured as momentary or latching. When momentary type is set, different MIDI messages are sent when button is pressed or released. For example, if note message type is used, on press, note on will be sent with configured velocity, and that same message will be sent with velocity 0 on release. When latching type is set, MIDI note on is sent when button is pressed, and note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default type is momentary.
 - Message type - Buttons can send following messages:
   * Notes (default setting)
   * Program change
