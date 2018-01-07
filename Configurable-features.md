@@ -22,7 +22,7 @@ Various components on OpenDeck boards have different types of MIDI messages they
 * Program change
 * Control change
 * Pitch bend
-* MIDI input
+* MIDI input (channel on which OpenDeck listens for incoming MIDI traffic)
 
 ### Features
 
