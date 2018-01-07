@@ -12,7 +12,7 @@ All configurable features on OpenDeck boards are grouped into several blocks. Ea
 
 MIDI block has two sections: channels and features. This block allows configuration of various settings related to MIDI protocol itself.
 
-*note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
+*Note: DIN MIDI is available only on official OpenDeck board and Arduino Mega2560.*
 
 ### Channels
 
