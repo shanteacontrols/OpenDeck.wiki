@@ -60,7 +60,7 @@ This block is used to configure encoders connected to digital inputs on OpenDeck
 
 ## Analog block
 
-Analog block is used to configure components connected to analog section of OpenDeck boards. This block has the following sections:
+Analog block is used to configure components connected to analog section on OpenDeck boards. This block has the following sections:
 
 * Enable/disable analog input - All analog inputs are disabled by default. Before using any component connected to analog input, input must be enabled first.
 * Invert analog value - Potentiometers connected to OpenDeck boards send CC values 0-127, depending on their position. This setting can invert that range for any analog input. Disabled by default.
