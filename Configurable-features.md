@@ -45,7 +45,7 @@ Button block is used to configure buttons connected to OpenDeck boards. This blo
   * MMC Play (sent on press only - button type is ignored)
   * MMC Stop (sent on press only - button type is ignored)
   * MMC Pause (sent on press only - button type is ignored)
-  * MMC Record (recording will be started on first release and stopped on second - button type is ignored)
+  * MMC Record (recording will be started on first press and stopped on second - button type is ignored)
 - MIDI note - Each button can have assigned any MIDI note between 0-127. By default, button has same MIDI note as its index (button 0 sends note 0, button 1 sends note 1 etc.)
 - MIDI velocity/control value - Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0 and it isn't configurable).
 
