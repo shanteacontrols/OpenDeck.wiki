@@ -28,26 +28,26 @@ Various components on OpenDeck boards have different types of MIDI messages they
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
-* Enable/disable standard note off - When enabled, Note off with MIDI Note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
-* Enable/disable running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
-* Enable/disable DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI.
+* Standard note off - When enabled, Note off with MIDI Note off channel will be sent. If disabled, note off is sent as Note on event with velocity 0.
+* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
+* DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI.
 
 ## Button block
 
 Button block is used to configure buttons connected to OpenDeck boards. This block has following sections:
 
-- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if Note message type is used, on press, Note on will be sent with selected velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default mode is momentary.
+- Button type - Buttons can be configured as momentary or latching. When momentary mode is set, different MIDI messages are sent when button is pressed or released. For example, if Note message type is used, on press, Note on will be sent with configured velocity, and that same message will be sent with velocity 0 on release. When latching mode is set, MIDI note on is sent when button is pressed, and Note off is sent when button is pressed again. Same applies for CC with 0 reset type. Default type is momentary.
 - Message type - Buttons can send following messages:
-  * Notes
+  * Notes (default setting)
   * Program change
-  * CC (sent on press only - momentary and latching mode is ignored)
+  * CC (sent on press only - button type is ignored)
   * CC with 0 reset (on release CC with 0 controller value will be sent - depends on button type)
-  * MMC Play (sent on press only - momentary and latching mode is ignored)
-  * MMC Stop (sent on press only - momentary and latching mode is ignored)
-  * MMC Pause (sent on press only - momentary and latching mode is ignored)
-  * MMC Record (recording will be started on first release and stopped on second - momentary and latching mode is ignored)
-- MIDI note - Each button can be assigned any MIDI note between 0-127.
-- MIDI On velocity/control value - Each button can be assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0).
+  * MMC Play (sent on press only - button type is ignored)
+  * MMC Stop (sent on press only - button type is ignored)
+  * MMC Pause (sent on press only - button type is ignored)
+  * MMC Record (recording will be started on first release and stopped on second - button type is ignored)
+- MIDI note - Each button can have assigned any MIDI note between 0-127.
+- MIDI On velocity/control value - Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0 and it isn't configurable).
 
 ## Encoder block
 
@@ -77,11 +77,9 @@ This block is used to configure LEDs connected to OpenDeck boards. This block ha
   - Total LED number: This must be set only if start-up animation is used. Default value is 0.
   - Blink time - Sets speed at which LEDs blink. Default value is 200ms.
   - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
-  - Start-up animation routine - Sets one of 5 available start-up routines. Default value is 0, which means that animation is disabled.
+  - Start-up animation - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
   - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
-* LED activation note - Sets activation note which will control the LED.
-* LED start-up number - Used to set index for start-up animation. Start-up animation turns LEDs on one-by-one. That order can be changed using this section.
-* Enable/disable RGB LED - Enables or disables RGB LED. Enabling RGB LED disabled 3 single-color LEDs. All RGB LEDs are disabled by default.
-* Local LED control - When enabled, any button or FSR which sends activation note set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
-* Test LED color
-* Test LED blinking
+* LED activation ID - Sets activation ID (MIDI note or CC index) which will control the LED.
+* RGB LED - Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default.
+* Local LED control - When enabled, any button or FSR which sends note or CC set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
+* LED activation velocity - Note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, velocity table is used instead.
