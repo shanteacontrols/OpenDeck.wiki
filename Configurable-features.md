@@ -28,7 +28,7 @@ Various components on OpenDeck boards have different types of MIDI messages they
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
-* Standard note off - When enabled, note off with MIDI note off channel will be sent. If disabled, note off is sent as note on event with velocity 0.
+* Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info.
 * DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI.
 
