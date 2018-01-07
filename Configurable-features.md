@@ -93,4 +93,4 @@ This block is used to configure LEDs connected to OpenDeck boards. This block ha
 * LED activation ID - Sets activation ID (MIDI note or CC number) which will control the LED.
 * RGB LED - Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default.
 * Local LED control - When enabled, any button or FSR which sends note or CC set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
-* LED activation velocity - note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
+* LED activation velocity - Note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
