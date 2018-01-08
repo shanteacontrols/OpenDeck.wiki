@@ -2,7 +2,7 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 - [State/color handling](#state-color-handling)
   * [Local control](#local-control)
-  * [Using received note velocity and CC parameter (MIDI In control)](#using-received-note-velocity-and-cc-parameter--midi-in-control-)
+  * [MIDI In control](#midi-in-control-)
 - [LED blinking](#led-blinking)
 
 ## State/color handling
@@ -24,7 +24,7 @@ For both types of LED control, LED state depends on MIDI Note and velocity or CC
 
 When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. For single color LEDs their state depends on configured velocity (if notes are used) or control value (if CC messages are used) when using buttons. Using FSR it's harder to hit precise velocity needed to turn on single color LEDs. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor. 
 
-### Using received note velocity and CC parameter (MIDI In control)
+### MIDI In control
 
 When LEDs aren't controlled locally, the board listens to incoming MIDI note events. If received MIDI note matches specified activation note, action then depends on received velocity. 
 
