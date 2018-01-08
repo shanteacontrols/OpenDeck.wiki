@@ -7,7 +7,7 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 ## State/color handling
 
-For both types of LED control, LED state depends on MIDI Note and velocity or CC number and control value. For single color LEDs, received velocity/control value is compared to configured velocity/control value for specific LED. If velocity/control value and received note/CC match, LED is turned on. Otherwise, LED is turned off. Single color and RGB LEDs have different handling of received velocity/control value. RGB LEDs use velocity/control value table below to determine which color should be active.
+For both types of LED control, LED state depends on MIDI Note and velocity or CC number and control value. For single color LEDs, received velocity/control value is compared to configured velocity/control value for specific LED. If velocity/control value and received note/CC match, LED is turned on. If received note/CC match and velocity/control value don't LED is turned off. Single color and RGB LEDs have different handling of received velocity/control value. RGB LEDs use velocity/control value table below to determine which color should be active.
 
 | Velocity/control value range | Color   |
 |----------------|---------|
