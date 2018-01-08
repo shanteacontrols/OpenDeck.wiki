@@ -164,4 +164,4 @@ When enabled, any button or FSR which sends note or CC set for certain LED will 
 
 ### Activation velocity section
 
-Note velocity or CC value which will turn on single-color LED. Set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
+Note velocity or CC value which will turn on single-color LED. By default this value is set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
