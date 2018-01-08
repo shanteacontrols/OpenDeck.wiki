@@ -1,4 +1,4 @@
-LEDs connected to OpenDeck boards can be controlled using received MIDI messages or via connected components on board (local control). See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#local-led-control) for info on configuring each mode.
+This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#local-led-control) for info on configuring each mode.
 
 - [State/color handling](#state-color-handling)
   * [Local control](#local-control)
