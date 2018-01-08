@@ -23,7 +23,7 @@ All configurable features on OpenDeck boards are grouped into several blocks. Ea
 - [LED block](#led-block)
   * [Hardware parameters section](#hardware-parameters-section)
   * [Activation ID section](#activation-id-section)
-  * [RGB LED section](#rgb-led-section)
+  * [RGB LED enable/disable section](#rgb-led-enable-disable-section)
   * [Local control section](#local-control-section)
   * [Activation velocity section](#activation-velocity-section)
 
@@ -155,7 +155,7 @@ This section is used to configure various global settings related to LEDs. Those
 
 Sets activation ID (MIDI note or CC number) which will control the LED.
 
-### RGB LED section
+### RGB LED enable/disable section
 
 Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default.
 
