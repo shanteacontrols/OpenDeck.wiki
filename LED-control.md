@@ -2,7 +2,7 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 - [State/color handling](#state-color-handling)
   * [Local control](#local-control)
-  * [MIDI In control](#midi-in-control-)
+  * [MIDI In control](#midi-in-control)
 - [LED blinking](#led-blinking)
 
 ## State/color handling
