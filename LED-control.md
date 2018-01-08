@@ -6,7 +6,7 @@ LEDs connected to OpenDeck boards can be controlled in two ways:
 
 See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#local-led-control) for info on configuring each mode.
 
-Both ways have one thing in common: [activation note parameter](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#activation-note-and-cc-number). When LEDs aren't controlled locally, the board listens to incoming MIDI note events. If received MIDI note matches specified activation note, action then depends on received velocity. Table below shows correlation of velocity and LED state/color:
+When LEDs aren't controlled locally, the board listens to incoming MIDI note events. If received MIDI note matches specified activation note, action then depends on received velocity. Single color and RGB LEDs have different handling of received velocity. For single color LEDs, received velocity is compared to configured velocity for specific LED. If velocity and note match, LED is turned on. Otherwise, LED is turned off. RGB LEDs use velocity table to determine which color should be active. Table below shows correlation of velocity and LED state/color:
 
 | Velocity range | Color   |
 |----------------|---------|
@@ -19,8 +19,6 @@ Both ways have one thing in common: [activation note parameter](https://github.c
 | 96-111         | Cyan    |
 | 112-127        | White   |
 
-Note that when RGB LED isn't enabled, any velocity which doesn't turn the LED off will simply turn single-color LED on (color is ignored).
-
 ## LED blinking
 
 LED blinking can only be activated when using MIDI In control. To control the blinking, a CC parameter with same number as activation note must be sent to the board. Table below shows correlation with CC value and blink state:
@@ -32,4 +30,4 @@ LED blinking can only be activated when using MIDI In control. To control the bl
 
 ## Local control
 
-When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. Note that buttons only send velocity 0 when released and 127 when pressed, so if RGB LED is enabled, only white color can be controlled this way (see velocity table above). When using FSR sensors and local LED control, RGB color depends on pressure applied to FSR sensor.
+When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors and local LED control, RGB color depends on pressure applied to FSR sensor.
