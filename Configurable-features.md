@@ -146,10 +146,9 @@ This block is used to configure LEDs connected to OpenDeck boards.
 
 This section is used to configure various global settings related to LEDs. Those settings are:
   - Total LED number: This must be set only if start-up animation is used. Default value is 0.
-  - Blink time - Sets speed at which LEDs blink. Default value is 200ms.
-  - Start-up LED switch time - Sets speed at which LEDs turn on one-by-one in start-up routine. This setting must be set when using start-up animation. Default value is 0.
+  - Blink time - Sets speed at which LEDs blink. Value can range from 2 to 15. Blink time is specified value multiplied by 100. Default value is 2 (200ms).
   - Start-up animation - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
-  - Fade speed - Sets LED fading speed. This value is set to 0 by default, which means that fading is disabled.
+  - Fade time - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled.
 
 ### Activation ID section
 
