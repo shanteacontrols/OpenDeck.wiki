@@ -1,4 +1,4 @@
-OpenDeck wiki is grouped into four sections:
+OpenDeck documentation is split into 4 sections listed below.
 
 * [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware): Explains the hardware present on OpenDeck boards.
 
