@@ -4,10 +4,18 @@ OpenDeck documentation is split into 5 sections listed below.
 
 Explains the hardware present on OpenDeck boards.
 
-2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections): Lists pin-outs and correct way of connecting all supported components.
+2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 
-3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features): Lists all possible configurable features on OpenDeck platform.
+Lists pin-outs and correct way of connecting all supported components.
 
-4. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration): Explains the custom SysEx protocol used to configure the OpenDeck platform.
+3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
-5. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update): Explains firmware update process on OpenDeck boards.
+Lists all possible configurable features on OpenDeck platform.
+
+4. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
+
+Explains the custom SysEx protocol used to configure the OpenDeck platform.
+
+5. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+
+Explains firmware update process on OpenDeck boards.
