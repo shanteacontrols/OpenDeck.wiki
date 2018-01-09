@@ -63,15 +63,15 @@ Board has only one connector for power: USB-B connector. Board can be used eithe
 
 ### Arduino Uno
 
-This board has USB B connector and power jack which can accept 7-12V input, however, since this board doesn't support DIN MIDI board can be used only using PC.
+This board has USB B connector and power jack which can accept 7-12V input, however, since this board doesn't support DIN MIDI board can be used only via PC.
 
 ### Arduino Pro Micro
 
-Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only using PC.
+Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only via PC.
 
 ### Arduino Leonardo
 
-Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only using PC.
+Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only via PC.
 
 ### Arduino Mega2560
 
