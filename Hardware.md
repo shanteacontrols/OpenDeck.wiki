@@ -59,23 +59,23 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 
 ### Official OpenDeck board
 
-Board has only one connector for power: USB-B connector. Board can be used either via PC or as standalone DIN MIDI board. 
+This board only uses USB B connector for power.
 
 ### Arduino Uno
 
-This board has USB B connector and power jack which can accept 7-12V input, however, since this board doesn't support DIN MIDI board can be used only via PC.
+This board has USB B connector and power jack which can accept 7-12V input. Power can be applied to any connector.
 
 ### Arduino Pro Micro
 
-Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only via PC.
+This board only uses micro USB connector for power.
 
 ### Arduino Leonardo
 
-Board has only one connector for power: Micro USB connector. Since this board doesn't support DIN MIDI board can be used only via PC.
+This board only uses micro USB connector for power.
 
 ### Arduino Mega2560
 
-This board has USB B connector and power jack which can accept 7-12V input. Board can be used either via PC or as standalone DIN MIDI board. 
+This board has USB B connector and power jack which can accept 7-12V input. Power can be applied to any connector.
 
 ## Microcontroller
 
