@@ -129,8 +129,8 @@ Analog input can be configured as following type:
   * Potentiometer/Note: Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * FSR: Used for FSR sensors. This type sends MIDI note on event with velocity being applied pressure on FSR.
   * Button: Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
-  * NRPN/7-bit: Sends NRPN message with control value being 0-127 depending on applied voltage, that is, potentiometer position.
-  * NRPN/14-bit: Sends NRPN message with controller value being 0-16383 (split into two messages) depending on applied voltage, that is, potentiometer position.
+  * NRPN/7-bit: Sends NRPN message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value.
+  * NRPN/14-bit: Sends NRPN message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
 
 ### CC number section
 
