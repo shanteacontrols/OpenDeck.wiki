@@ -82,12 +82,9 @@ Buttons can send following messages:
 Each button can have assigned any MIDI ID between 0-127. By default, button has same MIDI ID as its index (button 0 has ID 0, button 1 has ID 1 etc.). This ID represents different value depending on message type:
   * Notes: ID is MIDI note numner
   * Program change: ID is MIDI program number
-  * CC: ID is MIDI CC number
-  * CC with 0 reset: ID is MIDI CC number
-  * MMC Play: ID is MMC channel number
-  * MMC Stop: ID is MMC channel number
-  * MMC Pause: ID is MMC channel number
-  * MMC Record: ID is MMC channel number
+  * CC messages: ID is MIDI CC number
+  * MMC messages: ID is MMC channel number
+  * Real Time messages: ID is ignored
 
 ### MIDI velocity/control value
 
