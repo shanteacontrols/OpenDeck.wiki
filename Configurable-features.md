@@ -125,9 +125,12 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 ### Type section
 
 Analog input can be configured as following type:
-  * Potentiometer: Sends CC values 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
+  * Potentiometer/CC: Sends CC message with controller being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
+* Potentiometer/Note: Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * FSR: Used for FSR sensors. This type sends MIDI note on event with velocity being applied pressure on FSR.
   * Button: Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
+* NRPN/7-bit: Sends NRPN message with controller value being 0-127 depending on applied voltage, that is, potentiometer position.
+* NRPN/14-bit: Sends NRPN message with controller value being 0-16383 (split into two messages) depending on applied voltage, that is, potentiometer position.
 
 ### CC number section
 
