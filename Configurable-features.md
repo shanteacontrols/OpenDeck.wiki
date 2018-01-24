@@ -70,6 +70,12 @@ Buttons can send following messages:
   * MMC Stop (sent on press only - button type is ignored)
   * MMC Pause (sent on press only - button type is ignored)
   * MMC Record (recording will be started on first press and stopped on second - button type is ignored)
+  * Real Time Clock (sent on press only - button type is ignored)
+  * Real Time Start (sent on press only - button type is ignored)
+  * Real Time Continue (sent on press only - button type is ignored)
+  * Real Time Stop (sent on press only - button type is ignored)
+  * Real Time Active Sensing (sent on press only - button type is ignored)
+  * Real Time System Reset (sent on press only - button type is ignored)
 
 ### MIDI ID
 
