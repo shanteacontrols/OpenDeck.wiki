@@ -292,6 +292,16 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 
 ### Arduino Uno
 ### Arduino Pro Micro
+
+Since Arduino Pro Micro supports 8 digital inputs, 4 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Pro Micro board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 1         | RX    | GND   | TX    | 
+| 2         | 2     | GND   | 3     | 
+| 3         | 4     | GND   | 5     | 
+| 4         | 6     | GND   | 7     | 
+
 ### Arduino Leonardo
 ### Arduino Mega2560
 
