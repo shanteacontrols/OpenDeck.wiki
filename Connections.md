@@ -230,7 +230,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 ### Official OpenDeck board
 
-Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoder on OpenDeck board. Encoders are connected to same pin headers are buttons (IH1-IH8).
+Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on OpenDeck board. Encoders are connected to same pin headers are buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |------------|-------|-------|-------| 
@@ -272,6 +272,26 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 ### Arduino Leonardo
 ### Arduino Mega2560
 
+Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Mega board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|------------|-------|-------|-------| 
+| 1          | 52    | GND    | 50    | 
+| 2          | 48    | GND    | 46    | 
+| 3          | 44    | GND    | 42    | 
+| 4          | 40    | GND    | 38    | 
+| 5          | 36    | GND    | 34    | 
+| 6          | 32    | GND    | 30    | 
+| 7          | 28    | GND    | 26    | 
+| 8          | 24    | GND    | 22    | 
+| 9          | 53    | GND    | 51    | 
+| 10         | 49    | GND    | 47    | 
+| 11         | 45    | GND    | 43    | 
+| 12         | 41    | GND    | 39    | 
+| 13         | 37    | GND    | 35    | 
+| 14         | 33    | GND    | 31    | 
+| 15         | 29    | GND    | 27    | 
+| 16         | 25    | GND    | 23    | 
 
 ## Potentiometers
 
@@ -288,7 +308,6 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
  
-
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |------------------|-------|-------|-------| 
 | 1                | A-    | AS1   | A+    | 
@@ -328,6 +347,28 @@ OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inp
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
+
+Arduino Mega board supports a total of 16 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Mega board.
+
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|------------------|-------|-------|-------| 
+| 1                | 5V    | A0   | GND    | 
+| 2                | 5V    | A1   | GND    | 
+| 3                | 5V    | A2   | GND    | 
+| 4                | 5V    | A3   | GND    | 
+| 5                | 5V    | A4   | GND    | 
+| 6                | 5V    | A5   | GND    | 
+| 7                | 5V    | A6   | GND    | 
+| 8                | 5V    | A7   | GND    | 
+| 9                | 5V    | A8   | GND    | 
+| 10               | 5V    | A9  | GND    | 
+| 11               | 5V    | A10  | GND    | 
+| 12               | 5V    | A11  | GND    | 
+| 13               | 5V    | A12  | GND    | 
+| 14               | 5V    | A13  | GND    | 
+| 15               | 5V    | A14  | GND    | 
+| 16               | 5V    | A15  | GND    | 
 
 ## FSRs
 
@@ -380,6 +421,27 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 ### Arduino Pro Micro
 ### Arduino Leonardo
 ### Arduino Mega2560
+
+Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
+
+| FSR # | Pin 1 | Pin 2 | Pin 2                | 
+|--------|-------|-------|----------------------| 
+| 1      | 5V    | A0   | GND with 1k resistor | 
+| 2      | 5V    | A1   | GND with 1k resistor | 
+| 3      | 5V    | A2   | GND with 1k resistor | 
+| 4      | 5V    | A3   | GND with 1k resistor | 
+| 5      | 5V    | A4   | GND with 1k resistor | 
+| 6      | 5V    | A5   | GND with 1k resistor | 
+| 7      | 5V    | A6   | GND with 1k resistor | 
+| 8      | 5V    | A7   | GND with 1k resistor | 
+| 9      | 5V    | A8   | GND with 1k resistor | 
+| 10     | 5V    | A9   | GND with 1k resistor | 
+| 11     | 5V    | A10  | GND with 1k resistor | 
+| 12     | 5V    | A11  | GND with 1k resistor | 
+| 13     | 5V    | A12  | GND with 1k resistor | 
+| 14     | 5V    | A13  | GND with 1k resistor | 
+| 15     | 5V    | A14  | GND with 1k resistor | 
+| 16     | 5V    | A15  | GND with 1k resistor | 
 
 ## Single-color LEDs
 
