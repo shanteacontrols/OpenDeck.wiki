@@ -511,6 +511,26 @@ OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contai
 ### Arduino Leonardo
 ### Arduino Mega2560
 
+Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
+
+| LED # | Anode | Cathode | 
+|--------|-------|---------| 
+| 1      | 17    | GND     | 
+| 2      | 16    | GND     | 
+| 3      | 15    | GND     | 
+| 4      | 14    | GND     | 
+| 5      | 2    | GND      | 
+| 6      | 3    | GND      | 
+| 7      | 4    | GND      | 
+| 8      | 5    | GND      | 
+| 9      | 6    | GND      | 
+| 10     | 7    | GND      | 
+| 11     | 8    | GND      | 
+| 12     | 9    | GND      | 
+| 13     | 10    | GND     | 
+| 14     | 11    | GND     | 
+| 15     | 12    | GND     | 
+| 16     | 13    | GND     | 
 
 ## RGB LEDs
 
