@@ -381,40 +381,40 @@ While FSR can be used as standard potentiometer, it is recommended to set analog
 
 OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground (A-) for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
 
-| FSR # | Pin 1 | Pin 2 | Pin 2                 | 
-|--------|-------|-------|----------------------| 
-| 1      | A+    | AS1   | A- with 1k resistor  | 
-| 2      | A+    | AS2   | A- with 1k resistor  | 
-| 3      | A+    | AS3   | A- with 1k resistor  | 
-| 4      | A+    | AS4   | A- with 1k resistor  | 
-| 5      | A+    | AS5   | A- with 1k resistor  | 
-| 6      | A+    | AS6   | A- with 1k resistor  | 
-| 7      | A+    | AS7   | A- with 1k resistor  | 
-| 8      | A+    | AS8   | A- with 1k resistor  | 
-| 9      | A+    | AS9   | A- with 1k resistor  | 
-| 10     | A+    | AS10  | A- with 1k resistor  | 
-| 11     | A+    | AS11  | A- with 1k resistor  | 
-| 12     | A+    | AS12  | A- with 1k resistor  | 
-| 13     | A+    | AS13  | A- with 1k resistor  | 
-| 14     | A+    | AS14  | A- with 1k resistor  | 
-| 15     | A+    | AS15  | A- with 1k resistor  | 
-| 16     | A+    | AS16  | A- with 1k resistor  | 
-| 17     | A+    | AS17  | A- with 1k resistor  | 
-| 18     | A+    | AS18  | A- with 1k resistor  | 
-| 19     | A+    | AS19  | A- with 1k resistor  | 
-| 20     | A+    | AS20  | A- with 1k resistor  | 
-| 21     | A+    | AS21  | A- with 1k resistor  | 
-| 22     | A+    | AS22  | A- with 1k resistor  | 
-| 23     | A+    | AS23  | A- with 1k resistor  | 
-| 24     | A+    | AS24  | A- with 1k resistor  | 
-| 25     | A+    | AS25  | A- with 1k resistor  | 
-| 26     | A+    | AS26  | A- with 1k resistor  | 
-| 27     | A+    | AS27  | A- with 1k resistor  | 
-| 28     | A+    | AS28  | A- with 1k resistor  | 
-| 29     | A+    | AS29  | A- with 1k resistor  | 
-| 30     | A+    | AS30  | A- with 1k resistor  | 
-| 31     | A+    | AS31  | A- with 1k resistor  | 
-| 32     | A+    | AS32  | A- with 1k resistor  | 
+| FSR # | Pin 1 | Pin 2 | Pin 2                | 
+|-------|-------|-------|----------------------| 
+| 1     | A+    | AS1   | A- with 1k resistor  | 
+| 2     | A+    | AS2   | A- with 1k resistor  | 
+| 3     | A+    | AS3   | A- with 1k resistor  | 
+| 4     | A+    | AS4   | A- with 1k resistor  | 
+| 5     | A+    | AS5   | A- with 1k resistor  | 
+| 6     | A+    | AS6   | A- with 1k resistor  | 
+| 7     | A+    | AS7   | A- with 1k resistor  | 
+| 8     | A+    | AS8   | A- with 1k resistor  | 
+| 9     | A+    | AS9   | A- with 1k resistor  | 
+| 10    | A+    | AS10  | A- with 1k resistor  | 
+| 11    | A+    | AS11  | A- with 1k resistor  | 
+| 12    | A+    | AS12  | A- with 1k resistor  | 
+| 13    | A+    | AS13  | A- with 1k resistor  | 
+| 14    | A+    | AS14  | A- with 1k resistor  | 
+| 15    | A+    | AS15  | A- with 1k resistor  | 
+| 16    | A+    | AS16  | A- with 1k resistor  | 
+| 17    | A+    | AS17  | A- with 1k resistor  | 
+| 18    | A+    | AS18  | A- with 1k resistor  | 
+| 19    | A+    | AS19  | A- with 1k resistor  | 
+| 20    | A+    | AS20  | A- with 1k resistor  | 
+| 21    | A+    | AS21  | A- with 1k resistor  | 
+| 22    | A+    | AS22  | A- with 1k resistor  | 
+| 23    | A+    | AS23  | A- with 1k resistor  | 
+| 24    | A+    | AS24  | A- with 1k resistor  | 
+| 25    | A+    | AS25  | A- with 1k resistor  | 
+| 26    | A+    | AS26  | A- with 1k resistor  | 
+| 27    | A+    | AS27  | A- with 1k resistor  | 
+| 28    | A+    | AS28  | A- with 1k resistor  | 
+| 29    | A+    | AS29  | A- with 1k resistor  | 
+| 30    | A+    | AS30  | A- with 1k resistor  | 
+| 31    | A+    | AS31  | A- with 1k resistor  | 
+| 32    | A+    | AS32  | A- with 1k resistor  | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -423,24 +423,24 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 
 Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
 
-| FSR # | Pin 1 | Pin 2 | Pin 2                | 
-|--------|-------|------|----------------------| 
-| 1      | 5V    | A0   | GND with 1k resistor | 
-| 2      | 5V    | A1   | GND with 1k resistor | 
-| 3      | 5V    | A2   | GND with 1k resistor | 
-| 4      | 5V    | A3   | GND with 1k resistor | 
-| 5      | 5V    | A4   | GND with 1k resistor | 
-| 6      | 5V    | A5   | GND with 1k resistor | 
-| 7      | 5V    | A6   | GND with 1k resistor | 
-| 8      | 5V    | A7   | GND with 1k resistor | 
-| 9      | 5V    | A8   | GND with 1k resistor | 
-| 10     | 5V    | A9   | GND with 1k resistor | 
-| 11     | 5V    | A10  | GND with 1k resistor | 
-| 12     | 5V    | A11  | GND with 1k resistor | 
-| 13     | 5V    | A12  | GND with 1k resistor | 
-| 14     | 5V    | A13  | GND with 1k resistor | 
-| 15     | 5V    | A14  | GND with 1k resistor | 
-| 16     | 5V    | A15  | GND with 1k resistor | 
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 1     | 5V    | A0   | GND with 1k resistor | 
+| 2     | 5V    | A1   | GND with 1k resistor | 
+| 3     | 5V    | A2   | GND with 1k resistor | 
+| 4     | 5V    | A3   | GND with 1k resistor | 
+| 5     | 5V    | A4   | GND with 1k resistor | 
+| 6     | 5V    | A5   | GND with 1k resistor | 
+| 7     | 5V    | A6   | GND with 1k resistor | 
+| 8     | 5V    | A7   | GND with 1k resistor | 
+| 9     | 5V    | A8   | GND with 1k resistor | 
+| 10    | 5V    | A9   | GND with 1k resistor | 
+| 11    | 5V    | A10  | GND with 1k resistor | 
+| 12    | 5V    | A11  | GND with 1k resistor | 
+| 13    | 5V    | A12  | GND with 1k resistor | 
+| 14    | 5V    | A13  | GND with 1k resistor | 
+| 15    | 5V    | A14  | GND with 1k resistor | 
+| 16    | 5V    | A15  | GND with 1k resistor | 
 
 ## Single-color LEDs
 
@@ -455,55 +455,55 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. All LED 
 OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contains resistors for LEDs, so external ones aren't required. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
 
 | LED # | Anode | Cathode | 
-|--------|-------|---------| 
-| 1      | R1    | C1      | 
-| 2      | R1    | C2      | 
-| 3      | R1    | C3      | 
-| 4      | R1    | C4      | 
-| 5      | R1    | C5      | 
-| 6      | R1    | C6      | 
-| 7      | R1    | C7      | 
-| 8      | R1    | C8      | 
-| 9      | R2    | C1      | 
-| 10     | R2    | C2      | 
-| 11     | R2    | C3      | 
-| 12     | R2    | C4      | 
-| 13     | R2    | C5      | 
-| 14     | R2    | C6      | 
-| 15     | R2    | C7      | 
-| 16     | R2    | C8      | 
-| 17     | R3    | C1      | 
-| 18     | R3    | C2      | 
-| 19     | R3    | C3      | 
-| 20     | R3    | C4      | 
-| 21     | R3    | C5      | 
-| 22     | R3    | C6      | 
-| 23     | R3    | C7      | 
-| 24     | R3    | C8      | 
-| 25     | R4    | C1      | 
-| 26     | R4    | C2      | 
-| 27     | R4    | C3      | 
-| 28     | R4    | C4      | 
-| 29     | R4    | C5      | 
-| 30     | R4    | C6      | 
-| 31     | R4    | C7      | 
-| 32     | R4    | C8      | 
-| 33     | R5    | C1      | 
-| 34     | R5    | C2      | 
-| 35     | R5    | C3      | 
-| 36     | R5    | C4      | 
-| 37     | R5    | C5      | 
-| 38     | R5    | C6      | 
-| 39     | R5    | C7      | 
-| 40     | R5    | C8      | 
-| 41     | R6    | C1      | 
-| 42     | R6    | C2      | 
-| 43     | R6    | C3      | 
-| 44     | R6    | C4      | 
-| 45     | R6    | C5      | 
-| 46     | R6    | C6      | 
-| 47     | R6    | C7      | 
-| 48     | R6    | C8      | 
+|-------|-------|---------| 
+| 1     | R1    | C1      | 
+| 2     | R1    | C2      | 
+| 3     | R1    | C3      | 
+| 4     | R1    | C4      | 
+| 5     | R1    | C5      | 
+| 6     | R1    | C6      | 
+| 7     | R1    | C7      | 
+| 8     | R1    | C8      | 
+| 9     | R2    | C1      | 
+| 10    | R2    | C2      | 
+| 11    | R2    | C3      | 
+| 12    | R2    | C4      | 
+| 13    | R2    | C5      | 
+| 14    | R2    | C6      | 
+| 15    | R2    | C7      | 
+| 16    | R2    | C8      | 
+| 17    | R3    | C1      | 
+| 18    | R3    | C2      | 
+| 19    | R3    | C3      | 
+| 20    | R3    | C4      | 
+| 21    | R3    | C5      | 
+| 22    | R3    | C6      | 
+| 23    | R3    | C7      | 
+| 24    | R3    | C8      | 
+| 25    | R4    | C1      | 
+| 26    | R4    | C2      | 
+| 27    | R4    | C3      | 
+| 28    | R4    | C4      | 
+| 29    | R4    | C5      | 
+| 30    | R4    | C6      | 
+| 31    | R4    | C7      | 
+| 32    | R4    | C8      | 
+| 33    | R5    | C1      | 
+| 34    | R5    | C2      | 
+| 35    | R5    | C3      | 
+| 36    | R5    | C4      | 
+| 37    | R5    | C5      | 
+| 38    | R5    | C6      | 
+| 39    | R5    | C7      | 
+| 40    | R5    | C8      | 
+| 41    | R6    | C1      | 
+| 42    | R6    | C2      | 
+| 43    | R6    | C3      | 
+| 44    | R6    | C4      | 
+| 45    | R6    | C5      | 
+| 46    | R6    | C6      | 
+| 47    | R6    | C7      | 
+| 48    | R6    | C8      | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -513,23 +513,23 @@ OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contai
 Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
 
 | LED # | Anode | Cathode | 
-|--------|------|---------| 
-| 1      | 17   | GND     | 
-| 2      | 16   | GND     | 
-| 3      | 15   | GND     | 
-| 4      | 14   | GND     | 
-| 5      | 2    | GND     | 
-| 6      | 3    | GND     | 
-| 7      | 4    | GND     | 
-| 8      | 5    | GND     | 
-| 9      | 6    | GND     | 
-| 10     | 7    | GND     | 
-| 11     | 8    | GND     | 
-| 12     | 9    | GND     | 
-| 13     | 10   | GND     | 
-| 14     | 11   | GND     | 
-| 15     | 12   | GND     | 
-| 16     | 13   | GND     | 
+|-------|------ |---------| 
+| 1     | 17    | GND     | 
+| 2     | 16    | GND     | 
+| 3     | 15    | GND     | 
+| 4     | 14    | GND     | 
+| 5     | 2     | GND     | 
+| 6     | 3     | GND     | 
+| 7     | 4     | GND     | 
+| 8     | 5     | GND     | 
+| 9     | 6     | GND     | 
+| 10    | 7     | GND     | 
+| 11    | 8     | GND     | 
+| 12    | 9     | GND     | 
+| 13    | 10    | GND     | 
+| 14    | 11    | GND     | 
+| 15    | 12    | GND     | 
+| 16    | 13    | GND     | 
 
 ## RGB LEDs
 
