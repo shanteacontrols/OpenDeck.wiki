@@ -275,23 +275,23 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Mega board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|------------|-------|-------|-------| 
-| 1          | 52    | GND    | 50    | 
-| 2          | 48    | GND    | 46    | 
-| 3          | 44    | GND    | 42    | 
-| 4          | 40    | GND    | 38    | 
-| 5          | 36    | GND    | 34    | 
-| 6          | 32    | GND    | 30    | 
-| 7          | 28    | GND    | 26    | 
-| 8          | 24    | GND    | 22    | 
-| 9          | 53    | GND    | 51    | 
-| 10         | 49    | GND    | 47    | 
-| 11         | 45    | GND    | 43    | 
-| 12         | 41    | GND    | 39    | 
-| 13         | 37    | GND    | 35    | 
-| 14         | 33    | GND    | 31    | 
-| 15         | 29    | GND    | 27    | 
-| 16         | 25    | GND    | 23    | 
+|-----------|-------|-------|-------| 
+| 1         | 52    | GND   | 50    | 
+| 2         | 48    | GND   | 46    | 
+| 3         | 44    | GND   | 42    | 
+| 4         | 40    | GND   | 38    | 
+| 5         | 36    | GND   | 34    | 
+| 6         | 32    | GND   | 30    | 
+| 7         | 28    | GND   | 26    | 
+| 8         | 24    | GND   | 22    | 
+| 9         | 53    | GND   | 51    | 
+| 10        | 49    | GND   | 47    | 
+| 11        | 45    | GND   | 43    | 
+| 12        | 41    | GND   | 39    | 
+| 13        | 37    | GND   | 35    | 
+| 14        | 33    | GND   | 31    | 
+| 15        | 29    | GND   | 27    | 
+| 16        | 25    | GND   | 23    | 
 
 ## Potentiometers
 
@@ -307,41 +307,40 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
- 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|------------------|-------|-------|-------| 
-| 1                | A-    | AS1   | A+    | 
-| 2                | A-    | AS2   | A+    | 
-| 3                | A-    | AS3   | A+    | 
-| 4                | A-    | AS4   | A+    | 
-| 5                | A-    | AS5   | A+    | 
-| 6                | A-    | AS6   | A+    | 
-| 7                | A-    | AS7   | A+    | 
-| 8                | A-    | AS8   | A+    | 
-| 9                | A-    | AS9   | A+    | 
-| 10               | A-    | AS10  | A+    | 
-| 11               | A-    | AS11  | A+    | 
-| 12               | A-    | AS12  | A+    | 
-| 13               | A-    | AS13  | A+    | 
-| 14               | A-    | AS14  | A+    | 
-| 15               | A-    | AS15  | A+    | 
-| 16               | A-    | AS16  | A+    | 
-| 17               | A-    | AS17  | A+    | 
-| 18               | A-    | AS18  | A+    | 
-| 19               | A-    | AS19  | A+    | 
-| 20               | A-    | AS20  | A+    | 
-| 21               | A-    | AS21  | A+    | 
-| 22               | A-    | AS22  | A+    | 
-| 23               | A-    | AS23  | A+    | 
-| 24               | A-    | AS24  | A+    | 
-| 25               | A-    | AS25  | A+    | 
-| 26               | A-    | AS26  | A+    | 
-| 27               | A-    | AS27  | A+    | 
-| 28               | A-    | AS28  | A+    | 
-| 29               | A-    | AS29  | A+    | 
-| 30               | A-    | AS30  | A+    | 
-| 31               | A-    | AS31  | A+    | 
-| 32               | A-    | AS32  | A+    | 
+|-----------------|-------|-------|-------| 
+| 1               | A-    | AS1   | A+    | 
+| 2               | A-    | AS2   | A+    | 
+| 3               | A-    | AS3   | A+    | 
+| 4               | A-    | AS4   | A+    | 
+| 5               | A-    | AS5   | A+    | 
+| 6               | A-    | AS6   | A+    | 
+| 7               | A-    | AS7   | A+    | 
+| 8               | A-    | AS8   | A+    | 
+| 9               | A-    | AS9   | A+    | 
+| 10              | A-    | AS10  | A+    | 
+| 11              | A-    | AS11  | A+    | 
+| 12              | A-    | AS12  | A+    | 
+| 13              | A-    | AS13  | A+    | 
+| 14              | A-    | AS14  | A+    | 
+| 15              | A-    | AS15  | A+    | 
+| 16              | A-    | AS16  | A+    | 
+| 17              | A-    | AS17  | A+    | 
+| 18              | A-    | AS18  | A+    | 
+| 19              | A-    | AS19  | A+    | 
+| 20              | A-    | AS20  | A+    | 
+| 21              | A-    | AS21  | A+    | 
+| 22              | A-    | AS22  | A+    | 
+| 23              | A-    | AS23  | A+    | 
+| 24              | A-    | AS24  | A+    | 
+| 25              | A-    | AS25  | A+    | 
+| 26              | A-    | AS26  | A+    | 
+| 27              | A-    | AS27  | A+    | 
+| 28              | A-    | AS28  | A+    | 
+| 29              | A-    | AS29  | A+    | 
+| 30              | A-    | AS30  | A+    | 
+| 31              | A-    | AS31  | A+    | 
+| 32              | A-    | AS32  | A+    | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -352,23 +351,23 @@ Arduino Mega board supports a total of 16 potentiometers. Table below shows corr
 
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|------------------|-------|-------|-------| 
-| 1                | 5V    | A0   | GND    | 
-| 2                | 5V    | A1   | GND    | 
-| 3                | 5V    | A2   | GND    | 
-| 4                | 5V    | A3   | GND    | 
-| 5                | 5V    | A4   | GND    | 
-| 6                | 5V    | A5   | GND    | 
-| 7                | 5V    | A6   | GND    | 
-| 8                | 5V    | A7   | GND    | 
-| 9                | 5V    | A8   | GND    | 
-| 10               | 5V    | A9  | GND    | 
-| 11               | 5V    | A10  | GND    | 
-| 12               | 5V    | A11  | GND    | 
-| 13               | 5V    | A12  | GND    | 
-| 14               | 5V    | A13  | GND    | 
-| 15               | 5V    | A14  | GND    | 
-| 16               | 5V    | A15  | GND    | 
+|------------------|------|-------|-------| 
+| 1                | 5V   | A0    | GND   | 
+| 2                | 5V   | A1    | GND   | 
+| 3                | 5V   | A2    | GND   | 
+| 4                | 5V   | A3    | GND   | 
+| 5                | 5V   | A4    | GND   | 
+| 6                | 5V   | A5    | GND   | 
+| 7                | 5V   | A6    | GND   | 
+| 8                | 5V   | A7    | GND   | 
+| 9                | 5V   | A8    | GND   | 
+| 10               | 5V   | A9    | GND   | 
+| 11               | 5V   | A10   | GND   | 
+| 12               | 5V   | A11   | GND   | 
+| 13               | 5V   | A12   | GND   | 
+| 14               | 5V   | A13   | GND   | 
+| 15               | 5V   | A14   | GND   | 
+| 16               | 5V   | A15   | GND   | 
 
 ## FSRs
 
@@ -382,40 +381,40 @@ While FSR can be used as standard potentiometer, it is recommended to set analog
 
 OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground (A-) for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
 
-| FSR # | Pin 1 | Pin 2 | Pin 2                | 
+| FSR # | Pin 1 | Pin 2 | Pin 2                 | 
 |--------|-------|-------|----------------------| 
-| 1      | A+    | AS1   | A- with 1k resistor | 
-| 2      | A+    | AS2   | A- with 1k resistor | 
-| 3      | A+    | AS3   | A- with 1k resistor | 
-| 4      | A+    | AS4   | A- with 1k resistor | 
-| 5      | A+    | AS5   | A- with 1k resistor | 
-| 6      | A+    | AS6   | A- with 1k resistor | 
-| 7      | A+    | AS7   | A- with 1k resistor | 
-| 8      | A+    | AS8   | A- with 1k resistor | 
-| 9      | A+    | AS9   | A- with 1k resistor | 
-| 10     | A+    | AS10  | A- with 1k resistor | 
-| 11     | A+    | AS11  | A- with 1k resistor | 
-| 12     | A+    | AS12  | A- with 1k resistor | 
-| 13     | A+    | AS13  | A- with 1k resistor | 
-| 14     | A+    | AS14  | A- with 1k resistor | 
-| 15     | A+    | AS15  | A- with 1k resistor | 
-| 16     | A+    | AS16  | A- with 1k resistor | 
-| 17     | A+    | AS17  | A- with 1k resistor | 
-| 18     | A+    | AS18  | A- with 1k resistor | 
-| 19     | A+    | AS19  | A- with 1k resistor | 
-| 20     | A+    | AS20  | A- with 1k resistor | 
-| 21     | A+    | AS21  | A- with 1k resistor | 
-| 22     | A+    | AS22  | A- with 1k resistor | 
-| 23     | A+    | AS23  | A- with 1k resistor | 
-| 24     | A+    | AS24  | A- with 1k resistor | 
-| 25     | A+    | AS25  | A- with 1k resistor | 
-| 26     | A+    | AS26  | A- with 1k resistor | 
-| 27     | A+    | AS27  | A- with 1k resistor | 
-| 28     | A+    | AS28  | A- with 1k resistor | 
-| 29     | A+    | AS29  | A- with 1k resistor | 
-| 30     | A+    | AS30  | A- with 1k resistor | 
-| 31     | A+    | AS31  | A- with 1k resistor | 
-| 32     | A+    | AS32  | A- with 1k resistor | 
+| 1      | A+    | AS1   | A- with 1k resistor  | 
+| 2      | A+    | AS2   | A- with 1k resistor  | 
+| 3      | A+    | AS3   | A- with 1k resistor  | 
+| 4      | A+    | AS4   | A- with 1k resistor  | 
+| 5      | A+    | AS5   | A- with 1k resistor  | 
+| 6      | A+    | AS6   | A- with 1k resistor  | 
+| 7      | A+    | AS7   | A- with 1k resistor  | 
+| 8      | A+    | AS8   | A- with 1k resistor  | 
+| 9      | A+    | AS9   | A- with 1k resistor  | 
+| 10     | A+    | AS10  | A- with 1k resistor  | 
+| 11     | A+    | AS11  | A- with 1k resistor  | 
+| 12     | A+    | AS12  | A- with 1k resistor  | 
+| 13     | A+    | AS13  | A- with 1k resistor  | 
+| 14     | A+    | AS14  | A- with 1k resistor  | 
+| 15     | A+    | AS15  | A- with 1k resistor  | 
+| 16     | A+    | AS16  | A- with 1k resistor  | 
+| 17     | A+    | AS17  | A- with 1k resistor  | 
+| 18     | A+    | AS18  | A- with 1k resistor  | 
+| 19     | A+    | AS19  | A- with 1k resistor  | 
+| 20     | A+    | AS20  | A- with 1k resistor  | 
+| 21     | A+    | AS21  | A- with 1k resistor  | 
+| 22     | A+    | AS22  | A- with 1k resistor  | 
+| 23     | A+    | AS23  | A- with 1k resistor  | 
+| 24     | A+    | AS24  | A- with 1k resistor  | 
+| 25     | A+    | AS25  | A- with 1k resistor  | 
+| 26     | A+    | AS26  | A- with 1k resistor  | 
+| 27     | A+    | AS27  | A- with 1k resistor  | 
+| 28     | A+    | AS28  | A- with 1k resistor  | 
+| 29     | A+    | AS29  | A- with 1k resistor  | 
+| 30     | A+    | AS30  | A- with 1k resistor  | 
+| 31     | A+    | AS31  | A- with 1k resistor  | 
+| 32     | A+    | AS32  | A- with 1k resistor  | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -425,7 +424,7 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2                | 
-|--------|-------|-------|----------------------| 
+|--------|-------|------|----------------------| 
 | 1      | 5V    | A0   | GND with 1k resistor | 
 | 2      | 5V    | A1   | GND with 1k resistor | 
 | 3      | 5V    | A2   | GND with 1k resistor | 
@@ -514,23 +513,23 @@ OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contai
 Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
 
 | LED # | Anode | Cathode | 
-|--------|-------|---------| 
-| 1      | 17    | GND     | 
-| 2      | 16    | GND     | 
-| 3      | 15    | GND     | 
-| 4      | 14    | GND     | 
-| 5      | 2    | GND      | 
-| 6      | 3    | GND      | 
-| 7      | 4    | GND      | 
-| 8      | 5    | GND      | 
-| 9      | 6    | GND      | 
-| 10     | 7    | GND      | 
-| 11     | 8    | GND      | 
-| 12     | 9    | GND      | 
-| 13     | 10    | GND     | 
-| 14     | 11    | GND     | 
-| 15     | 12    | GND     | 
-| 16     | 13    | GND     | 
+|--------|------|---------| 
+| 1      | 17   | GND     | 
+| 2      | 16   | GND     | 
+| 3      | 15   | GND     | 
+| 4      | 14   | GND     | 
+| 5      | 2    | GND     | 
+| 6      | 3    | GND     | 
+| 7      | 4    | GND     | 
+| 8      | 5    | GND     | 
+| 9      | 6    | GND     | 
+| 10     | 7    | GND     | 
+| 11     | 8    | GND     | 
+| 12     | 9    | GND     | 
+| 13     | 10   | GND     | 
+| 14     | 11   | GND     | 
+| 15     | 12   | GND     | 
+| 16     | 13   | GND     | 
 
 ## RGB LEDs
 
@@ -568,3 +567,12 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 ### Arduino Leonardo
 ### Arduino Mega2560
 
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Mega board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | 17          | 16            | 15           | GND     | 
+| 2          | 14          | 2             | 3            | GND     | 
+| 3          | 4           | 5             | 6            | GND     | 
+| 4          | 7           | 8             | 9            | GND     | 
+| 5          | 10          | 11            | 12           | GND     |  
