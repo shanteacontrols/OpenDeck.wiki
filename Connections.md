@@ -161,6 +161,29 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 
 ### Arduino Uno
 ### Arduino Pro Micro
+
+A total of 8 buttons can be connected to Arduino Pro Micro. Table below displays pins on which buttons should be connected.
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 1        | RX    | GND   | 
+| 2        | TX    | GND   | 
+| 3        | 2     | GND   | 
+| 4        | 3     | GND   | 
+| 5        | 4     | GND   | 
+| 6        | 5     | GND   | 
+| 7        | 6     | GND   | 
+| 8        | 7     | GND   |
+
+Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 8, since 7 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 9        | A0    | 5V    | 
+| 10       | A1    | 5V    | 
+| 11       | A2    | 5V    | 
+| 12       | A3    | 5V    | 
+
 ### Arduino Leonardo
 ### Arduino Mega2560
 
