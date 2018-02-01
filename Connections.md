@@ -56,108 +56,108 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. 
 
 | Button # | Pin 1 | Pin 2 | 
-|-----------|-------|-------| 
-| 1         | R1    | C1    | 
-| 2         | R1    | C2    | 
-| 3         | R1    | C3    | 
-| 4         | R1    | C4    | 
-| 5         | R1    | C5    | 
-| 6         | R1    | C6    | 
-| 7         | R1    | C7    | 
-| 8         | R1    | C8    | 
-| 9         | R2    | C1    | 
-| 10        | R2    | C2    | 
-| 11        | R2    | C3    | 
-| 12        | R2    | C4    | 
-| 13        | R2    | C5    | 
-| 14        | R2    | C6    | 
-| 15        | R2    | C7    | 
-| 16        | R2    | C8    | 
-| 17        | R3    | C1    | 
-| 18        | R3    | C2    | 
-| 19        | R3    | C3    | 
-| 20        | R3    | C4    | 
-| 21        | R3    | C5    | 
-| 22        | R3    | C6    | 
-| 23        | R3    | C7    | 
-| 24        | R3    | C8    | 
-| 25        | R4    | C1    | 
-| 26        | R4    | C2    | 
-| 27        | R4    | C3    | 
-| 28        | R4    | C4    | 
-| 29        | R4    | C5    | 
-| 30        | R4    | C6    | 
-| 31        | R4    | C7    | 
-| 32        | R4    | C8    | 
-| 33        | R5    | C1    | 
-| 34        | R5    | C2    | 
-| 35        | R5    | C3    | 
-| 36        | R5    | C4    | 
-| 37        | R5    | C5    | 
-| 38        | R5    | C6    | 
-| 39        | R5    | C7    | 
-| 40        | R5    | C8    | 
-| 41        | R6    | C1    | 
-| 42        | R6    | C2    | 
-| 43        | R6    | C3    | 
-| 44        | R6    | C4    | 
-| 45        | R6    | C5    | 
-| 46        | R6    | C6    | 
-| 47        | R6    | C7    | 
-| 48        | R6    | C8    | 
-| 49        | R7    | C1    | 
-| 50        | R7    | C2    | 
-| 51        | R7    | C3    | 
-| 52        | R7    | C4    | 
-| 53        | R7    | C5    | 
-| 54        | R7    | C6    | 
-| 55        | R7    | C7    | 
-| 56        | R7    | C8    | 
-| 57        | R8    | C1    | 
-| 58        | R8    | C2    | 
-| 59        | R8    | C3    | 
-| 60        | R8    | C4    | 
-| 61        | R8    | C5    | 
-| 62        | R8    | C6    | 
-| 63        | R8    | C7    | 
-| 64        | R8    | C8    | 
+|----------|-------|-------| 
+| 1        | R1    | C1    | 
+| 2        | R1    | C2    | 
+| 3        | R1    | C3    | 
+| 4        | R1    | C4    | 
+| 5        | R1    | C5    | 
+| 6        | R1    | C6    | 
+| 7        | R1    | C7    | 
+| 8        | R1    | C8    | 
+| 9        | R2    | C1    | 
+| 10       | R2    | C2    | 
+| 11       | R2    | C3    | 
+| 12       | R2    | C4    | 
+| 13       | R2    | C5    | 
+| 14       | R2    | C6    | 
+| 15       | R2    | C7    | 
+| 16       | R2    | C8    | 
+| 17       | R3    | C1    | 
+| 18       | R3    | C2    | 
+| 19       | R3    | C3    | 
+| 20       | R3    | C4    | 
+| 21       | R3    | C5    | 
+| 22       | R3    | C6    | 
+| 23       | R3    | C7    | 
+| 24       | R3    | C8    | 
+| 25       | R4    | C1    | 
+| 26       | R4    | C2    | 
+| 27       | R4    | C3    | 
+| 28       | R4    | C4    | 
+| 29       | R4    | C5    | 
+| 30       | R4    | C6    | 
+| 31       | R4    | C7    | 
+| 32       | R4    | C8    | 
+| 33       | R5    | C1    | 
+| 34       | R5    | C2    | 
+| 35       | R5    | C3    | 
+| 36       | R5    | C4    | 
+| 37       | R5    | C5    | 
+| 38       | R5    | C6    | 
+| 39       | R5    | C7    | 
+| 40       | R5    | C8    | 
+| 41       | R6    | C1    | 
+| 42       | R6    | C2    | 
+| 43       | R6    | C3    | 
+| 44       | R6    | C4    | 
+| 45       | R6    | C5    | 
+| 46       | R6    | C6    | 
+| 47       | R6    | C7    | 
+| 48       | R6    | C8    | 
+| 49       | R7    | C1    | 
+| 50       | R7    | C2    | 
+| 51       | R7    | C3    | 
+| 52       | R7    | C4    | 
+| 53       | R7    | C5    | 
+| 54       | R7    | C6    | 
+| 55       | R7    | C7    | 
+| 56       | R7    | C8    | 
+| 57       | R8    | C1    | 
+| 58       | R8    | C2    | 
+| 59       | R8    | C3    | 
+| 60       | R8    | C4    | 
+| 61       | R8    | C5    | 
+| 62       | R8    | C6    | 
+| 63       | R8    | C7    | 
+| 64       | R8    | C8    | 
 
 Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 64, since 63 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
 
 | Button # | Pin 1 | Pin 2 | 
-|-----------|-------|-------| 
-| 65        | AS1   | A+    | 
-| 66        | AS2   | A+    | 
-| 67        | AS3   | A+    | 
-| 68        | AS4   | A+    | 
-| 69        | AS5   | A+    | 
-| 70        | AS6   | A+    | 
-| 71        | AS7   | A+    | 
-| 72        | AS8   | A+    | 
-| 73        | AS9   | A+    | 
-| 74        | AS10  | A+    | 
-| 75        | AS11  | A+    | 
-| 76        | AS12  | A+    | 
-| 77        | AS13  | A+    | 
-| 78        | AS14  | A+    | 
-| 79        | AS15  | A+    | 
-| 80        | AS16  | A+    | 
-| 81        | AS17  | A+    | 
-| 82        | AS18  | A+    | 
-| 83        | AS19  | A+    | 
-| 84        | AS20  | A+    | 
-| 85        | AS21  | A+    | 
-| 86        | AS22  | A+    | 
-| 87        | AS23  | A+    | 
-| 88        | AS24  | A+    | 
-| 89        | AS25  | A+    | 
-| 90        | AS26  | A+    | 
-| 91        | AS27  | A+    | 
-| 92        | AS28  | A+    | 
-| 93        | AS29  | A+    | 
-| 94        | AS30  | A+    | 
-| 95        | AS31  | A+    | 
-| 96        | AS32  | A+    | 
+|----------|-------|-------| 
+| 65       | AS1   | A+    | 
+| 66       | AS2   | A+    | 
+| 67       | AS3   | A+    | 
+| 68       | AS4   | A+    | 
+| 69       | AS5   | A+    | 
+| 70       | AS6   | A+    | 
+| 71       | AS7   | A+    | 
+| 72       | AS8   | A+    | 
+| 73       | AS9   | A+    | 
+| 74       | AS10  | A+    | 
+| 75       | AS11  | A+    | 
+| 76       | AS12  | A+    | 
+| 77       | AS13  | A+    | 
+| 78       | AS14  | A+    | 
+| 79       | AS15  | A+    | 
+| 80       | AS16  | A+    | 
+| 81       | AS17  | A+    | 
+| 82       | AS18  | A+    | 
+| 83       | AS19  | A+    | 
+| 84       | AS20  | A+    | 
+| 85       | AS21  | A+    | 
+| 86       | AS22  | A+    | 
+| 87       | AS23  | A+    | 
+| 88       | AS24  | A+    | 
+| 89       | AS25  | A+    | 
+| 90       | AS26  | A+    | 
+| 91       | AS27  | A+    | 
+| 92       | AS28  | A+    | 
+| 93       | AS29  | A+    | 
+| 94       | AS30  | A+    | 
+| 95       | AS31  | A+    | 
+| 96       | AS32  | A+    | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -167,60 +167,60 @@ Additional buttons can be connected to analog inputs. In that case, button conne
 A total of 32 buttons can be connected to Arduino Mega. Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
-|-----------|-------|-------| 
-| 1         | 52    | GND    | 
-| 2         | 50    | GND    | 
-| 3         | 48    | GND    | 
-| 4         | 46    | GND    | 
-| 5         | 44    | GND    | 
-| 6         | 42    | GND    | 
-| 7         | 40    | GND    | 
-| 8         | 38    | GND    | 
-| 9         | 36    | GND    | 
-| 10        | 34    | GND    | 
-| 11        | 32    | GND    | 
-| 12        | 30    | GND    | 
-| 13        | 28    | GND    | 
-| 14        | 26    | GND    | 
-| 15        | 24    | GND    | 
-| 16        | 22    | GND    | 
-| 17        | 53    | GND    | 
-| 18        | 51    | GND    | 
-| 19        | 49    | GND    | 
-| 20        | 47    | GND    | 
-| 21        | 45    | GND    | 
-| 22        | 43    | GND    | 
-| 23        | 41    | GND    | 
-| 24        | 39    | GND    | 
-| 25        | 37    | GND    | 
-| 26        | 35    | GND    | 
-| 27        | 33    | GND    | 
-| 28        | 31    | GND    | 
-| 29        | 29    | GND    | 
-| 30        | 27    | GND    | 
-| 31        | 25    | GND    | 
-| 32        | 23    | GND    | 
+|----------|-------|-------| 
+| 1        | 52    | GND   | 
+| 2        | 50    | GND   | 
+| 3        | 48    | GND   | 
+| 4        | 46    | GND   | 
+| 5        | 44    | GND   | 
+| 6        | 42    | GND   | 
+| 7        | 40    | GND   | 
+| 8        | 38    | GND   | 
+| 9        | 36    | GND   | 
+| 10       | 34    | GND   | 
+| 11       | 32    | GND   | 
+| 12       | 30    | GND   | 
+| 13       | 28    | GND   | 
+| 14       | 26    | GND   | 
+| 15       | 24    | GND   | 
+| 16       | 22    | GND   | 
+| 17       | 53    | GND   | 
+| 18       | 51    | GND   | 
+| 19       | 49    | GND   | 
+| 20       | 47    | GND   | 
+| 21       | 45    | GND   | 
+| 22       | 43    | GND   | 
+| 23       | 41    | GND   | 
+| 24       | 39    | GND   | 
+| 25       | 37    | GND   | 
+| 26       | 35    | GND   | 
+| 27       | 33    | GND   | 
+| 28       | 31    | GND   | 
+| 29       | 29    | GND   | 
+| 30       | 27    | GND   | 
+| 31       | 25    | GND   | 
+| 32       | 23    | GND   | 
 
 Additional buttons can be connected to analog inputs. In that case, button connected to first analog input has ID 32, since 31 is last ID when using regular digital inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
 
 | Button # | Pin 1 | Pin 2 | 
-|-----------|-------|-------| 
-| 33        | A0    | 5V    | 
-| 34        | A1    | 5V    | 
-| 35        | A2    | 5V    | 
-| 36        | A3    | 5V    | 
-| 37        | A4    | 5V    | 
-| 38        | A5    | 5V    | 
-| 39        | A6    | 5V    | 
-| 40        | A7    | 5V    | 
-| 41        | A8    | 5V    | 
-| 42        | A9    | 5V    | 
-| 43        | A10   | 5V    | 
-| 44        | A11   | 5V    | 
-| 45        | A12   | 5V    | 
-| 46        | A13   | 5V    | 
-| 47        | A14   | 5V    | 
-| 48        | A15   | 5V    |
+|----------|-------|-------| 
+| 33       | A0    | 5V    | 
+| 34       | A1    | 5V    | 
+| 35       | A2    | 5V    | 
+| 36       | A3    | 5V    | 
+| 37       | A4    | 5V    | 
+| 38       | A5    | 5V    | 
+| 39       | A6    | 5V    | 
+| 40       | A7    | 5V    | 
+| 41       | A8    | 5V    | 
+| 42       | A9    | 5V    | 
+| 43       | A10   | 5V    | 
+| 44       | A11   | 5V    | 
+| 45       | A12   | 5V    | 
+| 46       | A13   | 5V    | 
+| 47       | A14   | 5V    | 
+| 48       | A15   | 5V    |
 
 ## Rotary encoders
 
@@ -233,39 +233,39 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on OpenDeck board. Encoders are connected to same pin headers are buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|------------|-------|-------|-------| 
-| 1          | R1    | C1    | R2    | 
-| 2          | R1    | C2    | R2    | 
-| 3          | R1    | C3    | R2    | 
-| 4          | R1    | C4    | R2    | 
-| 5          | R1    | C5    | R2    | 
-| 6          | R1    | C6    | R2    | 
-| 7          | R1    | C7    | R2    | 
-| 8          | R1    | C8    | R2    | 
-| 9          | R3    | C1    | R4    | 
-| 10         | R3    | C2    | R4    | 
-| 11         | R3    | C3    | R4    | 
-| 12         | R3    | C4    | R4    | 
-| 13         | R3    | C5    | R4    | 
-| 14         | R3    | C6    | R4    | 
-| 15         | R3    | C7    | R4    | 
-| 16         | R3    | C8    | R4    | 
-| 17         | R5    | C1    | R6    | 
-| 18         | R5    | C2    | R6    | 
-| 19         | R5    | C3    | R6    | 
-| 20         | R5    | C4    | R6    | 
-| 21         | R5    | C5    | R6    | 
-| 22         | R5    | C6    | R6    | 
-| 23         | R5    | C7    | R6    | 
-| 24         | R5    | C8    | R6    | 
-| 25         | R7    | C1    | R8    | 
-| 26         | R7    | C2    | R8    | 
-| 27         | R7    | C3    | R8    | 
-| 28         | R7    | C4    | R8    | 
-| 29         | R7    | C5    | R8    | 
-| 30         | R7    | C6    | R8    | 
-| 31         | R7    | C7    | R8    | 
-| 32         | R7    | C8    | R8    | 
+|-----------|-------|-------|-------| 
+| 1         | R1    | C1    | R2    | 
+| 2         | R1    | C2    | R2    | 
+| 3         | R1    | C3    | R2    | 
+| 4         | R1    | C4    | R2    | 
+| 5         | R1    | C5    | R2    | 
+| 6         | R1    | C6    | R2    | 
+| 7         | R1    | C7    | R2    | 
+| 8         | R1    | C8    | R2    | 
+| 9         | R3    | C1    | R4    | 
+| 10        | R3    | C2    | R4    | 
+| 11        | R3    | C3    | R4    | 
+| 12        | R3    | C4    | R4    | 
+| 13        | R3    | C5    | R4    | 
+| 14        | R3    | C6    | R4    | 
+| 15        | R3    | C7    | R4    | 
+| 16        | R3    | C8    | R4    | 
+| 17        | R5    | C1    | R6    | 
+| 18        | R5    | C2    | R6    | 
+| 19        | R5    | C3    | R6    | 
+| 20        | R5    | C4    | R6    | 
+| 21        | R5    | C5    | R6    | 
+| 22        | R5    | C6    | R6    | 
+| 23        | R5    | C7    | R6    | 
+| 24        | R5    | C8    | R6    | 
+| 25        | R7    | C1    | R8    | 
+| 26        | R7    | C2    | R8    | 
+| 27        | R7    | C3    | R8    | 
+| 28        | R7    | C4    | R8    | 
+| 29        | R7    | C5    | R8    | 
+| 30        | R7    | C6    | R8    | 
+| 31        | R7    | C7    | R8    | 
+| 32        | R7    | C8    | R8    | 
 
 ### Arduino Uno
 ### Arduino Pro Micro
@@ -351,23 +351,23 @@ Arduino Mega board supports a total of 16 potentiometers. Table below shows corr
 
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|------------------|------|-------|-------| 
-| 1                | 5V   | A0    | GND   | 
-| 2                | 5V   | A1    | GND   | 
-| 3                | 5V   | A2    | GND   | 
-| 4                | 5V   | A3    | GND   | 
-| 5                | 5V   | A4    | GND   | 
-| 6                | 5V   | A5    | GND   | 
-| 7                | 5V   | A6    | GND   | 
-| 8                | 5V   | A7    | GND   | 
-| 9                | 5V   | A8    | GND   | 
-| 10               | 5V   | A9    | GND   | 
-| 11               | 5V   | A10   | GND   | 
-| 12               | 5V   | A11   | GND   | 
-| 13               | 5V   | A12   | GND   | 
-| 14               | 5V   | A13   | GND   | 
-| 15               | 5V   | A14   | GND   | 
-| 16               | 5V   | A15   | GND   | 
+|-----------------|-------|-------|-------| 
+| 1               | 5V    | A0    | GND   | 
+| 2               | 5V    | A1    | GND   | 
+| 3               | 5V    | A2    | GND   | 
+| 4               | 5V    | A3    | GND   | 
+| 5               | 5V    | A4    | GND   | 
+| 6               | 5V    | A5    | GND   | 
+| 7               | 5V    | A6    | GND   | 
+| 8               | 5V    | A7    | GND   | 
+| 9               | 5V    | A8    | GND   | 
+| 10              | 5V    | A9    | GND   | 
+| 11              | 5V    | A10   | GND   | 
+| 12              | 5V    | A11   | GND   | 
+| 13              | 5V    | A12   | GND   | 
+| 14              | 5V    | A13   | GND   | 
+| 15              | 5V    | A14   | GND   | 
+| 16              | 5V    | A15   | GND   | 
 
 ## FSRs
 
