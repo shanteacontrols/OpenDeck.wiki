@@ -695,33 +695,31 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 ### Arduino Uno
 ### Arduino Pro Micro
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
-
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 1          | 17          | 16            | 15           | GND     | 
-| 2          | 14          | 2             | 3            | GND     | 
-| 3          | 4           | 5             | 6            | GND     | 
-| 4          | 7           | 8             | 9            | GND     | 
-| 5          | 10          | 11            | 12           | GND     | 
-
-### Arduino Leonardo
-
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Leonardo board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Leonardo board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
-
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 1          | 17          | 16            | 15           | GND     | 
-| 2          | 14          | 2             | 3            | GND     | 
-| 3          | 4           | 5             | 6            | GND     | 
-| 4          | 7           | 8             | 9            | GND     | 
-| 5          | 10          | 11            | 12           | GND     | 
-
-### Arduino Mega2560
-
 Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
 | 1          | 8           | 9             | 10           | GND     | 
 | 2          | 16          | 14            | 15           | GND     |  
+
+
+### Arduino Leonardo
+
+Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Leonardo board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Leonardo board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | 8           | 9             | 10           | GND     | 
+| 2          | 11          | 12            | 13           | GND     |
+
+### Arduino Mega2560
+
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Mega board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | 17          | 16            | 15           | GND     | 
+| 2          | 14          | 2             | 3            | GND     | 
+| 3          | 4           | 5             | 6            | GND     | 
+| 4          | 7           | 8             | 9            | GND     | 
+| 5          | 10          | 11            | 12           | GND     | 
