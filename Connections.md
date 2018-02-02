@@ -231,7 +231,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Mega2560
 
-A total of 6 buttons can be connected to digital inputs on Arduino Mega. Table below displays pins on which buttons should be connected.
+A total of 32 buttons can be connected to digital inputs on Arduino Mega. Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -437,6 +437,18 @@ OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inp
 | 32              | A-    | AS32  | A+    | 
 
 ### Arduino Uno
+
+Arduino Uno board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Uno board.
+
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 1               | 5V    | A0    | GND   | 
+| 2               | 5V    | A1    | GND   | 
+| 3               | 5V    | A2    | GND   | 
+| 4               | 5V    | A3    | GND   | 
+| 5               | 5V    | A4    | GND   | 
+| 6               | 5V    | A5    | GND   | 
+
 ### Arduino Pro Micro
 
 Arduino Pro Micro board supports a total of 4 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Pro Micro board.
@@ -450,7 +462,7 @@ Arduino Pro Micro board supports a total of 4 potentiometers. Table below shows 
 
 ### Arduino Leonardo
 
-Arduino Pro Micro board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Pro Micro board.
+Arduino Leonardo board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Leonardo board.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -464,7 +476,6 @@ Arduino Pro Micro board supports a total of 6 potentiometers. Table below shows 
 ### Arduino Mega2560
 
 Arduino Mega board supports a total of 16 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Mega board.
-
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -533,6 +544,18 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 | 32    | A+    | AS32  | A- with 1k resistor  | 
 
 ### Arduino Uno
+
+Arduino Unoboard supports a total of 6 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Uno board.
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 1     | 5V    | A0   | GND with 1k resistor | 
+| 2     | 5V    | A1   | GND with 1k resistor | 
+| 3     | 5V    | A2   | GND with 1k resistor | 
+| 4     | 5V    | A3   | GND with 1k resistor |
+| 5     | 5V    | A4   | GND with 1k resistor | 
+| 6     | 5V    | A5   | GND with 1k resistor |
+
 ### Arduino Pro Micro
 
 Arduino Pro Micro board supports a total of 4 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Pro Micro board.
@@ -644,6 +667,18 @@ OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contai
 | 48    | R6    | C8      | 
 
 ### Arduino Uno
+
+Arduino Uno supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Uno board.
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 1     | 8     | GND     | 
+| 2     | 9     | GND     | 
+| 3     | 10    | GND     | 
+| 4     | 11    | GND     | 
+| 5     | 12    | GND     | 
+| 6     | 13    | GND     | 
+
 ### Arduino Pro Micro
 
 Arduino Pro Micro supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Pro Micro board.
@@ -725,6 +760,14 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 | 16         | R4          | R5            | R6           | C8      | 
 
 ### Arduino Uno
+
+Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Uno board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Uno board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Uno board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | 8           | 9             | 10           | GND     | 
+| 2          | 11          | 12            | 13           | GND     |
+
 ### Arduino Pro Micro
 
 Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
