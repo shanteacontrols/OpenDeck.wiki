@@ -160,6 +160,29 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 96       | AS32  | A+    | 
 
 ### Arduino Uno
+
+A total of 6 buttons can be connected to digital inputs on Arduino Uno. Table below displays pins on which buttons should be connected.
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 1        | 2     | GND   | 
+| 2        | 3     | GND   | 
+| 3        | 4     | GND   | 
+| 4        | 5     | GND   | 
+| 5        | 6     | GND   | 
+| 6        | 7     | GND   | 
+
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 7        | A0    | 5V    | 
+| 8        | A1    | 5V    | 
+| 9        | A2    | 5V    | 
+| 10       | A3    | 5V    | 
+| 11       | A4    | 5V    | 
+| 12       | A5    | 5V    | 
+
 ### Arduino Pro Micro
 
 A total of 6 buttons can be connected to digital inputs on Arduino Pro Micro. Table below displays pins on which buttons should be connected.
@@ -208,7 +231,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Mega2560
 
-A total of 32 buttons can be connected to Arduino Mega. Table below displays pins on which buttons should be connected.
+A total of 6 buttons can be connected to digital inputs on Arduino Mega. Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -312,6 +335,15 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 | 32        | R7    | C8    | R8    | 
 
 ### Arduino Uno
+
+Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Uno board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 1         | 2     | GND   | 3     | 
+| 2         | 4     | GND   | 5     | 
+| 3         | 6     | GND   | 7     | 
+
 ### Arduino Pro Micro
 
 Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Pro Micro board.
