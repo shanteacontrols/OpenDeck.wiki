@@ -162,7 +162,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 ### Arduino Uno
 ### Arduino Pro Micro
 
-A total of 6 buttons can be connected to Arduino Pro Micro. Table below displays pins on which buttons should be connected.
+A total of 6 buttons can be connected to digital inputs on Arduino Pro Micro. Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -183,6 +183,29 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 10       | A3    | 5V    | 
 
 ### Arduino Leonardo
+
+A total of 6 buttons can be connected to digital inputs on Arduino Leonardo. Table below displays pins on which buttons should be connected.
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 1        | 2     | GND   | 
+| 2        | 3     | GND   | 
+| 3        | 4     | GND   | 
+| 4        | 5     | GND   | 
+| 5        | 6     | GND   | 
+| 6        | 7     | GND   | 
+
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 7        | A0    | 5V    | 
+| 8        | A1    | 5V    | 
+| 9        | A2    | 5V    | 
+| 10       | A3    | 5V    | 
+| 11       | A4    | 5V    | 
+| 12       | A5    | 5V    | 
+
 ### Arduino Mega2560
 
 A total of 32 buttons can be connected to Arduino Mega. Table below displays pins on which buttons should be connected.
@@ -300,6 +323,15 @@ Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of en
 | 3         | 6     | GND   | 7     | 
 
 ### Arduino Leonardo
+
+Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Leonardo board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 1         | 2     | GND   | 3     | 
+| 2         | 4     | GND   | 5     | 
+| 3         | 6     | GND   | 7     | 
+
 ### Arduino Mega2560
 
 Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Mega board.
@@ -385,6 +417,18 @@ Arduino Pro Micro board supports a total of 4 potentiometers. Table below shows 
 | 4               | 5V    | A3    | GND   | 
 
 ### Arduino Leonardo
+
+Arduino Pro Micro board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Pro Micro board.
+
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 1               | 5V    | A0    | GND   | 
+| 2               | 5V    | A1    | GND   | 
+| 3               | 5V    | A2    | GND   | 
+| 4               | 5V    | A3    | GND   | 
+| 5               | 5V    | A4    | GND   | 
+| 6               | 5V    | A5    | GND   | 
+
 ### Arduino Mega2560
 
 Arduino Mega board supports a total of 16 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Mega board.
@@ -469,6 +513,18 @@ Arduino Pro Micro board supports a total of 4 FSRs. One pin of FSR should be con
 | 4     | 5V    | A3   | GND with 1k resistor |
 
 ### Arduino Leonardo
+
+Arduino Leonardo board supports a total of 6 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Leonardo board.
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 1     | 5V    | A0   | GND with 1k resistor | 
+| 2     | 5V    | A1   | GND with 1k resistor | 
+| 3     | 5V    | A2   | GND with 1k resistor | 
+| 4     | 5V    | A3   | GND with 1k resistor |
+| 5     | 5V    | A4   | GND with 1k resistor | 
+| 6     | 5V    | A5   | GND with 1k resistor |
+
 ### Arduino Mega2560
 
 Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
@@ -570,6 +626,18 @@ Arduino Pro Micro supports a total of 6 single-color LEDs. Note that current-lim
 | 6     | 15    | GND     | 
 
 ### Arduino Leonardo
+
+Arduino Leonardo supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Leonardo board.
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 1     | 8     | GND     | 
+| 2     | 9     | GND     | 
+| 3     | 10    | GND     | 
+| 4     | 11    | GND     | 
+| 5     | 12    | GND     | 
+| 6     | 13    | GND     | 
+
 ### Arduino Mega2560
 
 Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
@@ -627,7 +695,7 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 ### Arduino Uno
 ### Arduino Pro Micro
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Mega board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -638,6 +706,17 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 | 5          | 10          | 11            | 12           | GND     | 
 
 ### Arduino Leonardo
+
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Leonardo board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Leonardo board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | 17          | 16            | 15           | GND     | 
+| 2          | 14          | 2             | 3            | GND     | 
+| 3          | 4           | 5             | 6            | GND     | 
+| 4          | 7           | 8             | 9            | GND     | 
+| 5          | 10          | 11            | 12           | GND     | 
+
 ### Arduino Mega2560
 
 Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
