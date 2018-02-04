@@ -699,21 +699,37 @@ Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog in
 
 Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages where it specifies upper 7-bits of controller number.
 
-##### Lower CC limit
+##### Lower CC limit, LSB
 
-`SECTION` value ID: `4`
-
-`NEW_VALUE` value range: `0`-`7F` (0-127)
-
-Denotes minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
-
-#### Upper CC limit
-
-`SECTION` value ID: `5`
+`SECTION` value ID: `6`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes maximum CC value. Default value is 127 or 16383, depending on selected analog type (16383 is used as default only for 14-bit NRPN). If any other value is specified, CC range gets scaled.
+Denotes lower 7-bits of minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
+
+##### Lower CC limit, MSB
+
+`SECTION` value ID: `7`
+
+`NEW_VALUE` value range: `0`-`7F` (0-127)
+
+Denotes upper 7 bits of minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled. Used only for 14-bit NRPN messages.
+
+#### Upper CC limit, LSB
+
+`SECTION` value ID: `8`
+
+`NEW_VALUE` value range: `0`-`7F` (0-127)
+
+Denotes lower 7 bits of maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
+
+#### Upper CC limit, MSB
+
+`SECTION` value ID: `9`
+
+`NEW_VALUE` value range: `0`-`7F` (0-127)
+
+Denotes upper 7 bits of maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Used only for 14-bit NRPN messages. Together with LSB byte of upper CC limit, default value is 16383 for those messages.
 
 ### LED configuration block
 
