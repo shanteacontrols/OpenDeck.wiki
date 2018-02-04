@@ -42,6 +42,7 @@ Table of Contents
                * [Standard note off](#standard-note-off)
                * [Running status](#running-status)
                * [DIN MIDI in to USB MIDI out](#din-midi-in-to-usb-midi-out)
+               * [DIN MIDI state](#din-midi-state)
             * [Channels](#channels)
                * [Note channel](#note-channel)
                * [Program change channel](#program-change-channel)
@@ -451,6 +452,12 @@ This setting applies only to DIN MIDI out. This setting can cause issues on olde
 
 When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
 
+##### DIN MIDI state
+
+`INDEX` value: `3`
+
+When enabled, MIDI traffic is sent to DIN MIDI out port, and DIN MIDI In port is checked for incoming messages. When disabled, both ports are unused.
+
 #### Channels
 
 `SECTION` value: `1`
@@ -494,7 +501,7 @@ Listening channel on which board receives MIDI messages.
 
 `BLOCK` value: `1`
 
-`INDEX` value range: `0`-`5F` (0-95) - represents button ID
+`INDEX` value range: `0`-`n` - represents button ID. Range depends on supported number of buttons and analog components combined. On official OpenDeck board, this number is 95. (total 96 components, 64 buttons and 32 analog components).
 
 This block has the following sections:
 
@@ -532,7 +539,7 @@ Denotes note/program change MIDI number. Default value is button number (button 
 
 `BLOCK` value: `2`
 
-`INDEX` value range: `0`-`1F` (0-31) - represents encoder ID
+`INDEX` value range: `0`-`n` - represents encoder ID. Range depends on supported number of encoders. On official OpenDeck board, this number is 31 (total of 32 supported encoders).
 
 This block has the following sections:
 
@@ -591,7 +598,7 @@ Denotes the MIDI CC number for each encoder. Default value is same as encoder ID
 
 `BLOCK` value: `3`
 
-`INDEX` value range: `0`-`1F` (0-31) - represents analog ID
+`INDEX` value range: `0`-`n` - represents analog ID. Range depends on supported number of analog components. On official OpenDeck board, this number is 31 (total of 32 supported analog components).
 
 This block has the following sections:
 
@@ -738,7 +745,7 @@ Start-up animation. When enabled, all connected LEDs will slowly turn on and the
 
 `SECTION` value: `1`
 
-`INDEX` value range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
@@ -749,7 +756,7 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 `SECTION` value: `2`
 
-`INDEX` value range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
@@ -759,7 +766,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 `SECTION` value: `3`
 
-`INDEX` value range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
@@ -769,7 +776,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 `SECTION` value: `4`
 
-`INDEX` value range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
 `NEW_VALUE` value range: `0`-`7` (0-7)
 
@@ -793,7 +800,7 @@ When testing single color LED, color setting is ignored. When using `GET` messag
 
 `SECTION` value: `5`
 
-`INDEX` value range: `0`-`2F` (0-47)
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
 `NEW_VALUE` value range: `0`-`1` (0-1)
 
