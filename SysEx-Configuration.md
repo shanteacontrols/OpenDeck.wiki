@@ -64,8 +64,8 @@ Table of Contents
             * [Enable or disable](#enable-or-disable-1)
             * [Invert](#invert)
             * [Type](#type-1)
-               * [Potentiometer with CC message](#potentiometer-with-cc-message)
-               * [Potentiometer with Note message](#potentiometer-with-note-message)
+               * [Potentiometer/CC](#potentiometer-cc)
+               * [Potentiometer/Note](#potentiometer-note)
                * [FSR](#fsr)
                * [Button](#button)
                * [NRPN, 7-bit](#nrpn-7-bit)
@@ -81,7 +81,7 @@ Table of Contents
                * [Blink time](#blink-time)
                * [Fade time](#fade-time)
                * [Start-up animation](#start-up-animation)
-            * [Activation note and CC number](#activation-note-and-cc-number)
+            * [Activation ID](#activation-id)
             * [RGB enable or disable](#rgb-enable-or-disable)
             * [Local LED control](#local-led-control)
             * [Activation velocity](#activation-velocity)
@@ -663,13 +663,13 @@ Analog inputs can behave differently based on selected type. Following types are
 
 Default option is potentiometer with CC message for all analog inputs.
 
-##### Potentiometer with CC message
+##### Potentiometer/CC
 
 `NEW_VALUE` value: `0`
 
 Most common analog input. Sends CC values with 0-127 value range based on position.
 
-##### Potentiometer with Note message
+##### Potentiometer/Note
 
 `NEW_VALUE` value: `1`
 
@@ -798,7 +798,7 @@ Speed at which LEDs reach on or off state. Default value is 0, which means fadin
 
 Start-up animation. When enabled, all connected LEDs will slowly turn on and then turn off. Default value is `0` (disabled).
 
-#### Activation note and CC number
+#### Activation ID
 
 `SECTION` value: `1`
 
