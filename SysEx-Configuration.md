@@ -607,9 +607,12 @@ This block has the following sections:
 1. Enabled/disabled
 2. Invert state
 3. Type
-4. MIDI ID
-5. Lower CC limit
-6. Upper CC limit
+4. MIDI ID, LSB
+5. MIDI ID, MSB
+5. Lower CC limit, LSB
+6. Lower CC limit, MSB
+7. Upper CC limit, LSB
+8. Upper CC limit, MSB
 
 #### Enable or disable
 
@@ -633,14 +636,14 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 
 `NEW_VALUE` value range: `0`-`5`
 
-Analog inputs can behave differently based on selected type. There are several types:
+Analog inputs can behave differently based on selected type. Following types are available:
 
-1. Potentiometer with CC message
-2. Potentiometer with Note message
-3. FSR
-4. Button
-5. NRPN, 7-bit
-6. NRPN, 14-bit
+* `1` - Potentiometer with CC message
+* `2` - Potentiometer with Note message
+* `3` - FSR
+* `4` - Button
+* `5` - NRPN, 7-bit
+* `6` - NRPN, 14-bit
 
 Default option is potentiometer with CC message for all analog inputs.
 
@@ -668,13 +671,33 @@ Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on ini
 
 Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on official OpenDeck board, 0-63). Analog inputs cannot be configured as encoders.
 
-#### MIDI ID
+##### NRPN, 7-bit
+
+`NEW_VALUE` value: `4`
+
+Sends 7-bit NRPN messages. 7-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has standard range of 0-127.
+
+##### NRPN, 14-bit
+
+`NEW_VALUE` value: `5`
+
+Sends 7-bit NRPN messages. 14-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has also range of 0-16383.
+
+#### MIDI ID, LSB
 
 `SECTION` value: `3`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes MIDI CC number. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. If type is set to FSR or potentiometer, MIDI note with same value will be used instead.
+Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Meaning of MIDI ID varies depending on specified analog type. For Poteniometer/CC type, it specifies controller number for CC messages. For Potentiometer/Note and FSR types, it specifies Note number. For 7-bit and 14-bit NPRN messages, it specifies lower 7-bits of controller number.
+
+#### MIDI ID, MSB
+
+`SECTION` value: `4`
+
+`NEW_VALUE` value range: `0`-`7F` (0-127)
+
+Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages where it specifies upper 7-bits of controller number.
 
 ##### Lower CC limit
 
@@ -690,7 +713,7 @@ Denotes minimum CC value. Default value is 0. If any other value is specified, C
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
+Denotes maximum CC value. Default value is 127 or 16383, depending on selected analog type (16383 is used as default only for 14-bit NRPN). If any other value is specified, CC range gets scaled.
 
 ### LED configuration block
 
