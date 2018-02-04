@@ -113,7 +113,6 @@ Table of Contents
          * [Example #3: MIDI channel 5 for all available channels](#example-3-midi-channel-5-for-all-available-channels)
       * [BACKUP command](#backup-command)
          * [Example #1: All hardware parameters for LED block](#example-1-all-hardware-parameters-for-led-block)
-         * [Example #2: Full backup](#example-2-full-backup)
 
 
 # Message structure
@@ -1046,7 +1045,7 @@ User wants to find out MIDI CC number for analog component 5.
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id-2) (`3`)
+* `SECTION`: [MIDI ID](#midi-id-lsb) (`3`)
 * `INDEX`: `5`
 
 * Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
@@ -1074,7 +1073,7 @@ Response returned 32 values for 32 encoders. Since all encoders have default enc
 
 ### Example #3: Notes for all buttons
 
-User wants to get notes for all buttons. OpenDeck supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
+User wants to get notes for all buttons. Official OpenDeck board supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `7F`
@@ -1098,13 +1097,13 @@ User wants to turn LED 1 (index 0) on.
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [LED state testing](#led-state-testing) (`4`)
+* `SECTION`: [LED color testing](#led-color-testing) (`5`)
 * `INDEX`: `0` (LED 1)
 * `NEW_VALUE`: `1`
 
 `NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing)). To turn LED off, value `0` needs to be specified.
 
-* Request: `F0 00 53 43 00 00 01 00 04 04 00 71 F7`
+* Request: `F0 00 53 43 00 00 01 00 04 05 00 71 F7`
 * Response: `F0 00 53 43 01 01 F7`
 
 ### Example #2: Send program change on button 36
@@ -1118,7 +1117,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `BLOCK`: [Button](#button-configuration-block) (`1`)
 * `SECTION`: [MIDI message](#midi-message) (`1`)
 * `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
-* `NEW_VALUE`: Enabled (`1`)
+* `NEW_VALUE`: Program change (`1`)
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
 * Response: `F0 00 53 43 01 01 F7`
@@ -1163,50 +1162,3 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * Response 2: `F0 00 53 43 01 7F 00 01 04 00 F7`
 
 Response 1 can be sent back to board since it's converted to request. Response 2 marks the end of message processing since `MESSAGE_PART` byte was set to value `7F`
-
-### Example #2: Full backup
-
-In this example, user wants to backup entire board configuration. To achieve this, a backup command must be requested for each block and section. Messages below can be used as an script to perform full backup:
-
-* //handshake
-* `F0 00 53 43 00 00 01 F7`
-* //backup midi features
-* `F0 00 53 43 00 00 02 01 00 00 F7`
-* //backup midi channels
-* `F0 00 53 43 00 00 02 01 00 01 F7`
-* //backup button types
-* `F0 00 53 43 00 7F 02 01 01 00 F7`
-* //backup button midi message types
-* `F0 00 53 43 00 7F 02 01 01 01 F7`
-* //backup button midi ids
-* `F0 00 53 43 00 7F 02 01 01 02 F7`
-* //backup encoder enabled
-* `F0 00 53 43 00 7F 02 01 02 00 F7`
-* //backup encoder invert state
-* `F0 00 53 43 00 7F 02 01 02 01 F7`
-* //backup encoder encoding
-* `F0 00 53 43 00 7F 02 01 02 02 F7`
-* //backup analog enabled
-* `F0 00 53 43 00 7F 02 01 03 00 F7`
-* //backup analog invert state
-* `F0 00 53 43 00 7F 02 01 03 01 F7`
-* //backup analog type
-* `F0 00 53 43 00 7F 02 01 03 02 F7`
-* //backup analog midi id
-* `F0 00 53 43 00 7F 02 01 03 03 F7`
-* //backup analog lower cc limit
-* `F0 00 53 43 00 7F 02 01 03 04 F7`
-* //backup analog upper cc limit
-* `F0 00 53 43 00 7F 02 01 03 05 F7`
-* //backup led hardware parameters
-* `F0 00 53 43 00 7F 02 01 04 00 F7`
-* //backup led activation note
-* `F0 00 53 43 00 7F 02 01 04 01 F7`
-* //backup led rgb enabled
-* `F0 00 53 43 00 7F 02 01 04 02 F7`
-* //backup led local led control
-* `F0 00 53 43 00 7F 02 01 04 03 F7`
-
-Response (default board configuration):
-
-TO-DO
