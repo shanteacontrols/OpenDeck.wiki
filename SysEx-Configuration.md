@@ -72,8 +72,8 @@ Table of Contents
                * [NRPN, 14-bit](#nrpn-14-bit)
             * [MIDI ID, LSB](#midi-id-lsb)
             * [MIDI ID, MSB](#midi-id-msb)
-               * [Lower CC limit, LSB](#lower-cc-limit-lsb)
-               * [Lower CC limit, MSB](#lower-cc-limit-msb)
+            * [Lower CC limit, LSB](#lower-cc-limit-lsb)
+            * [Lower CC limit, MSB](#lower-cc-limit-msb)
             * [Upper CC limit, LSB](#upper-cc-limit-lsb)
             * [Upper CC limit, MSB](#upper-cc-limit-msb)
          * [LED configuration block](#led-configuration-block)
@@ -715,7 +715,7 @@ Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog in
 
 Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages where it specifies upper 7-bits of controller number.
 
-##### Lower CC limit, LSB
+#### Lower CC limit, LSB
 
 `SECTION` value ID: `6`
 
@@ -723,7 +723,7 @@ Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages wh
 
 Denotes lower 7-bits of minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
 
-##### Lower CC limit, MSB
+#### Lower CC limit, MSB
 
 `SECTION` value ID: `7`
 
