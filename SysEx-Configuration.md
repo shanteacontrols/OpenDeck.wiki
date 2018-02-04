@@ -813,9 +813,19 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
 
-#### LED color testing
+#### Activation velocity
 
 `SECTION` value: `4`
+
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+
+`NEW_VALUE` value range: `1`-`127`
+
+Specifies velocity which will turn on single-color LED. Default value is 127. Any other velocity other than configured one will turn the LED off. For RGB LEDs, [velocity-table](https://github.com/paradajz/OpenDeck/wiki/LED-control#state-color-handling) is used.
+
+#### LED color testing
+
+`SECTION` value: `5`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
@@ -839,7 +849,7 @@ When testing single color LED, color setting is ignored. When using `GET` messag
 
 #### LED blink testing
 
-`SECTION` value: `5`
+`SECTION` value: `6`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
