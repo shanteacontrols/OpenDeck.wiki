@@ -31,6 +31,7 @@ Table of Contents
          * [Custom requests](#custom-requests)
             * [Firmware version](#firmware-version)
             * [Hardware version](#hardware-version)
+            * [Firmware and hardware version](#firmware-and-hardware-version)
             * [Number of supported components](#number-of-supported-components)
             * [Reboot](#reboot)
             * [Bootloader mode](#bootloader-mode)
