@@ -433,7 +433,7 @@ By default, all MIDI features are disabled. These are configurable MIDI features
 
 `INDEX` value: `0`
 
-When disabled, Note On with velocity 0 will be sent as note off. If enabled, Note Off event will be sent instead.
+When disabled, note On with velocity 0 will be sent as note off. If enabled, note Off event will be sent instead.
 
 ##### Running status
 
@@ -472,13 +472,13 @@ All channels are set to 1 by default.
 
 `INDEX` value: `0`
 
-Specifies channel used to send MIDI Note messages.
+Specifies channel used to send MIDI note messages.
 
 ##### Program change channel
 
 `INDEX` value: `1`
 
-Specifies channel used to send MIDI Program Change messages.
+Specifies channel used to send MIDI program change messages.
 
 ##### Continuous change channel
 
@@ -543,7 +543,7 @@ All buttons are configured to send notes by default.
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes MIDI ID number. Default value is button number (button 0 has default ID 0, button 1 has default ID 1 etc.). ID meaning depends on message type. For notes, it specifies note. For control change, it specifies controller number. For Program change, it specifies program. For MMC messages, it specifies channel. For Realtime messages this parameter is ignored.
+Denotes MIDI ID number. Default value is button number (button 0 has default ID 0, button 1 has default ID 1 etc.). ID meaning depends on message type. For notes, it specifies note. For control change, it specifies controller number. For program change, it specifies program. For MMC messages, it specifies channel. For Realtime messages this parameter is ignored.
 
 #### On velocity
 
@@ -655,7 +655,7 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 Analog inputs can behave differently based on selected type. Following types are available:
 
 * `1` - Potentiometer with CC message
-* `2` - Potentiometer with Note message
+* `2` - Potentiometer with note message
 * `3` - FSR
 * `4` - Button
 * `5` - NRPN, 7-bit
@@ -705,7 +705,7 @@ Sends 7-bit NRPN messages. 14-bit NPRN allows sending of CC messages with MIDI I
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Meaning of MIDI ID varies depending on specified analog type. For Poteniometer/CC type, it specifies controller number for CC messages. For Potentiometer/Note and FSR types, it specifies Note number. For 7-bit and 14-bit NPRN messages, it specifies lower 7-bits of controller number.
+Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Meaning of MIDI ID varies depending on specified analog type. For Poteniometer/CC type, it specifies controller number for CC messages. For Potentiometer/Note and FSR types, it specifies note number. For 7-bit and 14-bit NPRN messages, it specifies lower 7-bits of controller number.
 
 #### MIDI ID, MSB
 
@@ -827,7 +827,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI Note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
+Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
 
 #### Activation velocity
 
