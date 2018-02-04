@@ -548,7 +548,7 @@ All buttons are configured to send notes by default.
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
-Denotes note/program change MIDI number. Default value is button number (button 0 has default note 0, button 1 has default note 1 etc.).
+Denotes MIDI ID number. Default value is button number (button 0 has default ID 0, button 1 has default ID 1 etc.). ID meaning depends on message type. For notes, it specifies note. For control change, it specifies controller number. For Program change, it specifies program. For MMC messages, it specifies channel. For Realtime messages this parameter is ignored.
 
 ### Encoder configuration block
 
@@ -562,7 +562,7 @@ This block has the following sections:
 2. Invert state
 3. Encoding mode
 
-Board supports up to 32 encoders. Two digital inputs are required to connect single encoder.
+Two digital inputs are required to connect single encoder.
 
 #### Enable or disable
 
@@ -570,7 +570,7 @@ Board supports up to 32 encoders. Two digital inputs are required to connect sin
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
-Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/Encoders.cpp#L35) function.
+Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/firmware/board/avr/variants/opendeck/Encoders.cpp#L34) function.
 
 #### Invert state
 
@@ -624,8 +624,6 @@ This block has the following sections:
 5. Lower CC limit
 6. Upper CC limit
 
-Board has total of 32 analog inputs.
-
 #### Enable or disable
 
 `SECTION` value: `0`
@@ -646,7 +644,7 @@ When enabled, analog input will send inverted MIDI CC messages in each direction
 
 `SECTION` value: `2`
 
-`NEW_VALUE` value range: `0`-`3` (potentiometer cc/potentiometer note/FSR/button)
+`NEW_VALUE` value range: `0`-`5`
 
 Analog inputs can behave differently based on selected type. There are several types:
 
@@ -654,6 +652,8 @@ Analog inputs can behave differently based on selected type. There are several t
 2. Potentiometer with Note message
 3. FSR
 4. Button
+5. NRPN, 7-bit
+6. NRPN, 14-bit
 
 Default option is potentiometer with CC message for all analog inputs.
 
@@ -679,7 +679,7 @@ Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on ini
 
 `NEW_VALUE` value: `3`
 
-Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on board, 0-63). Analog inputs cannot be configured as encoders.
+Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on official OpenDeck board, 0-63). Analog inputs cannot be configured as encoders.
 
 #### MIDI ID
 
