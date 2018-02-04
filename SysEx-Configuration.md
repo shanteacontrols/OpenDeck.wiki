@@ -537,6 +537,14 @@ All buttons are configured to send notes by default.
 
 Denotes MIDI ID number. Default value is button number (button 0 has default ID 0, button 1 has default ID 1 etc.). ID meaning depends on message type. For notes, it specifies note. For control change, it specifies controller number. For Program change, it specifies program. For MMC messages, it specifies channel. For Realtime messages this parameter is ignored.
 
+#### On velocity
+
+`SECTION` value: `3`
+
+`NEW_VALUE` value range: `1`-`7F` (1-127)
+
+Specifies velocity which will be sent when button is pressed. Default value is 127 for all buttons.
+
 ### Encoder configuration block
 
 `BLOCK` value: `2`
