@@ -308,11 +308,11 @@ When converted to decimal system, firmware version (as of date of this writing) 
 
 This request will return current version of OpenDeck board. First byte is board ID which specifies board variant. Current board variants are:
 
-* 0 - Official OpenDeck board
-* 1 - Arduino Leonardo
-* 2 - Arduino Mega
-* 3 - Arduino Pro Micro
-* 4 - Arduino Uno
+* `0` - Official OpenDeck board
+* `1` - Arduino Leonardo
+* `2` - Arduino Mega
+* `3` - Arduino Pro Micro
+* `4` - Arduino Uno
 
 Following three bytes are in same format as firmware version (major.minor.revision).
 
@@ -331,19 +331,6 @@ This request will return firmware and hardware version in one response.
 * Response: `F0 00 53 43 01 00 01 05 00 00 01 02 00 F7`
 
 Response indicates firmware version v1.5.0, official OpenDeck board variant and hardware revision v1.2.0. See dedicated firmware and hardware version message description for more details.
-
-* 0 - Official OpenDeck board
-* 1 - Arduino Leonardo
-* 2 - Arduino Mega
-* 3 - Arduino Pro Micro
-* 4 - Arduino Uno
-
-Following three bytes are in same format as firmware version (major.minor.revision).
-
-* Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 01 00 01 00 01 F7`
-
-Response indicates that current board variant is OpenDeck and its hardware revision is v1.2.0. For Arduino boards, hardware revision always reads as v1.0.0.
 
 #### Number of supported components
 
@@ -525,20 +512,20 @@ Denotes button type. Type can be momentary, which means that note off is sent as
 
 The following message types are supported:
 
-* 0 - Notes
-* 1 - Program change
-* 2 - Control change
-* 3 - Control change with reset to 0 on button release
-* 4 - MMC Stop
-* 5 - MMC Play
-* 6 - MMC Record
-* 7 - MMC Pause
-* 8 - Realtime Clock
-* 9 - Realtime Start
-* 10 - Realtime Continue
-* 11 - Realtime Stop
-* 12 - Realtime Active Sensing
-* 13 - Realtime System Reset
+* `0` - Notes
+* `1` - Program change
+* `2` - Control change
+* `3` - Control change with reset to 0 on button release
+* `4` - MMC Stop
+* `5` - MMC Play
+* `6` - MMC Record
+* `7` - MMC Pause
+* `8` - Realtime Clock
+* `9` - Realtime Start
+* `10` - Realtime Continue
+* `11` - Realtime Stop
+* `12` - Realtime Active Sensing
+* `13` - Realtime System Reset
 
 All buttons are configured to send notes by default.
 
