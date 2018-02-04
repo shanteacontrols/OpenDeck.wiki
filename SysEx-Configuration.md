@@ -283,10 +283,11 @@ Custom requests on OpenDeck board are:
 
 1. Firmware version
 2. Hardware version
-3. Number of supported components
-4. Reboot
-5. Bootloader mode
-6. Factory reset
+3. Firmware and hardware version
+4. Number of supported components
+5. Reboot
+6. Bootloader mode
+7. Factory reset
 
 #### Firmware version
 
@@ -295,20 +296,52 @@ Custom requests on OpenDeck board are:
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
 * Request: `F0 00 53 43 00 00 56 F7`
-* Response: `F0 00 53 43 01 00 00 01 41 F7`
+* Response: `F0 00 53 43 01 00 01 05 00 F7`
 
-When converted to decimal system, firmware version (as of date of this writing) reads as v0.1.65.
+When converted to decimal system, firmware version (as of date of this writing) reads as v1.5.0.
 
 #### Hardware version
 
 `SPECIAL_REQUEST_ID` value : `42`
 
-This request will return current version of OpenDeck board in same format as firmware version (major.minor.revision).
+This request will return current version of OpenDeck board. First byte is board ID which specifies board variant. Current board variants are:
+
+* 0 - Official OpenDeck board
+* 1 - Arduino Leonardo
+* 2 - Arduino Mega
+* 3 - Arduino Pro Micro
+* 4 - Arduino Uno
+
+Following three bytes are in same format as firmware version (major.minor.revision).
+
+* Request: `F0 00 53 43 00 00 42 F7`
+* Response: `F0 00 53 43 01 00 00 01 02 00 F7`
+
+Response indicates that current board variant is OpenDeck and its hardware revision is v1.2.0. For Arduino boards, hardware revision always reads as v1.0.0.
+
+#### Firmware and hardware version
+
+`SPECIAL_REQUEST_ID` value : `43`
+
+This request will return firmware and hardware version in one response. 
+
+* Request: `F0 00 53 43 00 00 43 F7`
+* Response: `F0 00 53 43 01 00 01 05 00 00 01 02 00 F7`
+
+Response indicates firmware version v1.5.0, official OpenDeck board variant and hardware revision v1.2.0. See dedicated firmware and hardware version message description for more details.
+
+* 0 - Official OpenDeck board
+* 1 - Arduino Leonardo
+* 2 - Arduino Mega
+* 3 - Arduino Pro Micro
+* 4 - Arduino Uno
+
+Following three bytes are in same format as firmware version (major.minor.revision).
 
 * Request: `F0 00 53 43 00 00 42 F7`
 * Response: `F0 00 53 43 01 00 01 00 01 F7`
 
-Hardware version for current OpenDeck board reads as v1.0.1.
+Response indicates that current board variant is OpenDeck and its hardware revision is v1.2.0. For Arduino boards, hardware revision always reads as v1.0.0.
 
 #### Number of supported components
 
