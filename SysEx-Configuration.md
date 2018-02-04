@@ -444,13 +444,13 @@ When disabled, Note On with velocity 0 will be sent as note off. If enabled, Not
 
 `INDEX` value: `1`
 
-This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled.
+This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
 
 ##### DIN MIDI in to USB MIDI out
 
 `INDEX` value: `2`
 
-When enabled, all data received via DIN MIDI in port will be translated to USB MIDI.
+When enabled, all data received via DIN MIDI in port will be translated to USB MIDI. DIN MIDI state must be enabled in order to use this option.
 
 ##### DIN MIDI state
 
@@ -477,19 +477,19 @@ All channels are set to 1 by default.
 
 `INDEX` value: `0`
 
-Used by buttons and analog inputs configured as FSR or buttons.
+Specifies channel used to send MIDI Note messages.
 
 ##### Program change channel
 
 `INDEX` value: `1`
 
-Used by buttons or analog inputs configured as buttons which are configured to send program change MIDI event instead of notes.
+Specifies channel used to send MIDI Program Change messages.
 
 ##### Continuous change channel
 
 `INDEX` value: `2`
 
-Used by analog inputs configured as potentiometers and buttons configured as encoders.
+Specifies channel used to send MIDI CC messages.
 
 ##### Input channel
 
@@ -501,15 +501,13 @@ Listening channel on which board receives MIDI messages.
 
 `BLOCK` value: `1`
 
-`INDEX` value range: `0`-`n` - represents button ID. Range depends on supported number of buttons and analog components combined. On official OpenDeck board, this number is 95. (total 96 components, 64 buttons and 32 analog components).
+`INDEX` value range: `0`-`n` - represents button ID. Range depends on supported number of buttons and analog components combined since analog inputs can be converted to digital inputs. On official OpenDeck board, this number is 95. (total 96 components, 64 buttons and 32 analog components).
 
 This block has the following sections:
 
 1. Type
 2. MIDI message
 3. MIDI ID
-
-In total, there are 64 inputs on board for buttons, although additional 32 analog inputs can be converted to digital inputs (buttons), so total amount of buttons is 96.
 
 #### Type
 
@@ -523,9 +521,26 @@ Denotes button type. Type can be momentary, which means that note off is sent as
 
 `SECTION` value: `1`
 
-`NEW_VALUE` value range: `0`-`1` (notes/program change)
+`NEW_VALUE` value range: `0`-`D`
 
-When set to `1`, instead of notes, button will send program change event on successive presses (momentary/latching modes are ignored). When set to `0`, button will send note MIDI events. All buttons are configured to send notes by default.
+The following message types are supported:
+
+* 0 - Notes
+* 1 - Program change
+* 2 - Control change
+* 3 - Control change with reset to 0 on button release
+* 4 - MMC Stop
+* 5 - MMC Play
+* 6 - MMC Record
+* 7 - MMC Pause
+* 8 - Realtime Clock
+* 9 - Realtime Start
+* 10 - Realtime Continue
+* 11 - Realtime Stop
+* 12 - Realtime Active Sensing
+* 13 - Realtime System Reset
+
+All buttons are configured to send notes by default.
 
 #### MIDI ID
 
