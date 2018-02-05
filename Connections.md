@@ -57,10 +57,10 @@ Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 butt
 
 _Note: Right side of pin header IH7 is labeled incorectly like this (top to bottom):_
 
-_R5-R6-R5-R6-R5-R6-R5-R6._
+_R5-R6-R5-R6-R5-R6-R5-R6_
 
 _Correct labeling is this:_
-_R5-R6-R6-R5-R7-R8-R8-R7._
+_R5-R6-R6-R5-R7-R8-R8-R7_
 
 _Thanks to Jazzy Gerard for reporting this!_
 
