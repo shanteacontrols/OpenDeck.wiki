@@ -55,7 +55,7 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 
 Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. 
 
-_Note: Pin header IH7 is labeled incorectly like this: R5-R6-R5-R6-R5-R6-R5-R6. Correct labeling is this: R5-R6-R6-R5-R7-R8-R8-R7. Thanks to Jazzy Gerard for reporting this!_
+_Note: Pin header IH7 is labeled incorectly like this (top to bottom): R5-R6-R5-R6-R5-R6-R5-R6. Correct labeling is this: R5-R6-R6-R5-R7-R8-R8-R7. Thanks to Jazzy Gerard for reporting this!_
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
