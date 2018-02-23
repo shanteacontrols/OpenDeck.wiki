@@ -15,30 +15,35 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Pro Micro](#arduino-pro-micro-1)
   * [Arduino Leonardo](#arduino-leonardo-1)
   * [Arduino Mega2560](#arduino-mega2560-1)
+  * [Teensy++ 2.0](#teensy-20-1)
 - [Potentiometers](#potentiometers)
   * [Official OpenDeck board](#official-opendeck-board-2)
   * [Arduino Uno](#arduino-uno-2)
   * [Arduino Pro Micro](#arduino-pro-micro-2)
   * [Arduino Leonardo](#arduino-leonardo-2)
   * [Arduino Mega2560](#arduino-mega2560-2)
+  * [Teensy++ 2.0](#teensy-20-2)
 - [FSRs](#fsrs)
   * [Official OpenDeck board](#official-opendeck-board-3)
   * [Arduino Uno](#arduino-uno-3)
   * [Arduino Pro Micro](#arduino-pro-micro-3)
   * [Arduino Leonardo](#arduino-leonardo-3)
   * [Arduino Mega2560](#arduino-mega2560-3)
+  * [Teensy++ 2.0](#teensy-20-3)
 - [Single-color LEDs](#single-color-leds)
   * [Official OpenDeck board](#official-opendeck-board-4)
   * [Arduino Uno](#arduino-uno-4)
   * [Arduino Pro Micro](#arduino-pro-micro-4)
   * [Arduino Leonardo](#arduino-leonardo-4)
   * [Arduino Mega2560](#arduino-mega2560-4)
+  * [Teensy++ 2.0](#teensy-20-4)
 - [RGB LEDs](#rgb-leds)
   * [Official OpenDeck board](#official-opendeck-board-5)
   * [Arduino Uno](#arduino-uno-5)
   * [Arduino Pro Micro](#arduino-pro-micro-5)
   * [Arduino Leonardo](#arduino-leonardo-5)
   * [Arduino Mega2560](#arduino-mega2560-5)
+  * [Teensy++ 2.0](#teensy-20-5)
 
 ## Buttons
 
@@ -826,22 +831,22 @@ Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limitin
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | 17    | GND     | 
-| 2     | 16    | GND     | 
-| 3     | 15    | GND     | 
-| 4     | 14    | GND     | 
-| 5     | 2     | GND     | 
-| 6     | 3     | GND     | 
-| 7     | 4     | GND     | 
-| 8     | 5     | GND     | 
-| 9     | 6     | GND     | 
-| 10    | 7     | GND     | 
-| 11    | 8     | GND     | 
-| 12    | 9     | GND     | 
-| 13    | 10    | GND     | 
-| 14    | 11    | GND     | 
-| 15    | 12    | GND     | 
-| 16    | 13    | GND     | 
+| 1     | B7    | GND     | 
+| 2     | D4    | GND     | 
+| 3     | D5    | GND     | 
+| 4     | D6    | GND     | 
+| 5     | D7    | GND     | 
+| 6     | E0    | GND     | 
+| 7     | E1    | GND     | 
+| 8     | C0    | GND     | 
+| 9     | C1    | GND     | 
+| 10    | C2    | GND     | 
+| 11    | C3    | GND     | 
+| 12    | C4    | GND     | 
+| 13    | C5    | GND     | 
+| 14    | C6    | GND     | 
+| 15    | C7    | GND     | 
+| 16    | A4    | GND     | 
 
 ## RGB LEDs
 
@@ -913,3 +918,15 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 | 3          | 4           | 5             | 6            | GND     | 
 | 4          | 7           | 8             | 9            | GND     | 
 | 5          | 10          | 11            | 12           | GND     | 
+
+### Teensy++ 2.0
+
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Teensy++ 2.0 board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Teensy++ 2.0 board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Teensy++ 2.0 board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | B7          | D4            | D5           | GND     | 
+| 2          | D6          | D7            | E0           | GND     | 
+| 3          | E1          | C0            | C1           | GND     | 
+| 4          | C2          | C3            | C1           | GND     | 
+| 5          | C5          | C6            | C7           | GND     | 
