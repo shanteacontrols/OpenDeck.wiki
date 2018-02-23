@@ -325,22 +325,14 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 33       | A0    | 5V    | 
-| 34       | A1    | 5V    | 
-| 35       | A2    | 5V    | 
-| 36       | A3    | 5V    | 
-| 37       | A4    | 5V    | 
-| 38       | A5    | 5V    | 
-| 39       | A6    | 5V    | 
-| 40       | A7    | 5V    | 
-| 41       | A8    | 5V    | 
-| 42       | A9    | 5V    | 
-| 43       | A10   | 5V    | 
-| 44       | A11   | 5V    | 
-| 45       | A12   | 5V    | 
-| 46       | A13   | 5V    | 
-| 47       | A14   | 5V    | 
-| 48       | A15   | 5V    |
+| 17       | F0    | 5V    | 
+| 18       | F1    | 5V    | 
+| 19       | F2    | 5V    | 
+| 20       | F3    | 5V    | 
+| 21       | F4    | 5V    | 
+| 22       | F5    | 5V    | 
+| 23       | F6    | 5V    | 
+| 24       | F7    | 5V    | 
 
 ## Rotary encoders
 
@@ -439,6 +431,21 @@ Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encod
 | 14        | 33    | GND   | 31    | 
 | 15        | 29    | GND   | 27    | 
 | 16        | 25    | GND   | 23    | 
+
+### Teensy++ 2.0
+
+Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Teensy++ 2.0 board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 1         | B6    | GND   | B5    | 
+| 2         | B4    | GND   | B3    | 
+| 3         | B2    | GND   | B1    | 
+| 4         | B0    | GND   | E7    | 
+| 5         | E6    | GND   | A0    | 
+| 6         | A5    | GND   | A1    | 
+| 7         | A6    | GND   | A2    | 
+| 8         | A7    | GND   | A3    | 
 
 ## Potentiometers
 
@@ -549,6 +556,22 @@ Arduino Mega board supports a total of 16 potentiometers. Table below shows corr
 | 15              | 5V    | A14   | GND   | 
 | 16              | 5V    | A15   | GND   | 
 
+
+### Teensy++ 2.0
+
+Teensy++ 2.0 board supports a total of 8 potentiometers. Table below shows correct way of connecting potentiometers to Teensy++ 2.0 board.
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 1               | 5V    | F0    | GND   | 
+| 2               | 5V    | F1    | GND   | 
+| 3               | 5V    | F2    | GND   | 
+| 4               | 5V    | F3    | GND   | 
+| 5               | 5V    | F4    | GND   | 
+| 6               | 5V    | F5    | GND   | 
+| 7               | 5V    | F6    | GND   | 
+| 8               | 5V    | F7    | GND   | 
+
 ## FSRs
 
 FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
@@ -656,6 +679,21 @@ Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connect
 | 15    | 5V    | A14  | GND with 1k resistor | 
 | 16    | 5V    | A15  | GND with 1k resistor | 
 
+### Teensy++ 2.0
+
+Teensy++ 2.0 board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Teensy++ 2.0 board.
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 1     | 5V    | F0   | GND with 1k resistor | 
+| 2     | 5V    | F1   | GND with 1k resistor | 
+| 3     | 5V    | F2   | GND with 1k resistor | 
+| 4     | 5V    | F3   | GND with 1k resistor | 
+| 5     | 5V    | F4   | GND with 1k resistor | 
+| 6     | 5V    | F5   | GND with 1k resistor | 
+| 7     | 5V    | F6   | GND with 1k resistor | 
+| 8     | 5V    | F7   | GND with 1k resistor | 
+
 ## Single-color LEDs
 
 Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
@@ -761,6 +799,29 @@ Arduino Leonardo supports a total of 6 single-color LEDs. Note that current-limi
 ### Arduino Mega2560
 
 Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 1     | 17    | GND     | 
+| 2     | 16    | GND     | 
+| 3     | 15    | GND     | 
+| 4     | 14    | GND     | 
+| 5     | 2     | GND     | 
+| 6     | 3     | GND     | 
+| 7     | 4     | GND     | 
+| 8     | 5     | GND     | 
+| 9     | 6     | GND     | 
+| 10    | 7     | GND     | 
+| 11    | 8     | GND     | 
+| 12    | 9     | GND     | 
+| 13    | 10    | GND     | 
+| 14    | 11    | GND     | 
+| 15    | 12    | GND     | 
+| 16    | 13    | GND     | 
+
+### Teensy++ 2.0
+
+Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Teensy++ 2.0 board.
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
