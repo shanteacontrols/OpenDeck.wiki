@@ -86,6 +86,10 @@ This board only uses micro USB connector for power.
 
 This board has USB B connector and power jack which can accept 7-12V input. Power can be applied to any connector.
 
+### Teensy++ 2.0
+
+This board only uses mini USB connector for power.
+
 ## Microcontroller
 
 ### Official OpenDeck board
