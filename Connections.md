@@ -298,6 +298,50 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 47       | A14   | 5V    | 
 | 48       | A15   | 5V    |
 
+### Teensy++ 2.0
+
+A total of 16 buttons can be connected to digital inputs on Teensy++ 2.0. Table below displays pins on which buttons should be connected.
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 1        | B6    | GND   | 
+| 2        | B5    | GND   | 
+| 3        | B4    | GND   | 
+| 4        | B3    | GND   | 
+| 5        | B2    | GND   | 
+| 6        | B1    | GND   | 
+| 7        | B0    | GND   | 
+| 8        | E7    | GND   | 
+| 9        | E6    | GND   | 
+| 10       | A0    | GND   | 
+| 11       | A5    | GND   | 
+| 12       | A1    | GND   | 
+| 13       | A6    | GND   | 
+| 14       | A2    | GND   | 
+| 15       | A7    | GND   | 
+| 16       | A3    | GND   | 
+
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 33       | A0    | 5V    | 
+| 34       | A1    | 5V    | 
+| 35       | A2    | 5V    | 
+| 36       | A3    | 5V    | 
+| 37       | A4    | 5V    | 
+| 38       | A5    | 5V    | 
+| 39       | A6    | 5V    | 
+| 40       | A7    | 5V    | 
+| 41       | A8    | 5V    | 
+| 42       | A9    | 5V    | 
+| 43       | A10   | 5V    | 
+| 44       | A11   | 5V    | 
+| 45       | A12   | 5V    | 
+| 46       | A13   | 5V    | 
+| 47       | A14   | 5V    | 
+| 48       | A15   | 5V    |
+
 ## Rotary encoders
 
 Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
