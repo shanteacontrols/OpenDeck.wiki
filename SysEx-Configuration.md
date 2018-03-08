@@ -60,7 +60,7 @@ Table of Contents
                * [7Fh01h encoding](#7fh01h-encoding)
                * [3Fh41h encoding](#3fh41h-encoding)
             * [MIDI ID](#midi-id-1)
-            * [MIDI channel](#midi-channel)
+            * [MIDI channel](#midi-channel-1)
          * [Analog configuration block](#analog-configuration-block)
             * [Enable or disable](#enable-or-disable-1)
             * [Invert](#invert)
@@ -77,7 +77,7 @@ Table of Contents
             * [Lower CC limit, MSB](#lower-cc-limit-msb)
             * [Upper CC limit, LSB](#upper-cc-limit-lsb)
             * [Upper CC limit, MSB](#upper-cc-limit-msb)
-            * [MIDI channel](#midi-channel)
+            * [MIDI channel](#midi-channel-2)
          * [LED configuration block](#led-configuration-block)
             * [LED color testing](#led-color-testing)
             * [LED blink testing](#led-blink-testing)
@@ -89,7 +89,7 @@ Table of Contents
             * [RGB enable or disable](#rgb-enable-or-disable)
             * [Local LED control](#local-led-control)
             * [Activation velocity](#activation-velocity)
-            * [MIDI channel](#midi-channel)
+            * [MIDI channel](#midi-channel-3)
       * [Component info messages](#component-info-messages)
       * [Status messages](#status-messages)
          * [Request](#request)
@@ -536,6 +536,14 @@ Denotes MIDI ID number. Default value is button number (button 0 has default ID 
 
 Specifies velocity which will be sent when button is pressed. Default value is 127 for all buttons.
 
+#### MIDI channel
+
+`SECTION` value: `4`
+
+`NEW_VALUE` value range: `1`-`10` (1-16)
+
+Specifies MIDI channel for specific button index. MIDI channel 1 is set as default for all buttons.
+
 ### Encoder configuration block
 
 `BLOCK` value: `2`
@@ -594,6 +602,14 @@ When this mode is active, encoder will send CC message with value 63 in one dire
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
 Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
+
+#### MIDI channel
+
+`SECTION` value: `4`
+
+`NEW_VALUE` value range: `1`-`10` (1-16)
+
+Specifies MIDI channel for specific encoder index. MIDI channel 1 is set as default for all encoders.
 
 ### Analog configuration block
 
@@ -730,6 +746,14 @@ Denotes lower 7 bits of maximum CC value. Default value is 127. If any other val
 
 Denotes upper 7 bits of maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Used only for 14-bit NRPN messages. Together with LSB byte of upper CC limit, default value is 16383 for those messages.
 
+#### MIDI channel
+
+`SECTION` value: `0A`
+
+`NEW_VALUE` value range: `1`-`10` (1-16)
+
+Specifies MIDI channel for specific analog index. MIDI channel 1 is set as default for all analog inputs.
+
 ### LED configuration block
 
 `BLOCK` value: `4`
@@ -824,7 +848,6 @@ Start-up animation. When enabled, all connected LEDs will slowly turn on and the
 
 Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, [see here](https://github.com/paradajz/OpenDeck/wiki/LED-control).
 
-
 #### RGB enable or disable
 
 `SECTION` value: `4`
@@ -855,6 +878,13 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 Specifies velocity which will turn on single-color LED. Default value is 127. Any other velocity other than configured one will turn the LED off. For RGB LEDs, [velocity-table](https://github.com/paradajz/OpenDeck/wiki/LED-control#state-color-handling) is used.
 
+#### MIDI channel
+
+`SECTION` value: `7`
+
+`NEW_VALUE` value range: `1`-`10` (1-16)
+
+Specifies incoming MIDI channel which will control specific LED index. MIDI channel 1 is set as default for all LEDs.
 
 ## Component info messages
 
