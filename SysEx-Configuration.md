@@ -154,7 +154,7 @@ When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When rec
 
 ## `MESSAGE_PART` byte
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to `ALL`. In those cases, board will return values for all message parts, after which will return entire request with the difference on changed status byte (will be set to `1`). This way, user can know when the request is done processing.
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to `ALL`. In those cases, board will return values for all message parts.
 
 ## `SPECIAL_REQUEST_ID`
 
@@ -1073,7 +1073,7 @@ Response returned 32 values for 32 encoders. Since all encoders have default enc
 
 ### Example #3: Notes for all buttons
 
-User wants to get notes for all buttons. Official OpenDeck board supports 64 buttons. Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, and second with same byte set to `1`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
+User wants to get notes for all buttons. Official OpenDeck board supports 96 buttons (64 on digital inputs and 32 on analog). Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, second with same byte set to `1` and third with `MESSAGE_PART` being `2`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `7F`
@@ -1085,6 +1085,7 @@ User wants to get notes for all buttons. Official OpenDeck board supports 64 but
 * Request: `F0 00 53 43 00 7F 00 01 01 02 F7`
 * Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
 * Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* Response 3: `F0 00 53 43 01 02 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
 
 ## SET command
 
@@ -1158,7 +1159,6 @@ User wants to backup all parameter values for LED block, Hardware parameters sec
 * `NEW_VALUE` No new value necessary
 
 * Request: `F0 00 53 43 00 7F 02 01 04 00 F7`
-* Response 1: `F0 00 53 43 00 00 01 01 04 00 02 00 00 F7`
-* Response 2: `F0 00 53 43 01 7F 00 01 04 00 F7`
+* Response: `F0 00 53 43 00 00 01 01 04 00 02 00 00 F7`
 
-Response 1 can be sent back to board since it's converted to request. Response 2 marks the end of message processing since `MESSAGE_PART` byte was set to value `7F`
+Response can be sent back to board since it's converted to request.
