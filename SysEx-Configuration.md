@@ -486,6 +486,8 @@ This block has the following sections:
 1. Type
 2. MIDI message
 3. MIDI ID
+4. On velocity
+5. MIDI channel
 
 #### Type
 
@@ -555,6 +557,8 @@ This block has the following sections:
 1. Enabled/disabled
 2. Invert state
 3. Encoding mode
+4. MIDI ID
+5. MIDI channel
 
 Two digital inputs are required to connect single encoder.
 
@@ -628,6 +632,7 @@ This block has the following sections:
 6. Lower CC limit, MSB
 7. Upper CC limit, LSB
 8. Upper CC limit, MSB
+9. MIDI channel
 
 #### Enable or disable
 
@@ -716,7 +721,7 @@ Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages wh
 
 #### Lower CC limit, LSB
 
-`SECTION` value ID: `6`
+`SECTION` value ID: `5`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
@@ -724,7 +729,7 @@ Denotes lower 7-bits of minimum CC value. Default value is 0. If any other value
 
 #### Lower CC limit, MSB
 
-`SECTION` value ID: `7`
+`SECTION` value ID: `6`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
@@ -732,7 +737,7 @@ Denotes upper 7 bits of minimum CC value. Default value is 0. If any other value
 
 #### Upper CC limit, LSB
 
-`SECTION` value ID: `8`
+`SECTION` value ID: `7`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
@@ -740,7 +745,7 @@ Denotes lower 7 bits of maximum CC value. Default value is 127. If any other val
 
 #### Upper CC limit, MSB
 
-`SECTION` value ID: `9`
+`SECTION` value ID: `8`
 
 `NEW_VALUE` value range: `0`-`7F` (0-127)
 
@@ -748,7 +753,7 @@ Denotes upper 7 bits of maximum CC value. Default value is 127. If any other val
 
 #### MIDI channel
 
-`SECTION` value: `0A`
+`SECTION` value: `9`
 
 `NEW_VALUE` value range: `1`-`10` (1-16)
 
@@ -766,6 +771,7 @@ This block has the following sections:
 4. Activation note
 5. RGB enabled/disabled
 6. Local LED control
+7. MIDI channel
 
 #### LED color testing
 
