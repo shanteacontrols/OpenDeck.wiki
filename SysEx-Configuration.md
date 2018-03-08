@@ -467,9 +467,9 @@ This section currently has only one parameter.
 
 Specifies interface on which incoming data from DIN MIDI in port is forwarded to. Following options are available:
 
-`0` - USB
-`1` - DIN MIDI out
-`2` - USB and DIN MIDI out
+- `0` - USB
+- `1` - DIN MIDI out
+- `2` - USB and DIN MIDI out
 
 ### Button configuration block
 
