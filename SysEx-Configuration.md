@@ -4,6 +4,8 @@ This section will explain in depth OpenDeck System Exclusive protocol and how to
 
 *Note 2: this documentation uses official OpenDeck board for examples of values*
 
+*Note 3: this documentation assumes the latest available firmware
+
 Table of Contents
 =================
    * [Table of Contents](#table-of-contents)
@@ -77,6 +79,8 @@ Table of Contents
             * [Upper CC limit, LSB](#upper-cc-limit-lsb)
             * [Upper CC limit, MSB](#upper-cc-limit-msb)
          * [LED configuration block](#led-configuration-block)
+            * [LED color testing](#led-color-testing)
+            * [LED blink testing](#led-blink-testing)
             * [Hardware parameters](#hardware-parameters)
                * [Blink time](#blink-time)
                * [Fade time](#fade-time)
@@ -85,8 +89,6 @@ Table of Contents
             * [RGB enable or disable](#rgb-enable-or-disable)
             * [Local LED control](#local-led-control)
             * [Activation velocity](#activation-velocity)
-            * [LED color testing](#led-color-testing)
-            * [LED blink testing](#led-blink-testing)
       * [Component info messages](#component-info-messages)
       * [Status messages](#status-messages)
          * [Request](#request)
@@ -752,18 +754,51 @@ Denotes upper 7 bits of maximum CC value. Default value is 127. If any other val
 
 This block has the following sections:
 
-1. Hardware parameters
-2. Activation note
-3. RGB enabled/disabled
-4. Local LED control
-5. LED color testing
-6. LED blink testing
+1. LED color testing
+2. LED blink testing
+3. Hardware parameters
+4. Activation note
+5. RGB enabled/disabled
+6. Local LED control
+
+#### LED color testing
+
+`SECTION` value: `0`
+
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+
+`NEW_VALUE` value range: `0`-`7` (0-7)
+
+This setting isn't persistent, that is, when board is rebooted all LEDs are off. `NEW_VALUE` byte represents LED color. Table below shows correct values for specific colors.
+
+| `NEW_VALUE` | LED color      |
+|-------------|----------------|
+| 0           | Off (no color) |
+| 1           | Red            |
+| 2           | Green          |
+| 3           | Yellow         |
+| 4           | Blue           |
+| 5           | Magenta        |
+| 6           | Cyan           |
+| 7           | White          |
+
+When testing single color LED, color setting is ignored. When using `GET` message in this section for single color LED, Red color is returned (value `1`).
+
+#### LED blink testing
+
+`SECTION` value: `1`
+
+`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+
+`NEW_VALUE` value range: `0`-`1` (0-1)
+
+This setting isn't persistent, that is, when board is rebooted all LEDs are off. LED must be turned on for this setting to take any effect.
 
 Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 #### Hardware parameters
 
-`SECTION` value: `0`
+`SECTION` value: `2`
 
 `INDEX` value range: `0`-`2`
 
@@ -799,7 +834,7 @@ Start-up animation. When enabled, all connected LEDs will slowly turn on and the
 
 #### Activation ID
 
-`SECTION` value: `1`
+`SECTION` value: `3`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
@@ -810,7 +845,7 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 #### RGB enable or disable
 
-`SECTION` value: `2`
+`SECTION` value: `4`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
@@ -820,7 +855,7 @@ Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB 
 
 #### Local LED control
 
-`SECTION` value: `3`
+`SECTION` value: `5`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
@@ -830,7 +865,7 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 #### Activation velocity
 
-`SECTION` value: `4`
+`SECTION` value: `6`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
@@ -838,39 +873,6 @@ Enables or disables local LED control. When enabled, LEDs are controlled by butt
 
 Specifies velocity which will turn on single-color LED. Default value is 127. Any other velocity other than configured one will turn the LED off. For RGB LEDs, [velocity-table](https://github.com/paradajz/OpenDeck/wiki/LED-control#state-color-handling) is used.
 
-#### LED color testing
-
-`SECTION` value: `5`
-
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
-
-`NEW_VALUE` value range: `0`-`7` (0-7)
-
-This setting isn't persistent, that is, when board is rebooted all LEDs are off. `NEW_VALUE` byte represents LED color. Table below shows correct values for specific colors.
-
-| `NEW_VALUE` | LED color      |
-|-------------|----------------|
-| 0           | Off (no color) |
-| 1           | Red            |
-| 2           | Green          |
-| 3           | Yellow         |
-| 4           | Blue           |
-| 5           | Magenta        |
-| 6           | Cyan           |
-| 7           | White          |
-
-
-When testing single color LED, color setting is ignored. When using `GET` message in this section for single color LED, Red color is returned (value `1`).
-
-#### LED blink testing
-
-`SECTION` value: `6`
-
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
-
-`NEW_VALUE` value range: `0`-`1` (0-1)
-
-This setting isn't persistent, that is, when board is rebooted all LEDs are off. LED must be turned on for this setting to take any effect.
 
 ## Component info messages
 
