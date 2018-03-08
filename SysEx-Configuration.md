@@ -43,13 +43,10 @@ Table of Contents
             * [Features](#features)
                * [Standard note off](#standard-note-off)
                * [Running status](#running-status)
-               * [DIN MIDI in to USB MIDI out](#din-midi-in-to-usb-midi-out)
+               * [MIDI merge state](#midi-merge-state)
                * [DIN MIDI state](#din-midi-state)
-            * [Channels](#channels)
-               * [Note channel](#note-channel)
-               * [Program change channel](#program-change-channel)
-               * [Continuous change channel](#continuous-change-channel)
-               * [Input channel](#input-channel)
+            * [MIDI merge](#midi-merge)
+               * [Merge interface](#merge-interface)
          * [Button configuration block](#button-configuration-block)
             * [Type](#type)
             * [MIDI message](#midi-message)
@@ -420,7 +417,7 @@ Each block has its own sections for precise determination of parameter user want
 MIDI block has the following sections:
 
 1. Features
-2. Channels
+2. Merge
 
 #### Features
 
@@ -434,64 +431,45 @@ By default, all MIDI features are disabled. These are configurable MIDI features
 
 `INDEX` value: `0`
 
-When disabled, note On with velocity 0 will be sent as note off. If enabled, note Off event will be sent instead.
+When disabled, note on with velocity 0 will be sent as note off. If enabled, note off event will be sent instead.
 
 ##### Running status
 
 `INDEX` value: `1`
 
-This setting applies only to DIN MIDI out. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
+This setting applies only to DIN MIDI out and it's used to reduce MIDI traffic. Read more about this feature [here](https://www.midikits.net/midi_analyser/running_status.htm). This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
 
-##### DIN MIDI in to USB MIDI out
+##### MIDI merge state
 
 `INDEX` value: `2`
 
-When enabled, all data received via DIN MIDI in port will be translated to USB MIDI. DIN MIDI state must be enabled in order to use this option.
+When enabled, incoming data from DIN MIDI in port can be merged with the data the board normally produces. DIN MIDI state must be enabled in order to use this option.
 
 ##### DIN MIDI state
 
 `INDEX` value: `3`
 
-When enabled, MIDI traffic is sent to DIN MIDI out port, and DIN MIDI In port is checked for incoming messages. When disabled, both ports are unused.
+When enabled, all MIDI traffic is sent to DIN MIDI out port, and DIN MIDI In port is checked for incoming messages. When disabled, both ports are unused.
 
-#### Channels
+#### MIDI merge
 
 `SECTION` value: `1`
 
-`NEW_VALUE` value range: `1`-`10` (1-16)
+This section currently has only one parameter.
 
-There are several configurable MIDI channels (parameters):
+1. Merge interface
 
-1. Note channel
-2. Program change channel
-3. Continuous change channel
-4. Input channel
-
-All channels are set to 1 by default.
-
-##### Note channel
+##### Merge interface
 
 `INDEX` value: `0`
 
-Specifies channel used to send MIDI note messages.
+`NEW_VALUE` value range: `0`-`2`
 
-##### Program change channel
+Specifies interface on which incoming data from DIN MIDI in port is forwarded to. Following options are available:
 
-`INDEX` value: `1`
-
-Specifies channel used to send MIDI program change messages.
-
-##### Continuous change channel
-
-`INDEX` value: `2`
-
-Specifies channel used to send MIDI CC messages.
-
-##### Input channel
-
-`INDEX` value: `3`
-
-Listening channel on which board receives MIDI messages.
+`0` - USB
+`1` - DIN MIDI out
+`2` - USB and DIN MIDI out
 
 ### Button configuration block
 
