@@ -1,8 +1,8 @@
 This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. For more details on how to actually configure those features, see [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration).
 
 - [MIDI block](#midi-block)
-  * [Channel section](#channel-section)
   * [Features section](#features-section)
+  * [MIDI merge](#MIDI-merge)
 - [Button block](#button-block)
   * [Type section](#type-section)
   * [Message type section](#message-type-section)
@@ -29,17 +29,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 
 ## MIDI block
 
-MIDI block has two sections: channels and features. This block allows configuration of various settings related to MIDI protocol itself.
-
-### Channel section
-
-Various components on OpenDeck boards have different types of MIDI messages they can send. Each message type has its own channel, which can be configured using this section. Input channel is used to receive data from PC or other MIDI device. Below is a list of all possible configurable channels. Each MIDI channel can be set to any value between 1-16.
-
-* Note
-* Program change
-* Control change
-* Pitch bend
-* MIDI input (channel on which OpenDeck listens for incoming MIDI traffic)
+MIDI block has two sections: features and merge. This block allows configuration of various settings related to MIDI protocol and data transfer.
 
 ### Features section
 
@@ -48,7 +38,15 @@ This section allows configuration of several features related to sending and rec
 * Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: This setting has no effect on Arduino Uno and Arduino Mega since those boards use on-board serial link to communicate with 16u2 USB MIDI translator.
 * Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature.
-* DIN MIDI in to USB MIDI out converter - When enabled, all traffic coming through input MIDI DIN port will be sent to USB MIDI. DIN MIDI must be enabled to use this feature. Note: This setting has no effect on Arduino Uno and Arduino Mega since those boards use on-board serial link to communicate with 16u2 USB MIDI translator.
+* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: This setting has no effect on Arduino Uno and Arduino Mega since those boards use on-board serial link to communicate with 16u2 USB MIDI translator.
+
+### Merge section
+
+Merge section currently has only one parameter: Merge interface. Merge interface can be any of the following:
+
+* USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
+* DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface.
+* USB and DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to USB and DIN MIDI out interfaces.
 
 ## Button block
 
