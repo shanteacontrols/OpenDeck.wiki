@@ -29,7 +29,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [RGB LED enable/disable section](#rgb-led-enable-disable-section)
   * [Local control section](#local-control-section)
   * [Activation velocity section](#activation-velocity-section)
-  * [MIDI channel](#midi-channel-2)
+  * [MIDI channel](#midi-channel-3)
 
 ## MIDI block
 
