@@ -93,7 +93,7 @@ Each button can have assigned any MIDI velocity (for notes) or control value (fo
 
 ### MIDI channel
 
-Each button can have assigned any MIDI channel 1-16. Default value is channel 1. 
+Each button can have assigned any MIDI channel (1-16). Default value is channel 1. 
 
 ## Encoder block
 
