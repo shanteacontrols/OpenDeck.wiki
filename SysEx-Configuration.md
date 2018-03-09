@@ -4,7 +4,7 @@ This section will explain in depth OpenDeck System Exclusive protocol and how to
 
 *Note 2: this documentation uses official OpenDeck board for examples of values*
 
-*Note 3: this documentation assumes the latest available firmware
+*Note 3: this documentation assumes the latest available firmware*
 
 Table of Contents
 =================
