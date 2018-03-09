@@ -107,7 +107,7 @@ Table of Contents
          * [Write error](#write-error)
    * [Configuration examples](#configuration-examples)
       * [GET command](#get-command)
-         * [Example #1: MIDI CC number for analog component 5](#example-1-midi-cc-number-for-analog-component-5)
+         * [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5)
          * [Example #2: Encoding mode for all encoders](#example-2-encoding-mode-for-all-encoders)
          * [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons)
       * [SET command](#set-command)
@@ -1056,9 +1056,9 @@ Message: `F0 00 53 43 0C MESSAGE_PART F7`
 
 *Note: All `GET` examples assume default board configuration.*
 
-### Example #1: MIDI CC number for analog component 5
+### Example #1: MIDI ID for analog component 5
 
-User wants to find out MIDI CC number for analog component 5.
+User wants to find out MIDI ID for analog component 5.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `0`
@@ -1071,7 +1071,7 @@ User wants to find out MIDI CC number for analog component 5.
 * Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
 * Response: `F0 00 53 43 01 00 05 F7`
 
-When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI CC number for analog component 5 is 5, therefore, last byte is 5.
+When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI ID for analog component 5 is 5, therefore, last byte is 5.
 
 ### Example #2: Encoding mode for all encoders
 
