@@ -91,6 +91,10 @@ Each button can have assigned any MIDI ID between 0-127. By default, button has 
 
 Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0 and it isn't configurable).
 
+### MIDI channel
+
+Each button can have assigned any MIDI channel 1-16. Default value is channel 1. 
+
 ## Encoder block
 
 This block is used to configure encoders connected to digital inputs on OpenDeck boards.
@@ -110,6 +114,10 @@ Encoders can have two encoding types: 7Fh01h and 3Fh41h. 7Fh01h encoding sends M
 ### CC number section
 
 All encoders send CC events. Each encoder can have any CC number between 0-127. By default, encoder has same CC number as its index (encoder 0 sends CC 0, encoder 1 sends CC 1 etc.)
+
+### MIDI channel
+
+Each encoder can have assigned any MIDI channel (1-16). Default value is channel 1. 
 
 ## Analog block
 
@@ -145,6 +153,10 @@ Default lower CC limit is 0. When any other lower limit is used, default CC rang
 
 Default upper CC limit is 127. When any other upper limit is used, default CC range 0-127 gets scaled.
 
+### MIDI channel
+
+Each analog input can have assigned any MIDI channel (1-16). Default value is channel 1. 
+
 ## LED block
 
 This block is used to configure LEDs connected to OpenDeck boards.
@@ -172,3 +184,8 @@ When enabled, any button or FSR which sends note or CC set for certain LED will 
 ### Activation velocity section
 
 Note velocity or CC value which will turn on single-color LED. By default this value is set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
+
+
+### MIDI channel
+
+Each LED can have assigned any MIDI channel (1-16) which will control the selected LED. Default value is channel 1. 
