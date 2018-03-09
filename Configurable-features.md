@@ -8,11 +8,13 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Message type section](#message-type-section)
   * [MIDI ID](#midi-id)
   * [MIDI velocity/control value](#midi-velocity-control-value)
+  * [MIDI channel](#midi-channel)
 - [Encoder block](#encoder-block)
   * [Enable/disable section](#enable-disable-section)
   * [Invert section](#invert-section)
   * [Encoding type section](#encoding-type-section)
   * [CC number section](#cc-number-section)
+  * [MIDI channel](#midi-channel-1)
 - [Analog block](#analog-block)
   * [Enable/disable section](#enable-disable-section-1)
   * [Invert section](#invert-section-1)
@@ -20,12 +22,14 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [CC number section](#cc-number-section-1)
   * [Lower CC limit section](#lower-cc-limit-section)
   * [Upper CC limit section](#upper-cc-limit-section)
+  * [MIDI channel](#midi-channel-2)
 - [LED block](#led-block)
   * [Hardware parameters section](#hardware-parameters-section)
   * [Activation ID section](#activation-id-section)
   * [RGB LED enable/disable section](#rgb-led-enable-disable-section)
   * [Local control section](#local-control-section)
   * [Activation velocity section](#activation-velocity-section)
+  * [MIDI channel](#midi-channel-2)
 
 ## MIDI block
 
