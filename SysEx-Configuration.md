@@ -38,6 +38,8 @@ Table of Contents
             * [Reboot](#reboot)
             * [Bootloader mode](#bootloader-mode)
             * [Factory reset](#factory-reset)
+            * [Enable processing](#enable-processing)
+            * [Disable processing](#disable-processing)
       * [Configuration messages](#configuration-messages)
          * [MIDI block](#midi-block)
             * [Features](#features)
@@ -300,6 +302,8 @@ Custom requests on OpenDeck board are:
 5. Reboot
 6. Bootloader mode
 7. Factory reset
+8. Enable processing
+9. Disable processing
 
 #### Firmware version
 
@@ -383,6 +387,24 @@ When this message is sent to board, the board will restore all configurable para
 
 * Request: `F0 00 53 43 00 00 44 F7`
 * Response: No response
+
+#### Enable processing
+
+`SPECIAL_REQUEST_ID` value : `65`
+
+When this message is sent to board, the data processing of digital inputs and outputs is enabled.
+
+* Request: `F0 00 53 43 00 00 65 F7`
+* Response: `F0 00 53 43 01 00`
+
+#### Disable processing
+
+`SPECIAL_REQUEST_ID` value : `64`
+
+When this message is sent to board, the data processing of digital inputs and outputs is disabled.
+
+* Request: `F0 00 53 43 00 00 64 F7`
+* Response: `F0 00 53 43 01 00`
 
 ## Configuration messages
 
