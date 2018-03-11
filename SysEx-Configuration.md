@@ -271,20 +271,20 @@ After the board responds to handshake request, user can continue with board conf
 
 #### Value size request
 
-`SPECIAL_REQUEST_ID` value : `1`
+`SPECIAL_REQUEST_ID` value : `2`
 
 Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`. `2` is returned if board is configured to use two-byte protocol.
 
-* Request: `F0 00 53 43 00 00 01 F7`
+* Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
 
 #### Values per message request
 
-`SPECIAL_REQUEST_ID` value : `2`
+`SPECIAL_REQUEST_ID` value : `3`
 
-* Request: `F0 00 53 43 00 00 02 F7`
+* Request: `F0 00 53 43 00 00 03 F7`
 * Response: `F0 00 53 43 01 00 20 F7`
 
 Response returns 32 (`20` in hex notation).
