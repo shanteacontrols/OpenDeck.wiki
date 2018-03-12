@@ -884,7 +884,7 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
-Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBaddress](https://github.com/paradajz/OpenDeck/blob/master/src/Firmware/board/LEDs.cpp#L16) function.
+Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/firmware/board/avr/variants/opendeck/LEDs.cpp#L46) function.
 
 #### Local LED control
 
