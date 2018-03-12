@@ -880,7 +880,7 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 `SECTION` value: `4`
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+`INDEX` value range: `0`-`n` - represents RGB LED ID. Range depends on supported number of RGB LEDs. On official OpenDeck board, this number is 16.
 
 `NEW_VALUE` value range: `0`-`1` (disabled/enabled)
 
