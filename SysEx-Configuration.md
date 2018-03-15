@@ -368,6 +368,9 @@ Returned values start after 6th byte, in following order:
 
 This request will simply reboot the board.
 
+* Request: `F0 00 53 43 00 00 7F F7`
+* Response: No response
+
 #### Bootloader mode
 
 `SPECIAL_REQUEST_ID` value : `55`
