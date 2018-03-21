@@ -465,42 +465,42 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 ### Official OpenDeck board
 
-OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH8 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
+OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH4 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 1               | A-    | AS1   | A+    | 
-| 2               | A-    | AS2   | A+    | 
-| 3               | A-    | AS3   | A+    | 
-| 4               | A-    | AS4   | A+    | 
-| 5               | A-    | AS5   | A+    | 
-| 6               | A-    | AS6   | A+    | 
-| 7               | A-    | AS7   | A+    | 
-| 8               | A-    | AS8   | A+    | 
-| 9               | A-    | AS9   | A+    | 
-| 10              | A-    | AS10  | A+    | 
-| 11              | A-    | AS11  | A+    | 
-| 12              | A-    | AS12  | A+    | 
-| 13              | A-    | AS13  | A+    | 
-| 14              | A-    | AS14  | A+    | 
-| 15              | A-    | AS15  | A+    | 
-| 16              | A-    | AS16  | A+    | 
-| 17              | A-    | AS17  | A+    | 
-| 18              | A-    | AS18  | A+    | 
-| 19              | A-    | AS19  | A+    | 
-| 20              | A-    | AS20  | A+    | 
-| 21              | A-    | AS21  | A+    | 
-| 22              | A-    | AS22  | A+    | 
-| 23              | A-    | AS23  | A+    | 
-| 24              | A-    | AS24  | A+    | 
-| 25              | A-    | AS25  | A+    | 
-| 26              | A-    | AS26  | A+    | 
-| 27              | A-    | AS27  | A+    | 
-| 28              | A-    | AS28  | A+    | 
-| 29              | A-    | AS29  | A+    | 
-| 30              | A-    | AS30  | A+    | 
-| 31              | A-    | AS31  | A+    | 
-| 32              | A-    | AS32  | A+    | 
+| Potentiometer # | Pin 1          | Pin 2   | Pin 3          | 
+|-----------------|----------------|---------|----------------| 
+| 1               | AH2/AH4 GND    | AH1-1   | AH2/AH4 3v3    | 
+| 2               | AH2/AH4 GND    | AH1-2   | AH2/AH4 3v3    | 
+| 3               | AH2/AH4 GND    | AH1-3   | AH2/AH4 3v3    | 
+| 4               | AH2/AH4 GND    | AH1-4   | AH2/AH4 3v3    | 
+| 5               | AH2/AH4 GND    | AH1-5   | AH2/AH4 3v3    | 
+| 6               | AH2/AH4 GND    | AH1-6   | AH2/AH4 3v3    | 
+| 7               | AH2/AH4 GND    | AH1-7   | AH2/AH4 3v3    | 
+| 8               | AH2/AH4 GND    | AH1-8   | AH2/AH4 3v3    | 
+| 9               | AH2/AH4 GND    | AH1-9   | AH2/AH4 3v3    | 
+| 10              | AH2/AH4 GND    | AH1-10  | AH2/AH4 3v3    | 
+| 11              | AH2/AH4 GND    | AH1-11  | AH2/AH4 3v3    | 
+| 12              | AH2/AH4 GND    | AH1-12  | AH2/AH4 3v3    | 
+| 13              | AH2/AH4 GND    | AH1-13  | AH2/AH4 3v3    | 
+| 14              | AH2/AH4 GND    | AH1-14  | AH2/AH4 3v3    | 
+| 15              | AH2/AH4 GND    | AH1-15  | AH2/AH4 3v3    | 
+| 16              | AH2/AH4 GND    | AH1-16  | AH2/AH4 3v3    | 
+| 17              | AH2/AH4 GND    | AH3-17  | AH2/AH4 3v3    | 
+| 18              | AH2/AH4 GND    | AH3-18  | AH2/AH4 3v3    | 
+| 19              | AH2/AH4 GND    | AH3-19  | AH2/AH4 3v3    | 
+| 20              | AH2/AH4 GND    | AH3-20  | AH2/AH4 3v3    | 
+| 21              | AH2/AH4 GND    | AH3-21  | AH2/AH4 3v3    | 
+| 22              | AH2/AH4 GND    | AH3-22  | AH2/AH4 3v3    | 
+| 23              | AH2/AH4 GND    | AH3-23  | AH2/AH4 3v3    | 
+| 24              | AH2/AH4 GND    | AH3-24  | AH2/AH4 3v3    | 
+| 25              | AH2/AH4 GND    | AH3-25  | AH2/AH4 3v3    | 
+| 26              | AH2/AH4 GND    | AH3-26  | AH2/AH4 3v3    | 
+| 27              | AH2/AH4 GND    | AH3-27  | AH2/AH4 3v3    | 
+| 28              | AH2/AH4 GND    | AH3-28  | AH2/AH4 3v3    | 
+| 29              | AH2/AH4 GND    | AH3-29  | AH2/AH4 3v3    | 
+| 30              | AH2/AH4 GND    | AH3-30  | AH2/AH4 3v3    | 
+| 31              | AH2/AH4 GND    | AH3-31  | AH2/AH4 3v3    | 
+| 32              | AH2/AH4 GND    | AH3-32  | AH2/AH4 3v3    | 
 
 ### Arduino Uno
 
