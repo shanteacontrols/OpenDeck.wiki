@@ -139,40 +139,40 @@ _Thanks to Jazzy Gerard for reporting this!_
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
 
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 65       | AS1   | A+    | 
-| 66       | AS2   | A+    | 
-| 67       | AS3   | A+    | 
-| 68       | AS4   | A+    | 
-| 69       | AS5   | A+    | 
-| 70       | AS6   | A+    | 
-| 71       | AS7   | A+    | 
-| 72       | AS8   | A+    | 
-| 73       | AS9   | A+    | 
-| 74       | AS10  | A+    | 
-| 75       | AS11  | A+    | 
-| 76       | AS12  | A+    | 
-| 77       | AS13  | A+    | 
-| 78       | AS14  | A+    | 
-| 79       | AS15  | A+    | 
-| 80       | AS16  | A+    | 
-| 81       | AS17  | A+    | 
-| 82       | AS18  | A+    | 
-| 83       | AS19  | A+    | 
-| 84       | AS20  | A+    | 
-| 85       | AS21  | A+    | 
-| 86       | AS22  | A+    | 
-| 87       | AS23  | A+    | 
-| 88       | AS24  | A+    | 
-| 89       | AS25  | A+    | 
-| 90       | AS26  | A+    | 
-| 91       | AS27  | A+    | 
-| 92       | AS28  | A+    | 
-| 93       | AS29  | A+    | 
-| 94       | AS30  | A+    | 
-| 95       | AS31  | A+    | 
-| 96       | AS32  | A+    | 
+| Button # | Pin 1   | Pin 2       | 
+|----------|---------|-------------| 
+| 65       | AH1-1   | AH2/AH4 3v3 | 
+| 66       | AH1-2   | AH2/AH4 3v3 | 
+| 67       | AH1-3   | AH2/AH4 3v3 | 
+| 68       | AH1-4   | AH2/AH4 3v3 | 
+| 69       | AH1-5   | AH2/AH4 3v3 | 
+| 70       | AH1-6   | AH2/AH4 3v3 | 
+| 71       | AH1-7   | AH2/AH4 3v3 | 
+| 72       | AH1-8   | AH2/AH4 3v3 | 
+| 73       | AH1-9   | AH2/AH4 3v3 | 
+| 74       | AH1-10  | AH2/AH4 3v3 | 
+| 75       | AH1-11  | AH2/AH4 3v3 | 
+| 76       | AH1-12  | AH2/AH4 3v3 | 
+| 77       | AH1-13  | AH2/AH4 3v3 | 
+| 78       | AH1-14  | AH2/AH4 3v3 | 
+| 79       | AH1-15  | AH2/AH4 3v3 | 
+| 80       | AH1-16  | AH2/AH4 3v3 | 
+| 81       | AH3-17  | AH2/AH4 3v3 | 
+| 82       | AH3-18  | AH2/AH4 3v3 | 
+| 83       | AH3-19  | AH2/AH4 3v3 | 
+| 84       | AH3-20  | AH2/AH4 3v3 | 
+| 85       | AH3-21  | AH2/AH4 3v3 | 
+| 86       | AH3-22  | AH2/AH4 3v3 | 
+| 87       | AH3-23  | AH2/AH4 3v3 | 
+| 88       | AH3-24  | AH2/AH4 3v3 | 
+| 89       | AH3-25  | AH2/AH4 3v3 | 
+| 90       | AH3-26  | AH2/AH4 3v3 | 
+| 91       | AH3-27  | AH2/AH4 3v3 | 
+| 92       | AH3-28  | AH2/AH4 3v3 | 
+| 93       | AH3-29  | AH2/AH4 3v3 | 
+| 94       | AH3-30  | AH2/AH4 3v3 | 
+| 95       | AH3-31  | AH2/AH4 3v3 | 
+| 96       | AH3-32  | AH2/AH4 3v3 | 
 
 ### Arduino Uno
 
