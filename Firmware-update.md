@@ -1,3 +1,10 @@
+Depending on board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
+
+1) Boards before v1.2.0
+2) Board 1.2.0
+
+## Boards before v1.2.0
+
 OpenDeck uses [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) to update the firmware on board. When new firmware version is relased, update can be performed easily without any additional PC software.
 
 Bootloader mode can be triggered in two ways - one is using software, other is using hardware. Software trigger is recommended in most cases, as hardware one requires MIDI cable. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. If firmware update has gone wrong, hardware method can always be used, as it doesn't rely on having the firmware already loaded. In and Out LEDs on board will light up when bootloader mode is triggered, no matter which trigger is used.
