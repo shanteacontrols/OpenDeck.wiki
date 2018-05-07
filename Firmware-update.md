@@ -1,8 +1,8 @@
 Depending on board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
 
-* [Boards before v1.2.0](#boards-before-v1.2.0)
-* [Board v1.2.0](#board-v1.2.0)
+* [Boards before v1.2.0](#boards-before-v120)
+* [Board v1.2.0](#board-v120)
 
 ## Boards before v1.2.0
 
