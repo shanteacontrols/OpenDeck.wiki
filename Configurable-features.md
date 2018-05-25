@@ -15,6 +15,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Encoding type section](#encoding-type-section)
   * [CC number section](#cc-number-section)
   * [MIDI channel](#midi-channel-1)
+  * [Pulses per step](#pulses-per-step)
 - [Analog block](#analog-block)
   * [Enable/disable section](#enable-disable-section-1)
   * [Invert section](#invert-section-1)
@@ -118,6 +119,10 @@ All encoders send CC events. Each encoder can have any CC number between 0-127. 
 ### MIDI channel
 
 Each encoder can have assigned any MIDI channel (1-16). Default value is channel 1. 
+
+### Pulses per step
+
+Amount of pulses encoder generates per step. Default value is 4 for all encoders.
 
 ## Analog block
 
