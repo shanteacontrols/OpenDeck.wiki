@@ -63,6 +63,7 @@ Table of Contents
                * [3Fh41h encoding](#3fh41h-encoding)
             * [MIDI ID](#midi-id-1)
             * [MIDI channel](#midi-channel-1)
+            * [Pulses per step](#pulses-per-step)
          * [Analog configuration block](#analog-configuration-block)
             * [Enable or disable](#enable-or-disable-1)
             * [Invert](#invert)
@@ -639,6 +640,14 @@ Denotes the MIDI CC number for each encoder. Default value is same as encoder ID
 `NEW_VALUE` value range: `1`-`10` (1-16)
 
 Specifies MIDI channel for specific encoder index. MIDI channel 1 is set as default for all encoders.
+
+#### Pulses per step
+
+`SECTION` value: `5`
+
+`NEW_VALUE` value range: `2`-`4` (2-4)
+
+Specifies amount of steps encoder generates per step. Default value is 4 for all encoders.
 
 ### Analog configuration block
 
