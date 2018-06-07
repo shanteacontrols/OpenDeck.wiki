@@ -25,7 +25,7 @@ After the info screen opens, press "Bootloader mode"
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/webui_btldr_2.png)
 
-Alterative is to send the following special SysEx request to the board:
+Alternative is to send the following special SysEx request to the board:
 
 * Command: `F0 00 53 43 00 00 55 F7`
 
