@@ -2,7 +2,7 @@ Depending on the board variant, OpenDeck uses different bootloaders and therefor
 
 - [Bootloader mode triggering](#bootloader-mode-triggering)
 - [Boards v1.1.x](#boards-v11x)
-- [Hardware triggering of bootloader](#hardware-triggering-of-bootloader)
+  * [Hardware triggering of bootloader](#hardware-triggering-of-bootloader)
   * [Updating firmware](#updating-firmware)
   * [Mac OS X Finder](#mac-os-x-finder)
 - [Boards v1.2.x and above](#boards-v12x-and-above)
@@ -50,7 +50,7 @@ The drive contains two files: `EEPROM.BIN` and `FLASH.BIN`.
 
 `EEPROM.BIN` file contains all configuration data stored on board. `FLASH.BIN` file is firmware currently on board.
 
-## Hardware triggering of bootloader
+### Hardware triggering of bootloader
 
 These boards can be booted into bootloader mode by using MIDI cable using following steps:
 
