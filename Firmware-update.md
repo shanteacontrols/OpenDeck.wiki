@@ -77,7 +77,7 @@ When updating new firmware, several steps are neccessary:
 
 ### Mac OS X Finder
 
-If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal or some other file manager.
+If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal to copy only `FLASH.bin` to OpenDeck drive or some other file manager.
 
 ## Boards v1.2.x and above
 
