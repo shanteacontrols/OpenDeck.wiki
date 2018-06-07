@@ -45,6 +45,15 @@ The drive contains two files: `EEPROM.BIN` and `FLASH.BIN`.
 
 `EEPROM.BIN` file contains all configuration data stored on board. `FLASH.BIN` file is firmware currently on board.
 
+## Hardware triggering of bootloader
+
+These boards can be booted into bootloader mode by using MIDI cable using following steps:
+
+1) Unplug the board from PC
+2) Connect MIDI In port to MIDI out port
+3) Connect the board to PC
+4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and unplug MIDI cable from the board
+
 ### Updating firmware
 
 When updating new firmware, several steps are neccessary:
