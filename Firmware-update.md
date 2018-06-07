@@ -1,4 +1,4 @@
-Depending on board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
+Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
 * [Boards before v1.2.0](#boards-before-v120)
 * [Board v1.2.0](#board-v120)
@@ -6,7 +6,7 @@ Depending on board variant, OpenDeck uses different bootloaders and therefore, d
 Latest OpenDeck firmware version can always be found on this link:
 https://github.com/paradajz/OpenDeck/releases
 
-In downloaded archive, actual compiled binaries are located under `bin/compiled/board/opendeck` directory. Currently, that directory contains three sub-directories, one for each currently supported OpenDeck board:
+In downloaded archive, actual compiled binaries are located under `bin/compiled/board/opendeck` directory. Currently, that directory contains three sub-directories, one for the each currently supported OpenDeck board:
 
 * v1.1.0
 * v1.2.0
@@ -16,7 +16,7 @@ Each directory contains binary in both .hex and .bin format.
 
 ## Bootloader mode triggering
 
-All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on board version. To reset the board into bootloader mode using software trigger, web interface can be used.
+All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version. To reset the board into bootloader mode using software trigger, Web interface can be used.
 
 First, press info button on the bottom of sidebar:
 
@@ -34,9 +34,9 @@ Alterative is to send the following special SysEx request to the board:
 
 Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After this two integrated LEDs on board will be turned on.
 
-## Boards before v1.2.0
+## Boards before v1.2.1
 
-These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
+These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
 _Windows OS showing the OpenDeck drive_
@@ -55,7 +55,7 @@ When updating new firmware, several steps are neccessary:
 
 2) Delete the existing `FLASH.BIN` file
 
-3) Copy new `FLASH.BIN` on drive. If any warnings appear, ignore them.
+3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in board-specific directory under `bin/compiled/board/opendeck` directory in extracted OpenDeck release.
 
 4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command. If the in and out LEDs blink two times and then turn off when clicking "Eject", the firmware update has been successful.
 
@@ -65,7 +65,9 @@ If you're using Mac OS X, please note that this bootloader is incompatible with 
 
 ## Board v1.2.0
 
-Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Currently, the only officially supported way of updating firmware on these boards is using Command Prompt or Powershell in Windows OS.
+Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Currently, the only officially supported way of updating firmware on these boards is using Windows OS.
+
+### Updating firmware
 
 1) Reboot board to bootloader mode
 2) Download latest OpenDeck release from here: https://github.com/paradajz/OpenDeck/releases
