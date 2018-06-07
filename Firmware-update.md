@@ -3,8 +3,7 @@ Depending on the board variant, OpenDeck uses different bootloaders and therefor
 * [Boards v1.1.x](#boards-v11x)
 * [Boards v1.2.x and above](#boards-v12x-and-above)
 
-Latest OpenDeck firmware version can be always found on this link:
-https://github.com/paradajz/OpenDeck/releases
+Latest OpenDeck firmware version can be always found in [releases](https://github.com/paradajz/OpenDeck/releases) GitHub section.
 
 In downloaded archive, actual compiled binaries are located under `bin/compiled/board/opendeck` directory. Currently, that directory contains two sub-directories, one for the each currently supported OpenDeck board:
 
