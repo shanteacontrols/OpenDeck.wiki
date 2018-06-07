@@ -11,7 +11,7 @@ In downloaded archive, actual compiled binaries are located under `bin/compiled/
 * v1.1.x
 * v1.2.x
 
-Each directory contains binary in both .hex and .bin format. Revision (last number in version) is irrelevant in software and it's used only to indicate minor board tweaks, such as silk screen or position of certain elements.
+Revision (last number in version) is irrelevant in software and it's used only to indicate minor board tweaks, such as silk screen or position of certain elements.
 
 ## Bootloader mode triggering
 
