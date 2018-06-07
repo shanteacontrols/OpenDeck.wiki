@@ -3,6 +3,17 @@ Depending on board variant, OpenDeck uses different bootloaders and therefore, d
 * [Boards before v1.2.0](#boards-before-v120)
 * [Board v1.2.0](#board-v120)
 
+Latest OpenDeck firmware version can always be found on this link:
+https://github.com/paradajz/OpenDeck/releases
+
+In downloaded archive, actual compiled binaries are located under "bin/compiled/board/opendeck" directory. Currently, that directory contains three sub-directories, one for each currently supported OpenDeck board:
+
+* v1.1.0
+* v1.2.0
+* v1.2.1
+
+Each directory contains binary in both .hex and .bin format.
+
 All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on board version. To reset the board into bootloader mode using software trigger, web interface can be used.
 
 First, press info button on the bottom of sidebar:
