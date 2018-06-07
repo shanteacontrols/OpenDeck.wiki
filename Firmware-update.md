@@ -1,7 +1,12 @@
 Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
-* [Boards v1.1.x](#boards-v11x)
-* [Boards v1.2.x and above](#boards-v12x-and-above)
+- [Bootloader mode triggering](#bootloader-mode-triggering)
+- [Boards v1.1.x](#boards-v11x)
+- [Hardware triggering of bootloader](#hardware-triggering-of-bootloader)
+  * [Updating firmware](#updating-firmware)
+  * [Mac OS X Finder](#mac-os-x-finder)
+- [Boards v1.2.x and above](#boards-v12x-and-above)
+  * [Updating firmware](#updating-firmware-1)
 
 Latest OpenDeck firmware version can be always found in [releases](https://github.com/paradajz/OpenDeck/releases) GitHub section.
 
