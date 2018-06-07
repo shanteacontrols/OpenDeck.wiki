@@ -33,7 +33,7 @@ Alterative is to send the following special SysEx request to the board:
 
 Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After this two integrated LEDs on board will be turned on.
 
-## Boards before v1.2
+## Boards v1.1.x
 
 These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
