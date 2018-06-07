@@ -1,4 +1,4 @@
-Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures. All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version.
+Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures. All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version. Once the board has received bootloader mode request, the board will first slowly fade out any connected and turned on LEDs on the board until they're turned off. After this two integrated LEDs on board will be turned on.
 
 - [Getting new firmware](#getting-new-firmware)
 - [Software-based triggering of bootloader mode](#software-based-triggering-of-bootloader-mode)
@@ -24,7 +24,7 @@ Revision (last number in version) is irrelevant in software and it's used only t
 
 ## Software-based triggering of bootloader mode
 
-To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending special SysEx command directly to the board without Web interface. Once the board has received this request, the board will first slowly fade out any connected and turned on LEDs on the board until they're turned off. After this two integrated LEDs on board will be turned on.
+To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending special SysEx command directly to the board without Web interface.
 
 ### Web UI
 
