@@ -84,6 +84,7 @@ Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubi
 4) After a few seconds FW update process will be finished after which terminal window will automatically close and board will automatically load the new firmware
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_1.png)
+_Start of firmware update procedure_
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_2.png)
-
+_End of firmware update procedure_
