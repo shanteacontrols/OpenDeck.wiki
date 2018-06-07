@@ -329,7 +329,7 @@ This request will return current version of OpenDeck board. First byte is board 
 * `3` - Arduino Pro Micro
 * `4` - Arduino Uno
 
-Following three bytes are in same format as firmware version (major.minor.revision).
+Following three bytes are in same format as firmware version (major.minor.revision), although revision is unused in software. Because of this, value returned will always be 0.
 
 * Request: `F0 00 53 43 00 00 42 F7`
 * Response: `F0 00 53 43 01 00 00 01 02 00 F7`
