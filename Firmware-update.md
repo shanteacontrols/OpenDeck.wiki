@@ -1,18 +1,17 @@
 Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
-* [Boards before v1.2.1](#boards-before-v121)
-* [Board v1.2.1](#board-v121)
+* [Boards v1.1.x](#boards-v11x)
+* [Boards v1.2.x and above](#boards-v12x-and-above)
 
-Latest OpenDeck firmware version can always be found on this link:
+Latest OpenDeck firmware version can be always found on this link:
 https://github.com/paradajz/OpenDeck/releases
 
-In downloaded archive, actual compiled binaries are located under `bin/compiled/board/opendeck` directory. Currently, that directory contains three sub-directories, one for the each currently supported OpenDeck board:
+In downloaded archive, actual compiled binaries are located under `bin/compiled/board/opendeck` directory. Currently, that directory contains two sub-directories, one for the each currently supported OpenDeck board:
 
-* v1.1.0
-* v1.2.0
-* v1.2.1
+* v1.1.x
+* v1.2.x
 
-Each directory contains binary in both .hex and .bin format.
+Each directory contains binary in both .hex and .bin format. Revision (last number in version) is irrelevant in software and it's used only to indicate minor board tweaks, such as silk screen or position of certain elements.
 
 ## Bootloader mode triggering
 
@@ -34,7 +33,7 @@ Alterative is to send the following special SysEx request to the board:
 
 Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After this two integrated LEDs on board will be turned on.
 
-## Boards before v1.2.1
+## Boards before v1.2
 
 These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
@@ -55,7 +54,7 @@ When updating new firmware, several steps are neccessary:
 
 2) Delete the existing `FLASH.BIN` file
 
-3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in board-specific directory under `bin/compiled/board/opendeck` directory in extracted OpenDeck release.
+3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in directory under `bin/compiled/board/opendeck/v1.1.x` directory in extracted OpenDeck release.
 
 4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command. If the in and out LEDs blink two times and then turn off when clicking "Eject", the firmware update has been successful.
 
@@ -63,7 +62,7 @@ When updating new firmware, several steps are neccessary:
 
 If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal or some other file manager.
 
-## Board v1.2.1
+## Boards v1.2.x and above
 
 Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Currently, the only officially supported way of updating firmware on these boards is using Windows OS.
 
