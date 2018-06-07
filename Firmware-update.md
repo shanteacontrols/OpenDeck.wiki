@@ -1,7 +1,7 @@
 Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
-* [Boards before v1.2.0](#boards-before-v120)
-* [Board v1.2.0](#board-v120)
+* [Boards before v1.2.1](#boards-before-v121)
+* [Board v1.2.1](#board-v121)
 
 Latest OpenDeck firmware version can always be found on this link:
 https://github.com/paradajz/OpenDeck/releases
@@ -63,7 +63,7 @@ When updating new firmware, several steps are neccessary:
 
 If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal or some other file manager.
 
-## Board v1.2.0
+## Board v1.2.1
 
 Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Currently, the only officially supported way of updating firmware on these boards is using Windows OS.
 
