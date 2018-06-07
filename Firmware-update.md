@@ -52,7 +52,7 @@ If you're using Mac OS X, please note that this bootloader is incompatible with 
 
 ## Board v1.2.0
 
-Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Although previous bootloader required no additional software, from time to time firmware update would fail which results in having to repeat the procedure. HID bootloader is more stable and it also requires 2kB less of flash memory, so there is more space for firwmare itself. Currently, the only officially supported way of updating firmware on these boards is using Command Prompt or Powershell in Windows OS.
+Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mass storage bootloader. Currently, the only officially supported way of updating firmware on these boards is using Command Prompt or Powershell in Windows OS.
 
 1) Reboot board to bootloader mode
 2) Download latest OpenDeck release from here: https://github.com/paradajz/OpenDeck/releases
