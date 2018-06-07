@@ -52,7 +52,7 @@ When updating new firmware, several steps are neccessary:
 1) Enter bootloader mode
 2) Delete the existing `FLASH.BIN` file
 3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in directory under `bin/compiled/board/opendeck/v1.1.x` directory in extracted OpenDeck release.
-4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command. If the in and out LEDs blink two times and then turn off when clicking "Eject", the firmware update has been successful.
+4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command.
 
 ### Mac OS X Finder
 
