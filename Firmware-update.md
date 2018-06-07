@@ -69,7 +69,7 @@ Since OpenDeck board version v1.2.0, HID bootloader is used instead of older mas
 ### Updating firmware
 
 1) Reboot board to bootloader mode
-2) Extract downloaded OpenDeck release archive file and go to /bin/dfu directory
-3) Open hid_dfu_windows.bat
+2) Extract downloaded OpenDeck release archive file and go to `bin/dfu` directory
+3) Open `hid_dfu_windows.bat`
 4) After a few seconds FW update process will be finished after which terminal window will automatically close 
 
