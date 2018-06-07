@@ -71,7 +71,7 @@ Since OpenDeck board version v1.2.0, [HID bootloader](http://fourwalledcubicle.c
 1) Reboot board to bootloader mode
 2) Extract downloaded OpenDeck release archive file and go to `bin/dfu` directory
 3) Open `hid_dfu_windows.bat`
-4) After a few seconds FW update process will be finished after which terminal window will automatically close 
+4) After a few seconds FW update process will be finished after which terminal window will automatically close and board will automatically load the new firmware
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_1.png)
 
