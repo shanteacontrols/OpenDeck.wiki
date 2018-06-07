@@ -1,24 +1,19 @@
 Depending on board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
 
-
 * [Boards before v1.2.0](#boards-before-v120)
 * [Board v1.2.0](#board-v120)
 
-## Boards before v1.2.0
-
-These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software.
-
-Bootloader mode can be triggered in two ways - one is using software, other is using hardware. Software trigger is recommended in most cases, as hardware one requires MIDI cable. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. If firmware update has gone wrong, hardware method can always be used, as it doesn't rely on having the firmware already loaded. In and Out LEDs on board will light up when bootloader mode is triggered, no matter which trigger is used.
-
-### Software bootloader trigger
-
-To reset the board into bootloader mode, special SysEx request must be sent to the board.
+All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on board version. To reset the board into bootloader mode using software trigger, web interface can be used. Alterative is to send the following special SysEx request:
 
 * Command: `F0 00 53 43 00 00 55 F7`
 
 *Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).*
 
-Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After that, board will reboot and show on your PC as removable drive called "OpenDeck".
+Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After this two integrated LEDs on board will be turned on.
+
+## Boards before v1.2.0
+
+These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
 _Windows OS showing the OpenDeck drive_
