@@ -1,7 +1,9 @@
-Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
+Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures. All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version.
 
 - [Getting new firmware](#getting-new-firmware)
 - [Software-based triggering of bootloader mode](#software-based-triggering-of-bootloader-mode)
+  * [Web UI](#web-ui)
+  * [SysEx](#sysex)
 - [Boards v1.1.x](#boards-v11x)
   * [Hardware-based triggering of bootloader mode](#hardware-based-triggering-of-bootloader-mode)
   * [Updating firmware](#updating-firmware)
@@ -22,9 +24,11 @@ Revision (last number in version) is irrelevant in software and it's used only t
 
 ## Software-based triggering of bootloader mode
 
-All boards support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version. To reset the board into bootloader mode using software trigger, Web interface can be used.
+To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending special SysEx command directly to the board without Web interface. Once the board has received this request, the board will first slowly fade out any connected and turned on LEDs on the board until they're turned off. After this two integrated LEDs on board will be turned on.
 
-First, press info button on the bottom of sidebar:
+### Web UI
+
+To activate bootloader mode on OpenDeck board using Web UI first press info button on the bottom of sidebar:
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/webui_btldr_1.png)
 
@@ -32,13 +36,13 @@ After the info screen opens, press "Bootloader mode"
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/webui_btldr_2.png)
 
-Alternative is to send the following special SysEx request to the board:
+### SysEx
+
+To activate bootloader mode manually by sending SysEx message, send the following request to the board:
 
 * Command: `F0 00 53 43 00 00 55 F7`
 
 *Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).*
-
-Once the board has received this message, the board will first slowly fade out any turned on LEDs untill they're off. After this two integrated LEDs on board will be turned on.
 
 ## Boards v1.1.x
 
