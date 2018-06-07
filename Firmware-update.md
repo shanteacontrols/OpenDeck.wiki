@@ -73,7 +73,7 @@ Since OpenDeck board version v1.2.0, [HID bootloader](http://fourwalledcubicle.c
 3) Open `hid_dfu_windows.bat`
 4) After a few seconds FW update process will be finished after which terminal window will automatically close 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_1.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_1.png)
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_2.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_2.png)
 
