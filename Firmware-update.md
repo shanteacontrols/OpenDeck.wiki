@@ -81,7 +81,7 @@ If you're using Mac OS X, please note that this bootloader is incompatible with 
 
 ## Boards v1.2.x and above
 
-Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/) is used. Currently, the only officially supported way of updating firmware on these boards is using Windows OS.
+Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/) is used.
 
 ### Updating firmware
 
