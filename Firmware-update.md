@@ -86,13 +86,17 @@ Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubi
 ### Updating firmware
 
 1) Reboot board to bootloader mode
-2) Extract downloaded OpenDeck release archive file and go to `bin/dfu` directory
+2) Extract downloaded OpenDeck release archive file and go to `bin/dfu/scripts` directory
 3) Depending on your OS, do the following:
 
 * Windows: Open `hid_dfu_windows.bat`
-* Mac OS X: Open terminal window in `bin/dfu` directory and type the following:
+* Mac OS X: Open terminal window in `bin/dfu/scripts` directory and type the following:
 
 `chmod 755 hid_dfu_mac.sh && ./hid_dfu_mac.sh`
+
+* Linux: Open terminal window in `bin/dfu/scripts` directory and type the following:
+
+`chmod 755 hid_dfu_linux.sh && ./hid_dfu_linux.sh`
 
 4) After a few seconds FW update process will be finished after which terminal window will automatically close and board will automatically load the new firmware
 
