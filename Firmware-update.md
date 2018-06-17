@@ -6,9 +6,12 @@ All OpenDeck boards support two ways of activating firmware update (bootloader) 
   * [SysEx](#sysex)
 - [Boards v1.1.x and v1.2.0](#boards-v11x-and-v120)
   * [Hardware-based triggering of bootloader mode](#hardware-based-triggering-of-bootloader-mode)
+    + [v1.1.x](#v11x)
+    + [v1.2.0](#v120)
   * [Updating firmware](#updating-firmware)
   * [Mac OS X Finder](#mac-os-x-finder)
 - [Boards v1.2.1 and above](#boards-v121-and-above)
+  * [Hardware-based triggering of bootloader mode](#hardware-based-triggering-of-bootloader-mode-1)
   * [Updating firmware](#updating-firmware-1)
 
 ## Getting new firmware
@@ -59,12 +62,23 @@ The drive contains two files: `EEPROM.BIN` and `FLASH.BIN`.
 
 ### Hardware-based triggering of bootloader mode
 
+#### v1.1.x
+
 These boards can be booted into bootloader mode by using MIDI cable using following steps:
 
 1) Unplug the board from PC
 2) Connect MIDI in port to MIDI out port
 3) Connect the board to PC
 4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and unplug MIDI cable from the board
+
+#### v1.2.0
+
+This board variant has two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. This board variant can be rebooted into bootloader mode with following steps:
+
+1) Unplug the board from PC
+2) Connect two pins on BTLDR header together
+3) Connect the board to PC
+4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and make sure pins on BTLDR header aren't connected anymore
 
 ### Updating firmware
 
@@ -82,6 +96,10 @@ If you're using Mac OS X, please note that this bootloader is incompatible with 
 ## Boards v1.2.1 and above
 
 Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/) is used.
+
+### Hardware-based triggering of bootloader mode
+
+These board variants use the same procedure as the [board v1.2.0].
 
 ### Updating firmware
 
