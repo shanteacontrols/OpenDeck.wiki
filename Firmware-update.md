@@ -9,7 +9,7 @@ All OpenDeck boards support two ways of activating firmware update (bootloader) 
     + [v1.1.x](#v11x)
     + [v1.2.0](#v120)
   * [Updating firmware](#updating-firmware)
-  * [Mac OS X Finder](#mac-os-x-finder)
+    + [Mac OS X Finder](#mac-os-x-finder)
 - [Boards v1.2.1 and above](#boards-v121-and-above)
   * [Hardware-based triggering of bootloader mode](#hardware-based-triggering-of-bootloader-mode-1)
   * [Updating firmware](#updating-firmware-1)
@@ -89,7 +89,7 @@ When updating new firmware, several steps are neccessary:
 3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in directory under `bin/compiled/board/opendeck/v1.1.x` or `bin/compiled/board/opendeck/v1.2.x` directory in extracted OpenDeck release.
 4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command.
 
-### Mac OS X Finder
+#### Mac OS X Finder
 
 If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal to copy only `FLASH.bin` to OpenDeck drive or some other file manager.
 
