@@ -4,11 +4,11 @@ All OpenDeck boards support two ways of activating firmware update (bootloader) 
 - [Software-based triggering of bootloader mode](#software-based-triggering-of-bootloader-mode)
   * [Web UI](#web-ui)
   * [SysEx](#sysex)
-- [Boards v1.1.x](#boards-v11x)
+- [Boards v1.1.x and v1.2.0](#boards-v11x-and-v120)
   * [Hardware-based triggering of bootloader mode](#hardware-based-triggering-of-bootloader-mode)
   * [Updating firmware](#updating-firmware)
   * [Mac OS X Finder](#mac-os-x-finder)
-- [Boards v1.2.x and above](#boards-v12x-and-above)
+- [Boards v1.2.1 and above](#boards-v121-and-above)
   * [Updating firmware](#updating-firmware-1)
 
 ## Getting new firmware
@@ -44,7 +44,7 @@ To activate bootloader mode manually by sending SysEx message, send the followin
 
 *Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).*
 
-## Boards v1.1.x
+## Boards v1.1.x and v1.2.0
 
 These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is relased, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
@@ -79,7 +79,7 @@ When updating new firmware, several steps are neccessary:
 
 If you're using Mac OS X, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal to copy only `FLASH.bin` to OpenDeck drive or some other file manager.
 
-## Boards v1.2.x and above
+## Boards v1.2.1 and above
 
 Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/) is used.
 
