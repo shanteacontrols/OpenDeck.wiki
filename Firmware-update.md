@@ -73,7 +73,7 @@ These boards can be booted into bootloader mode by using MIDI cable using follow
 
 #### v1.2.0
 
-This board variant has two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. This board variant can be rebooted into bootloader mode with following steps:
+This board variant has two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with following steps:
 
 1) Unplug the board from PC
 2) Connect two pins on BTLDR header together
