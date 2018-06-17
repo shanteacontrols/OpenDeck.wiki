@@ -99,7 +99,7 @@ Since OpenDeck board version v1.2.0, [LUFA HID bootloader](http://fourwalledcubi
 
 ### Hardware-based triggering of bootloader mode
 
-These board variants use the same procedure as the [board v1.2.0].
+These board variants use the same procedure as the [board v1.2.0](#v120).
 
 ### Updating firmware
 
