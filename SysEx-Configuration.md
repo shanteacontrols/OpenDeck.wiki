@@ -400,7 +400,7 @@ When this message is sent to board, the board will restore all configurable para
 When this message is sent to board, the data processing of digital inputs and outputs is enabled.
 
 * Request: `F0 00 53 43 00 00 65 F7`
-* Response: `F0 00 53 43 01 00`
+* Response: `F0 00 53 43 01 00 F7`
 
 #### Disable processing
 
@@ -409,7 +409,7 @@ When this message is sent to board, the data processing of digital inputs and ou
 When this message is sent to board, the data processing of digital inputs and outputs is disabled.
 
 * Request: `F0 00 53 43 00 00 64 F7`
-* Response: `F0 00 53 43 01 00`
+* Response: `F0 00 53 43 01 00 F7`
 
 ## Configuration messages
 
