@@ -74,6 +74,7 @@ Table of Contents
                * [Button](#button)
                * [NRPN, 7-bit](#nrpn-7-bit)
                * [NRPN, 14-bit](#nrpn-14-bit)
+               * [Pitch Bend](#pitch-bend)
             * [MIDI ID, LSB](#midi-id-lsb)
             * [MIDI ID, MSB](#midi-id-msb)
             * [Lower CC limit, LSB](#lower-cc-limit-lsb)
@@ -698,6 +699,7 @@ Analog inputs can behave differently based on selected type. Following types are
 * `4` - Button
 * `5` - NRPN, 7-bit
 * `6` - NRPN, 14-bit
+* `7` - Pitch Bend
 
 Default option is potentiometer with CC message for all analog inputs.
 
@@ -735,7 +737,13 @@ Sends 7-bit NRPN messages. 7-bit NPRN allows sending of CC messages with MIDI ID
 
 `NEW_VALUE` value: `5`
 
-Sends 7-bit NRPN messages. 14-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has also range of 0-16383.
+Sends 14-bit NRPN messages. 14-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has also range of 0-16383.
+
+##### Pitch Bend
+
+`NEW_VALUE` value: `6`
+
+Sends 14-bit Pitch Bend messages. Similar to CC message, just with larger range (0-16383).
 
 #### MIDI ID, LSB
 
