@@ -66,6 +66,8 @@ Buttons can be configured as momentary or latching. When momentary type is set, 
 Buttons can send following messages:
   * Notes (default setting)
   * Program change
+  * Program change, increment (every press of the button will increase the value of program for specified channel)
+  * Program change, decrement (every press of the button will decrease the value of program for specified channel)
   * CC (sent on press only - button type is ignored)
   * CC with 0 reset (on release CC with controller value 0 will be sent - depends on button type)
   * MMC Play (sent on press only - button type is ignored)
@@ -110,7 +112,11 @@ Encoders send different values when rotating in different directions. Those valu
 
 ### Encoding type section
 
-Encoders can have two encoding types: 7Fh01h and 3Fh41h. 7Fh01h encoding sends MIDI CC event with value 1 in one direction, and value 127 in other direction. 3Fh41h encoding sends CC event with value 63 in one direction, and value 65 in other direction.
+Encoders can have several encoding types:
+
+  * 7Fh01h: sends MIDI CC event with value 1 in one direction, and value 127 in other direction
+  * 3Fh41h: sends MIDI CC event with value 63 in one direction, and value 65 in other direction
+  * Program change: increments program on current encoder channel in one direction, and decrements it in other direction
 
 ### CC number section
 
