@@ -35,6 +35,7 @@ OpenDeck build process uses Makefile. Using that file, code can be compiled for 
 * boot_opendeck
 * boot_leonardo
 * boot_16u2
+* boot_kodama
 
 To compile the code for Arduino Leonardo, first change directory to OpenDeck/src. Next, run the following command:
 
