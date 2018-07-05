@@ -8,7 +8,6 @@ This section will explain in depth OpenDeck System Exclusive protocol and how to
 
 Table of Contents
 =================
-   * [Table of Contents](#table-of-contents)
    * [Message structure](#message-structure)
       * [START byte](#start-byte)
       * [Manufacturer bytes](#manufacturer-bytes)
