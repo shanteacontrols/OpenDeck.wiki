@@ -4,20 +4,20 @@ This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.0
 
 Run the following commands into terminal to download all the necessary packages:
 
-        cd
-        sudo apt-get install -y make srecord git
-        wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
-        tar xzf avrtoolchain.tar.gz
-        sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
-        echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
-        echo 'export LANG=C' >> ~/.bashrc #needed on Ubuntu 18.04 due to glibc bug
-        source ~/.bashrc
+    cd
+    sudo apt-get install -y make srecord git
+    wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
+    tar xzf avrtoolchain.tar.gz
+    sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
+    echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
+    echo 'export LANG=C' >> ~/.bashrc #needed on Ubuntu 18.04 due to glibc bug
+    source ~/.bashrc
 
 # Cloning OpenDeck repository
 
 OpenDeck repository uses several Git sub-modules. Therefore, running "git clone URL" won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
-        git clone --recursive https://github.com/paradajz/OpenDeck.git
+    git clone --recursive https://github.com/paradajz/OpenDeck.git
 
 # Building the code
 
@@ -38,64 +38,64 @@ OpenDeck build process uses Makefile. Using that file, code can be compiled for 
 
 To compile the code for Arduino Leonardo, first change directory to OpenDeck/src. Next, run the following command:
 
-        make fw_leonardo
+    make fw_leonardo
 
 If the command run was successful, output should look like the following:
 
-        paradajz@paradajz-xubuntu-gl:~/Documents/OpenDeck/src$ make fw_leonardo
-        Cleaning up.
-        Building target fw_leonardo
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Device_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/PipeStream_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Pipe_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_Control_R.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_Control_W.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_RW.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Pipe_RW.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/ConfigDescriptors.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/DeviceStandardReq.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/Events.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Core/USBTask.c
-        Finished building: application/board/avr/usb/Descriptors.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Class/Device/AudioClassDevice.c
-        Finished building: modules/lufa/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.c
-        Finished building: application/OpenDeck.cpp
-        Finished building: modules/core/src/HAL/avr/reset/Reset.cpp
-        Finished building: application/database/Database.cpp
-        Finished building: modules/dbms/src/DBMS.cpp
-        Finished building: application/interface/analog/Analog.cpp
-        Finished building: application/interface/analog/FSR.cpp
-        Finished building: application/interface/analog/Potentiometer.cpp
-        Finished building: application/interface/cinfo/CInfo.cpp
-        Finished building: application/interface/digital/input/DigitalInput.cpp
-        Finished building: application/interface/digital/input/buttons/Buttons.cpp
-        Finished building: application/interface/digital/input/encoders/Encoders.cpp
-        Finished building: application/interface/digital/output/leds/LEDs.cpp
-        Finished building: application/sysExConf/Handling.cpp
-        Finished building: modules/midi/src/MIDI.cpp
-        Finished building: modules/sysex/src/SysEx.cpp
-        Finished building: application/board/avr/variants/leonardo/Init.cpp
-        Finished building: application/board/avr/variants/leonardo/ISR.cpp
-        Finished building: application/board/avr/variants/Common.cpp
-        Finished building: application/board/common/analog/input/Common.cpp
-        Finished building: application/board/common/digital/input/encoders/Common.cpp
-        Finished building: application/board/common/digital/input/direct/Direct.cpp
-        Finished building: application/board/common/digital/input/buttons/DirectIn.cpp
-        Finished building: application/board/common/digital/input/encoders/DirectIn.cpp
-        Finished building: application/board/common/digital/output/leds/DirectOut.cpp
-        Finished building: application/board/avr/usb/USB_MIDI.cpp
-        Finished building: application/board/avr/uart/UART.cpp
-        Finished building target: build/fw_leonardo.elf
-        AVR Memory Usage
-        ----------------
-        Device: atmega32u4
+    paradajz@paradajz-xubuntu-gl:~/Documents/OpenDeck/src$ make fw_leonardo
+    Cleaning up.
+    Building target fw_leonardo
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Device_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/PipeStream_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Pipe_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_Control_R.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_Control_W.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Endpoint_RW.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Template/Template_Pipe_RW.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/ConfigDescriptors.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/DeviceStandardReq.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/Events.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Core/USBTask.c
+    Finished building: application/board/avr/usb/Descriptors.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Class/Device/AudioClassDevice.c
+    Finished building: modules/lufa/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.c
+    Finished building: application/OpenDeck.cpp
+    Finished building: modules/core/src/HAL/avr/reset/Reset.cpp
+    Finished building: application/database/Database.cpp
+    Finished building: modules/dbms/src/DBMS.cpp
+    Finished building: application/interface/analog/Analog.cpp
+    Finished building: application/interface/analog/FSR.cpp
+    Finished building: application/interface/analog/Potentiometer.cpp
+    Finished building: application/interface/cinfo/CInfo.cpp
+    Finished building: application/interface/digital/input/DigitalInput.cpp
+    Finished building: application/interface/digital/input/buttons/Buttons.cpp
+    Finished building: application/interface/digital/input/encoders/Encoders.cpp
+    Finished building: application/interface/digital/output/leds/LEDs.cpp
+    Finished building: application/sysExConf/Handling.cpp
+    Finished building: modules/midi/src/MIDI.cpp
+    Finished building: modules/sysex/src/SysEx.cpp
+    Finished building: application/board/avr/variants/leonardo/Init.cpp
+    Finished building: application/board/avr/variants/leonardo/ISR.cpp
+    Finished building: application/board/avr/variants/Common.cpp
+    Finished building: application/board/common/analog/input/Common.cpp
+    Finished building: application/board/common/digital/input/encoders/Common.cpp
+    Finished building: application/board/common/digital/input/direct/Direct.cpp
+    Finished building: application/board/common/digital/input/buttons/DirectIn.cpp
+    Finished building: application/board/common/digital/input/encoders/DirectIn.cpp
+    Finished building: application/board/common/digital/output/leds/DirectOut.cpp
+    Finished building: application/board/avr/usb/USB_MIDI.cpp
+    Finished building: application/board/avr/uart/UART.cpp
+    Finished building target: build/fw_leonardo.elf
+    AVR Memory Usage
+    ----------------
+    Device: atmega32u4
 
-        Program:   22672 bytes (69.2% Full)
-        (.text + .data + .bootloader)
+    Program:   22672 bytes (69.2% Full)
+    (.text + .data + .bootloader)
 
-        Data:       1007 bytes (39.3% Full)
-        (.data + .bss + .noinit)
+    Data:       1007 bytes (39.3% Full)
+    (.data + .bss + .noinit)
