@@ -43,7 +43,7 @@ To compile the code for Arduino Leonardo as an example, first change directory t
 
 If the command run was successful, output should look like the following:
 
-    paradajz@paradajz-xubuntu-gl:~/Documents/OpenDeck/src$ make fw_leonardo
+    paradajz@paradajz-xubuntu:~/Documents/OpenDeck/src$ make fw_leonardo
     Cleaning up.
     Building target fw_leonardo
     Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Device_AVR8.c
