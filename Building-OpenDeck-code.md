@@ -23,21 +23,21 @@ OpenDeck repository uses several Git sub-modules. Therefore, running "git clone 
 
 OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with fw_% are used to compile the firmware, and targets starting with boot_% are used to compile bootloaders. The following targets are available:
 
-* fw_opendeck
-* fw_leonardo
-* fw_pro_micro
-* fw_teensy2pp
-* fw_mega
-* fw_uno
-* fw_16u2
-* fw_8u2
-* fw_kodama
-* boot_opendeck
-* boot_leonardo
-* boot_16u2
-* boot_kodama
+* fw_opendeck - Firmware for the official OpenDeck board.
+* fw_leonardo - Firmware for the Arduino Leonardo board.
+* fw_pro_micro - Firmware for the Arduino Pro Micro board.
+* fw_teensy2pp - Firmware for the Teensy++ 2.0 board.
+* fw_mega - Firmware for the Arduino Mega board (Main MCU - ATmega2560).
+* fw_uno - Firmware for the Arduino Uno board (Main MCU - ATmega328).
+* fw_16u2 - Firmware for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards.
+* fw_8u2 - Firmware for the ATmega8u2 MCU found on older Arduino Mega and Uno boards.
+* fw_kodama - Firmware for the custom OpenDeck-based board.
+* boot_opendeck - HID bootloader for the official OpenDeck board.
+* boot_leonardo - HID bootloader for the Arduino Leonardo board.
+* boot_16u2 - HID bootloader for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards.
+* boot_kodama - HID bootloader for the custom OpenDeck-based board.
 
-To compile the code for Arduino Leonardo, first change directory to OpenDeck/src. Next, run the following command:
+To compile the code for Arduino Leonardo as an example, first change directory to OpenDeck/src. Next, run the following command:
 
     make fw_leonardo
 
