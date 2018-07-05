@@ -6,3 +6,4 @@ Contents
 4. [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
 5. [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 6. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+7. [Flashing Arduino boards with OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware)
