@@ -22,7 +22,7 @@ Notes if using Ubuntu 18.04:
 
 Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/1772918), following commands should also be used on Ubuntu 18.04 for the time being:
 
-    echo 'export LANG=C' >> ~/.bashrc #needed on Ubuntu 18.04 due to glibc bug
+    echo 'export LANG=C' >> ~/.bashrc
     source ~/.bashrc
 
 # Cloning OpenDeck repository
