@@ -16,7 +16,7 @@ Arduino loaded with ArduinoISP sketch serves as an programmer needed to flash AV
 
 If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Write down the Arduino installation directory since it will be needed later. Once Arduino IDE is opened, under "Tools>Board" select "Arduino/Genuino Uno or Arduino Leonardo". Make sure to select the right port under "Tools>Port". Next, under "File>Examples" select "11.ArduinoISP>ArduinoISP". Upload the sketch to Arduino.
 
-![alt text](img/arduinoisp_01_sketch.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_01_sketch.png)
 
 ## Wiring
 
@@ -35,7 +35,7 @@ Before flashing, Arduino as an programmer must be connected to the target board.
 
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
 
-![alt text](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
 _Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
 
@@ -67,13 +67,13 @@ Table below shows pinout for various boards.
 
 Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno.
 
-![alt text](img/mega_headers.jpg "Programming headers on Arduino Mega")
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
-![alt text](img/uno_headers.jpg "Programming headers on Arduino Uno")
+![](img/uno_headers.jpg "Programming headers on Arduino Uno")
 
 Table above lists pinout for the second header (for the main MCU). Easiest way to connect Uno, Leonardo and Mega boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
 
-![alt text](img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
+![](img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
 
 # Flashing
 
