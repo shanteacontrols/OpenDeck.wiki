@@ -14,9 +14,9 @@ Run the following commands into terminal to download all the necessary packages:
 These commands do the following:
 
 * First, change directory to Home
-* Next, make, srecord and git are installed using package manager
+* Next, `make`, `srecord` and `git` packages are installed using the package manager
 * AVR toolchain is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
-* Once toolchain is downloaded and unpacked, it's location is appended to PATH variable so that AVR tools can be accessed without specifying absolute path
+* Once toolchain is downloaded and unpacked, its location is appended to PATH variable so that AVR tools can be accessed without specifying absolute path
 
 Notes if using Ubuntu 18.04:
 
@@ -49,7 +49,7 @@ OpenDeck build process uses Makefile. Using that file, code can be compiled for 
 * **boot_16u2** - HID bootloader for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards.
 * **boot_kodama** - HID bootloader for the custom OpenDeck-based board.
 
-To compile the code for Arduino Leonardo as an example, first change directory to OpenDeck/src. Next, run the following command:
+To compile the code for Arduino Leonardo as an example, first change directory to `OpenDeck/src`. Next, run the following command:
 
     make fw_leonardo
 
