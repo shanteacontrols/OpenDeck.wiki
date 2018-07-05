@@ -22,6 +22,10 @@ Explains the custom SysEx protocol used to configure the OpenDeck platform.
 
 Explains firmware update process on OpenDeck boards.
 
-7. [Flashing Arduino boards with OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware)
+7. [Building OpenDeck code]()
+
+Explains how to setup development environment necessary in order to compile OpenDeck code.
+
+8. [Flashing Arduino boards with OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware)
 
 Explains how to load OpenDeck firmware to Arduino boards.
