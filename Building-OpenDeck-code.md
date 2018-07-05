@@ -1,4 +1,4 @@
-This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used.
+This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used, although commands can be easily adapted for other Linux-based operating systems.
 
 # Getting the packages
 
@@ -10,6 +10,18 @@ Run the following commands into terminal to download all the necessary packages:
     tar xzf avrtoolchain.tar.gz
     sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
     echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
+
+These commands do the following:
+
+* First, change directory to Home
+* Next, make, srecord and git are installed using package manager
+* AVR toolchain is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
+* Once toolchain is downloaded and unpacked, it's location is appended to PATH variable so that AVR tools can be accessed without specifying absolute path
+
+Notes if using Ubuntu 18.04:
+
+Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/1772918), following commands should also be used on Ubuntu 18.04 for the time being:
+
     echo 'export LANG=C' >> ~/.bashrc #needed on Ubuntu 18.04 due to glibc bug
     source ~/.bashrc
 
