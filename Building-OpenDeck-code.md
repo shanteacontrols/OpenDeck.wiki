@@ -27,7 +27,7 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 
 # Cloning OpenDeck repository
 
-OpenDeck repository uses several Git sub-modules. Therefore, running "git clone URL" won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
+OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/src/modules). Therefore, running "git clone URL" won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     git clone --recursive https://github.com/paradajz/OpenDeck.git
 
