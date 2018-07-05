@@ -16,7 +16,7 @@ Arduino loaded with ArduinoISP sketch serves as an programmer needed to flash AV
 
 If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Write down the Arduino installation directory since it will be needed later. Once Arduino IDE is opened, under "Tools>Board" select "Arduino/Genuino Uno or Arduino Leonardo". Make sure to select the right port under "Tools>Port". Next, under "File>Examples" select "11.ArduinoISP>ArduinoISP". Upload the sketch to Arduino.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_01_sketch.png)
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_01_sketch.jpg)
 
 ## Wiring
 
