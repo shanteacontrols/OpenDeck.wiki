@@ -1,5 +1,3 @@
-OpenDeck documentation is split into 5 sections listed below.
-
 1. [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
 
 Explains the hardware present on OpenDeck boards.
