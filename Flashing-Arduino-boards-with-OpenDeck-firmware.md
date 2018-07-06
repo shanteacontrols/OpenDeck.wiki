@@ -77,7 +77,7 @@ Table above lists pinout for the second header (for the main MCU). Easiest way t
 
 # Flashing
 
-Depending on your operating system, launch "upload_windows.bat" or "upload_linux.sh" script which will guide you through flashing process.
+Depending on your operating system, launch `upload_windows.bat` or `upload_linux.sh` script which will guide you through flashing process.
 
 If using Linux, script must be first marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
