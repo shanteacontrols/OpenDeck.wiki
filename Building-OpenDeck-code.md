@@ -7,7 +7,7 @@ This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.0
 
 # Getting the packages
 
-Run the following commands into terminal to download all the necessary packages:
+Run the following commands from terminal to download all the necessary packages:
 
     cd
     sudo apt-get install -y make srecord git
