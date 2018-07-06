@@ -1,5 +1,10 @@
 This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used, although commands can be easily adapted for other Linux-based operating systems.
 
+- [Getting the packages](#getting-the-packages)
+- [Cloning OpenDeck repository](#cloning-opendeck-repository)
+- [Building the code](#building-the-code)
+- [Uploading the compiled code](#uploading-the-compiled-code)
+
 # Getting the packages
 
 Run the following commands into terminal to download all the necessary packages:
@@ -113,7 +118,7 @@ If the command run was successful, output should look like the following:
     Data:       1007 bytes (39.3% Full)
     (.data + .bss + .noinit)
 
-Uploading the compiled code
+# Uploading the compiled code
 
 Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually /dev/ttyACM0). Only the last part of path is required, like the following command:
 
