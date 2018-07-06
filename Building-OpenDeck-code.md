@@ -120,6 +120,6 @@ If the command run was successful, output should look like the following:
 
 # Uploading the compiled code
 
-Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually /dev/ttyACM0). Only the last part of path is required, like the following command:
+Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Information on how to set up Arduino as ISP can be found [here](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware#arduino-as-an-programmer). Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually /dev/ttyACM0). Only the last part of path is required, like the following command:
 
     make upload PORT=ttyACM0
