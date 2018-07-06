@@ -69,11 +69,11 @@ Note that Arduino Mega and Arduino Uno come with two programming headers. First 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
-![](img/uno_headers.jpg "Programming headers on Arduino Uno")
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/uno_headers.jpg "Programming headers on Arduino Uno")
 
 Table above lists pinout for the second header (for the main MCU). Easiest way to connect Uno, Leonardo and Mega boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
 
-![](img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
 
 # Flashing
 
