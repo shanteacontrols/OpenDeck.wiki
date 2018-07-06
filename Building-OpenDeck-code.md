@@ -112,3 +112,9 @@ If the command run was successful, output should look like the following:
 
     Data:       1007 bytes (39.3% Full)
     (.data + .bss + .noinit)
+
+Uploading the compiled code
+
+Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually /dev/ttyACM0). Only the last part of path is required, like the following command:
+
+    make upload PORT=ttyACM0
