@@ -65,7 +65,7 @@ Table below shows pinout for various boards.
 | 5V     | 5V    | 5V       | 5V        | 5V    |
 | Reset  | Reset | Reset    | Reset     | Reset |
 
-Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. Table above lists pinout for the second header (for the main MCU)
+Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. Table above lists pinout for the second header (for the main MCU).
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
