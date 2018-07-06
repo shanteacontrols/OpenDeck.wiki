@@ -10,7 +10,7 @@ This document explains how to flash various Arduino boards with OpenDeck firmwar
 
 # Arduino as an programmer
 
-Arduino loaded with ArduinoISP sketch serves as an programmer needed to flash AVR microcontrollers used on Arduino boards. Any version of Arduino Uno works, although Arduino Leonardo is recommended option since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability).
+Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. Any version of Arduino Uno works, although Arduino Leonardo is recommended option since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability).
 
 ## Arduino IDE
 
