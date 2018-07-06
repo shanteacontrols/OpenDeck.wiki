@@ -58,9 +58,9 @@ Table below shows pinout for various boards.
 
 | Signal | Uno   | Leonardo | Pro Micro | Mega  |
 |--------|-------|----------|-----------|-------|
-| MOSI   | 11    | ICSP-2   | 16        | 51    |
-| MISO   | 12    | ICSP-1   | 14        | 50    |
-| SCK    | 13    | ICSP-3   | 15        | 52    |
+| MOSI   | 11    | 16       | 16        | 51    |
+| MISO   | 12    | 14       | 14        | 50    |
+| SCK    | 13    | 15       | 15        | 52    |
 | GND    | GND   | GND      | GND       | GND   |
 | 5V     | 5V    | 5V       | 5V        | 5V    |
 | Reset  | Reset | Reset    | Reset     | Reset |
