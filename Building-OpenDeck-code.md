@@ -44,7 +44,7 @@ Make sure repository is cloned within same directory where `arduino` folder exis
   - arduino
   - OpenDeck
 
-This is important because OpenDeck upload process uses `avrdude` upload utility from `arduino` directory.
+This is important because OpenDeck upload process uses `avrdude` utility from `arduino` directory.
 
 # Building the code
 
