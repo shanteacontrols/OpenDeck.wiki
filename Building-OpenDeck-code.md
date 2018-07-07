@@ -129,3 +129,5 @@ Makefile in OpenDeck repository implements `upload` command which uses Arduino b
 If using WSL on Windows, command looks like the following (if ArduinoISP is connected to COM5):
 
     make upload PORT=ttyS5
+
+Note that in order for upload to work on WSL, Windows 10 April 2018 update is required.
