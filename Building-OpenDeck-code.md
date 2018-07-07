@@ -1,4 +1,4 @@
-This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used (WSL also works), although commands can be easily adapted for other Linux-based operating systems.
+This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used (Ubuntu on Windows/WSL also works), although commands can be easily adapted for other Linux-based operating systems.
 
 - [Getting the packages](#getting-the-packages)
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
