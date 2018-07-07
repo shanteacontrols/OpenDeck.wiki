@@ -345,5 +345,3 @@ Flashing Arduino Mega2560 board is shown below.
     avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
 
     avrdude done.  Thank you.
-
-    paradajz@paradajz-VirtualBox:~/Desktop/OpenDeck_arduino$ 
