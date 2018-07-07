@@ -8,7 +8,7 @@ Lists pin-outs and correct way of connecting all supported components.
 
 3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
-Lists all possible configurable features on OpenDeck platform
+Lists all possible configurable features on OpenDeck platform.
 
 4. [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
 
