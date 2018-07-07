@@ -31,21 +31,11 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
     echo 'export LANG=C' >> ~/.bashrc
     source ~/.bashrc
 
-Lastly, download Arduino package from https://www.arduino.cc/en/Main/Software. For 32-bit systems download "Linux 32 bits" package and for 64-bit systems download "Linux 64 bits". Once downloaded, extract the archive and rename folder to just `arduino`.
-
 # Cloning OpenDeck repository
 
 OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/src/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     git clone --recursive https://github.com/paradajz/OpenDeck.git
-
-Make sure repository is cloned within same directory where `arduino` folder exists from previous step so that directory structure looks like following:
-
-- main folder (any)
-  - arduino
-  - OpenDeck
-
-This is important because OpenDeck upload process uses `avrdude` utility from `arduino` directory.
 
 # Building the code
 
