@@ -48,7 +48,7 @@ This is important because OpenDeck upload process uses `avrdude` utility from `a
 
 # Building the code
 
-OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with fw_% are used to compile the firmware, and targets starting with boot_% are used to compile bootloaders. The following targets are available:
+OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with `fw_` are used to compile the firmware, and targets starting with `boot_` are used to compile bootloaders. The following targets are available:
 
 * `fw_opendeck` - Firmware for the official OpenDeck board.
 * `fw_leonardo` - Firmware for the Arduino Leonardo board.
