@@ -13,6 +13,7 @@ Run the following commands from terminal to download the necessary packages:
     sudo apt-get install -y make srecord git
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
+    rm xzf avrtoolchain.tar.gz
     sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
     echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
     source ~/.bashrc
