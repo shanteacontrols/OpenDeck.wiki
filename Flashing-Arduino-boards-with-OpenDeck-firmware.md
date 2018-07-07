@@ -77,153 +77,17 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-Depending on your operating system, launch `upload_windows.bat` or `upload_linux.sh` script which will guide you through flashing process.
-
-If using Linux, script must be first marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+Launch `upload_linux.sh` script which will guide you through flashing process. Note that first, script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x upload_linux.sh
 
-On Linux, script should be run with sudo command:
+Script should be run with sudo command:
 
     sudo ./upload_linux.sh
 
-If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP). Output below shows output from successful flashing procedure of Arduino Leonardo on Windows.
+If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
 
-    This is a list of all available COM ports:
-    COM17 = \Device\Serial2
-    Please type in correct COM port on which ArduinoISP is connected (number only): 17
-    Please type in path to Arduino installation directory (no spaces!): D:\Applications\arduino-1.8.5
-    Please select board you want to flash and then press enter:
-    1 - Arduino Uno with ATmega8u2
-    2 - Arduino Uno with ATmega16u2 (more common)
-    3 - Arduino Mega2560 with ATmega8u2
-    4 - Arduino Mega2560 with ATmega16u2 (more common)
-    5 - Arduino Leonardo
-    6 - Arduino Pro Micro
-    Enter board number: 5
-    Connect programmer to ATmega32u4 programming header on Arduino Leonardo board and then press enter.
-
-
-    avrdude.exe: AVR device initialized and ready to accept instructions
-
-    Reading | ################################################## | 100% 0.03s
-
-    avrdude.exe: Device signature = 0x1e9587 (probably m32u4)
-    avrdude.exe: erasing chip
-    avrdude.exe: reading input file "0x3f"
-    avrdude.exe: writing lock (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude.exe: 1 bytes of lock written
-    avrdude.exe: verifying lock memory against 0x3f:
-    avrdude.exe: load data lock data from input file 0x3f:
-    avrdude.exe: input file 0x3f contains 1 bytes
-    avrdude.exe: reading on-chip lock data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 1 bytes of lock verified
-    avrdude.exe: reading input file "0xc8"
-    avrdude.exe: writing efuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude.exe: 1 bytes of efuse written
-    avrdude.exe: verifying efuse memory against 0xc8:
-    avrdude.exe: load data efuse data from input file 0xc8:
-    avrdude.exe: input file 0xc8 contains 1 bytes
-    avrdude.exe: reading on-chip efuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 1 bytes of efuse verified
-    avrdude.exe: reading input file "0xd0"
-    avrdude.exe: writing hfuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude.exe: 1 bytes of hfuse written
-    avrdude.exe: verifying hfuse memory against 0xd0:
-    avrdude.exe: load data hfuse data from input file 0xd0:
-    avrdude.exe: input file 0xd0 contains 1 bytes
-    avrdude.exe: reading on-chip hfuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 1 bytes of hfuse verified
-    avrdude.exe: reading input file "0xff"
-    avrdude.exe: writing lfuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude.exe: 1 bytes of lfuse written
-    avrdude.exe: verifying lfuse memory against 0xff:
-    avrdude.exe: load data lfuse data from input file 0xff:
-    avrdude.exe: input file 0xff contains 1 bytes
-    avrdude.exe: reading on-chip lfuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 1 bytes of lfuse verified
-
-    avrdude.exe: safemode: Fuses OK (E:C8, H:D0, L:FF)
-
-    avrdude.exe done.  Thank you.
-
-
-    avrdude.exe: AVR device initialized and ready to accept instructions
-
-    Reading | ################################################## | 100% 0.03s
-
-    avrdude.exe: Device signature = 0x1e9587 (probably m32u4)
-    avrdude.exe: NOTE: "flash" memory has been specified, an erase cycle will be performed
-                To disable this feature, specify the -D option.
-    avrdude.exe: erasing chip
-    avrdude.exe: reading input file "bin\fw_leonardo.hex"
-    avrdude.exe: input file bin\fw_leonardo.hex auto detected as Intel Hex
-    avrdude.exe: writing flash (23688 bytes):
-
-    Writing | ################################################## | 100% 26.38s
-
-    avrdude.exe: 23688 bytes of flash written
-    avrdude.exe: verifying flash memory against bin\fw_leonardo.hex:
-    avrdude.exe: load data flash data from input file bin\fw_leonardo.hex:
-    avrdude.exe: input file bin\fw_leonardo.hex auto detected as Intel Hex
-    avrdude.exe: input file bin\fw_leonardo.hex contains 23688 bytes
-    avrdude.exe: reading on-chip flash data:
-
-    Reading | ################################################## | 100% 14.77s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 23688 bytes of flash verified
-    avrdude.exe: reading input file "0x2f"
-    avrdude.exe: writing lock (1 bytes):
-
-    Writing | ################################################## | 100% 0.02s
-
-    avrdude.exe: 1 bytes of lock written
-    avrdude.exe: verifying lock memory against 0x2f:
-    avrdude.exe: load data lock data from input file 0x2f:
-    avrdude.exe: input file 0x2f contains 1 bytes
-    avrdude.exe: reading on-chip lock data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude.exe: verifying ...
-    avrdude.exe: 1 bytes of lock verified
-
-    avrdude.exe: safemode: Fuses OK (E:C8, H:D0, L:FF)
-
-    avrdude.exe done.  Thank you.
-
-    Press any key to continue . . .
-
-Flashing Arduino Mega2560 board under Linux is shown below.
+Flashing Arduino Mega2560 board is shown below.
 
     paradajz@paradajz-VirtualBox:~/Desktop/OpenDeck_arduino$ chmod +x upload_linux.sh 
     paradajz@paradajz-VirtualBox:~/Desktop/OpenDeck_arduino$ sudo ./upload_linux.sh 
