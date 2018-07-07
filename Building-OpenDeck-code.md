@@ -10,7 +10,7 @@ This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.0
 Run the following commands from terminal to download all the necessary packages:
 
     cd
-    sudo apt-get install -y make srecord git avrdude
+    sudo apt-get install -y make srecord git
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
     sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
@@ -19,7 +19,7 @@ Run the following commands from terminal to download all the necessary packages:
 These commands do the following:
 
 * First, change directory to Home
-* Next, `make`, `srecord`, `git` and `avrdude` packages are installed using the package manager
+* Next, `make`, `srecord` and `git` packages are installed using the package manager
 * [AVR toolchain](http://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-(c-compilers)) is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
 * Once toolchain is downloaded and unpacked, its location is appended to `PATH` variable so that AVR tools can be accessed without specifying absolute path
 
