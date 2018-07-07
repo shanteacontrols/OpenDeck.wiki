@@ -7,7 +7,7 @@ This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.0
 
 # Getting the packages
 
-Run the following commands from terminal to download all the necessary packages:
+Run the following commands from terminal to download the necessary packages:
 
     cd
     sudo apt-get install -y make srecord git
@@ -30,11 +30,21 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
     echo 'export LANG=C' >> ~/.bashrc
     source ~/.bashrc
 
+Lastly, download Arduino package from https://www.arduino.cc/en/Main/Software. For 32-bit systems download "Linux 32 bits" package and for 64-bit systems download "Linux 64 bits". Once downloaded, extract the archive and rename folder to just `arduino`.
+
 # Cloning OpenDeck repository
 
 OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/src/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     git clone --recursive https://github.com/paradajz/OpenDeck.git
+
+Make sure repository is cloned within same directory where `arduino` folder exists from previous step so that directory structure looks like following:
+
+- main folder (any)
+  - arduino
+  - OpenDeck
+
+This is important because OpenDeck upload process uses `avrdude` upload utility from `arduino` directory.
 
 # Building the code
 
@@ -120,12 +130,6 @@ If the command run was successful, output should look like the following:
 
 # Uploading the compiled code
 
-Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Information on how to set up Arduino as ISP can be found [here](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware#arduino-as-an-programmer). Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually /dev/ttyACM0). Only the last part of path is required, like the following command:
+Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Information on how to set up Arduino as ISP can be found [here](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware#arduino-as-an-programmer). Command requires setting of `PORT` variable which specifies where is ArduinoISP connected to PC (usually `/dev/ttyACM0`). Only the last part of path is required, like the following command:
 
     make upload PORT=ttyACM0
-
-Note that upload process uses avrdude and avrdude.conf files from Arduino package downloaded from www.arduino.cc. Downloaded Arduino package should be unzipped so that directory tree looks like following:
-
-- main folder (any)
-  - arduino
-  - OpenDeck
