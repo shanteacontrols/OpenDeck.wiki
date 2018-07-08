@@ -81,13 +81,9 @@ Before launching flashing script, make sure that package `avrdude` is installed 
 
     chmod +x arduino_flash.sh
 
-Script should be run with sudo command:
-
-    sudo ./arduino_flash.sh
-
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
 
-Flashing of ATmega2560 MCU on Arduino Mega board board is shown below.
+Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
 
         paradajz@paradajz-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
         Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
