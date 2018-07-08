@@ -77,7 +77,7 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-Before launching flashing script, make sure that package `avrdude` is installed. If it is, launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+Before launching flashing script, make sure that package `avrdude` is installed and that firmware for specific board/MCU has been first compiled. For guide on compiling code check [this link](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code). Launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x arduino_flash.sh
 
