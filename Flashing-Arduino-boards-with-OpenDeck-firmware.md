@@ -89,7 +89,7 @@ If you get errors that target isn't responding, double check the wiring between 
 
 Flashing of ATmega2560 MCU on Arduino Mega board board is shown below.
 
-    paradajz@Igor-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
+    paradajz@paradajz-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
     Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
     ttyS3
     Please select MCU you want to flash and then press enter:
