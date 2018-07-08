@@ -77,271 +77,148 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-Launch `upload_linux.sh` script which will guide you through flashing process. Note that first, script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+Launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that first, script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
-    chmod +x upload_linux.sh
+    chmod +x arduino_flash.sh
 
 Script should be run with sudo command:
 
-    sudo ./upload_linux.sh
+    sudo ./arduino_flash.sh
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
 
-Flashing Arduino Mega2560 board is shown below.
+Flashing of ATmega2560 MCU on Arduino Mega board board is shown below.
 
-    paradajz@paradajz-VirtualBox:~/Desktop/OpenDeck_arduino$ chmod +x upload_linux.sh 
-    paradajz@paradajz-VirtualBox:~/Desktop/OpenDeck_arduino$ sudo ./upload_linux.sh 
-    This is a list of all available COM ports:
-    [    0.004000] console [tty0] enabled
-    [    7.340129] usb 1-2: ch341-uart converter now attached to ttyUSB0
-    Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
-    ttyUSB0
-    Please type in path to Arduino installation directory (no spaces!):
-    /home/paradajz/Downloads/arduino-1.8.5/
-    Please select board you want to flash and then press enter:
-    1 - Arduino Uno with ATmega8u2
-    2 - Arduino Uno with ATmega16u2 (more common)
-    3 - Arduino Mega2560 with ATmega8u2
-    4 - Arduino Mega2560 with ATmega16u2 (more common)
-    5 - Arduino Leonardo
-    6 - Arduino Pro Micro
-    4
-    Connect programmer to ATmega16u2 programming header on Arduino Mega2560 board and then press enter.
+    paradajz@Igor-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
+Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
+ttyS3
+Please select MCU you want to flash and then press enter:
+1 - ATmega8u2 on Uno or Mega
+2 - ATmega16u2 on Uno or Mega
+3 - ATmega328P on Uno
+4 - ATmega2560 on Mega
+5 - ATmega32u4 on Leonardo
+6 - ATmega32u4 on Pro Micro
+4
+Connect programmer to ATmega2560 programming header on the Arduino Mega2560 board and then press enter.
 
 
-    avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions
 
-    Reading | ################################################## | 100% 0.03s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: Device signature = 0x1e9489 (probably m16u2)
-    avrdude: erasing chip
-    avrdude: reading input file "0x3f"
-    avrdude: writing lock (1 bytes):
+avrdude: Device signature = 0x1e9801 (probably m2560)
+avrdude: erasing chip
+avrdude: reading input file "0xff"
+avrdude: writing lock (1 bytes):
 
-    Writing | ################################################## | 100% 0.01s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of lock written
-    avrdude: verifying lock memory against 0x3f:
-    avrdude: load data lock data from input file 0x3f:
-    avrdude: input file 0x3f contains 1 bytes
-    avrdude: reading on-chip lock data:
+avrdude: 1 bytes of lock written
+avrdude: verifying lock memory against 0xff:
+avrdude: load data lock data from input file 0xff:
+avrdude: input file 0xff contains 1 bytes
+avrdude: reading on-chip lock data:
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.01s
 
-    avrdude: verifying ...
-    avrdude: 1 bytes of lock verified
-    avrdude: reading input file "0xf0"
-    avrdude: writing efuse (1 bytes):
+avrdude: verifying ...
+avrdude: 1 bytes of lock verified
+avrdude: reading input file "0xfc"
+avrdude: writing efuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.01s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of efuse written
-    avrdude: verifying efuse memory against 0xf0:
-    avrdude: load data efuse data from input file 0xf0:
-    avrdude: input file 0xf0 contains 1 bytes
-    avrdude: reading on-chip efuse data:
+avrdude: 1 bytes of efuse written
+avrdude: verifying efuse memory against 0xfc:
+avrdude: load data efuse data from input file 0xfc:
+avrdude: input file 0xfc contains 1 bytes
+avrdude: reading on-chip efuse data:
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: verifying ...
-    avrdude: 1 bytes of efuse verified
-    avrdude: reading input file "0xd3"
-    avrdude: writing hfuse (1 bytes):
+avrdude: verifying ...
+avrdude: 1 bytes of efuse verified
+avrdude: reading input file "0xd6"
+avrdude: writing hfuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.01s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of hfuse written
-    avrdude: verifying hfuse memory against 0xd3:
-    avrdude: load data hfuse data from input file 0xd3:
-    avrdude: input file 0xd3 contains 1 bytes
-    avrdude: reading on-chip hfuse data:
+avrdude: 1 bytes of hfuse written
+avrdude: verifying hfuse memory against 0xd6:
+avrdude: load data hfuse data from input file 0xd6:
+avrdude: input file 0xd6 contains 1 bytes
+avrdude: reading on-chip hfuse data:
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: verifying ...
-    avrdude: 1 bytes of hfuse verified
-    avrdude: reading input file "0xff"
-    avrdude: writing lfuse (1 bytes):
+avrdude: verifying ...
+avrdude: 1 bytes of hfuse verified
+avrdude: reading input file "0xff"
+avrdude: writing lfuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.01s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of lfuse written
-    avrdude: verifying lfuse memory against 0xff:
-    avrdude: load data lfuse data from input file 0xff:
-    avrdude: input file 0xff contains 1 bytes
-    avrdude: reading on-chip lfuse data:
+avrdude: 1 bytes of lfuse written
+avrdude: verifying lfuse memory against 0xff:
+avrdude: load data lfuse data from input file 0xff:
+avrdude: input file 0xff contains 1 bytes
+avrdude: reading on-chip lfuse data:
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: verifying ...
-    avrdude: 1 bytes of lfuse verified
+avrdude: verifying ...
+avrdude: 1 bytes of lfuse verified
 
-    avrdude: safemode: Fuses OK (E:F0, H:D3, L:FF)
+avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
 
-    avrdude done.  Thank you.
+avrdude done.  Thank you.
 
 
-    avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions
 
-    Reading | ################################################## | 100% 0.02s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: Device signature = 0x1e9489 (probably m16u2)
-    avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
-            To disable this feature, specify the -D option.
-    avrdude: erasing chip
-    avrdude: reading input file "bin/fw_16u2.hex"
-    avrdude: input file bin/fw_16u2.hex auto detected as Intel Hex
-    avrdude: writing flash (7484 bytes):
+avrdude: Device signature = 0x1e9801 (probably m2560)
+avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
+         To disable this feature, specify the -D option.
+avrdude: erasing chip
+avrdude: reading input file "../src/build/fw_mega.bin"
+avrdude: input file ../src/build/fw_mega.bin auto detected as raw binary
+avrdude: writing flash (28596 bytes):
 
-    Writing | ################################################## | 100% 8.71s
+Writing | ################################################## | 100% 11.43s
 
-    avrdude: 7484 bytes of flash written
-    avrdude: verifying flash memory against bin/fw_16u2.hex:
-    avrdude: load data flash data from input file bin/fw_16u2.hex:
-    avrdude: input file bin/fw_16u2.hex auto detected as Intel Hex
-    avrdude: input file bin/fw_16u2.hex contains 7484 bytes
-    avrdude: reading on-chip flash data:
+avrdude: 28596 bytes of flash written
+avrdude: verifying flash memory against ../src/build/fw_mega.bin:
+avrdude: load data flash data from input file ../src/build/fw_mega.bin:
+avrdude: input file ../src/build/fw_mega.bin auto detected as raw binary
+avrdude: input file ../src/build/fw_mega.bin contains 28596 bytes
+avrdude: reading on-chip flash data:
 
-    Reading | ################################################## | 100% 4.81s
+Reading | ################################################## | 100% 8.18s
 
-    avrdude: verifying ...
-    avrdude: 7484 bytes of flash verified
-    avrdude: reading input file "0x2f"
-    avrdude: writing lock (1 bytes):
+avrdude: verifying ...
+avrdude: 28596 bytes of flash verified
+avrdude: reading input file "0x2f"
+avrdude: writing lock (1 bytes):
 
-    Writing | ################################################## | 100% 0.02s
+Writing |                                                    | 0% 0.00s ***failed;
+Writing | ################################################## | 100% 0.06s
 
-    avrdude: 1 bytes of lock written
-    avrdude: verifying lock memory against 0x2f:
-    avrdude: load data lock data from input file 0x2f:
-    avrdude: input file 0x2f contains 1 bytes
-    avrdude: reading on-chip lock data:
+avrdude: 1 bytes of lock written
+avrdude: verifying lock memory against 0x2f:
+avrdude: load data lock data from input file 0x2f:
+avrdude: input file 0x2f contains 1 bytes
+avrdude: reading on-chip lock data:
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: verifying ...
-    avrdude: 1 bytes of lock verified
+avrdude: verifying ...
+avrdude: verification error, first mismatch at byte 0x0000
+         0xef != 0x2f
+avrdude: verification error; content mismatch
 
-    avrdude: safemode: Fuses OK (E:F0, H:D3, L:FF)
+avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
 
-    avrdude done.  Thank you.
-
-    Connect programmer to ATmega2560 programming header on Arduino Mega2560 board and then press enter.
-
-
-    avrdude: AVR device initialized and ready to accept instructions
-
-    Reading | ################################################## | 100% 0.03s
-
-    avrdude: Device signature = 0x1e9801 (probably m2560)
-    avrdude: erasing chip
-    avrdude: reading input file "0x3f"
-    avrdude: writing lock (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude: 1 bytes of lock written
-    avrdude: verifying lock memory against 0x3f:
-    avrdude: load data lock data from input file 0x3f:
-    avrdude: input file 0x3f contains 1 bytes
-    avrdude: reading on-chip lock data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude: verifying ...
-    avrdude: 1 bytes of lock verified
-    avrdude: reading input file "0xfc"
-    avrdude: writing efuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude: 1 bytes of efuse written
-    avrdude: verifying efuse memory against 0xfc:
-    avrdude: load data efuse data from input file 0xfc:
-    avrdude: input file 0xfc contains 1 bytes
-    avrdude: reading on-chip efuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude: verifying ...
-    avrdude: 1 bytes of efuse verified
-    avrdude: reading input file "0xd6"
-    avrdude: writing hfuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude: 1 bytes of hfuse written
-    avrdude: verifying hfuse memory against 0xd6:
-    avrdude: load data hfuse data from input file 0xd6:
-    avrdude: input file 0xd6 contains 1 bytes
-    avrdude: reading on-chip hfuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude: verifying ...
-    avrdude: 1 bytes of hfuse verified
-    avrdude: reading input file "0xff"
-    avrdude: writing lfuse (1 bytes):
-
-    Writing | ################################################## | 100% 0.01s
-
-    avrdude: 1 bytes of lfuse written
-    avrdude: verifying lfuse memory against 0xff:
-    avrdude: load data lfuse data from input file 0xff:
-    avrdude: input file 0xff contains 1 bytes
-    avrdude: reading on-chip lfuse data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude: verifying ...
-    avrdude: 1 bytes of lfuse verified
-
-    avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
-
-    avrdude done.  Thank you.
-
-
-    avrdude: AVR device initialized and ready to accept instructions
-
-    Reading | ################################################## | 100% 0.02s
-
-    avrdude: Device signature = 0x1e9801 (probably m2560)
-    avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
-            To disable this feature, specify the -D option.
-    avrdude: erasing chip
-    avrdude: reading input file "bin/fw_mega.hex"
-    avrdude: input file bin/fw_mega.hex auto detected as Intel Hex
-    avrdude: writing flash (20762 bytes):
-
-    Writing | ################################################## | 100% 20.38s
-
-    avrdude: 20762 bytes of flash written
-    avrdude: verifying flash memory against bin/fw_mega.hex:
-    avrdude: load data flash data from input file bin/fw_mega.hex:
-    avrdude: input file bin/fw_mega.hex auto detected as Intel Hex
-    avrdude: input file bin/fw_mega.hex contains 20762 bytes
-    avrdude: reading on-chip flash data:
-
-    Reading | ################################################## | 100% 12.19s
-
-    avrdude: verifying ...
-    avrdude: 20762 bytes of flash verified
-    avrdude: reading input file "0x2f"
-    avrdude: writing lock (1 bytes):
-
-    Writing | ################################################## | 100% 0.02s
-
-    avrdude: 1 bytes of lock written
-    avrdude: verifying lock memory against 0x2f:
-    avrdude: load data lock data from input file 0x2f:
-    avrdude: input file 0x2f contains 1 bytes
-    avrdude: reading on-chip lock data:
-
-    Reading | ################################################## | 100% 0.01s
-
-    avrdude: verifying ...
-    avrdude: 1 bytes of lock verified
-
-    avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
-
-    avrdude done.  Thank you.
+avrdude done.  Thank you.
