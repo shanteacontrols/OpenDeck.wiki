@@ -1,4 +1,4 @@
-This document explains how to flash various Arduino boards with OpenDeck firmware using Linux. In order to program the Arduino boards, additional Arduino is used with ArduinoISP sketch loaded on it.
+This document explains how to flash various Arduino boards with OpenDeck firmware using Linux or WSL on Windows. In order to program the Arduino boards, additional Arduino is used with ArduinoISP sketch loaded on it.
 
 - [Arduino as an programmer](#arduino-as-an-programmer)
   * [Arduino IDE](#arduino-ide)
@@ -77,7 +77,7 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-Launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that first, script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+Before launching flashing script, make sure that package `avrdude` is installed. If it is, launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x arduino_flash.sh
 
