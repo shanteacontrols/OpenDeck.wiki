@@ -104,7 +104,7 @@ These board variants use the same procedure as the [board v1.2.0](#v120).
 ### Updating firmware
 
 1) Reboot board to bootloader mode
-2) Extract downloaded OpenDeck release archive file and go to `bin/dfu/scripts` directory
+2) Extract downloaded OpenDeck release archive file and go to `scripts` directory
 3) Depending on your OS, do the following:
 
 * Windows: Open `hid_dfu_windows.bat`
