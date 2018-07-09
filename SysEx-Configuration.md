@@ -493,13 +493,12 @@ This section currently has only one parameter.
 
 `INDEX` value: `0`
 
-`NEW_VALUE` value range: `0`-`2`
+`NEW_VALUE` value range: `0`-`1`
 
 Specifies interface on which incoming data from DIN MIDI in port is forwarded to. Following options are available:
 
 - `0` - USB
 - `1` - DIN MIDI out
-- `2` - USB and DIN MIDI out
 
 ### Button configuration block
 
