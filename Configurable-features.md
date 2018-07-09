@@ -41,9 +41,9 @@ MIDI block has two sections: features and merge. This block allows configuration
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
 * Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
-* DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: This setting has no effect on Arduino Uno and Arduino Mega since those boards use on-board serial link to communicate with 16u2 USB MIDI translator.
-* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature.
-* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: This setting has no effect on Arduino Uno and Arduino Mega since those boards use on-board serial link to communicate with 16u2 USB MIDI translator.
+* DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno and Arduino Mega.
+* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
+* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
 
 ### Merge section
 
@@ -51,6 +51,8 @@ Merge section currently has only one parameter: Merge interface. Merge interface
 
 * USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
 * DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface.
+
+DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
 
 ## Button block
 
@@ -177,7 +179,7 @@ This block is used to configure LEDs connected to OpenDeck boards.
 This section is used to configure various global settings related to LEDs. Those settings are:
   - Blink time - Sets speed at which LEDs blink. Value can range from 2 to 15. Blink time is specified value multiplied by 100. Default value is 2 (200ms).
   - Start-up animation - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
-  - Fade time - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled.
+  - Fade time - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled. Note: Available only on official OpenDeck board.
 
 ### Activation ID section
 
@@ -194,7 +196,6 @@ When enabled, any button or FSR which sends note or CC set for certain LED will 
 ### Activation velocity section
 
 Note velocity or CC value which will turn on single-color LED. By default this value is set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
-
 
 ### MIDI channel
 
