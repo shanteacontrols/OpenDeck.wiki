@@ -2,7 +2,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 
 - [MIDI block](#midi-block)
   * [Features section](#features-section)
-  * [MIDI merge](#MIDI-merge)
+  * [MIDI merge](#merge-section)
 - [Button block](#button-block)
   * [Type section](#type-section)
   * [Message type section](#message-type-section)
@@ -51,7 +51,6 @@ Merge section currently has only one parameter: Merge interface. Merge interface
 
 * USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
 * DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface.
-* USB and DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to USB and DIN MIDI out interfaces.
 
 ## Button block
 
