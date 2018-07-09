@@ -108,11 +108,11 @@ These board variants use the same procedure as the [board v1.2.0](#v120).
 3) Depending on your OS, do the following:
 
 * Windows: Open `hid_dfu_windows.bat`
-* Mac OS X: Open terminal window in `bin/dfu/scripts` directory and type the following:
+* Mac OS X: Open terminal window in `scripts` directory and type the following:
 
 `chmod 755 hid_dfu_mac.sh && ./hid_dfu_mac.sh`
 
-* Linux: Open terminal window in `bin/dfu/scripts` directory and type the following:
+* Linux: Open terminal window in `scripts` directory and type the following:
 
 `chmod 755 hid_dfu_linux.sh && ./hid_dfu_linux.sh`
 
