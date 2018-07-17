@@ -1,4 +1,4 @@
-This document will explain how to build OpenDeck code. It is assumed macOS, Ubuntu 16.04 or higher or Ubuntu on WSL is used.
+This document will explain how to build OpenDeck code.
 
 - [Getting the packages](#getting-the-packages)
   * [Ubuntu/WSL](#ubuntu-wsl)
