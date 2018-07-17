@@ -1,11 +1,14 @@
-This document will explain how to build OpenDeck code. It is assumed Ubuntu 16.04 or higher is used (Ubuntu on Windows/WSL also works), although commands can be easily adapted for other Linux-based operating systems.
+This document will explain how to build OpenDeck code. It is assumed macOS, Ubuntu 16.04 or higher or Ubuntu on WSL is used.
 
 - [Getting the packages](#getting-the-packages)
+  * [Ubuntu/WSL](#ubuntu-wsl)
+  * [macOS](#macos)
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
 - [Building the code](#building-the-code)
 - [Uploading the compiled code](#uploading-the-compiled-code)
-
 # Getting the packages
+
+## Ubuntu/WSL
 
 Run the following commands from terminal to download the necessary packages:
 
@@ -31,6 +34,17 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 
     echo 'export LANG=C' >> ~/.bashrc
     source ~/.bashrc
+
+## macOS
+
+Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
+
+    cd
+    brew install make screcord git avrdude
+    brew tap osx-cross/avr
+    brew install avr-gcc
+
+Note that last command will compile entire AVR toolchain from scratch so it can take quite a while (on Macbook Pro 2010 model it took 2.5 hours).
 
 # Cloning OpenDeck repository
 
