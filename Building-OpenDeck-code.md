@@ -10,6 +10,8 @@ This document will explain how to build OpenDeck code.
 
 ## Ubuntu/WSL
 
+It is assumed here Ubuntu 16.04 or higher is used, or alternatively, same versions using Windows subsystem for Linux on Windows 10.
+
 Run the following commands from terminal to download the necessary packages:
 
     cd
