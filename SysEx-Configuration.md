@@ -354,11 +354,11 @@ Response indicates firmware version v1.5.0, official OpenDeck board variant and 
 This request is used to find out maximum number of supported components on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response: `F0 00 53 43 01 00 40 20 20 30 F7`
+* Response: `F0 00 53 43 01 00 60 20 20 30 F7`
 
 Returned values start after 6th byte, in following order:
 
-* Maximum number of buttons (64)
+* Maximum number of buttons (96) - This represents maximum number of digital inputs and analog inputs combined since analog inputs can be converted to digital inputs (see [here](#button)).
 * Maximum number of encoders (32)
 * Maximum number of analog inputs (32)
 * Maximum number of LEDs (48)
