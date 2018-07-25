@@ -42,6 +42,6 @@ There are several ways to control the LEDs locally:
 * CC
 * Program change
 
-When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. For single color LEDs their state depends on configured velocity (if notes are used) or control value (if CC messages are used) when using buttons. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
+When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
 
 Setting blink state isn't possible in any of listed modes. RGB LED control also isn't possible if Program change mode is used. In Program change mode, LED activation value is ignored.
