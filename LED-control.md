@@ -1,38 +1,47 @@
-This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#local-led-control) for info on configuring each mode.
+This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control).
 
-- [State/color handling](#state-color-handling)
-  * [Local control](#local-control)
-  * [MIDI In control](#midi-in-control)
-- [LED blinking](#led-blinking)
+- [MIDI In control](#midi-in-control)
+- [Local control](#local-control)
 
-## State/color handling
-
-For both types of LED control, LED state depends on MIDI Note and velocity or CC number and control value. For single color LEDs, received velocity/control value is compared to configured velocity/control value for specific LED. If velocity/control value and received note/CC match, LED is turned on. If received note/CC matches and velocity/control value doesn't LED is turned off. Single color and RGB LEDs have different handling of received velocity/control value. RGB LEDs use velocity/control value table below to determine which color should be active.
-
-| Velocity/control value range | Color   |
-|----------------|---------|
-| 0-15           | Off     |
-| 16-31          | Red     |
-| 32-47          | Green   |
-| 48-63          | Yellow  |
-| 64-79          | Blue    |
-| 80-95          | Magenta |
-| 96-111         | Cyan    |
-| 112-127        | White   |
-
-### Local control
-
-When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. For single color LEDs their state depends on configured velocity (if notes are used) or control value (if CC messages are used) when using buttons. Using FSR it's harder to hit precise velocity needed to turn on single color LEDs. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor. 
 
 ### MIDI In control
 
-When LEDs aren't controlled locally, the board listens to incoming MIDI note events. If received MIDI note matches specified activation note, action then depends on received velocity. 
+There are several modes which can be used to control the LEDs via MIDI IN:
 
-## LED blinking
+* MIDI note + CC - In this mode, MIDI notes are used to control LED state and CC messages to control blink state
+* CC + MIDI note - In this mode, CC messages are used to control LED state and MIDI notes to control blink state
+* Program change - In this mode, Program change messages are used to control LED state. Blink state setting and RGB LED control isn't possible in this mode. In this mode, LED activation value is ignored.
 
-LED blinking can only be activated when using MIDI In control. To control the blinking, a CC parameter with same number as activation note must be sent to the board. Table below shows correlation with CC value and blink state:
+To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state:
 
-| CC value | Blink state |
-|----------|-------------|
-| 0        | Off         |
-| 1-127    | On          |
+| CC/velocity value | Blink state |
+|-------------------|-------------|
+| 0                 | Off         |
+| 1-127             | On          |
+
+If RGB LED is being controlled, its color depends on velocity or control value (depending on configuration) as shown in table below:
+
+| Velocity/control value range | Color   |
+|------------------------------|---------|
+| 0-15                         | Off     |
+| 16-31                        | Red     |
+| 32-47                        | Green   |
+| 48-63                        | Yellow  |
+| 64-79                        | Blue    |
+| 80-95                        | Magenta |
+| 96-111                       | Cyan    |
+| 112-127                      | White   |
+
+RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (red). 
+
+### Local control
+
+There are several ways to control the LEDs locally:
+
+* MIDI note
+* CC
+* Program change
+
+When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. For single color LEDs their state depends on configured velocity (if notes are used) or control value (if CC messages are used) when using buttons. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
+
+Setting blink state isn't possible in any of listed modes. RGB LED control also isn't possible if Program change mode is used. In Program change mode, LED activation value is ignored.
