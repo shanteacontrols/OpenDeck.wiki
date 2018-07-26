@@ -32,7 +32,7 @@ If RGB LED is being controlled, its color depends on velocity or control value (
 | 96-111                       | Cyan    |
 | 112-127                      | White   |
 
-RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (red). 
+RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (depending on activation ID which is also used as activation velocity/control value).
 
 ### Local control
 
@@ -44,4 +44,4 @@ There are several ways to control the LEDs locally:
 
 When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
 
-Setting blink state isn't possible in any of listed modes. RGB LED control also isn't possible if Program change mode is used. In Program change mode, LED activation value is ignored.
+Setting blink state isn't possible in any of listed modes. RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (depending on activation ID which is also used as activation velocity/control value). In Program change mode, LED activation value is ignored.
