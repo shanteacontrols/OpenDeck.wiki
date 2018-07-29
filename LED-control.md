@@ -19,6 +19,7 @@ To control the blinking, a CC or note message (depending on configuration) with 
 | 0                 | Off         |
 | 1-127             | On          |
 
+
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
 | Velocity/control value/program range | Color   |
