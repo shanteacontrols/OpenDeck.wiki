@@ -33,7 +33,6 @@ If RGB LED is being controlled, its color depends on velocity, control value or 
 | 96-111                               | Cyan    |
 | 112-127                              | White   |
 
-RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (depending on activation ID which is also used as activation velocity/control value).
 
 ### Local control
 
