@@ -10,7 +10,7 @@ There are several modes which can be used to control the LEDs via MIDI IN:
 
 * MIDI note + CC - In this mode, MIDI notes are used to control LED state and CC messages to control blink state
 * CC + MIDI note - In this mode, CC messages are used to control LED state and MIDI notes to control blink state
-* Program change - In this mode, Program change messages are used to control LED state. Blink state setting and RGB LED control isn't possible in this mode. In this mode, LED activation value is ignored.
+* Program change - In this mode, Program change messages are used to control LED state. Blink state setting isn't possible in this mode. In this mode, LED activation value is ignored. On RGB LEDs, color depends on MIDI program value.
 
 To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state:
 
@@ -19,7 +19,7 @@ To control the blinking, a CC or note message (depending on configuration) with 
 | 0                 | Off         |
 | 1-127             | On          |
 
-If RGB LED is being controlled, its color depends on velocity or control value (depending on configuration) as shown in table below:
+If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
 | Velocity/control value range | Color   |
 |------------------------------|---------|
@@ -44,4 +44,4 @@ There are several ways to control the LEDs locally:
 
 When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
 
-Setting blink state isn't possible in any of listed modes. RGB LED control using Program Change messages isn't possible at the moment - only single color can be set (depending on activation ID which is also used as activation velocity/control value). In Program change mode, LED activation value is ignored.
+Setting blink state isn't possible in any of listed modes. In Program change mode, LED activation value is ignored.
