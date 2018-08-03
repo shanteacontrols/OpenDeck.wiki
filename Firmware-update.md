@@ -112,6 +112,8 @@ These board variants use the same procedure as the [board v1.2.0](#v120).
 
 `chmod 755 hid_dfu_mac.sh && ./hid_dfu_mac.sh`
 
+Note: Mac OS X 10.13 or higher is required.
+
 * Linux: Open terminal window in `scripts` directory and type the following:
 
 `chmod 755 hid_dfu_linux.sh && ./hid_dfu_linux.sh`
