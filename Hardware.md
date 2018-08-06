@@ -169,7 +169,7 @@ Only one column is active at the time, which means matrix uses row-scanning. It 
 
 ### Official OpenDeck board
 
-Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 8 rows and 8 columns. Just like in input matrix, only one column is active at the time so row-scanning is used. Column is switched every 1ms, which translates to 125Hz switching frequency. Although only 8 LEDs can actually be on at the time, due to the phenomenon called [peristence of vision](https://en.wikipedia.org/wiki/Persistence_of_vision), human eye cannot detect such rapid switching. Each row has connected resistor, so external resistors aren't required.
+Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 6 rows and 8 columns. Just like in input matrix, only one column is active at the time so row-scanning is used. Column is switched every 1ms, which translates to 125Hz switching frequency. Although only 6 LEDs can actually be on at the time, due to the phenomenon called [peristence of vision](https://en.wikipedia.org/wiki/Persistence_of_vision), human eye cannot detect such rapid switching. Each row has connected resistor, so external resistors aren't required.
 
 ![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
 
