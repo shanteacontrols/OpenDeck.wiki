@@ -193,12 +193,16 @@ Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All 
 
 Specifies the mode in which LEDs are being controlled. Available modes are following:
 
-  * MIDI in, Note+CC
-  * MIDI in, CC+Note
-  * MIDI in, Program change
-  * Local - Note
-  * Local - CC
-  * Local - Program change
+  * MIDI in - Note/State+CC/blinking
+  * MIDI in - CC/state+Note/blinking
+  * MIDI in - Program change/state only
+  * MIDI in - Note (State+Blinking)
+  * MIDI in - CC (State+Blinking)
+  * Local - Note/state only
+  * Local - CC/state only
+  * Local - Program change/state only
+  * Local - Note (State+Blinking)
+  * Local - CC (State+Blinking)
 
 See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
 
