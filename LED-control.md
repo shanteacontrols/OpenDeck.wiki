@@ -33,7 +33,7 @@ To control the blinking, a CC or note message (depending on configuration) with 
 |-------------------|-------------|
 | 0-9               | 0/disabled  |
 | 10-19             | 100ms       |
-| 20-29             | 100ms       |
+| 20-29             | 200ms       |
 | 30-39             | 300ms       |
 | 40-49             | 400ms       |
 | 50-59             | 500ms       |
