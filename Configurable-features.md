@@ -189,9 +189,18 @@ Sets activation ID (MIDI note or CC number) which will control the LED.
 
 Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All RGB LEDs are disabled by default. RGB LED is enabled by specifying single LED index which gets converted to RGB LED index in firmware. When RGB LED is enabled, MIDI channel, local control and activation ID parameters from requested single LED index are copied to other two LEDs (RGB LED is three normal LEDs handled as one LED in firmware). For instance, RGB LED 1 is actually single LED 1, 9 and 17. As an example, LED 1 has assigned MIDI channel 1, LED 9 has MIDI channel 2 and LED 17 has MIDI channel 3. If RGB LED enable command is requested for LED 17, LEDs 1, 9 and 17 will all have MIDI channel 3. Same is valid for local control and activation ID parameters.
 
-### Local control section
+### Control type section
 
-When enabled, any button or FSR which sends note or CC set for certain LED will control that LED. If disabled, activation note received from MIDI input channel will control the LED instead. This option is disabled by default for all LEDs.
+Specifies the mode in which LEDs are being controlled. Available modes are following:
+
+  * MIDI in, Note+CC
+  * MIDI in, CC+Note
+  * MIDI in, Program change
+  * Local - Note
+  * Local - CC
+  * Local - Program change
+
+See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
 
 ### Activation velocity section
 
