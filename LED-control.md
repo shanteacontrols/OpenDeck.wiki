@@ -106,10 +106,12 @@ When notes or CC messages are used to control both LED state/color and blinking,
 
 There are several ways to control the LEDs locally:
 
-* MIDI note
-* CC
-* Program change
+* Note / state only
+* CC / state only
+* Note - State + Blinking
+* CC - State + Blinking
+* Program change / state only
 
-When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor.
+When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor. Refer to the tables above for control values.
 
-Setting blink state isn't possible in any of listed modes. In Program change mode, LED activation value is ignored.
+In Program change mode, LED activation value is ignored.
