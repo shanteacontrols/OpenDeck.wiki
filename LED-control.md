@@ -43,7 +43,7 @@ To control the blinking, a CC or note message (depending on configuration) with 
 When notes or CC messages are used to control both LED state and blinking, the control values differ:
 
 | Velocity/control value | Color   | Blink speed |
-|----------------------------------|-------------|
+|------------------------|---------|-------------|
 | 0-15                   | Off     | 0/disabled  |
 | 16-17                  | Red     | 0/disabled  |
 | 18-19                  | Red     | 250ms       |
