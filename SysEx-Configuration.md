@@ -856,17 +856,8 @@ Board supports up to 48 single color LEDs, or 16 RGB LEDs.
 
 LED block has several hardware parameters which can be configured.
 
-1. Blink time
-2. Fade time
-3. Start-up animation
-
-##### Blink time
-
-`INDEX` value: `0`
-
-`NEW_VALUE` value range: `2`-`F` (2-15)
-
-Sets amount of time LED is on/off when LED is blinking. Specified value gets multiplied by 100, ie. if user sets blink time to 1, actual blink time is 100 ms. Default value is 2, that is, 200ms.
+1. Fade time
+2. Start-up animation
 
 ##### Fade time
 
