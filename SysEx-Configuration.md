@@ -90,7 +90,7 @@ Table of Contents
                * [Start-up animation](#start-up-animation)
             * [Activation ID](#activation-id)
             * [RGB enable or disable](#rgb-enable-or-disable)
-            * [Local LED control](#local-led-control)
+            * [Control type](#control-type)
             * [Activation velocity](#activation-velocity)
             * [MIDI channel](#midi-channel-3)
       * [Component info messages](#component-info-messages)
@@ -813,7 +813,7 @@ This block has the following sections:
 3. Hardware parameters
 4. Activation note
 5. RGB enabled/disabled
-6. Local LED control
+6. Control type
 7. MIDI channel
 
 #### LED color testing
@@ -898,15 +898,24 @@ Sets the MIDI note/CC number which controls the LED. By default, activation note
 
 Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/firmware/board/avr/variants/opendeck/LEDs.cpp#L46) function.
 
-#### Local LED control
+#### Control type
 
 `SECTION` value: `5`
 
 `INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
 
-`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
+`NEW_VALUE` value range: `0`-`5`
 
-Enables or disables local LED control. When enabled, LEDs are controlled by buttons or FSR sensors connected to board. Activation note assigned to specific LED is converted to MIDI note sent by button. For instance, if LED 1 (index 0) has activation note 10, and local LED control is enabled, button which sends MIDI note 10 will control the LED. LED state depends on received velocity. Buttons send velocity 127 when pressed, and 0 when released if they're configured as momentary, or 127 when pressed and 0 on second press if configured as latching. FSR velocity depends on initially applied pressure.
+Specifies LED control type. The following LED control types are available:
+
+  * MIDI in, Note+CC (`NEW_VALUE`: `0`)
+  * Local - Note (`NEW_VALUE`: `1`)
+  * MIDI in, CC+Note (`NEW_VALUE`: `2`)
+  * Local - CC (`NEW_VALUE`: `3`)
+  * MIDI in, Program change (`NEW_VALUE`: `4`)
+  * Local - Program change (`NEW_VALUE`: `5`)
+
+See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
 
 #### Activation velocity
 
