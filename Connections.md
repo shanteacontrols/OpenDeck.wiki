@@ -222,7 +222,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Leonardo
 
-A total of 6 buttons can be connected to digital inputs on Arduino Leonardo. Table below displays pins on which buttons should be connected.
+A total of 8 buttons can be connected to digital inputs on Arduino Leonardo. Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -232,17 +232,19 @@ A total of 6 buttons can be connected to digital inputs on Arduino Leonardo. Tab
 | 4        | 5     | GND   | 
 | 5        | 6     | GND   | 
 | 6        | 7     | GND   | 
+| 7        | SCK   | GND   | 
+| 8        | MISO  | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 7        | A0    | 5V    | 
-| 8        | A1    | 5V    | 
-| 9        | A2    | 5V    | 
-| 10       | A3    | 5V    | 
-| 11       | A4    | 5V    | 
-| 12       | A5    | 5V    | 
+| 9        | A0    | 5V    | 
+| 10       | A1    | 5V    | 
+| 11       | A2    | 5V    | 
+| 12       | A3    | 5V    | 
+| 13       | A4    | 5V    | 
+| 14       | A5    | 5V    | 
 
 ### Arduino Mega2560
 
