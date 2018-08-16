@@ -544,6 +544,9 @@ The following message types are supported:
 * `11` - Realtime Stop
 * `12` - Realtime Active Sensing
 * `13` - Realtime System Reset
+* `14` - Program Change, increment
+* `15` - Program Change, decrement
+* `16` - No MIDI message
 
 All buttons are configured to send notes by default.
 
