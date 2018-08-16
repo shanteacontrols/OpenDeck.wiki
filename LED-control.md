@@ -11,8 +11,8 @@ There are several modes which can be used to control the LEDs via MIDI IN:
 * Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
 * CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
 * Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode. 
-* Note / S+B - In this mode, notes are used to control both LED state and blinking.
-* CC / S+B - In this mode, CC messages are used to control both LED state and blinking.
+* Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
+* CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
 
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
