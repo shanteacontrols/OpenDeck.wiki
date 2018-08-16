@@ -81,6 +81,7 @@ Buttons can send following messages:
   * Real Time Stop (sent on press only - button type is ignored)
   * Real Time Active Sensing (sent on press only - button type is ignored)
   * Real Time System Reset (sent on press only - button type is ignored)
+  * None - No MIDI message is being sent
 
 ### MIDI ID
 
