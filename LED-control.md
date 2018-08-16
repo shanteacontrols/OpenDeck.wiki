@@ -12,13 +12,18 @@ There are several modes which can be used to control the LEDs via MIDI IN:
 * CC + MIDI note - In this mode, CC messages are used to control LED state/color and MIDI notes to control blink state
 * Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode. 
 
-To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state:
+To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state/speed:
 
-| CC/velocity value | Blink state |
+| CC/velocity value | Blink speed |
 |-------------------|-------------|
-| 0                 | Off         |
-| 1-127             | On          |
-
+| 0-15              | 0/disabled  |
+| 16-31             | 250ms       |
+| 32-47             | 375ms       |
+| 48-63             | 500ms       |
+| 64-79             | 625ms       |
+| 80-95             | 750ms       |
+| 96-111            | 875ms       |
+| 112-127           | 1000ms      |
 
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
