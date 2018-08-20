@@ -2,6 +2,7 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 - [MIDI In control](#midi-in-control)
 - [Local control](#local-control)
+- [LED blinking](#led-blinking)
 
 
 ### MIDI In control
