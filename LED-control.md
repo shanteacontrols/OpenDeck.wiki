@@ -1,8 +1,23 @@
-This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). There are several modes which can be used to control the LEDs on OpenDeck boards:
+This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). 
+
+- [Global LED control parameters](#global-led-control-parameters)
+- [LED control modes](#led-control-modes)
+
+## Global LED control parameters
+
+There are currently three global LED control parameters:
+
+* Fade speed - This parameter controls the LED fade speed on levels 0-10. When the level is 0, fading is disabled. The higher the value, the faster the fade in/out effect when switching LED state.
+* Start-up routine - When this is enabled, all connected LEDs on board are turned on with the longest fade effect and then turned off after short delay.
+* Blinking via MIDI clock - When this option is enabled, MIDI clock messages are used to sync clock pulses to LED blinking speed. Once the MIDI clock stops, all LEDs stop blinking as well (they will stay at the last state there were in before the clock has stopped and will continue blinking if the MIDI clock starts again). When disabled, MIDI clock is ignored and timer is used to control the LED blinking.
+
+## LED control modes
+
+There are several modes which can be used to control the LEDs on OpenDeck boards:
 
 * MIDI In: Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
 * MIDI In: CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
-* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.  LED activation value is ignored in this mode.
+* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.
 * MIDI In: Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
 * MIDI In: CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
 * Local control: Note - In this mode, buttons and FSR sensors connected to the board which are configured to send Note messages are used to control LED state/color only (no blinking).
