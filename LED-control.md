@@ -1,6 +1,6 @@
 This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). 
 
-- [ED control parameters](#led-control-parameters)
+- [LED control parameters](#led-control-parameters)
 - [LED control modes](#led-control-modes)
 
 ## LED control parameters
