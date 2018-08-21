@@ -13,7 +13,7 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 
 * MIDI In: Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
 * MIDI In: CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
-* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.
+* MIDI In: Program change - In this mode, program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.
 * MIDI In: Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
 * MIDI In: CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
 * Local control: Note - In this mode, buttons and FSR sensors connected to the board which are configured to send Note messages are used to control LED state/color only (no blinking).
