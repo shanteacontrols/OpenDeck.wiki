@@ -2,14 +2,14 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 * MIDI In: Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
 * MIDI In: CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
-* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode. 
+* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.  LED activation value is ignored in this mode.
 * MIDI In: Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
 * MIDI In: CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
 * Local control: Note - In this mode, buttons and FSR sensors connected to the board which are configured to send Note messages are used to control LED state/color only (no blinking).
 * Local control: CC - In this mode, buttons and FSR sensors connected to the board which are configured to send CC messages are used to control LED state/color only (no blinking).
 * Local control: Note / S+B - Same as MIDI In: Note / S+B, only components on board (buttons/FSRs) are controlling the LEDs.
 * Local control: CC / S+B - Same as MIDI In: CC/ S+B, only components on board (buttons/FSRs) are controlling the LEDs.
-* Local control: Same as MIDI In: Program change, only components on board (buttons/FSRs) are controlling the LEDs.
+* Local control: Program change - Same as MIDI In: Program change, only components on board (buttons/FSRs) are controlling the LEDs. LED activation value is ignored in this mode.
 
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
