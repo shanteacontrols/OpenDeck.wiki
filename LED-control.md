@@ -1,15 +1,11 @@
 This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). 
 
-- [Global LED control parameters](#global-led-control-parameters)
+- [ED control parameters](#led-control-parameters)
 - [LED control modes](#led-control-modes)
 
-## Global LED control parameters
+## LED control parameters
 
-There are currently three global LED control parameters:
-
-* Fade speed - This parameter controls the LED fade speed on levels 0-10. When the level is 0, fading is disabled. The higher the value, the faster the fade in/out effect when switching LED state.
-* Start-up routine - When this is enabled, all connected LEDs on board are turned on with the longest fade effect and then turned off after short delay.
-* Blinking via MIDI clock - When this option is enabled, MIDI clock messages are used to sync clock pulses to LED blinking speed. Once the MIDI clock stops, all LEDs stop blinking as well (they will stay at the last state there were in before the clock has stopped and will continue blinking if the MIDI clock starts again). When disabled, MIDI clock is ignored and timer is used to control the LED blinking.
+See [this page](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) for details.
 
 ## LED control modes
 
