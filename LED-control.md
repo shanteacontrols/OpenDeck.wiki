@@ -1,13 +1,14 @@
 This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). 
 
-- [LED control parameters](#led-control-parameters)
-- [LED control modes](#led-control-modes)
+- [Control parameters](#control-parameters)
+- [Control modes](#control-modes)
+- [Control values](#control-values)
 
-## LED control parameters
+## Control parameters
 
 See [this page](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) for details.
 
-## LED control modes
+## Control modes
 
 There are several modes which can be used to control the LEDs on OpenDeck boards:
 
@@ -20,7 +21,9 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 * Local control: CC - In this mode, buttons and FSR sensors connected to the board which are configured to send CC messages are used to control LED state/color only (no blinking).
 * Local control: Note / S+B - Same as MIDI In: Note / S+B, only components on board (buttons/FSRs) are controlling the LEDs.
 * Local control: CC / S+B - Same as MIDI In: CC/ S+B, only components on board (buttons/FSRs) are controlling the LEDs.
-* Local control: Program change - Same as MIDI In: Program change, only components on board (buttons/FSRs) are controlling the LEDs. LED activation value is ignored in this mode.
+* Local control: Program change - Same as MIDI In: Program change, only components on board (buttons/FSRs) are controlling the LEDs.
+
+## Control values
 
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
