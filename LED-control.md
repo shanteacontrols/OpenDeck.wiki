@@ -1,19 +1,15 @@
-This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control).
+This section explains how the LEDs are controlled on OpenDeck boards. LEDs can be controlled using received MIDI messages or via connected components on board (local control). There are several modes which can be used to control the LEDs on OpenDeck boards:
 
-- [MIDI In control](#midi-in-control)
-- [Local control](#local-control)
-- [LED blinking](#led-blinking)
-
-
-### MIDI In control
-
-There are several modes which can be used to control the LEDs via MIDI IN:
-
-* Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
-* CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
-* Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode. 
-* Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
-* CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
+* MIDI In: Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
+* MIDI In: CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
+* MIDI In: Program change - In this mode, Program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode. 
+* MIDI In: Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
+* MIDI In: CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
+* Local control: Note - In this mode, buttons and FSR sensors connected to the board which are configured to send Note messages are used to control LED state/color only (no blinking).
+* Local control: CC - In this mode, buttons and FSR sensors connected to the board which are configured to send CC messages are used to control LED state/color only (no blinking).
+* Local control: Note / S+B - Same as MIDI In: Note / S+B, only components on board (buttons/FSRs) are controlling the LEDs.
+* Local control: CC / S+B - Same as MIDI In: CC/ S+B, only components on board (buttons/FSRs) are controlling the LEDs.
+* Local control: Same as MIDI In: Program change, only components on board (buttons/FSRs) are controlling the LEDs.
 
 If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
 
@@ -131,11 +127,7 @@ When notes or CC messages are used to control both LED state/color and blinking,
 
 There are several ways to control the LEDs locally:
 
-* Note / state only
-* CC / state only
-* Note - State + Blinking
-* CC - State + Blinking
-* Program change / state only
+
 
 When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor. Refer to the tables above for control values.
 
