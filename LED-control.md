@@ -122,13 +122,3 @@ When notes or CC messages are used to control both LED state/color and blinking,
 | 120                    | White    | 900ms       |
 | 121                    | White    | 1000ms      |
 | 122-127                | White    | 0/disabled  |
-
-### Local control
-
-There are several ways to control the LEDs locally:
-
-
-
-When local LED control is enabled, LEDs are controlled with buttons and FSR sensors connected to the board instead of received MIDI events. When using FSR sensors, RGB LED color depends on pressure applied to FSR sensor. Refer to the tables above for control values.
-
-In Program change mode, LED activation value is ignored.
