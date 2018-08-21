@@ -186,77 +186,77 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | Velocity/control value | Color    | MIDI clock pulses | Blink rate (musical notation) |
 |------------------------|----------|-------------------|-------------------------------|
 | 0-15                   | Off      | N/A               | No blinking                   |
-| 16                     | Red      | 2                 |
-| 17                     | Red      | 3                 |
-| 18                     | Red      | 4                 |
-| 19                     | Red      | 6                 |
+| 16                     | Red      | 2                 | 1/16 triplet                  |
+| 17                     | Red      | 3                 | 1/16 note                     |
+| 18                     | Red      | 4                 | 1/8 triplet note              |
+| 19                     | Red      | 6                 | 1/8 dotted note               |
 | 20                     | Red      | 9                 |
 | 21                     | Red      | 12                |
 | 22                     | Red      | 18                |
 | 23                     | Red      | 24                |
 | 24                     | Red      | 36                |
 | 25                     | Red      | 48                |
-| 26-31                  | Red      | N/A               | No blinking                  |
-| 32                     | Green    | 2                 |
-| 33                     | Green    | 3                 |
-| 34                     | Green    | 4                 |
-| 35                     | Green    | 6                 |
-| 36                     | Green    | 9                 |
+| 26-31                  | Red      | N/A               | No blinking                   |
+| 32                     | Green    | 2                 | 1/16 triplet                  |
+| 33                     | Green    | 3                 | 1/16 note                     |
+| 34                     | Green    | 4                 | 1/8 triplet note              |
+| 35                     | Green    | 6                 | 1/8 note                      |
+| 36                     | Green    | 9                 | 1/8 dotted note               |
 | 37                     | Green    | 12                |
 | 38                     | Green    | 18                |
 | 39                     | Green    | 24                |
 | 40                     | Green    | 36                |
 | 41                     | Green    | 48                |
 | 42-47                  | Green    | N/A               | No blinking                   |
-| 48                     | Yellow   | 2                 |
-| 49                     | Yellow   | 3                 |
-| 50                     | Yellow   | 4                 |
-| 51                     | Yellow   | 6                 |
-| 52                     | Yellow   | 9                 |
+| 48                     | Yellow   | 2                 | 1/16 triplet                  |
+| 49                     | Yellow   | 3                 | 1/16 note                     |
+| 50                     | Yellow   | 4                 | 1/8 triplet note              |
+| 51                     | Yellow   | 6                 | 1/8 note                      |
+| 52                     | Yellow   | 9                 | 1/8 dotted note               |
 | 53                     | Yellow   | 12                |
 | 54                     | Yellow   | 18                |
 | 55                     | Yellow   | 24                |
 | 56                     | Yellow   | 36                |
 | 57                     | Yellow   | 48                |
 | 58-63                  | Yellow   | N/A               | No blinking                   |
-| 64                     | Blue     | 2                 |
-| 65                     | Blue     | 3                 |
-| 66                     | Blue     | 4                 |
-| 67                     | Blue     | 6                 |
-| 68                     | Blue     | 9                 |
+| 64                     | Blue     | 2                 | 1/16 triplet                  |
+| 65                     | Blue     | 3                 | 1/16 note                     |
+| 66                     | Blue     | 4                 | 1/8 triplet note              |
+| 67                     | Blue     | 6                 | 1/8 note                      |
+| 68                     | Blue     | 9                 | 1/8 dotted note               |
 | 69                     | Blue     | 12                |
 | 70                     | Blue     | 18                |
 | 71                     | Blue     | 24                |
 | 72                     | Blue     | 36                |
 | 73                     | Blue     | 48                |
 | 74-79                  | Blue     | N/A               | No blinking                   |
-| 80                     | Magenta  | 2                 |
-| 81                     | Magenta  | 3                 |
-| 82                     | Magenta  | 4                 |
-| 83                     | Magenta  | 6                 |
-| 84                     | Magenta  | 9                 |
+| 80                     | Magenta  | 2                 | 1/16 triplet                  |
+| 81                     | Magenta  | 3                 | 1/16 note                     |
+| 82                     | Magenta  | 4                 | 1/8 triplet note              |
+| 83                     | Magenta  | 6                 | 1/8 note                      |
+| 84                     | Magenta  | 9                 | 1/8 dotted note               |
 | 85                     | Magenta  | 12                |
 | 86                     | Magenta  | 18                |
 | 87                     | Magenta  | 24                |
 | 88                     | Magenta  | 36                |
 | 89                     | Magenta  | 48                |
 | 90-95                  | Magenta  | N/A               | No blinking                   |
-| 96                     | Cyan     | 2                 |
-| 97                     | Cyan     | 3                 |
-| 98                     | Cyan     | 4                 |
-| 99                     | Cyan     | 6                 |
-| 100                    | Cyan     | 9                 |
+| 96                     | Cyan     | 2                 | 1/16 triplet                  |
+| 97                     | Cyan     | 3                 | 1/16 note                     |
+| 98                     | Cyan     | 4                 | 1/8 triplet note              |
+| 99                     | Cyan     | 6                 | 1/8 note                      |
+| 100                    | Cyan     | 9                 | 1/8 dotted note               |
 | 101                    | Cyan     | 12                |
 | 102                    | Cyan     | 18                |
 | 103                    | Cyan     | 24                |
 | 104                    | Cyan     | 36                |
 | 105                    | Cyan     | 48                |
 | 106-111                | Cyan     | N/A               | No blinking                   |
-| 112                    | White    | 2                 |
-| 113                    | White    | 3                 |
-| 114                    | White    | 4                 |
-| 115                    | White    | 6                 |
-| 116                    | White    | 9                 |
+| 112                    | White    | 2                 | 1/16 triplet                  |
+| 113                    | White    | 3                 | 1/16 note                     |
+| 114                    | White    | 4                 | 1/8 triplet note              |
+| 115                    | White    | 6                 | 1/8 note                      |
+| 116                    | White    | 9                 | 1/8 dotted note               |
 | 117                    | White    | 12                |
 | 118                    | White    | 18                |
 | 119                    | White    | 24                |
