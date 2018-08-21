@@ -25,6 +25,8 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 
 ## Control values
 
+### LED state/color
+
 Table below shows values to control LED state/color and it's valid for following control modes:
 
 * MIDI In: Note + CC
@@ -33,8 +35,6 @@ Table below shows values to control LED state/color and it's valid for following
 * Local control: Note
 * Local control: CC
 * Local control: Program change
-
-When single color LEDs are used, color is ignored (when not off) so any value which doesn't turn the LED off will turn the LED on.
 
 | Velocity/control value/program range | Color   |
 |--------------------------------------|---------|
@@ -46,6 +46,10 @@ When single color LEDs are used, color is ignored (when not off) so any value wh
 | 80-95                                | Magenta |
 | 96-111                               | Cyan    |
 | 112-127                              | White   |
+
+When single color LEDs are used, color is ignored (when not off) so any value which doesn't turn the LED off will turn the LED on.
+
+### LED blinking
 
 Table below shows values to control LED blinking and it's valid for following control modes:
 
@@ -67,6 +71,8 @@ To control the blinking, a CC or note message (depending on configuration) with 
 | 80-89             | 800ms       |
 | 90-99             | 900ms       |
 | 100-127           | 1000ms      |
+
+### LED state/color and LED blinking
 
 Table below shows values to control both LED state/color and LED blinking and it's valid for following control modes:
 
