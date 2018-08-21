@@ -61,19 +61,19 @@ Table below shows values to control LED blinking and it's valid for following co
 
 To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state/speed.
 
-| CC/velocity value | Blink speed |
-|-------------------|-------------|
-| 0-9               | 0/disabled  |
-| 10-19             | 100ms       |
-| 20-29             | 200ms       |
-| 30-39             | 300ms       |
-| 40-49             | 400ms       |
-| 50-59             | 500ms       |
-| 60-69             | 600ms       |
-| 70-79             | 700ms       |
-| 80-89             | 800ms       |
-| 90-99             | 900ms       |
-| 100-127           | 1000ms      |
+| CC/velocity value | Blink speed    |
+|-------------------|----------------|
+| 0-9               | N/A (disabled) |
+| 10-19             | 100ms          |
+| 20-29             | 200ms          |
+| 30-39             | 300ms          |
+| 40-49             | 400ms          |
+| 50-59             | 500ms          |
+| 60-69             | 600ms          |
+| 70-79             | 700ms          |
+| 80-89             | 800ms          |
+| 90-99             | 900ms          |
+| 100-127           | 1000ms         |
 
 When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI clock rate, and depending on received MIDI value, clock divider is used. Table below shows the corresponding values:
 
