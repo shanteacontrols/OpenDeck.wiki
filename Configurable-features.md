@@ -184,7 +184,7 @@ This section is used to configure various global settings related to LEDs. Those
 
 ### Activation ID section
 
-Sets activation ID (MIDI note or CC number) which will control the LED.
+Sets activation ID (Note, CC number or program value) which will control the LED.
 
 ### RGB LED enable/disable section
 
