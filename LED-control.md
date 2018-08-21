@@ -14,9 +14,9 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 
 * MIDI In: Note + CC - In this mode, notes are used to control LED state/color and CC messages to control blink state.
 * MIDI In: CC + note - In this mode, CC messages are used to control LED state/color and notes to control blink state.
-* MIDI In: Program change - In this mode, program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.
 * MIDI In: Note / S+B - In this mode, notes are used to control both LED state/color and blinking.
 * MIDI In: CC / S+B - In this mode, CC messages are used to control both LED state/color and blinking.
+* MIDI In: Program change - In this mode, program change messages are used to control LED state/color. On RGB LEDs, color depends on MIDI program value. In this mode, LED activation value is ignored. Blink state setting isn't possible in this mode.
 * Local control: Note - In this mode, buttons and FSR sensors connected to the board which are configured to send Note messages are used to control LED state/color only (no blinking).
 * Local control: CC - In this mode, buttons and FSR sensors connected to the board which are configured to send CC messages are used to control LED state/color only (no blinking).
 * Local control: Note / S+B - Same as MIDI In: Note / S+B, only components on board (buttons/FSRs) are controlling the LEDs.
@@ -25,7 +25,16 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 
 ## Control values
 
-If RGB LED is being controlled, its color depends on velocity, control value or MIDI program value (depending on configuration) as shown in table below:
+Table below shows values to control LED state/color and it's valid for following control modes:
+
+* MIDI In: Note + CC
+* MIDI In: CC + note
+* MIDI In: Program change
+* Local control: Note
+* Local control: CC
+* Local control: Program change
+
+When single color LEDs are used, color is ignored (when not off) so any value which doesn't turn the LED off will turn the LED on.
 
 | Velocity/control value/program range | Color   |
 |--------------------------------------|---------|
@@ -38,7 +47,12 @@ If RGB LED is being controlled, its color depends on velocity, control value or 
 | 96-111                               | Cyan    |
 | 112-127                              | White   |
 
-To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state/speed in Note + CC and CC + Note control modes:
+Table below shows values to control LED blinking and it's valid for following control modes:
+
+* MIDI In: Note + CC
+* MIDI In: CC + note
+
+To control the blinking, a CC or note message (depending on configuration) with same ID as LED activation ID must be sent to the board. Table below shows correlation with CC value/velocity and blink state/speed.
 
 | CC/velocity value | Blink speed |
 |-------------------|-------------|
@@ -54,7 +68,12 @@ To control the blinking, a CC or note message (depending on configuration) with 
 | 90-99             | 900ms       |
 | 100-127           | 1000ms      |
 
-When notes or CC messages are used to control both LED state/color and blinking, the control values differ:
+Table below shows values to control both LED state/color and LED blinking and it's valid for following control modes:
+
+* MIDI In: Note / S+B
+* MIDI In: CC / S+B
+* Local control: Note / S+B
+* Local control: CC / S+B
 
 | Velocity/control value | Color    | Blink speed |
 |------------------------|----------|-------------|
