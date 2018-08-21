@@ -63,7 +63,7 @@ To control the blinking, a CC or note message (depending on configuration) with 
 
 | CC/velocity value | Blink speed    |
 |-------------------|----------------|
-| 0-9               | N/A (disabled) |
+| 0-9               | No blinking    |
 | 10-19             | 100ms          |
 | 20-29             | 200ms          |
 | 30-39             | 300ms          |
@@ -102,7 +102,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 
 | Velocity/control value | Color    | Blink speed |
 |------------------------|----------|-------------|
-| 0-15                   | Off      | 0/disabled  |
+| 0-15                   | Off      | No blinking |
 | 16                     | Red      | 100ms       |
 | 17                     | Red      | 200ms       |
 | 18                     | Red      | 300ms       |
@@ -113,7 +113,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 23                     | Red      | 800ms       |
 | 24                     | Red      | 900ms       |
 | 25                     | Red      | 1000ms      |
-| 26-31                  | Red      | 0/disabled  |
+| 26-31                  | Red      | No blinking |
 | 32                     | Green    | 100ms       |
 | 33                     | Green    | 200ms       |
 | 34                     | Green    | 300ms       |
@@ -124,7 +124,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 39                     | Green    | 800ms       |
 | 40                     | Green    | 900ms       |
 | 41                     | Green    | 1000ms      |
-| 42-47                  | Green    | 0/disabled  |
+| 42-47                  | Green    | No blinking |
 | 48                     | Yellow   | 100ms       |
 | 49                     | Yellow   | 200ms       |
 | 50                     | Yellow   | 300ms       |
@@ -135,7 +135,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 55                     | Yellow   | 800ms       |
 | 56                     | Yellow   | 900ms       |
 | 57                     | Yellow   | 1000ms      |
-| 58-63                  | Yellow   | 0/disabled  |
+| 58-63                  | Yellow   | No blinking |
 | 64                     | Blue     | 100ms       |
 | 65                     | Blue     | 200ms       |
 | 66                     | Blue     | 300ms       |
@@ -146,7 +146,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 71                     | Blue     | 800ms       |
 | 72                     | Blue     | 900ms       |
 | 73                     | Blue     | 1000ms      |
-| 74-79                  | Blue     | 0/disabled  |
+| 74-79                  | Blue     | No blinking |
 | 80                     | Magenta  | 100ms       |
 | 81                     | Magenta  | 200ms       |
 | 82                     | Magenta  | 300ms       |
@@ -157,7 +157,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 87                     | Magenta  | 800ms       |
 | 88                     | Magenta  | 900ms       |
 | 89                     | Magenta  | 1000ms      |
-| 90-95                  | Magenta  | 0/disabled  |
+| 90-95                  | Magenta  | No blinking |
 | 96                     | Cyan     | 100ms       |
 | 97                     | Cyan     | 200ms       |
 | 98                     | Cyan     | 300ms       |
@@ -168,7 +168,7 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 103                    | Cyan     | 800ms       |
 | 104                    | Cyan     | 900ms       |
 | 105                    | Cyan     | 1000ms      |
-| 106-111                | Cyan     | 0/disabled  |
+| 106-111                | Cyan     | No blinking |
 | 112                    | White    | 100ms       |
 | 113                    | White    | 200ms       |
 | 114                    | White    | 300ms       |
@@ -179,87 +179,87 @@ Table below shows values to control both LED state/color and LED blinking and it
 | 119                    | White    | 800ms       |
 | 120                    | White    | 900ms       |
 | 121                    | White    | 1000ms      |
-| 122-127                | White    | 0/disabled  |
+| 122-127                | White    | No blinking |
 
 When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI clock rate, and depending on received MIDI value, clock divider is used. Table below shows the corresponding values:
 
 | Velocity/control value | Color    | MIDI clock pulses | Blink rate (musical notation) |
 |------------------------|----------|-------------------|-------------------------------|
-| 0-15                   | Off      | N/A  |
-| 16                     | Red      | 100ms       |
-| 17                     | Red      | 200ms       |
-| 18                     | Red      | 300ms       |
-| 19                     | Red      | 400ms       |
-| 20                     | Red      | 500ms       |
-| 21                     | Red      | 600ms       |
-| 22                     | Red      | 700ms       |
-| 23                     | Red      | 800ms       |
-| 24                     | Red      | 900ms       |
-| 25                     | Red      | 1000ms      |
-| 26-31                  | Red      | N/A   |
-| 32                     | Green    | 100ms       |
-| 33                     | Green    | 200ms       |
-| 34                     | Green    | 300ms       |
-| 35                     | Green    | 400ms       |
-| 36                     | Green    | 500ms       |
-| 37                     | Green    | 600ms       |
-| 38                     | Green    | 700ms       |
-| 39                     | Green    | 800ms       |
-| 40                     | Green    | 900ms       |
-| 41                     | Green    | 1000ms      |
-| 42-47                  | Green    | N/A   |
-| 48                     | Yellow   | 100ms       |
-| 49                     | Yellow   | 200ms       |
-| 50                     | Yellow   | 300ms       |
-| 51                     | Yellow   | 400ms       |
-| 52                     | Yellow   | 500ms       |
-| 53                     | Yellow   | 600ms       |
-| 54                     | Yellow   | 700ms       |
-| 55                     | Yellow   | 800ms       |
-| 56                     | Yellow   | 900ms       |
-| 57                     | Yellow   | 1000ms      |
-| 58-63                  | Yellow   | N/A   |
-| 64                     | Blue     | 100ms       |
-| 65                     | Blue     | 200ms       |
-| 66                     | Blue     | 300ms       |
-| 67                     | Blue     | 400ms       |
-| 68                     | Blue     | 500ms       |
-| 69                     | Blue     | 600ms       |
-| 70                     | Blue     | 700ms       |
-| 71                     | Blue     | 800ms       |
-| 72                     | Blue     | 900ms       |
-| 73                     | Blue     | 1000ms      |
-| 74-79                  | Blue     | N/A   |
-| 80                     | Magenta  | 100ms       |
-| 81                     | Magenta  | 200ms       |
-| 82                     | Magenta  | 300ms       |
-| 83                     | Magenta  | 400ms       |
-| 84                     | Magenta  | 500ms       |
-| 85                     | Magenta  | 600ms       |
-| 86                     | Magenta  | 700ms       |
-| 87                     | Magenta  | 800ms       |
-| 88                     | Magenta  | 900ms       |
-| 89                     | Magenta  | 1000ms      |
-| 90-95                  | Magenta  | N/A   |
-| 96                     | Cyan     | 100ms       |
-| 97                     | Cyan     | 200ms       |
-| 98                     | Cyan     | 300ms       |
-| 99                     | Cyan     | 400ms       |
-| 100                    | Cyan     | 500ms       |
-| 101                    | Cyan     | 600ms       |
-| 102                    | Cyan     | 700ms       |
-| 103                    | Cyan     | 800ms       |
-| 104                    | Cyan     | 900ms       |
-| 105                    | Cyan     | 1000ms      |
-| 106-111                | Cyan     | N/A   |
-| 112                    | White    | 100ms       |
-| 113                    | White    | 200ms       |
-| 114                    | White    | 300ms       |
-| 115                    | White    | 400ms       |
-| 116                    | White    | 500ms       |
-| 117                    | White    | 600ms       |
-| 118                    | White    | 700ms       |
-| 119                    | White    | 800ms       |
-| 120                    | White    | 900ms       |
-| 121                    | White    | 1000ms      |
-| 122-127                | White    | 0/disabled  |
+| 0-15                   | Off      | N/A               |
+| 16                     | Red      | 2                 |
+| 17                     | Red      | 3                 |
+| 18                     | Red      | 4                 |
+| 19                     | Red      | 6                 |
+| 20                     | Red      | 9                 |
+| 21                     | Red      | 12                |
+| 22                     | Red      | 18                |
+| 23                     | Red      | 24                |
+| 24                     | Red      | 36                |
+| 25                     | Red      | 48                |
+| 26-31                  | Red      | N/A               |
+| 32                     | Green    | 2                 |
+| 33                     | Green    | 3                 |
+| 34                     | Green    | 4                 |
+| 35                     | Green    | 6                 |
+| 36                     | Green    | 9                 |
+| 37                     | Green    | 12                |
+| 38                     | Green    | 18                |
+| 39                     | Green    | 24                |
+| 40                     | Green    | 36                |
+| 41                     | Green    | 48                |
+| 42-47                  | Green    | N/A               |
+| 48                     | Yellow   | 2                 |
+| 49                     | Yellow   | 3                 |
+| 50                     | Yellow   | 4                 |
+| 51                     | Yellow   | 6                 |
+| 52                     | Yellow   | 9                 |
+| 53                     | Yellow   | 12                |
+| 54                     | Yellow   | 18                |
+| 55                     | Yellow   | 24                |
+| 56                     | Yellow   | 36                |
+| 57                     | Yellow   | 48                |
+| 58-63                  | Yellow   | N/A               |
+| 64                     | Blue     | 2                 |
+| 65                     | Blue     | 3                 |
+| 66                     | Blue     | 4                 |
+| 67                     | Blue     | 6                 |
+| 68                     | Blue     | 9                 |
+| 69                     | Blue     | 12                |
+| 70                     | Blue     | 18                |
+| 71                     | Blue     | 24                |
+| 72                     | Blue     | 36                |
+| 73                     | Blue     | 48                |
+| 74-79                  | Blue     | N/A               |
+| 80                     | Magenta  | 2                 |
+| 81                     | Magenta  | 3                 |
+| 82                     | Magenta  | 4                 |
+| 83                     | Magenta  | 6                 |
+| 84                     | Magenta  | 9                 |
+| 85                     | Magenta  | 12                |
+| 86                     | Magenta  | 18                |
+| 87                     | Magenta  | 24                |
+| 88                     | Magenta  | 36                |
+| 89                     | Magenta  | 48                |
+| 90-95                  | Magenta  | N/A               |
+| 96                     | Cyan     | 2                 |
+| 97                     | Cyan     | 3                 |
+| 98                     | Cyan     | 4                 |
+| 99                     | Cyan     | 6                 |
+| 100                    | Cyan     | 9                 |
+| 101                    | Cyan     | 12                |
+| 102                    | Cyan     | 18                |
+| 103                    | Cyan     | 24                |
+| 104                    | Cyan     | 36                |
+| 105                    | Cyan     | 48                |
+| 106-111                | Cyan     | N/A               |
+| 112                    | White    | 2                 |
+| 113                    | White    | 3                 |
+| 114                    | White    | 4                 |
+| 115                    | White    | 6                 |
+| 116                    | White    | 9                 |
+| 117                    | White    | 12                |
+| 118                    | White    | 18                |
+| 119                    | White    | 24                |
+| 120                    | White    | 36                |
+| 121                    | White    | 48                |
+| 122-127                | White    | N/A               |
