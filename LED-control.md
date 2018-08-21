@@ -75,6 +75,22 @@ To control the blinking, a CC or note message (depending on configuration) with 
 | 90-99             | 900ms       |
 | 100-127           | 1000ms      |
 
+When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI clock rate, and depending on received MIDI value, clock divider is used. Table below shows the corresponding values:
+
+| CC/velocity value | MIDI clock pulses | Blink rate (musical notation) |
+|-------------------|-------------------|-------------------------------|
+| 0-9               | N/A               | No blinking                   |
+| 10-19             | 2                 | 1/16 triplet                  |
+| 20-29             | 3                 | 1/16 note                     |
+| 30-39             | 4                 | 1/8 triplet note              |
+| 40-49             | 6                 | 1/8 note                      |
+| 50-59             | 9                 | 1/8 dotted note               |
+| 60-69             | 12                | 1/4 note                      |
+| 70-79             | 18                | 1/4 dotted note               |
+| 80-89             | 24                | 1/2 note                      |
+| 90-99             | 36                | 1/2 dotted note               |
+| 100-127           | 48                | Whole note                    |
+
 ### LED state/color and LED blinking (combined)
 
 Table below shows values to control both LED state/color and LED blinking and it's valid for following control modes:
