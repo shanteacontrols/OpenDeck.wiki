@@ -185,7 +185,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 
 | Velocity/control value | Color    | MIDI clock pulses | Blink rate (musical notation) |
 |------------------------|----------|-------------------|-------------------------------|
-| 0-15                   | Off      | N/A               |
+| 0-15                   | Off      | N/A               | No blinking                   |
 | 16                     | Red      | 2                 |
 | 17                     | Red      | 3                 |
 | 18                     | Red      | 4                 |
@@ -196,7 +196,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 23                     | Red      | 24                |
 | 24                     | Red      | 36                |
 | 25                     | Red      | 48                |
-| 26-31                  | Red      | N/A               |
+| 26-31                  | Red      | N/A               | No blinking                  |
 | 32                     | Green    | 2                 |
 | 33                     | Green    | 3                 |
 | 34                     | Green    | 4                 |
@@ -207,7 +207,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 39                     | Green    | 24                |
 | 40                     | Green    | 36                |
 | 41                     | Green    | 48                |
-| 42-47                  | Green    | N/A               |
+| 42-47                  | Green    | N/A               | No blinking                   |
 | 48                     | Yellow   | 2                 |
 | 49                     | Yellow   | 3                 |
 | 50                     | Yellow   | 4                 |
@@ -218,7 +218,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 55                     | Yellow   | 24                |
 | 56                     | Yellow   | 36                |
 | 57                     | Yellow   | 48                |
-| 58-63                  | Yellow   | N/A               |
+| 58-63                  | Yellow   | N/A               | No blinking                   |
 | 64                     | Blue     | 2                 |
 | 65                     | Blue     | 3                 |
 | 66                     | Blue     | 4                 |
@@ -229,7 +229,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 71                     | Blue     | 24                |
 | 72                     | Blue     | 36                |
 | 73                     | Blue     | 48                |
-| 74-79                  | Blue     | N/A               |
+| 74-79                  | Blue     | N/A               | No blinking                   |
 | 80                     | Magenta  | 2                 |
 | 81                     | Magenta  | 3                 |
 | 82                     | Magenta  | 4                 |
@@ -240,7 +240,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 87                     | Magenta  | 24                |
 | 88                     | Magenta  | 36                |
 | 89                     | Magenta  | 48                |
-| 90-95                  | Magenta  | N/A               |
+| 90-95                  | Magenta  | N/A               | No blinking                   |
 | 96                     | Cyan     | 2                 |
 | 97                     | Cyan     | 3                 |
 | 98                     | Cyan     | 4                 |
@@ -251,7 +251,7 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 103                    | Cyan     | 24                |
 | 104                    | Cyan     | 36                |
 | 105                    | Cyan     | 48                |
-| 106-111                | Cyan     | N/A               |
+| 106-111                | Cyan     | N/A               | No blinking                   |
 | 112                    | White    | 2                 |
 | 113                    | White    | 3                 |
 | 114                    | White    | 4                 |
@@ -262,4 +262,4 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 119                    | White    | 24                |
 | 120                    | White    | 36                |
 | 121                    | White    | 48                |
-| 122-127                | White    | N/A               |
+| 122-127                | White    | N/A               | No blinking                   |
