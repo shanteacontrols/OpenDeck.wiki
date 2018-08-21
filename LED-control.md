@@ -3,6 +3,9 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 - [Control parameters](#control-parameters)
 - [Control modes](#control-modes)
 - [Control values](#control-values)
+  * [LED state/color](#led-state-color)
+  * [LED blinking](#led-blinking)
+  * [LED state/color and LED blinking](#led-state-color-and-led-blinking)
 
 ## Control parameters
 
