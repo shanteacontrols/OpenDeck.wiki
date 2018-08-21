@@ -189,12 +189,12 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 16                     | Red      | 2                 | 1/16 triplet                  |
 | 17                     | Red      | 3                 | 1/16 note                     |
 | 18                     | Red      | 4                 | 1/8 triplet note              |
-| 19                     | Red      | 6                 | 1/8 dotted note               |
-| 20                     | Red      | 9                 | 1/4 note                      |
-| 21                     | Red      | 12                | 1/2 note                      |
-| 22                     | Red      | 18                | 1/2 dotted note               |
-| 23                     | Red      | 24                |
-| 24                     | Red      | 36                |
+| 19                     | Red      | 6                 | 1/8 note                      |
+| 20                     | Red      | 9                 | 1/8 dotted note               |
+| 21                     | Red      | 12                | 1/4 note                      |
+| 22                     | Red      | 18                | 1/4 dotted note               |
+| 23                     | Red      | 24                | 1/2 note                      |
+| 24                     | Red      | 36                | 1/2 dotted note               |
 | 25                     | Red      | 48                | Whole note                    |
 | 26-31                  | Red      | N/A               | No blinking                   |
 | 32                     | Green    | 2                 | 1/16 triplet                  |
@@ -203,9 +203,9 @@ When "Blinking via MIDI clock" option is enabled, blink speed depends on MIDI cl
 | 35                     | Green    | 6                 | 1/8 note                      |
 | 36                     | Green    | 9                 | 1/8 dotted note               |
 | 37                     | Green    | 12                | 1/4 note                      |
-| 38                     | Green    | 18                | 1/2 note                      |
-| 39                     | Green    | 24                | 1/2 dotted note               |
-| 40                     | Green    | 36                |
+| 38                     | Green    | 18                | 1/4 dotted note               |
+| 39                     | Green    | 24                | 1/2 note                      |
+| 40                     | Green    | 36                | 1/2 dotted note               |
 | 41                     | Green    | 48                | Whole note                    |
 | 42-47                  | Green    | N/A               | No blinking                   |
 | 48                     | Yellow   | 2                 | 1/16 triplet                  |
