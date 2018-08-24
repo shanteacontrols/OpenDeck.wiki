@@ -943,11 +943,14 @@ Component info messages have similar structure to special requests:
 * `M_ID_0`
 * `M_ID_1`
 * `M_ID_2`
+* `MESSAGE_STATUS`
+* `MESSAGE_PART`
 * `SPECIAL_MESSAGE_ID`
 * `BLOCK`
 * `INDEX`
 * `END`
 
+`MESSAGE_STATUS` is always `01`(`ACK`).
 `SPECIAL_MESSAGE_ID` value: `49`.
 
 `BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog (`3`).
@@ -963,7 +966,7 @@ User has enabled analog input 1 (index 0).
 
 When user moves potentiometer (default option for analog input), `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled analog input 1 (index 0).
 
-* Component info message: `F0 00 00 00 53 43 49 03 00 F7`
+* Component info message: `F0 00 53 43 01 00 49 03 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
@@ -971,7 +974,7 @@ User wants to set CC number for potentiometer 1 (index 0) to 5.
 
 * Request: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
 
-Now, potentiometer sends CC 5. If your controller was already enclosed so that you don't have easy access to board, and you wanted to change CC for that potentiometer again, you wouldn't know its ID without tracking cable from potentiometer to board. When SysEx is turned on, component info message sends the component ID.
+Now, potentiometer sends CC 5. If the board was already enclosed (easy access isn't possible) and user wants to change CC for that potentiometer again, cable from potentiometer would had to be tracked to board. When SysEx is turned on, component info message sends the component ID.
 
 The process is the same for buttons and encoders.
 
