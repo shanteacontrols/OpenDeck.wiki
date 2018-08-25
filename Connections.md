@@ -7,43 +7,43 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Uno](#arduino-uno)
   * [Arduino Pro Micro](#arduino-pro-micro)
   * [Arduino Leonardo](#arduino-leonardo)
-  * [Arduino Mega2560](#arduino-mega2560)
-  * [Teensy++ 2.0](#teensy-20)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560)
+  * [Teensy++ 2.0](#teensy---20)
 - [Rotary encoders](#rotary-encoders)
   * [Official OpenDeck board](#official-opendeck-board-1)
   * [Arduino Uno](#arduino-uno-1)
   * [Arduino Pro Micro](#arduino-pro-micro-1)
   * [Arduino Leonardo](#arduino-leonardo-1)
-  * [Arduino Mega2560](#arduino-mega2560-1)
-  * [Teensy++ 2.0](#teensy-20-1)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-1)
+  * [Teensy++ 2.0](#teensy---20-1)
 - [Potentiometers](#potentiometers)
   * [Official OpenDeck board](#official-opendeck-board-2)
   * [Arduino Uno](#arduino-uno-2)
   * [Arduino Pro Micro](#arduino-pro-micro-2)
   * [Arduino Leonardo](#arduino-leonardo-2)
-  * [Arduino Mega2560](#arduino-mega2560-2)
-  * [Teensy++ 2.0](#teensy-20-2)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-2)
+  * [Teensy++ 2.0](#teensy---20-2)
 - [FSRs](#fsrs)
   * [Official OpenDeck board](#official-opendeck-board-3)
   * [Arduino Uno](#arduino-uno-3)
   * [Arduino Pro Micro](#arduino-pro-micro-3)
   * [Arduino Leonardo](#arduino-leonardo-3)
-  * [Arduino Mega2560](#arduino-mega2560-3)
-  * [Teensy++ 2.0](#teensy-20-3)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
+  * [Teensy++ 2.0](#teensy---20-3)
 - [Single-color LEDs](#single-color-leds)
   * [Official OpenDeck board](#official-opendeck-board-4)
   * [Arduino Uno](#arduino-uno-4)
   * [Arduino Pro Micro](#arduino-pro-micro-4)
   * [Arduino Leonardo](#arduino-leonardo-4)
-  * [Arduino Mega2560](#arduino-mega2560-4)
-  * [Teensy++ 2.0](#teensy-20-4)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-4)
+  * [Teensy++ 2.0](#teensy---20-4)
 - [RGB LEDs](#rgb-leds)
   * [Official OpenDeck board](#official-opendeck-board-5)
   * [Arduino Uno](#arduino-uno-5)
   * [Arduino Pro Micro](#arduino-pro-micro-5)
   * [Arduino Leonardo](#arduino-leonardo-5)
-  * [Arduino Mega2560](#arduino-mega2560-5)
-  * [Teensy++ 2.0](#teensy-20-5)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-5)
+  * [Teensy++ 2.0](#teensy---20-5)
 
 ## Buttons
 
@@ -246,7 +246,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 13       | A4    | 5V    | 
 | 14       | A5    | 5V    | 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 A total of 32 buttons can be connected to digital inputs on Arduino Mega. Table below displays pins on which buttons should be connected.
 
@@ -417,7 +417,7 @@ Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of enc
 | 2         | 4     | GND   | 5     | 
 | 3         | 6     | GND   | 7     | 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Mega board.
 
@@ -541,7 +541,7 @@ Arduino Leonardo board supports a total of 6 potentiometers. Table below shows c
 | 5               | 5V    | A4    | GND   | 
 | 6               | 5V    | A5    | GND   | 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Arduino Mega board supports a total of 16 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Mega board.
  
@@ -664,7 +664,7 @@ Arduino Leonardo board supports a total of 6 FSRs. One pin of FSR should be conn
 | 5     | 5V    | A4   | GND with 1k resistor | 
 | 6     | 5V    | A5   | GND with 1k resistor |
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
 
@@ -804,7 +804,7 @@ Arduino Leonardo supports a total of 6 single-color LEDs. Note that current-limi
 | 5     | 12    | GND     | 
 | 6     | 13    | GND     | 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
 
@@ -909,7 +909,7 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 | 1          | 8           | 9             | 10           | GND     | 
 | 2          | 11          | 12            | 13           | GND     |
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Mega board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
 
