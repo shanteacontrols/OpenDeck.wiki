@@ -41,7 +41,7 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
 
-    brew install make screcord git avrdude
+    brew install make srecord git avrdude
     brew tap osx-cross/avr
     brew install avr-gcc
 
