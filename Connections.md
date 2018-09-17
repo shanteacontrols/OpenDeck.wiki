@@ -137,7 +137,7 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 63       | R8    | C7    | 
 | 64       | R8    | C8    | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1   | Pin 2       | 
 |----------|---------|-------------| 
@@ -187,7 +187,7 @@ A total of 6 buttons can be connected to digital inputs on Arduino Uno. Table be
 | 5        | 6     | GND   | 
 | 6        | 7     | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -211,7 +211,7 @@ A total of 6 buttons can be connected to digital inputs on Arduino Pro Micro. Ta
 | 5        | 6     | GND   | 
 | 6        | 7     | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -235,7 +235,7 @@ A total of 8 buttons can be connected to digital inputs on Arduino Leonardo. Tab
 | 7        | SCK   | GND   | 
 | 8        | MISO  | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -285,7 +285,7 @@ A total of 32 buttons can be connected to digital inputs on Arduino Mega. Table 
 | 31       | 25    | GND   | 
 | 32       | 23    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -329,7 +329,7 @@ A total of 16 buttons can be connected to digital inputs on Teensy++ 2.0. Table 
 | 15       | A7    | GND   | 
 | 16       | A3    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable).
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). For best results, button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
