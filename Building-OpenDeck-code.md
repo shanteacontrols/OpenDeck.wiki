@@ -19,7 +19,7 @@ The commands listed below do the following:
 
 ## Ubuntu/WSL
 
-It is assumed here Ubuntu 16.04 or higher is used, or alternatively, same versions using Windows subsystem for Linux on Windows 10.
+It is assumed here Ubuntu 16.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 
 Run the following commands from terminal to download the necessary packages:
 
