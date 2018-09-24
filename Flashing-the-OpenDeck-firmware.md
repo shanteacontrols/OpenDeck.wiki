@@ -7,6 +7,8 @@ This document explains how to flash OpenDeck firmware on supported boards. In or
     + [Arduino Leonardo pinout](#arduino-leonardo-pinout)
     + [Target board pinout](#target-board-pinout)
 - [Flashing](#flashing)
+  * [Makefile](#makefile)
+  * [flash.sh](#flashsh)
 
 # Arduino as an programmer
 
