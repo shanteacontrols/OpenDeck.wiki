@@ -77,7 +77,7 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-There are two ways using which supported boards can be flashed. Requirement for each is that the compiled binary for wanted board exists in `src/build` directory and that the `avrdude` package is installed. Guide for compiling firmware can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code).
+There are two ways using which supported boards can be flashed. Requirement for each is that the compiled binary for wanted board exists in `src/build` directory and that the `avrdude` package is installed. Guide for compiling firmware and installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code).
 
 ## Makefile
 
@@ -89,9 +89,9 @@ Makefile in `src` directory implements `upload` command to flash the specific bo
 
 Note that in order for upload to work on WSL, Windows 10 April 2018 update or later is required.
     
-## arduino_flash.sh
+## flash.sh
 
-arduino_flash.sh script in `scripts/` is designed to guide the user through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+`flash.sh` script in `scripts/` is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x arduino_flash.sh
 
