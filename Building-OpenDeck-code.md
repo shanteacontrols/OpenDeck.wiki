@@ -6,7 +6,16 @@ This document will explain how to build OpenDeck code.
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
 - [Building the code](#building-the-code)
 - [Uploading the compiled code](#uploading-the-compiled-code)
+
+
 # Getting the packages
+
+The commands listed below do the following:
+
+* First, change directory to Home
+* Next, `make`, `srecord`, `git` and `avrdude` packages are installed using the package manager
+* [AVR toolchain](http://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-(c-compilers)) is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
+* Once toolchain is downloaded and unpacked, its location is appended to `PATH` variable so that AVR tools can be accessed without specifying absolute path
 
 ## Ubuntu/WSL
 
@@ -22,13 +31,6 @@ Run the following commands from terminal to download the necessary packages:
     sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
     echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
     source ~/.bashrc
-
-These commands do the following:
-
-* First, change directory to Home
-* Next, `make`, `srecord`, `git` and `avrdude` packages are installed using the package manager
-* [AVR toolchain](http://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-(c-compilers)) is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
-* Once toolchain is downloaded and unpacked, its location is appended to `PATH` variable so that AVR tools can be accessed without specifying absolute path
 
 Notes if using Ubuntu 18.04:
 
