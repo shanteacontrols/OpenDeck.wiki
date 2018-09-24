@@ -7,4 +7,4 @@ Contents
 5. [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 6. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
 7. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
-8. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware)
+8. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
