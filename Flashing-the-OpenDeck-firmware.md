@@ -1,4 +1,4 @@
-This document explains how to flash OpenDeck firmware on supported boards. In order to program the Arduino boards, additional Arduino is used with ArduinoISP sketch loaded on it.
+This document explains how to flash OpenDeck firmware on supported boards. In order to program the supported boards, additional Arduino is used with ArduinoISP sketch loaded on it.
 
 - [Arduino as an programmer](#arduino-as-an-programmer)
   * [Arduino IDE](#arduino-ide)
