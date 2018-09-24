@@ -93,7 +93,7 @@ Note that in order for upload to work on WSL, Windows 10 April 2018 update or la
     
 ## flash.sh
 
-`flash.sh` script in `scripts` direcotry is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x flash.sh
 
