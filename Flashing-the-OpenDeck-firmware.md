@@ -77,11 +77,11 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
-There are two ways using which supported boards can be flashed.
+There are two ways using which supported boards can be flashed. Requirement for each is that the compiled binary for wanted board exists in `src/build` directory and that the `avrdude` package is installed. Guide for compiling firmware can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code).
 
 ## Makefile
 
-Makefile in `OpenDeck/src` directory implements `upload` command to flash the specific board. Before running the command, [code must first be compiled for the wanted board](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code). Command requires setting of `PORT` variable which specifies where the ArduinoISP is connected to PC (usually `/dev/ttyACM0` on Linux). Only the last part of path is required. Below are examples of commands for every supported OS:
+Makefile in `src` directory implements `upload` command to flash the specific board. Command requires setting of `PORT` variable which specifies where the ArduinoISP is connected to PC (usually `/dev/ttyACM0` on Linux). Only the last part of path is required. Below are examples of commands for every supported OS:
 
 * Linux: `make upload PORT=ttyACM0`
 * WSL: `make upload PORT=ttyS5` (if ArduinoISP is connected to COM5)
@@ -91,7 +91,7 @@ Note that in order for upload to work on WSL, Windows 10 April 2018 update or la
     
 ## arduino_flash.sh
 
-Before launching flashing script, make sure that package `avrdude` is installed and that firmware for specific board/MCU has been first compiled. For guide on compiling code check [this link](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code). Launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+arduino_flash.sh script in `scripts/` is designed to guide the user through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x arduino_flash.sh
 
