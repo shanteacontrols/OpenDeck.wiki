@@ -93,7 +93,7 @@ Note that in order for upload to work on WSL, Windows 10 April 2018 update or la
 
 `flash.sh` script in `scripts/` is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
-    chmod +x arduino_flash.sh
+    chmod +x flash.sh
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
 
