@@ -77,6 +77,22 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 # Flashing
 
+There are two ways using which supported boards can be flashed.
+
+## Using Makefile
+
+Makefile in OpenDeck repository implements `upload` command which uses Arduino board configured as an programmer (ArduinoISP) to upload the code to target board. Information on how to set up Arduino as ISP can be found [here](https://github.com/paradajz/OpenDeck/wiki/Flashing-Arduino-boards-with-OpenDeck-firmware#arduino-as-an-programmer). Command requires setting of `PORT` variable which specifies where the ArduinoISP is connected to PC (usually `/dev/ttyACM0`). Only the last part of path is required, like the following command:
+
+    make upload PORT=ttyACM0
+
+If using WSL on Windows, command looks like the following (if ArduinoISP is connected to COM5):
+
+    make upload PORT=ttyS5
+
+Note that in order for upload to work on WSL, Windows 10 April 2018 update is required.
+
+## Using arduino_flash.sh
+
 Before launching flashing script, make sure that package `avrdude` is installed and that firmware for specific board/MCU has been first compiled. For guide on compiling code check [this link](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code). Launch `scripts/arduino_flash.sh` script which will guide you through flashing process. Note that script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x arduino_flash.sh
