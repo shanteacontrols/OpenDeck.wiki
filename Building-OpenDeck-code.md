@@ -19,7 +19,7 @@ Run the following commands from terminal to download the necessary packages:
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
     rm xzf avrtoolchain.tar.gz
-    sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64 /usr/local/avr
+    sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
     echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
     source ~/.bashrc
 
@@ -41,11 +41,14 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
 
+    cd
     brew install make srecord git avrdude
-    brew tap osx-cross/avr
-    brew install avr-gcc
-
-Note that last command will compile entire AVR toolchain from scratch so it can take quite a while (on Macbook Pro 2010 model it took 2.5 hours).
+    wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605765 -O avrtoolchain.tar.gz
+    tar xzf avrtoolchain.tar.gz
+    rm xzf avrtoolchain.tar.gz
+    sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
+    echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bash_profile
+    source ~/.bash_profile
 
 # Cloning OpenDeck repository
 
