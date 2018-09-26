@@ -97,8 +97,6 @@ Note that in order for upload to work on WSL, Windows 10 April 2018 update or la
 
     chmod +x flash.sh
 
-If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
-
 Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
 
         paradajz@paradajz-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
@@ -231,3 +229,5 @@ Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
         avrdude: safemode: Fuses OK (E:FC, H:D6, L:FF)
 
         avrdude done.  Thank you.
+
+If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
