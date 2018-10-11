@@ -207,10 +207,14 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 In total, the board has three LED indicators: power, in and out.
 
 * Power indicator (PWR label) is lighted up while board has power
-* In indicator (IN label) is triggered when MIDI traffic is received, either from USB or in MIDI connector.
+* In indicator (IN label) is triggered when MIDI traffic is received, either from USB or in MIDI connector
 * Out indicator (OUT label) is triggered when MIDI traffic is sent from board to USB or output MIDI connector
 
-Additional usage of in/out indicators is when board is in [firmware update mode](https://github.com/paradajz/OpenDeck/wiki/Firmware-update). In that case, both indicators are lighted up while firmware update mode is active.
+Once the board has been turned on, IN and OUT indicators indicate state of firmware:
+
+* Both LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
+* LED indicators switch on and off alternatively 3 times: OpenDeck firmware running, new firmware detected.
+* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page]((https://github.com/paradajz/OpenDeck/wiki/Firmware-update).) for more information.
 
 ### Arduino Uno
 ### Arduino Pro Micro
