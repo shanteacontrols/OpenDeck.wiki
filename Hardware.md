@@ -206,9 +206,9 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 In total, the board has three LED indicators: power, in and out.
 
-* Power indicator is a green LED which is lighted up while board has power.
-* In indicator is a yellow LED which is triggered when MIDI traffic is received, either from USB or in MIDI connector.
-* Out indicator is a red LED which is triggered when MIDI traffic is sent from board to USB or output MIDI connector
+* Power indicator (PWR label) is lighted up while board has power
+* In indicator (IN label) is triggered when MIDI traffic is received, either from USB or in MIDI connector.
+* Out indicator (OUT label) is triggered when MIDI traffic is sent from board to USB or output MIDI connector
 
 Additional usage of in/out indicators is when board is in [firmware update mode](https://github.com/paradajz/OpenDeck/wiki/Firmware-update). In that case, both indicators are lighted up while firmware update mode is active.
 
