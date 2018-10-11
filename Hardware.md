@@ -124,29 +124,29 @@ This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downlo
 
 ### Official OpenDeck board
 
-All communication between the board and PCB is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
+All communication between the board and PC is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
 
 ### Arduino Uno
 
-All communication between the board and PCB is done via USB-B connector on board.
+All communication between the board and PC is done via USB-B connector on board.
 
 ### Arduino Pro Micro
 
-All communication between the board and PCB is done via micro USB connector on board.
+All communication between the board and PC is done via micro USB connector on board.
 
 ### Arduino Leonardo
 
-All communication between the board and PCB is done via micro USB connector on board.
+All communication between the board and PC is done via micro USB connector on board.
 
 ### Arduino Mega2560
 
-All communication between the board and PCB is done via USB-B connector on board.
+All communication between the board and PC is done via USB-B connector on board.
 
 ### Teensy++ 2.0
 
-All communication between the board and PCB is done via mini USB connector on board.
+All communication between the board and PC is done via mini USB connector on board.
 
 ## DIN MIDI
 
