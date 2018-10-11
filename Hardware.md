@@ -129,9 +129,24 @@ All communication between the board and PCB is done via USB-B connector on board
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
 
 ### Arduino Uno
+
+All communication between the board and PCB is done via USB-B connector on board.
+
 ### Arduino Pro Micro
+
+All communication between the board and PCB is done via micro USB connector on board.
+
 ### Arduino Leonardo
+
+All communication between the board and PCB is done via micro USB connector on board.
+
 ### Arduino Mega2560
+
+All communication between the board and PCB is done via USB-B connector on board.
+
+### Teensy++ 2.0
+
+All communication between the board and PCB is done via mini USB connector on board.
 
 ## DIN MIDI
 
