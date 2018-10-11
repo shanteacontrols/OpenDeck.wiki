@@ -94,16 +94,31 @@ This board only uses mini USB connector for power.
 
 ### Official OpenDeck board
 
-This board is based on 8-bit Atmel [ATmega 32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. 
+This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
 Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ### Arduino Uno
+
+This board is based on 8-bit Atmel [ATmega328P](http://ww1.microchip.com/downloads/en/DeviceDoc/ATmega328_P%20AVR%20MCU%20with%20picoPower%20Technology%20Data%20Sheet%2040001984A.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 512kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega328P doesn't have native USB capabilities.
+
 ### Arduino Pro Micro
+
+This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+
 ### Arduino Leonardo
+
+This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+
 ### Arduino Mega2560
+
+This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2549-8-bit-AVR-Microcontroller-ATmega640-1280-1281-2560-2561_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4096kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega2560 doesn't have native USB capabilities.
+
+### Teensy++ 2.0
+
+This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4096kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ## USB
 
