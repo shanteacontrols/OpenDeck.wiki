@@ -162,9 +162,7 @@ DIN MIDI isn't supported on this board.
 
 ### Arduino Pro Micro
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |----------|---------|
@@ -172,9 +170,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Arduino Leonardo
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -182,9 +178,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Arduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -192,9 +186,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
