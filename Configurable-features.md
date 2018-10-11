@@ -41,18 +41,20 @@ MIDI block has two sections: features and merge. This block allows configuration
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
 * Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
-* DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno and Arduino Mega.
-* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
-* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
+* DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
+* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
 ### Merge section
 
-Merge section currently has only one parameter: Merge interface. Merge interface can be any of the following:
+Merge section currently has only one parameter: Merge type. Merge type can be any of the following:
 
-* USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
-* DIN MIDI out - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface.
+* DIN to USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
+* DIN to DIN - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
+* OpenDeck master: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
+* OpenDeck slave: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
-DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno and Arduino Mega.
+DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
 ## Button block
 
@@ -119,6 +121,7 @@ Encoders can have several encoding types:
   * 7Fh01h: sends MIDI CC event with value 1 in one direction, and value 127 in other direction
   * 3Fh41h: sends MIDI CC event with value 63 in one direction, and value 65 in other direction
   * Program change: increments program on current encoder channel in one direction, and decrements it in other direction
+  * CC: sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
 
 ### CC number section
 
