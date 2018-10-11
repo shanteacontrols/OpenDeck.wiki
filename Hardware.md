@@ -258,7 +258,11 @@ In total, board has 8 digital inputs which can be used to connect buttons or enc
 
 ### Arduino Mega2560
 
-In total, board has 32 inputs which can be used to connect buttons or encoders. 
+In total, board has 32 inputs which can be used to connect buttons or encoders.
+
+### Teensy++ 2.0
+
+In total, board has 16 inputs which can be used to connect buttons or encoders.
 
 ## Digital outputs
 
@@ -275,10 +279,26 @@ Additional voltage regulator is used to power the output matrix. Regulator has r
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
+
 ### Arduino Uno
+
+In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
+
 ### Arduino Pro Micro
+
+In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
+
 ### Arduino Leonardo
+
+In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
+
 ### Arduino Mega2560
+
+In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
+
+### Teensy++ 2.0
+
+In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
 
 ## Analog inputs
 
