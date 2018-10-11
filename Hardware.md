@@ -157,7 +157,14 @@ Board contains two DIN MIDI connectors (input and ouput). Input connection uses 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
 
 ### Arduino Uno
+
+DIN MIDI isn't supported on this board.
+
 ### Arduino Pro Micro
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used.
+
+
 ### Arduino Leonardo
 ### Arduino Mega2560
 
