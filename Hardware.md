@@ -171,7 +171,34 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 | Pin 0    | Pin 1   | 
 
 ### Arduino Leonardo
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| Pin 0   | Pin 1    | 
+
 ### Arduino Mega2560
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| Pin 19  | Pin 18   | 
+
+### Teensy++ 2.0
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. The following schematic should be used:
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| PD2     | PD3      | 
 
 ## LED indicators
 
