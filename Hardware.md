@@ -214,7 +214,7 @@ Once the board has been turned on, IN and OUT indicators indicate state of firmw
 
 * Both LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
 * LED indicators switch on and off alternatively 3 times: OpenDeck firmware running, new firmware detected.
-* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page]((https://github.com/paradajz/OpenDeck/wiki/Firmware-update).) for more information.
+* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page]((https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
 
 ### Arduino Uno
 ### Arduino Pro Micro
