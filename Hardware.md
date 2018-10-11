@@ -224,6 +224,14 @@ Same LED indicator setup as [official OpenDeck board](https://github.com/paradaj
 
 Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
 
+### Teensy++ 2.0
+
+This board has only one integrated LED which is used only on startup as an indicator of firmware state:
+
+* LED indicator switches on and off at the same time 3 times with 500ms delay: OpenDeck firmware running, same firmware as last power on.
+* LED indicator switches on and off at the same time 3 times with 300ms delay: OpenDeck firmware running, new firmware detected.
+* LED indicator is constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
+
 ## Digital inputs
 
 ### Official OpenDeck board
@@ -232,14 +240,25 @@ In total, board has 64 digital inputs which can be used to connect buttons or en
 
 ![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
 
-Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx) preset in input matrices, board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
+Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://www.microsoft.com/appliedsciences/antighostingexplained.mspx), board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
 
 ### Arduino Uno
+
+In total, board has 6 digital inputs which can be used to connect buttons or encoders. 
+
 ### Arduino Pro Micro
+
+In total, board has 6 digital inputs which can be used to connect buttons or encoders. 
+
 ### Arduino Leonardo
+
+In total, board has 8 digital inputs which can be used to connect buttons or encoders.
+
 ### Arduino Mega2560
+
+In total, board has 32 inputs which can be used to connect buttons or encoders. 
 
 ## Digital outputs
 
