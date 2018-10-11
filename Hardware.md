@@ -317,14 +317,47 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
 ### Arduino Uno
+
+In total, board supports maximum of 6 analog inputs. 
+
 ### Arduino Pro Micro
+
+In total, board supports maximum of 4 analog inputs. 
+
 ### Arduino Leonardo
+
+In total, board supports maximum of 6 analog inputs. 
+
 ### Arduino Mega2560
+
+In total, board supports maximum of 16 analog inputs. 
+
+### Teensy++ 2.0
+
+In total, board supports maximum of 8 analog inputs. 
 
 ## Schematic
 
 ### Official OpenDeck board
+
+Available on [this link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/board/opendeck/v1.2.0/OpenDeck-r1.2.0.pdf).
+
 ### Arduino Uno
+
+Available on [this link](https://www.arduino.cc/en/uploads/Main/Arduino_Uno_Rev3-schematic.pdf).
+
 ### Arduino Pro Micro
+
+Available on [this link](http://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Pro_Micro_v13b.pdf).
+
 ### Arduino Leonardo
+
+Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-leonardo-schematic_3b.pdf).
+
 ### Arduino Mega2560
+
+Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf).
+
+### Teensy++ 2.0
+
+Available on [this link](https://www.pjrc.com/teensy/schematic2.gif).
