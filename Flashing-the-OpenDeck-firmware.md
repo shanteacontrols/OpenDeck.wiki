@@ -21,7 +21,16 @@ If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once A
 
 ## Wiring
 
-Before flashing, Arduino as an programmer must be connected to the target board.
+Before flashing, Arduino as an programmer must be connected to the target board. A total of 6 pins are required to flash the target board:
+
+* MOSI
+* MISO
+* SCK
+* GND
+* 5V
+* Reset
+
+The tables below list correct way of connecting the pins between the programmer and target board.
 
 ### Programmer board pinout
 
