@@ -3,8 +3,7 @@ This document explains how to flash OpenDeck firmware on supported boards. In or
 - [Arduino as an programmer](#arduino-as-an-programmer)
   * [Arduino IDE](#arduino-ide)
   * [Wiring](#wiring)
-    + [Arduino Uno pinout](#arduino-uno-pinout)
-    + [Arduino Leonardo pinout](#arduino-leonardo-pinout)
+    + [Programmer board pinout](#programmer-board-pinout)
     + [Target board pinout](#target-board-pinout)
 - [Flashing](#flashing)
   * [Makefile](#makefile)
@@ -24,35 +23,24 @@ If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once A
 
 Before flashing, Arduino as an programmer must be connected to the target board.
 
-### Arduino Uno pinout
+### Programmer board pinout
 
-| ArduinoISP pin | Target pin |
-|---------|------------|
-| 10      | Reset      |
-| 11      | MOSI       |
-| 12      | MISO       |
-| 13      | SCK        |
-| 5V      | 5V         |
-| GND     | GND        |
+| Signal | Uno   | Leonardo | Pro Micro | Mega  |
+|--------|-------|----------|-----------|-------|
+| MOSI   | 11    | 16       | 16        | 51    |
+| MISO   | 12    | 14       | 14        | 50    |
+| SCK    | 13    | 15       | 15        | 52    |
+| GND    | GND   | GND      | GND       | GND   |
+| 5V     | 5V    | 5V       | 5V        | 5V    |
+| Reset  | 10    | 10       | 10        | 10    |
+
+_Note: Pins 14, 15 and 16 on Arduino Leonardo are located on ICSP header._
 
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
 _Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
-
-### Arduino Leonardo pinout
-
-| ArduinoISP pin | Target pin |
-|----------------|------------|
-| 10             | Reset      |
-| 16             | MOSI       |
-| 14             | MISO       |
-| 15             | SCK        |
-| 5V             | 5V         |
-| GND            | GND        |
-
-_Note: Pins 14, 15 and 16 on Arduino Leonardo are located on ICSP header._
 
 ### Target board pinout
 
