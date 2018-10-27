@@ -26,6 +26,6 @@ Explains firmware update process on OpenDeck boards.
 
 Explains how to setup development environment necessary in order to compile OpenDeck code.
 
-8. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
+8. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 
 Explains how to load OpenDeck firmware to supported boards.
