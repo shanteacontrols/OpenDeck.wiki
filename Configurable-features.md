@@ -42,7 +42,7 @@ This section allows configuration of several features related to sending and rec
 
 * Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
-* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://www.midikits.net/midi_analyser/running_status.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 * MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
 ### Merge section
