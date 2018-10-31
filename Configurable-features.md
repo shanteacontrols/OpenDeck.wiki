@@ -49,10 +49,10 @@ This section allows configuration of several features related to sending and rec
 
 Merge section currently has only one parameter: Merge type. Merge type can be any of the following:
 
-* DIN to USB - When configured, all input from DIN MIDI in will be forwarded to USB interface.
-* DIN to DIN - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
-* OpenDeck master: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
-* OpenDeck slave: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
+* **DIN to USB** - When configured, all input from DIN MIDI in will be forwarded to USB interface.
+* **DIN to DIN** - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
+* **OpenDeck master**: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
+* **OpenDeck slave**: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
 DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
@@ -67,23 +67,23 @@ Buttons can be configured as momentary or latching. When momentary type is set, 
 ### Message type section
 
 Buttons can send following messages:
-  * Notes (default setting)
-  * Program change
-  * Program change, increment (every press of the button will increase the value of program for specified channel)
-  * Program change, decrement (every press of the button will decrease the value of program for specified channel)
-  * CC (sent on press only - button type is ignored)
-  * CC with 0 reset (on release CC with controller value 0 will be sent - depends on button type)
-  * MMC Play (sent on press only - button type is ignored)
-  * MMC Stop (sent on press only - button type is ignored)
-  * MMC Pause (sent on press only - button type is ignored)
-  * MMC Record (recording will be started on first press and stopped on second - button type is ignored)
-  * Real Time Clock (sent on press only - button type is ignored)
-  * Real Time Start (sent on press only - button type is ignored)
-  * Real Time Continue (sent on press only - button type is ignored)
-  * Real Time Stop (sent on press only - button type is ignored)
-  * Real Time Active Sensing (sent on press only - button type is ignored)
-  * Real Time System Reset (sent on press only - button type is ignored)
-  * None - No MIDI message is being sent
+  * **Notes** (default setting)
+  * **Program change**
+  * **Program change, increment** (every press of the button will increase the value of program for specified channel)
+  * **Program change, decrement** (every press of the button will decrease the value of program for specified channel)
+  * **CC (sent on press only** - button type is ignored)
+  * **CC with 0 reset** (on release CC with controller value 0 will be sent - depends on button type)
+  * **MMC Play** (sent on press only - button type is ignored)
+  * **MMC Stop** (sent on press only - button type is ignored)
+  * **MMC Pause** (sent on press only - button type is ignored)
+  * **MMC Record** (recording will be started on first press and stopped on second - button type is ignored)
+  * **Real Time Clock** (sent on press only - button type is ignored)
+  * **Real Time Start** (sent on press only - button type is ignored)
+  * **Real Time Continue** (sent on press only - button type is ignored)
+  * **Real Time Stop** (sent on press only - button type is ignored)
+  * **Real Time Active Sensing** (sent on press only - button type is ignored)
+  * **Real Time System Reset** (sent on press only - button type is ignored)
+  * **None** - No MIDI message is being sent
 
 ### MIDI ID
 
