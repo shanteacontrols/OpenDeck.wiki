@@ -94,7 +94,7 @@ This board only uses mini USB connector for power.
 
 ### Official OpenDeck board
 
-This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. 
+This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
 
@@ -106,11 +106,11 @@ This board is based on 8-bit Atmel [ATmega328P](http://ww1.microchip.com/downloa
 
 ### Arduino Pro Micro
 
-This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ### Arduino Leonardo
 
-This board is based on 8-bit Atmel [ATmega32u4](www.atmel.com/Images/Atmel-7766-8-bit-AVR-ATmega16U4-32U4_Datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
 ### Arduino Mega2560
 
