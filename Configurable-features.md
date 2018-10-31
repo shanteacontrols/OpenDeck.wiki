@@ -40,10 +40,10 @@ MIDI block has two sections: features and merge. This block allows configuration
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
-* Standard note off - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
-* DIN MIDI - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
-* Running status (DIN MIDI only) - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
-* MIDI merge - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+* **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
+* **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
+* **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+* **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
 ### Merge section
 
@@ -88,11 +88,11 @@ Buttons can send following messages:
 ### MIDI ID
 
 Each button can have assigned any MIDI ID between 0-127. By default, button has same MIDI ID as its index (button 0 has ID 0, button 1 has ID 1 etc.). This ID represents different value depending on message type:
-  * Notes: ID is MIDI note number
-  * Program change: ID is MIDI program number
-  * CC messages: ID is MIDI CC number
-  * MMC messages: ID is MMC channel number
-  * Real Time messages: ID is ignored
+  * **Notes:** ID is MIDI note number
+  * **Program change:** ID is MIDI program number
+  * **CC messages:** ID is MIDI CC number
+  * **MMC messages:** ID is MMC channel number
+  * **Real Time messages:** ID is ignored
 
 ### MIDI velocity/control value
 
@@ -118,10 +118,10 @@ Encoders send different values when rotating in different directions. Those valu
 
 Encoders can have several encoding types:
 
-  * 7Fh01h: sends MIDI CC event with value 1 in one direction, and value 127 in other direction
-  * 3Fh41h: sends MIDI CC event with value 63 in one direction, and value 65 in other direction
-  * Program change: increments program on current encoder channel in one direction, and decrements it in other direction
-  * CC: sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
+  * **7Fh01h:** sends MIDI CC event with value 1 in one direction, and value 127 in other direction
+  * **3Fh41h:** sends MIDI CC event with value 63 in one direction, and value 65 in other direction
+  * **Program change:** increments program on current encoder channel in one direction, and decrements it in other direction
+  * **CC:** sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
 
 ### CC number section
 
@@ -150,13 +150,13 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 ### Type section
 
 Analog input can be configured as following type:
-  * Potentiometer/CC: Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
-  * Potentiometer/Note: Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
-  * FSR: Used for FSR sensors. This type sends MIDI Note message with velocity being applied pressure on FSR (0-127).
-  * Button: Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
-  * NRPN/7-bit: This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
-  * NRPN/14-bit: This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
-  * Pitch Bend - Type used to send pitch bend messages with 14-bit range (0-16383).
+  * **Potentiometer/CC:** Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
+  * **Potentiometer/Note:** Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
+  * **FSR:** Used for FSR sensors. This type sends MIDI Note message with velocity being applied pressure on FSR (0-127).
+  * **Button:** Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
+  * **NRPN/7-bit:** This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
+  * **NRPN/14-bit:** This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
+  * **Pitch Bend** - Type used to send pitch bend messages with 14-bit range (0-16383).
 
 ### CC number section
 
@@ -181,9 +181,9 @@ This block is used to configure LEDs connected to OpenDeck boards.
 ### Global parameters section
 
 This section is used to configure various global settings related to LEDs. Those settings are:
-  - Start-up animation - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
-  - Fade time - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled. Note: Available only on official OpenDeck board.
-  - Blinking via MIDI clock - When this option is enabled, MIDI clock messages are used to sync clock pulses to LED blinking speed. Once the MIDI clock stops, all LEDs stop blinking as well (they will stay at the last state there were in before the clock has stopped and will continue blinking if the MIDI clock starts again). When disabled, MIDI clock is ignored and timer is used to control the LED blinking.
+  - **Start-up animation** - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
+  - **Fade time** - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled. Note: Available only on official OpenDeck board.
+  - **Blinking via MIDI clock** - When this option is enabled, MIDI clock messages are used to sync clock pulses to LED blinking speed. Once the MIDI clock stops, all LEDs stop blinking as well (they will stay at the last state there were in before the clock has stopped and will continue blinking if the MIDI clock starts again). When disabled, MIDI clock is ignored and timer is used to control the LED blinking.
 
 ### Activation ID section
 
@@ -197,16 +197,16 @@ Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All 
 
 Specifies the mode in which LEDs are being controlled. Available modes are following:
 
-  * MIDI in - Note/State+CC/blinking
-  * MIDI in - CC/state+Note/blinking
-  * MIDI in - Program change/state only
-  * MIDI in - Note (State+Blinking)
-  * MIDI in - CC (State+Blinking)
-  * Local - Note/state only
-  * Local - CC/state only
-  * Local - Program change/state only
-  * Local - Note (State+Blinking)
-  * Local - CC (State+Blinking)
+  * **MIDI in - Note/State+CC/blinking**
+  * **MIDI in - CC/state+Note/blinking**
+  * **MIDI in - Program change/state only**
+  * **MIDI in - Note (State+Blinking)**
+  * **MIDI in - CC (State+Blinking)**
+  * **Local - Note/state only**
+  * **Local - CC/state only**
+  * **Local - Program change/state only**
+  * **Local - Note (State+Blinking)**
+  * **Local - CC (State+Blinking)**
 
 See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
 
