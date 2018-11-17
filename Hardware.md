@@ -304,7 +304,7 @@ In total, board has 16 outputs which can be used to connect single color or RGB 
 
 ### Official OpenDeck board
 
-In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
+In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers or faders, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog.png)
 
