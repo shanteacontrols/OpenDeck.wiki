@@ -43,7 +43,7 @@ The tables below list correct way of connecting the pins between the programmer 
 | 5V     | 5V    | 5V       | 5V        | 5V    |
 | Reset  | 10    | 10       | 10        | 10    |
 
-_Note: Pins 14, 15 and 16 on Arduino Leonardo are located on ICSP header._
+_Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header._
 
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
 
