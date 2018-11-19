@@ -36,9 +36,9 @@ The tables below list correct way of connecting the pins between the programmer 
 
 | Signal | Uno   | Leonardo | Pro Micro | Mega  |
 |--------|-------|----------|-----------|-------|
-| MOSI   | 11    | 16       | 16        | 51    |
-| MISO   | 12    | 14       | 14        | 50    |
-| SCK    | 13    | 15       | 15        | 52    |
+| MOSI   | 11    | 10       | 16        | 51    |
+| MISO   | 12    | 11       | 14        | 50    |
+| SCK    | 13    | 9        | 15        | 52    |
 | GND    | GND   | GND      | GND       | GND   |
 | 5V     | 5V    | 5V       | 5V        | 5V    |
 | Reset  | 10    | 10       | 10        | 10    |
