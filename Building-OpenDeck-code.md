@@ -13,7 +13,7 @@ This document will explain how to build OpenDeck code.
 The commands listed below do the following:
 
 * First, change directory to Home
-* Next, `make`, `srecord`, `git` and `avrdude` packages are installed using the package manager
+* Next, `make`, `srecord`, `git` and `avrdude` packages are installed using the package manager (on macOS `wget` is installed as well) 
 * [AVR toolchain](http://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-(c-compilers)) is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
 * Once toolchain is downloaded and unpacked, its location is appended to `PATH` variable so that AVR tools can be accessed without specifying absolute path
 
