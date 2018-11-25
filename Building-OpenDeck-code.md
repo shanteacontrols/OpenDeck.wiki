@@ -46,7 +46,7 @@ Run the following commands from terminal to download the necessary packages (ass
     brew install make srecord git avrdude wget
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605765 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
-    rm xzf avrtoolchain.tar.gz
+    rm avrtoolchain.tar.gz
     sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
     echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bash_profile
     source ~/.bash_profile
