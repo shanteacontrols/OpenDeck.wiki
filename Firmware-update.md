@@ -53,21 +53,22 @@ Hardware-based bootloader entry can always be used, even if OpenDeck firmware is
 
 #### Official OpenDeck board v1.1.x
 
-These boards can be booted into bootloader mode by using MIDI cable using following steps:
+This board can be booted into bootloader mode by using MIDI cable using following steps:
 
 1) Unplug the board from PC
 2) Connect MIDI in port to MIDI out port
 3) Connect the board to PC
 4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and unplug MIDI cable from the board
 
-#### Official OpenDeck board v1.2.0
+#### Official OpenDeck boards v1.2.x
 
-This board variant has two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with following steps:
+These board variants have two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with following steps:
 
 1) Unplug the board from PC
 2) Connect two pins on BTLDR header together
 3) Connect the board to PC
-4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and make sure pins on BTLDR header aren't connected anymore
+4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on)
+5) After the board is in bootloader mode make sure pins on BTLDR header aren't connected anymore
 
 #### Arduino Uno
 
