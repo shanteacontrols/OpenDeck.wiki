@@ -16,9 +16,7 @@ All OpenDeck boards with bootloader support two ways of activating firmware upda
 
 ## Getting new firmware
 
-Latest OpenDeck firmware version can be always found in [releases](https://github.com/paradajz/OpenDeck/releases) GitHub section.
-
-In downloaded archive, actual compiled binaries are located under `bin/compiled/` directory.
+Latest OpenDeck firmware version can be always found in [releases](https://github.com/paradajz/OpenDeck/releases) GitHub section. Archive contains OpenDeck source code, compiled binaries and script used to update the firmware on any OpenDeck board.
 
 ## Software-based triggering of bootloader mode
 
