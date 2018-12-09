@@ -84,7 +84,7 @@ These board variants have two-pin header marked BTLDR underneath MIDI out connec
 
 ### Official OpenDeck boards v1.1.x and v1.2.0
 
-These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is released, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
+These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
 _Windows OS showing the OpenDeck drive_
