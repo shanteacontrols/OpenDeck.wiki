@@ -7,7 +7,7 @@ Firmware on all OpenDeck boards can be updated using built-in bootloader, which 
     + [SysEx](#sysex)
   * [Hardware-based entry](#hardware-based-entry)
     + [Official OpenDeck board v1.1.x](#official-opendeck-board-v11x)
-    + [Official OpenDeck board v1.2.0](#official-opendeck-board-v120)
+    + [Official OpenDeck boards v1.2.x](#official-opendeck-boards-v12x)
     + [Arduino Uno](#arduino-uno)
     + [Arduino Mega](#arduino-mega)
     + [Arduino Leonardo](#arduino-leonardo)
