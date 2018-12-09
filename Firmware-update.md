@@ -1,5 +1,21 @@
 Firmware on all OpenDeck boards can be updated using built-in bootloader, which eliminates the need for an external tool.
 
+- [Getting new firmware](#getting-new-firmware)
+- [Bootloader entry](#bootloader-entry)
+  * [Software-based entry](#software-based-entry)
+    + [Web UI](#web-ui)
+    + [SysEx](#sysex)
+  * [Hardware-based entry](#hardware-based-entry)
+    + [Official OpenDeck board v1.1.x](#official-opendeck-board-v11x)
+    + [Official OpenDeck board v1.2.0](#official-opendeck-board-v120)
+    + [Arduino Uno](#arduino-uno)
+    + [Arduino Mega](#arduino-mega)
+    + [Arduino Leonardo](#arduino-leonardo)
+    + [Arduino Pro Micro](#arduino-pro-micro)
+    + [Teensy++ 2.0](#teensy---20)
+- [Updating firmware](#updating-firmware)
+  * [Official OpenDeck boards v1.1.x and v1.2.0](#official-opendeck-boards-v11x-and-v120)
+  * [Every other OpenDeck board](#every-other-opendeck-board)
 
 ## Getting new firmware
 
@@ -63,9 +79,9 @@ This board variant has two-pin header marked BTLDR underneath MIDI out connector
 
 #### Teensy++ 2.0
 
-### Updating firmware
+## Updating firmware
 
-#### Official OpenDeck boards v1.1.x and v1.2.0
+### Official OpenDeck boards v1.1.x and v1.2.0
 
 These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When new firmware version is released, update can be performed easily without any additional PC software. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
 
@@ -87,7 +103,7 @@ When updating new firmware, several steps are necessary:
 3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in directory under `bin/compiled/opendeck/` in extracted OpenDeck release.
 4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command.
 
-## Every other OpenDeck board
+### Every other OpenDeck board
 
 Official OpenDeck board version v1.2.1 and up, as well as all other Arduino/Teensy boards are using [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/).
 
