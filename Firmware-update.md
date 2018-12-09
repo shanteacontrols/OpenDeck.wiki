@@ -49,7 +49,7 @@ To activate bootloader mode manually by sending SysEx message, send the followin
 
 ### Hardware-based entry
 
-Hardware-based bootloader entry can always be used, even if OpenDeck firmware is corrupted. For this reason, it is not possible to "brick" the OpenDeck boards when firmware update is performed. This method varies on different boards.
+Hardware-based bootloader entry can always be used even if OpenDeck firmware is corrupted. For this reason, it is not possible to "brick" the OpenDeck boards when firmware update is performed. This method varies on different boards.
 
 #### Official OpenDeck board v1.1.x
 
