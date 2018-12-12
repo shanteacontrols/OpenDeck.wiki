@@ -82,7 +82,7 @@ There are two ways using which supported boards can be flashed. Requirement for 
 
 `flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
 
-    chmod +x flash.sh
+    chmod +x flash.sh && ./flash.sh
 
 This script uses binaries located in `bin/compiled` directory.
 
