@@ -14,18 +14,22 @@ Lists all possible configurable features on OpenDeck platform.
 
 Explains how to control LEDs connected to OpenDeck boards.
 
-5. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
+5. [Presets](https://github.com/paradajz/OpenDeck/wiki/Presets)
+
+Explains the usage of presets on OpenDeck.
+
+6. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 
 Explains the custom SysEx protocol used to configure the OpenDeck platform.
 
-6. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+7. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
 
 Explains firmware update process on OpenDeck boards.
 
-7. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
+8. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 
 Explains how to setup development environment necessary in order to compile OpenDeck code.
 
-8. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
+9. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 
 Explains how to load OpenDeck firmware to supported boards.
