@@ -83,6 +83,7 @@ Buttons can send following messages:
   * **Real Time Stop** (sent on press only - button type is ignored)
   * **Real Time Active Sensing** (sent on press only - button type is ignored)
   * **Real Time System Reset** (sent on press only - button type is ignored)
+  * **Change OpenDeck preset** - Used to change currently active preset on OpenDeck. No MIDI message is being sent. MIDI ID is used as an preset to which button should switch to (sent on press only - button type is ignored)
   * **None** - No MIDI message is being sent
 
 ### MIDI ID
