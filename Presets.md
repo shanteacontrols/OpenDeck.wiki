@@ -19,4 +19,10 @@ Presets can be changed with encoders if the "Encoding mode" option is set to "Ch
 
 If a program change MIDI message is sent to the board, preset is switched to specified program in the MIDI message (counting starts from 0, so PC0 will activate first preset).
 
-##
+## Preset indication
+
+Current preset can be indicated with the LEDs connected to the board. LED control type should be set to "Local – Program change" (when using buttons or encoders on board to change the preset) or "MIDI In – Program change" (if using USB MIDI to change the preset). Activation ID should be set to preset which is being indicated (numbering starts from 0).
+
+## Caveats
+
+In order for button and encoder preset switching and preset indication with LEDs to work fully as expected, those settings should be configured in each preset. For instance, if a button in preset 1 is configured to switch to preset 2, preset 2 is in default state initially (on fresh board or after factory reset), which means that same button will send usual MIDI message in that preset. Same applies to encoders and LEDs.
