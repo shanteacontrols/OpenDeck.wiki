@@ -83,7 +83,7 @@ Buttons can send following messages:
   * **Real Time Stop** (sent on press only - button type is ignored)
   * **Real Time Active Sensing** (sent on press only - button type is ignored)
   * **Real Time System Reset** (sent on press only - button type is ignored)
-  * **Change OpenDeck preset** - Used to change currently active preset on OpenDeck. No MIDI message is being sent. MIDI ID is used as an preset to which button should switch to (sent on press only - button type is ignored)
+  * **Change OpenDeck preset** (active on press only - button type is ignored and no MIDI message is being sent)
   * **None** - No MIDI message is being sent
 
 ### MIDI ID
@@ -94,6 +94,7 @@ Each button can have assigned any MIDI ID between 0-127. By default, button has 
   * **CC messages:** ID is MIDI CC number
   * **MMC messages:** ID is MMC channel number
   * **Real Time messages:** ID is ignored
+  * **Change OpenDeck preset**: ID is preset being activated when the button is pressed
 
 ### MIDI velocity/control value
 
@@ -123,6 +124,7 @@ Encoders can have several encoding types:
   * **3Fh41h:** sends MIDI CC event with value 63 in one direction, and value 65 in other direction
   * **Program change:** increments program on current encoder channel in one direction, and decrements it in other direction
   * **CC:** sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
+  * **Change OpenDeck preset**: switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
 
 ### CC number section
 
