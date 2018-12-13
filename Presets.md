@@ -5,6 +5,13 @@ Active preset switches the active preset. Preset preservation controls whether o
 
 **Important: Presets aren't supported on official OpenDeck board due to memory constrains (no more configuration copies can be stored in integrated EEPROM). All other OpenDeck-supported boards support the presets.**
 
+- [Switching the presets](#switching-the-presets)
+  * [Buttons](#buttons)
+  * [Encoders](#encoders)
+  * [Program change MIDI message](#program-change-midi-message)
+- [Preset indication](#preset-indication)
+- [Caveats](#caveats)
+
 ## Switching the presets
 
 Multiple options can be used to switch between presets on OpenDeck.
