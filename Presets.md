@@ -1,1 +1,1 @@
-# Presets
+Presets on OpenDeck can be used to toggle between multiple configurations. Single preset contains all the [configurable parameters](https://github.com/paradajz/OpenDeck/wiki/Configurable-features).
