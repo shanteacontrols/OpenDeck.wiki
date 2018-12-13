@@ -92,13 +92,16 @@ Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
         Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
         ttyS3
         Please select MCU you want to flash and then press enter:
-        1 - ATmega8u2 on Uno or Mega
-        2 - ATmega16u2 on Uno or Mega
-        3 - ATmega328P on Uno
-        4 - ATmega2560 on Mega
-        5 - ATmega32u4 on Leonardo
-        6 - ATmega32u4 on Pro Micro
-        4
+        echo "Please select MCU you want to flash and then press enter:"
+        echo "1 - ATmega8u2 on Arduino Uno or Arduino Mega"
+        echo "2 - ATmega16u2 on Arduino Uno"
+        echo "3 - ATmega16u2 on Arduino Mega"
+        echo "4 - ATmega328P on Uno"
+        echo "5 - ATmega2560 on Mega"
+        echo "6 - ATmega32u4 on Leonardo"
+        echo "7 - ATmega32u4 on Pro Micro"
+        echo "8 - AT90USB1286 on Teensy++ 2.0"
+        5
         Connect programmer to ATmega2560 programming header on the Arduino Mega2560 board and then press enter.
 
 
