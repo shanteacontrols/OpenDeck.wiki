@@ -88,7 +88,7 @@ This script uses binaries located in `bin/compiled` directory.
 
 Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
 
-        paradajz@paradajz-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ ./arduino_flash.sh
+        paradajz@paradajz-LAPTOP:/mnt/d/dev/OpenDeck/scripts$ chmod +x flash.sh && ./flash.sh
         Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
         ttyS3
         Please select MCU you want to flash and then press enter:
