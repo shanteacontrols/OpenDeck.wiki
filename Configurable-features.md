@@ -1,8 +1,9 @@
 This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. For more details on how to actually configure those features, see [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration).
 
-- [MIDI block](#midi-block)
-  * [Features section](#features-section)
-  * [MIDI merge](#merge-section)
+- [Global block](#global-block)
+  * [MIDI features](#midi-features)
+  * [MIDI merge](#midi-merge)
+  * [Global settings](#global-settings)
 - [Button block](#button-block)
   * [Type section](#type-section)
   * [Message type section](#message-type-section)
@@ -32,22 +33,22 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Activation velocity section](#activation-velocity-section)
   * [MIDI channel](#midi-channel-3)
 
-## MIDI block
+## Global block
 
-MIDI block has two sections: features and merge. This block allows configuration of various settings related to MIDI protocol and data transfer.
+This block contains parameters applied globally.
 
-### Features section
+### MIDI features
 
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
 * **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
-* **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
 * **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 * **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+* **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
 
-### Merge section
+### MIDI merge
 
-Merge section currently has only one parameter: Merge type. Merge type can be any of the following:
+MIDI merge section currently has only one parameter: Merge type. Merge type can be any of the following:
 
 * **DIN to USB** - When configured, all input from DIN MIDI in will be forwarded to USB interface.
 * **DIN to DIN** - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
@@ -55,6 +56,13 @@ Merge section currently has only one parameter: Merge type. Merge type can be an
 * **OpenDeck slave**: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
 DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+
+### Global settings
+
+This section contains the following parameters:
+
+* **Active preset** - Currently active preset.
+* **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
 
 ## Button block
 
