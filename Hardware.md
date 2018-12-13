@@ -82,7 +82,7 @@ This board only uses micro USB connector for power.
 
 This board only uses micro USB connector for power.
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 This board has USB B connector and power jack which can accept 7-12V input. Power can be applied to any connector.
 
@@ -112,7 +112,7 @@ This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloa
 
 This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1024kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2549-8-bit-AVR-Microcontroller-ATmega640-1280-1281-2560-2561_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4096kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega2560 doesn't have native USB capabilities.
 
@@ -140,7 +140,7 @@ All communication between the board and PC is done via micro USB connector on bo
 
 All communication between the board and PC is done via micro USB connector on board.
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 All communication between the board and PC is done via USB-B connector on board.
 
@@ -176,7 +176,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 |---------|----------|
 | Pin 0   | Pin 1    | 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
@@ -220,7 +220,7 @@ Same LED indicator setup as [official OpenDeck board](https://github.com/paradaj
 
 Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
 
@@ -256,7 +256,7 @@ In total, board has 6 digital inputs which can be used to connect buttons or enc
 
 In total, board has 8 digital inputs which can be used to connect buttons or encoders.
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 In total, board has 32 inputs which can be used to connect buttons or encoders.
 
@@ -292,7 +292,7 @@ In total, board has 6 outputs which can be used to connect single color or RGB L
 
 In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
 
@@ -328,7 +328,7 @@ In total, board supports maximum of 4 analog inputs.
 
 In total, board supports maximum of 6 analog inputs. 
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 In total, board supports maximum of 16 analog inputs. 
 
@@ -354,7 +354,7 @@ Available on [this link](http://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/P
 
 Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-leonardo-schematic_3b.pdf).
 
-### Arduino Mega2560
+### Arduino Mega2560 / Meduino Mega2560
 
 Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf).
 
