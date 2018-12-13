@@ -52,8 +52,8 @@ MIDI merge section currently has only one parameter: Merge type. Merge type can 
 
 * **DIN to USB** - When configured, all input from DIN MIDI in will be forwarded to USB interface.
 * **DIN to DIN** - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
-* **OpenDeck master**: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
-* **OpenDeck slave**: This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
+* **OpenDeck master** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
+* **OpenDeck slave** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
 DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
@@ -97,12 +97,12 @@ Buttons can send following messages:
 ### MIDI ID
 
 Each button can have assigned any MIDI ID between 0-127. By default, button has same MIDI ID as its index (button 0 has ID 0, button 1 has ID 1 etc.). This ID represents different value depending on message type:
-  * **Notes:** ID is MIDI note number
-  * **Program change:** ID is MIDI program number
-  * **CC messages:** ID is MIDI CC number
-  * **MMC messages:** ID is MMC channel number
-  * **Real Time messages:** ID is ignored
-  * **Change OpenDeck preset**: ID is preset being activated when the button is pressed
+  * **Notes** - ID is MIDI note number
+  * **Program change** - ID is MIDI program number
+  * **CC messages** - ID is MIDI CC number
+  * **MMC messages** - ID is MMC channel number
+  * **Real Time messages** - ID is ignored
+  * **Change OpenDeck preset** - ID is preset being activated when the button is pressed
 
 ### MIDI velocity/control value
 
@@ -128,11 +128,11 @@ Encoders send different values when rotating in different directions. Those valu
 
 Encoders can have several encoding types:
 
-  * **7Fh01h:** sends MIDI CC event with value 1 in one direction, and value 127 in other direction
-  * **3Fh41h:** sends MIDI CC event with value 63 in one direction, and value 65 in other direction
-  * **Program change:** increments program on current encoder channel in one direction, and decrements it in other direction
-  * **CC:** sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
-  * **Change OpenDeck preset**: switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
+  * **7Fh01h** - sends MIDI CC event with value 1 in one direction, and value 127 in other direction
+  * **3Fh41h** - sends MIDI CC event with value 63 in one direction, and value 65 in other direction
+  * **Program change** - increments program on current encoder channel in one direction, and decrements it in other direction
+  * **CC** - sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
+  * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
 
 ### CC number section
 
