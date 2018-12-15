@@ -3,7 +3,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 - [Global block](#global-block)
   * [MIDI features](#midi-features)
   * [MIDI merge](#midi-merge)
-  * [Global settings](#global-settings)
+  * [Presets](#presets)
 - [Button block](#button-block)
   * [Type section](#type-section)
   * [Message type section](#message-type-section)
@@ -57,9 +57,9 @@ MIDI merge section currently has only one parameter: Merge type. Merge type can 
 
 DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 
-### Global settings
+### Presets
 
-This section contains the following parameters:
+This section contains the following parameters related to presets:
 
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
