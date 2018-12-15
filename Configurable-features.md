@@ -1,4 +1,4 @@
-This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. For more details on how to actually configure those features, see [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration).
+This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/Sysex-Configuration) or using [Web configuration tool](https://paradajz.github.io/OpenDeck). 
 
 - [Global block](#global-block)
   * [MIDI features](#midi-features)
