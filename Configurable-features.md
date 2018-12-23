@@ -127,6 +127,10 @@ Enables or disables encoder. All encoders are disabled by default, since enablin
 
 Encoders send different values when rotating in different directions. Those values can be inverted using this option. Disabled by default.
 
+### Acceleration section
+
+Disabled by default for all encoders. When enabled, acceleration is used if encoding mode is set to Control Change, Pitch Bend or 7/14-bit NRPN.
+
 ### Encoding type section
 
 Encoders can have several encoding types:
@@ -134,7 +138,10 @@ Encoders can have several encoding types:
   * **7Fh01h** - sends MIDI CC event with value 1 in one direction, and value 127 in other direction
   * **3Fh41h** - sends MIDI CC event with value 63 in one direction, and value 65 in other direction
   * **Program change** - increments program on current encoder channel in one direction, and decrements it in other direction
-  * **CC** - sends standard MIDI CC messages (continuous), 0-127, with positive increments by one in one direction, and negative in other.
+  * **CC** - sends MIDI CC messages with continuous range (0-127), with positive increments by one in one direction, and negative in other.
+  * **Pitch bend** - sends MIDI Pitch Bend messages (continuous), 0-16383, with positive increments by one in one direction, and negative in other.
+  * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
+  * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
   * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
 
 ### CC number section
