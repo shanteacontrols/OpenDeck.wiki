@@ -29,9 +29,12 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Global parameters section](#global-parameters-section)
   * [Activation ID section](#activation-id-section)
   * [RGB LED enable/disable section](#rgb-led-enable-disable-section)
-  * [Local control section](#local-control-section)
+  * [Control type section](#control-type-section)
   * [Activation velocity section](#activation-velocity-section)
   * [MIDI channel](#midi-channel-3)
+- [Display block](#display-block)
+  * [Hardware section](#hardware-section)
+  * [Features section](#features-section)
 
 ## Global block
 
