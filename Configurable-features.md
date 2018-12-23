@@ -228,3 +228,16 @@ Note velocity or CC value which will turn on single-color LED. By default this v
 ### MIDI channel
 
 Each LED can have assigned any MIDI channel (1-16) which will control the selected LED. Default value is channel 1. 
+
+## Display block
+
+This block is used to configure display connected to OpenDeck boards.
+
+### Hardware section
+
+This section is used to configure hardware controller on display. Section has the following settings:
+
+* **Display enabled** - Controls whether the display usage is enabled or not.
+* **Display controller** - Specifies controller used on display. Currently only SSD1306 controller is supported.
+* **Display resolution** - Specifies display resolution. Currently supported resolutions are 128x64px and 128x32px.
+
