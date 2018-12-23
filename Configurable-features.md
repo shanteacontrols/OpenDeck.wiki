@@ -241,3 +241,12 @@ This section is used to configure hardware controller on display. Section has th
 * **Display controller** - Specifies controller used on display. Currently only SSD1306 controller is supported.
 * **Display resolution** - Specifies display resolution. Currently supported resolutions are 128x64px and 128x32px.
 
+### Features section
+
+This section controls various display settings:
+
+* **Welcome message on startup** - If enabled, "Welcome!" text will be displayed one character at the time when the board is powered on.
+* **Version info on startup** - If enabled, firmware and board version will be displayed when the board is powered on. If welcome message is enabled as well, this info will be displayed after that message.
+* **MIDI event retention** - If enabled, last MIDI input or output event will stay on display indefinitely.
+* **MIDI event time** - Specifies time in seconds the last MIDI event will stay on the display if MIDI event retention isn't enabled. Allowed values are 1-5 seconds.
+* **Alternate note display** - When disabled, MIDI notes will be displayed as numbers (0-127). Otherwise, note/octave notation will be used instead (ie. C#4). Disabled by default.
