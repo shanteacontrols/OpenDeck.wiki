@@ -948,7 +948,7 @@ OpenDeck firmware currently supports the following OLED displays via I2C interfa
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x32.jpg)
 
-This support is limited to Arduino Mega 2560 and Teensy++ 2.0 only.
+This support is limited to Arduino Mega 2560 and Teensy++ 2.0 only. Note that only one display can be connected on OpenDeck board.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
