@@ -13,6 +13,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 - [Encoder block](#encoder-block)
   * [Enable/disable section](#enable-disable-section)
   * [Invert section](#invert-section)
+  * [Acceleration section](#acceleration-section)
   * [Encoding type section](#encoding-type-section)
   * [CC number section](#cc-number-section)
   * [MIDI channel](#midi-channel-1)
