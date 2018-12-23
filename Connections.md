@@ -45,6 +45,7 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-5)
   * [Teensy++ 2.0](#teensy-20-5)
 
+
 ## Buttons
 
 Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons [can be configured](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#type) to act as latching ones in software.
@@ -932,3 +933,35 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 | 3          | E1          | C0            | C1           | GND     | 
 | 4          | C2          | C3            | C1           | GND     | 
 | 5          | C5          | C6            | C7           | GND     | 
+
+## Displays
+
+OpenDeck firmware currently supports the following OLED displays via I2C interface (SPI isn't supported):
+
+* SSD1306, 128x64px
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x64.jpg)
+
+* SSD1306, 128x32px
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x32.jpg)
+
+This support is limited to Arduino Mega 2560 and Teensy++ 2.0 only.
+
+### Arduino Mega2560 / Meduino Mega2560
+
+| Signal | Display | Arduino Pin |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +5V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | 20          |
+| SCL    | SCL     | 21          |
+
+### Teensy++ 2.0
+
+| Signal | Display | Arduino Pin |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +5V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | PD1         |
+| SCL    | SCL     | PD0         |
