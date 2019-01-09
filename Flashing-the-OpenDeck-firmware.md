@@ -57,7 +57,7 @@ _Important: If you're using electrolytic capacitor like the one in the picture, 
 
 Table below shows pinout for various boards.
 
-| Signal | Uno   | Leonardo | Pro Micro | Mega  | 16u2  |
+| Signal | Uno/ATmega328P   | Leonardo/ATmega32u4 | Pro Micro/ATmega32u4 | Mega2560/ATmega2560  | Uno and Mega/ATmega16u2  |
 |--------|-------|----------|-----------|-------|-------|
 | MOSI   | 11    | 16       | 16        | 51    | MOSI  |
 | MISO   | 12    | 14       | 14        | 50    | MISO  |
