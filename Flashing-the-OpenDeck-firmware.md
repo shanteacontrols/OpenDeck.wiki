@@ -55,16 +55,16 @@ _Important: If you're using electrolytic capacitor like the one in the picture, 
 
 Table below shows pinout for various boards.
 
-| Signal | Uno   | Leonardo | Pro Micro | Mega  |
-|--------|-------|----------|-----------|-------|
-| MOSI   | 11    | 16       | 16        | 51    |
-| MISO   | 12    | 14       | 14        | 50    |
-| SCK    | 13    | 15       | 15        | 52    |
-| GND    | GND   | GND      | GND       | GND   |
-| 5V     | 5V    | 5V       | 5V        | 5V    |
-| Reset  | Reset | Reset    | Reset     | Reset |
+| Signal | Uno   | Leonardo | Pro Micro | Mega  | 16u2  |
+|--------|-------|----------|-----------|-------|-------|
+| MOSI   | 11    | 16       | 16        | 51    | MOSI  |
+| MISO   | 12    | 14       | 14        | 50    | MISO  |
+| SCK    | 13    | 15       | 15        | 52    | SCK   |
+| GND    | GND   | GND      | GND       | GND   | GND   |
+| 5V     | 5V    | 5V       | 5V        | 5V    | 5V    |
+| Reset  | Reset | Reset    | Reset     | Reset | Reset |
 
-Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. Table above lists pinout for the second header (for the main MCU).
+Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
