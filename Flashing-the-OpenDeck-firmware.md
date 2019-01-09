@@ -72,7 +72,7 @@ Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to 
 
 ### Arduino Mega and Uno
 
-Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
+Arduino Mega and Arduino Uno have two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 for Mega and ATmega328P for Uno (main MCUs). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
