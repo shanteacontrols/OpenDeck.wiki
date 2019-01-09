@@ -5,6 +5,7 @@ This document explains how to flash OpenDeck firmware on supported boards. In or
   * [Wiring](#wiring)
     + [Programmer board pinout](#programmer-board-pinout)
     + [Target board pinout](#target-board-pinout)
+    + [Arduino Mega and Uno](#arduino-mega-and-uno)
 - [Flashing](#flashing)
   * [Misleading errors](#misleading-errors)
   * [flash.sh](#flashsh)
@@ -65,15 +66,17 @@ Table below shows pinout for various boards.
 | 5V     | 5V    | 5V       | 5V        | 5V    | 5V    |
 | Reset  | Reset | Reset    | Reset     | Reset | Reset |
 
-Note that Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
+Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
+
+### Arduino Mega and Uno
+
+Arduino Mega and Arduino Uno come with two programming headers. First one is ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second is to program the main MCU - ATmega2560 for Mega and ATmega328P for Uno. **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/uno_headers.jpg "Programming headers on Arduino Uno")
-
-Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
 
 # Flashing
 
