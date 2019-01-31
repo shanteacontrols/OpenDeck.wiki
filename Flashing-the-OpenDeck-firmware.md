@@ -93,9 +93,13 @@ This error is misleading and can be safely ignored.
 
 ## flash.sh
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". To do this, enter this command in terminal (make sure you're positioned in directory where script is located):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". On Linux/WSL, the script should also be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in directory where script is located):
 
     chmod +x flash.sh && ./flash.sh
+
+Running the same command with sudo:
+
+    chmod +x flash.sh && sudo ./flash.sh
 
 This script uses binaries located in `bin/compiled` directory.
 
@@ -211,6 +215,6 @@ Requirement for this process is that the compiled binary for wanted board exists
 * WSL: `make upload PORT=ttyS5` (if ArduinoISP is connected to COM5)
 * macOS: `make upload PORT=cu.usbmodem641`
 
-Note that in order for upload to work on WSL, Windows 10 April 2018 update or later is required.
+Note that in order for upload to work on WSL, Windows 10 April 2018 update or later is required. Also, on Linux/WSL, the command should also be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work.
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
