@@ -171,6 +171,8 @@ When enabled, received CC value will be assigned to encoder if the following cri
  * Received MIDI channel is the same as the one configured on encoder
  * Received MIDI ID  is the same as the one configured on encoder
 
+Disabled by default for all encoders.
+
 ## Analog block
 
 Analog block is used to configure components connected to analog section on OpenDeck boards.
