@@ -127,14 +127,14 @@ Note: Mac OS X 10.13 or higher is required.
 
 4) Select the board on which to update the firmware. Following text should appear (taken on Linux):
 
-    Info: In case of errors please run this script with super-user rights.
-    Please select the board for which you want to update firmware:
-    1 - Official OpenDeck board
-    2 - Arduino Mega
-    3 - Arduino Uno
-    4 - Arduino Leonardo
-    5 - Arduino Pro Micro
-    6 - Teensy++ 2.0
+        Info: In case of errors please run this script with super-user rights.
+        Please select the board for which you want to update firmware:
+        1 - Official OpenDeck board
+        2 - Arduino Mega
+        3 - Arduino Uno
+        4 - Arduino Leonardo
+        5 - Arduino Pro Micro
+        6 - Teensy++ 2.0
 
 5) Once the board is selected, FW update process will be finished usually within 30 seconds, depending on the board. After that, terminal window will automatically close and board will automatically load the new firmware.
 
