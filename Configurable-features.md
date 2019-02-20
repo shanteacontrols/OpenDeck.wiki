@@ -18,6 +18,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [CC number section](#cc-number-section)
   * [MIDI channel](#midi-channel-1)
   * [Pulses per step](#pulses-per-step)
+  * [Remote CC sync](#remote-cc-sync)
 - [Analog block](#analog-block)
   * [Enable/disable section](#enable-disable-section-1)
   * [Invert section](#invert-section-1)
@@ -130,7 +131,12 @@ Encoders send different values when rotating in different directions. Those valu
 
 ### Acceleration section
 
-Disabled by default for all encoders. When enabled, acceleration is used if encoding mode is set to Control Change, Pitch Bend or 7/14-bit NRPN.
+Disabled by default for all encoders. If enabled, acceleration is used if encoding mode is set to Control Change, Pitch Bend or 7/14-bit NRPN. Acceleration can be set to the following values:
+
+ * **Disabled**
+ * **Slow**
+ * **Medium**
+ * **Fast**
 
 ### Encoding type section
 
@@ -156,6 +162,14 @@ Each encoder can have assigned any MIDI channel (1-16). Default value is channel
 ### Pulses per step
 
 Amount of pulses encoder generates per step. Default value is 4 for all encoders.
+
+### Remote CC sync
+
+When enabled, received CC value will be assigned to encoder if the following criteria is met:
+
+ * Encoder is in continuous CC mode
+ * Received MIDI channel is the same as the one configured on encoder
+ * Received MIDI ID  is the same as the one configured on encoder
 
 ## Analog block
 
