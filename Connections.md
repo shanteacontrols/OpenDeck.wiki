@@ -7,7 +7,7 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Uno](#arduino-uno)
   * [Arduino Pro Micro](#arduino-pro-micro)
   * [Arduino Leonardo](#arduino-leonardo)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
   * [Teensy++ 2.0](#teensy---20)
 - [Rotary encoders](#rotary-encoders)
   * [Official OpenDeck board](#official-opendeck-board-1)
