@@ -86,6 +86,8 @@ Connect GND and MISO pins located on the ATmega2560 programming header together 
 
 ## Updating firmware
 
+**IMPORTANT: After the firmware update, board sometimes initializes the internal EEPROM memory which can take some time. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case. After this process is done, LED indicators on the board blink alternatively few times.**
+
 ### Official OpenDeck boards v1.1.x and v1.2.0
 
 These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
