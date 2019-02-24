@@ -74,6 +74,10 @@ These board variants have two-pin header marked BTLDR underneath MIDI out connec
 
 #### Arduino Mega
 
+Connect GND and MISO pins together while the board is powered down. After the board is powered, both RX and TX LEDs should be on. If they're not, manually reset the board by pressing the reset button once. Once both LEDs are on, make sure GND and MISO pins aren't connected together anymore.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduino_mega_dfu_hw.jpg)
+
 #### Arduino Leonardo
 
 #### Arduino Pro Micro
