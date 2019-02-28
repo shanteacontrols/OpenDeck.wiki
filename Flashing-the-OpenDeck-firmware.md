@@ -1,5 +1,11 @@
 This document explains how to flash OpenDeck firmware on supported boards. In order to program the supported boards, Arduino board is used with ArduinoISP sketch loaded on it.
 
+Supported operating systems are:
+
+* Windows 10 with WSL (Ubuntu 18.04+)
+* Ubuntu 18.04+
+* macOS
+
 - [Arduino as an programmer](#arduino-as-an-programmer)
   * [Arduino IDE](#arduino-ide)
   * [Wiring](#wiring)
