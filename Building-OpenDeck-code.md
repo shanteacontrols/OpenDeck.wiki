@@ -76,15 +76,18 @@ OpenDeck build process uses Makefile. Using that file, code can be compiled for 
 * `boot_16u2` - HID bootloader for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards. **Note: this bootloader can't be currently be used to update firmware.**
 * `boot_kodama` - HID bootloader for the custom OpenDeck-based board.
 
+The following syntax must be used:
+
+    make TARGETNAME=<target>
+
 To compile the code for Arduino Leonardo as an example, first change directory to `OpenDeck/src`. Next, run the following command:
 
-    make fw_leonardo
+    make TARGETNAME=fw_leonardo
 
 If the command run was successful, output should look like the following:
 
-    paradajz@paradajz-xubuntu:~/Documents/OpenDeck/src$ make fw_leonardo
+    paradajz@paradajz-xubuntu:~/Documents/OpenDeck/src$ make TARGETNAME=fw_leonardo
     Cleaning up.
-    Building target fw_leonardo
     Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Device_AVR8.c
     Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.c
     Finished building: modules/lufa/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.c
