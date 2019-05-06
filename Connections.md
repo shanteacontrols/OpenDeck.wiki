@@ -472,7 +472,7 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH4 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
 
-Note: Official OpenDeck board supports 32 analog connections, however, only 16 3v3/GND connections are available on the analog section on the board. This is on purpose - users should use daisy-chained 3v3/GND connections on two or more (above 8 isn't recommended) analog components to reduce the length of wires in analog wiring. More wires/longer wires can easily result in increased signal noise level which manifests itself as erratic analog readouts.
+Note: Official OpenDeck board supports 32 analog connections, however, only 16 3v3/GND connections are available on the analog section on the board. This is on purpose - users should use daisy-chained 3v3/GND connections on two or more (above 8 isn't recommended) analog components to reduce the length of wires in analog wiring. More wires/longer wires can easily result in increased signal noise level which is manifested as erratic analog readouts.
 
 | Potentiometer # | Pin 1          | Pin 2   | Pin 3          | 
 |-----------------|----------------|---------|----------------| 
