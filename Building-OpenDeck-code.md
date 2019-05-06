@@ -10,12 +10,7 @@ This document will explain how to build OpenDeck code.
 
 # Getting the packages
 
-The commands listed below do the following:
-
-* First, change directory to Home
-* Next, necessary packages are installed using the package manager
-* [AVR toolchain](http://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-(c-compilers)) is downloaded - OpenDeck uses GCC compiler to build the code (more specifically, AVR-GCC compiler which is a variant of GCC specifically tailored for AVR microcontrollers)
-* Once toolchain is downloaded and unpacked, its location is appended to `PATH` variable so that AVR tools can be accessed without specifying absolute path
+The commands listed below are used to install necessary packages in order for the OpenDeck project to be buildable.
 
 ## Ubuntu/WSL
 
