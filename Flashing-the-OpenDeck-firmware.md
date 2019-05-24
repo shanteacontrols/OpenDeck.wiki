@@ -63,14 +63,14 @@ _Important: If you're using electrolytic capacitor like the one in the picture, 
 
 Table below shows pinout for various boards.
 
-| Signal | Uno/ATmega328P   | Leonardo/ATmega32u4 | Pro Micro/ATmega32u4 | Mega2560/ATmega2560  | Uno and Mega2560/ATmega16u2  |
-|--------|-------|----------|-----------|-------|-------|
-| MOSI   | 11    | 16       | 16        | 51    | MOSI  |
-| MISO   | 12    | 14       | 14        | 50    | MISO  |
-| SCK    | 13    | 15       | 15        | 52    | SCK   |
-| GND    | GND   | GND      | GND       | GND   | GND   |
-| 5V     | 5V    | 5V       | 5V        | 5V    | 5V    |
-| Reset  | Reset | Reset    | Reset     | Reset | Reset |
+| Signal | Uno/ATmega328P   | Leonardo/ATmega32u4 | Pro Micro/ATmega32u4 | Mega2560/ATmega2560  | Uno and Mega2560/ATmega16u2  | Teensy++ 2.0 |
+|--------|-------|----------|-----------|-------|-------|-------|
+| MOSI   | 11    | 16       | 16        | 51    | MOSI  | PB2   |
+| MISO   | 12    | 14       | 14        | 50    | MISO  | PB3   |
+| SCK    | 13    | 15       | 15        | 52    | SCK   | PB1   |
+| GND    | GND   | GND      | GND       | GND   | GND   | GND   |
+| 5V     | 5V    | 5V       | 5V        | 5V    | 5V    | 5V    |
+| Reset  | Reset | Reset    | Reset     | Reset | Reset | Reset |
 
 Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
 
