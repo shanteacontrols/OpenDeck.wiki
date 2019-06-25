@@ -595,7 +595,7 @@ While FSR can be used as standard potentiometer, it is recommended to set analog
 
 ### Official OpenDeck board
 
-OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive analog voltage. Second pin should be connected to analog singal input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
+OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive analog voltage. Second pin should be connected to analog signal input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
 
 | FSR # | Pin 1       | Pin 2  | Pin 2                        | 
 |-------|-------------|--------|------------------------------| 
