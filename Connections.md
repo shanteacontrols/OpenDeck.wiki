@@ -595,42 +595,42 @@ While FSR can be used as standard potentiometer, it is recommended to set analog
 
 ### Official OpenDeck board
 
-OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive voltage on analog inputs (marked + on board). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground (A-) for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
+OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive analog voltage. Second pin should be connected to analog singal input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
 
-| FSR # | Pin 1 | Pin 2 | Pin 2                | 
-|-------|-------|-------|----------------------| 
-| 1     | A+    | AS1   | A- with 1k resistor  | 
-| 2     | A+    | AS2   | A- with 1k resistor  | 
-| 3     | A+    | AS3   | A- with 1k resistor  | 
-| 4     | A+    | AS4   | A- with 1k resistor  | 
-| 5     | A+    | AS5   | A- with 1k resistor  | 
-| 6     | A+    | AS6   | A- with 1k resistor  | 
-| 7     | A+    | AS7   | A- with 1k resistor  | 
-| 8     | A+    | AS8   | A- with 1k resistor  | 
-| 9     | A+    | AS9   | A- with 1k resistor  | 
-| 10    | A+    | AS10  | A- with 1k resistor  | 
-| 11    | A+    | AS11  | A- with 1k resistor  | 
-| 12    | A+    | AS12  | A- with 1k resistor  | 
-| 13    | A+    | AS13  | A- with 1k resistor  | 
-| 14    | A+    | AS14  | A- with 1k resistor  | 
-| 15    | A+    | AS15  | A- with 1k resistor  | 
-| 16    | A+    | AS16  | A- with 1k resistor  | 
-| 17    | A+    | AS17  | A- with 1k resistor  | 
-| 18    | A+    | AS18  | A- with 1k resistor  | 
-| 19    | A+    | AS19  | A- with 1k resistor  | 
-| 20    | A+    | AS20  | A- with 1k resistor  | 
-| 21    | A+    | AS21  | A- with 1k resistor  | 
-| 22    | A+    | AS22  | A- with 1k resistor  | 
-| 23    | A+    | AS23  | A- with 1k resistor  | 
-| 24    | A+    | AS24  | A- with 1k resistor  | 
-| 25    | A+    | AS25  | A- with 1k resistor  | 
-| 26    | A+    | AS26  | A- with 1k resistor  | 
-| 27    | A+    | AS27  | A- with 1k resistor  | 
-| 28    | A+    | AS28  | A- with 1k resistor  | 
-| 29    | A+    | AS29  | A- with 1k resistor  | 
-| 30    | A+    | AS30  | A- with 1k resistor  | 
-| 31    | A+    | AS31  | A- with 1k resistor  | 
-| 32    | A+    | AS32  | A- with 1k resistor  | 
+| FSR # | Pin 1       | Pin 2  | Pin 2                        | 
+|-------|-------------|--------|------------------------------| 
+| 1     | AH2/AH4 3v3 | AH1-1  | AH2/AH4 GND with 1k resistor | 
+| 2     | AH2/AH4 3v3 | AH1-2  | AH2/AH4 GND with 1k resistor | 
+| 3     | AH2/AH4 3v3 | AH1-3  | AH2/AH4 GND with 1k resistor | 
+| 4     | AH2/AH4 3v3 | AH1-4  | AH2/AH4 GND with 1k resistor | 
+| 5     | AH2/AH4 3v3 | AH1-5  | AH2/AH4 GND with 1k resistor | 
+| 6     | AH2/AH4 3v3 | AH1-6  | AH2/AH4 GND with 1k resistor | 
+| 7     | AH2/AH4 3v3 | AH1-7  | AH2/AH4 GND with 1k resistor | 
+| 8     | AH2/AH4 3v3 | AH1-8  | AH2/AH4 GND with 1k resistor | 
+| 9     | AH2/AH4 3v3 | AH1-9  | AH2/AH4 GND with 1k resistor | 
+| 10    | AH2/AH4 3v3 | AH1-10 | AH2/AH4 GND with 1k resistor | 
+| 11    | AH2/AH4 3v3 | AH1-11 | AH2/AH4 GND with 1k resistor | 
+| 12    | AH2/AH4 3v3 | AH1-12 | AH2/AH4 GND with 1k resistor | 
+| 13    | AH2/AH4 3v3 | AH1-13 | AH2/AH4 GND with 1k resistor | 
+| 14    | AH2/AH4 3v3 | AH1-14 | AH2/AH4 GND with 1k resistor | 
+| 15    | AH2/AH4 3v3 | AH1-15 | AH2/AH4 GND with 1k resistor | 
+| 16    | AH2/AH4 3v3 | AH1-16 | AH2/AH4 GND with 1k resistor | 
+| 17    | AH2/AH4 3v3 | AH3-17 | AH2/AH4 GND with 1k resistor | 
+| 18    | AH2/AH4 3v3 | AH3-18 | AH2/AH4 GND with 1k resistor | 
+| 19    | AH2/AH4 3v3 | AH3-19 | AH2/AH4 GND with 1k resistor | 
+| 20    | AH2/AH4 3v3 | AH3-20 | AH2/AH4 GND with 1k resistor | 
+| 21    | AH2/AH4 3v3 | AH3-21 | AH2/AH4 GND with 1k resistor | 
+| 22    | AH2/AH4 3v3 | AH3-22 | AH2/AH4 GND with 1k resistor | 
+| 23    | AH2/AH4 3v3 | AH3-23 | AH2/AH4 GND with 1k resistor | 
+| 24    | AH2/AH4 3v3 | AH3-24 | AH2/AH4 GND with 1k resistor | 
+| 25    | AH2/AH4 3v3 | AH3-25 | AH2/AH4 GND with 1k resistor | 
+| 26    | AH2/AH4 3v3 | AH3-26 | AH2/AH4 GND with 1k resistor | 
+| 27    | AH2/AH4 3v3 | AH3-27 | AH2/AH4 GND with 1k resistor | 
+| 28    | AH2/AH4 3v3 | AH3-28 | AH2/AH4 GND with 1k resistor | 
+| 29    | AH2/AH4 3v3 | AH3-29 | AH2/AH4 GND with 1k resistor | 
+| 30    | AH2/AH4 3v3 | AH3-30 | AH2/AH4 GND with 1k resistor | 
+| 31    | AH2/AH4 3v3 | AH3-31 | AH2/AH4 GND with 1k resistor | 
+| 32    | AH2/AH4 3v3 | AH3-32 | AH2/AH4 GND with 1k resistor | 
 
 ### Arduino Uno
 
