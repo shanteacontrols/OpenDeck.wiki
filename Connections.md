@@ -857,7 +857,7 @@ Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limitin
 
 ## RGB LEDs
 
-RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable).
+RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
 
@@ -865,7 +865,7 @@ RGB LEDs have four pins.
 
 ### Official OpenDeck board
 
-Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -888,7 +888,7 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 
 ### Arduino Uno
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Uno board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Uno board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Uno board.
+Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Uno board. Table below shows correct way of connecting RGB LEDs to Arduino Uno board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -897,7 +897,7 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Pro Micro
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Pro Micro board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
+Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -907,7 +907,7 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Leonardo
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Leonardo board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Leonardo board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
+Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Leonardo board. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -916,7 +916,7 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Arduino Mega board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -928,7 +928,7 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 
 ### Teensy++ 2.0
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Teensy++ 2.0 board. Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. Teensy++ 2.0 board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. Table below shows correct way of connecting RGB LEDs to Teensy++ 2.0 board.
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Teensy++ 2.0 board. Table below shows correct way of connecting RGB LEDs to Teensy++ 2.0 board.
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
