@@ -347,13 +347,13 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ## Rotary encoders
 
-Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
+Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
 
 ### Official OpenDeck board
 
-Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on OpenDeck board. Encoders are connected to same pin headers are buttons (IH1-IH8).
+Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on OpenDeck board. Encoders are connected to same pin headers as buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -392,7 +392,7 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 
 ### Arduino Uno
 
-Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Uno board.
+Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Uno board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -402,7 +402,7 @@ Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders
 
 ### Arduino Pro Micro
 
-Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Pro Micro board.
+Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Pro Micro board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -412,7 +412,7 @@ Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of en
 
 ### Arduino Leonardo
 
-Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Leonardo board.
+Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Leonardo board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -422,7 +422,7 @@ Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of enc
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Arduino Mega board.
+Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Mega board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -445,7 +445,7 @@ Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encod
 
 ### Teensy++ 2.0
 
-Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encoders which can be used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Table below shows pins used to connect encoders on Teensy++ 2.0 board.
+Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Teensy++ 2.0 board.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
