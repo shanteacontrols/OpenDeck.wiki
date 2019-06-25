@@ -66,6 +66,8 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 
 ## Power
 
+All OpenDeck-supported boards can run in standalone mode without PC. The boards work normally with external power supply via DC jacks (if present on board) or with standard USB chargers.
+
 ### Official OpenDeck board
 
 This board only uses USB B connector for power.
