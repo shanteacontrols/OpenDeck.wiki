@@ -87,7 +87,7 @@ Buttons can send following messages:
   * **Program change, increment** - every press of the button will increase the value of program for specified channel (sent on press only - button type is ignored)
   * **Program change, decrement** - every press of the button will decrease the value of program for specified channel (sent on press only - button type is ignored)
   * **CC** (sent on press only - button type is ignored)
-  * **CC with 0 reset** - same as CC but on release CC with value 0 will be sent
+  * **CC with 0 reset** - same as CC but on release (depending on button type) CC with value 0 will be sent
   * **MMC Play** (sent on press only - button type is ignored)
   * **MMC Stop** (sent on press only - button type is ignored)
   * **MMC Pause** (sent on press only - button type is ignored)
