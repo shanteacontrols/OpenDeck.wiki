@@ -113,7 +113,7 @@ Each button can have assigned any MIDI ID between 0-127. By default, button has 
 
 ### MIDI velocity/control value
 
-Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 0-127 for press (release velocity is always 0 and it isn't configurable).
+Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 1 and 127 for press (release velocity is always 0 and it isn't configurable).
 
 ### MIDI channel
 
