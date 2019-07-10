@@ -148,7 +148,7 @@ Encoders can have several encoding types:
   * **3Fh41h** - sends MIDI CC event with value 63 in one direction, and value 65 in other direction
   * **Program change** - increments program on current encoder channel in one direction, and decrements it in other direction
   * **CC 7-bit** - sends MIDI CC messages with continuous range (0-127), with positive increments by one in one direction, and negative in other.
-* **CC 14-bit** - sends MIDI CC messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two MIDI CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **CC 14-bit** - sends MIDI CC messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two MIDI CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Pitch bend** - sends MIDI Pitch Bend messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
