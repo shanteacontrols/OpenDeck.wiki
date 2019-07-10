@@ -15,7 +15,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Invert section](#invert-section)
   * [Acceleration section](#acceleration-section)
   * [Encoding type section](#encoding-type-section)
-  * [CC number section](#cc-number-section)
+  * [MIDI ID](#midi-id-1)
   * [MIDI channel](#midi-channel-1)
   * [Pulses per step](#pulses-per-step)
   * [Remote CC sync](#remote-cc-sync)
@@ -84,22 +84,22 @@ Buttons can be configured as momentary or latching. When momentary type is set, 
 Buttons can send following messages:
   * **Notes** (default setting)
   * **Program change** (sent on press only - button type is ignored)
-  * **Program change, increment** - every press of the button will increase the value of program for specified channel (sent on press only - button type is ignored)
-  * **Program change, decrement** - every press of the button will decrease the value of program for specified channel (sent on press only - button type is ignored)
+  * **Program change, increment** - Every press of the button will increase the value of program for specified channel (sent on press only - button type is ignored).
+  * **Program change, decrement** - Every press of the button will decrease the value of program for specified channel (sent on press only - button type is ignored).
   * **CC** (sent on press only - button type is ignored)
-  * **CC with 0 reset** - same as CC but on release (depending on button type) CC with value 0 will be sent
+  * **CC with 0 reset** - Same as CC but on release (depending on button type) CC with value 0 will be sent.
   * **MMC Play** (sent on press only - button type is ignored)
   * **MMC Stop** (sent on press only - button type is ignored)
   * **MMC Pause** (sent on press only - button type is ignored)
-  * **MMC Record** (recording will be started on first press and stopped on second - button type is ignored)
+  * **MMC Record** - Recording start message will be sent on first press and recording stop message on second (sent on press only - button type is ignored)
   * **Real Time Clock** (sent on press only - button type is ignored)
   * **Real Time Start** (sent on press only - button type is ignored)
   * **Real Time Continue** (sent on press only - button type is ignored)
   * **Real Time Stop** (sent on press only - button type is ignored)
   * **Real Time Active Sensing** (sent on press only - button type is ignored)
   * **Real Time System Reset** (sent on press only - button type is ignored)
-  * **Change OpenDeck preset** - no MIDI message is being sent (sent on press only - button type is ignored)
-  * **None** - no MIDI message is being sent
+  * **Change OpenDeck preset** - No MIDI message is being sent (sent on press only - button type is ignored).
+  * **None** - No MIDI message is being sent.
 
 ### MIDI ID
 
@@ -144,17 +144,17 @@ Disabled by default for all encoders. If enabled, acceleration is used if encodi
 
 Encoders can have several encoding types:
 
-  * **7Fh01h** - sends MIDI CC event with value 1 in one direction, and value 127 in other direction
-  * **3Fh41h** - sends MIDI CC event with value 63 in one direction, and value 65 in other direction
-  * **Program change** - increments program on current encoder channel in one direction, and decrements it in other direction
-  * **CC 7-bit** - sends MIDI CC messages with continuous range (0-127), with positive increments by one in one direction, and negative in other.
-  * **CC 14-bit** - sends MIDI CC messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two MIDI CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
-  * **Pitch bend** - sends MIDI Pitch Bend messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other.
+  * **7Fh01h** - Sends CC message with value 1 in one direction, and value 127 in other direction.
+  * **3Fh41h** - Sends CC message with value 63 in one direction, and value 65 in other direction.
+  * **Program change** - Increments program on current encoder channel in one direction, and decrements it in other direction.
+  * **CC 7-bit** - Sends CC message with continuous range (0-127), with positive increments by one in one direction, and negative in other.
+  * **CC 14-bit** - Sends CC message with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Pitch bend** - Sends Pitch Bend message with continuous range (0-16383), with positive increments by one in one direction, and negative in other.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
   * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
 
-### CC number section
+### MIDI ID
 
 All encoders send CC events. Each encoder can have any CC number between 0-127. By default, encoder has same CC number as its index (encoder 0 sends CC 0, encoder 1 sends CC 1 etc.)
 
