@@ -105,9 +105,9 @@ Buttons can send following messages:
 Each button can have assigned any MIDI ID between 0-127. By default, button has same MIDI ID as its index (button 0 has ID 0, button 1 has ID 1 etc.). This ID represents different value depending on message type:
   * **Notes** - ID is MIDI note number
   * **Program change** - ID is MIDI program number
-  * **CC messages** - ID is MIDI CC number
-  * **MMC messages** - ID is MMC channel number
-  * **Real Time messages** - ID is ignored
+  * **CC** - ID is MIDI CC number
+  * **MMC** - ID is MMC channel number
+  * **Real Time** - ID is ignored
   * **Change OpenDeck preset** - ID is preset being activated when the button is pressed
 
 ### MIDI velocity/control value
@@ -191,7 +191,7 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 
 Analog input can be configured as following type:
   * **Control change (7-bit)** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
-  * **Control change (14-bit)** - Sends CC messages with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Control change (14-bit)** - Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Note** - Sends note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * **FSR** - Used for FSR sensors. This type sends note message with velocity being applied pressure on FSR (0-127).
   * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 (1 in web configurator) is configured as button, that button is configured in button block with button index 65 (or 66 in web configurator). Every other analog input setting is ignored once this option is enabled.
