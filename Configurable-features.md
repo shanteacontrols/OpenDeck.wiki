@@ -83,10 +83,10 @@ Buttons can be configured as momentary or latching. When momentary type is set, 
 
 Buttons can send following messages:
   * **Notes** (default setting)
-  * **Program change**
-  * **Program change, increment** (every press of the button will increase the value of program for specified channel)
-  * **Program change, decrement** (every press of the button will decrease the value of program for specified channel)
-  * **CC (sent on press only** - button type is ignored)
+  * **Program change** (sent on press only - button type is ignored)
+  * **Program change, increment** - every press of the button will increase the value of program for specified channel (sent on press only - button type is ignored)
+  * **Program change, decrement** - every press of the button will decrease the value of program for specified channel (sent on press only - button type is ignored)
+  * **CC** (sent on press only - button type is ignored)
   * **CC with 0 reset** (on release CC with controller value 0 will be sent - depends on button type)
   * **MMC Play** (sent on press only - button type is ignored)
   * **MMC Stop** (sent on press only - button type is ignored)
@@ -98,8 +98,8 @@ Buttons can send following messages:
   * **Real Time Stop** (sent on press only - button type is ignored)
   * **Real Time Active Sensing** (sent on press only - button type is ignored)
   * **Real Time System Reset** (sent on press only - button type is ignored)
-  * **Change OpenDeck preset** (active on press only - button type is ignored and no MIDI message is being sent)
-  * **None** (no MIDI message is being sent)
+  * **Change OpenDeck preset** - no MIDI message is being sent (sent on press only - button type is ignored)
+  * **None** - no MIDI message is being sent
 
 ### MIDI ID
 
