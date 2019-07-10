@@ -69,6 +69,8 @@ This section contains the following parameters related to presets:
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
 
+Presets aren't available on official OpenDeck board due to the lack of free EEPROM, therefore, only single preset is used.
+
 ## Button block
 
 Button block is used to configure buttons connected to OpenDeck boards.
