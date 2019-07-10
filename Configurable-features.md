@@ -133,7 +133,7 @@ Encoders send different values when rotating in different directions. Those valu
 
 ### Acceleration section
 
-Disabled by default for all encoders. If enabled, acceleration is used if encoding mode is set to Control Change, Pitch Bend or 7/14-bit NRPN. Acceleration can be set to the following values:
+Disabled by default for all encoders. If enabled, acceleration is used if encoding mode is set to Control Change (both 7 and 14-bit variants), Pitch Bend or 7/14-bit NRPN. Acceleration can be set to the following values:
 
  * **Disabled**
  * **Slow**
@@ -147,8 +147,9 @@ Encoders can have several encoding types:
   * **7Fh01h** - sends MIDI CC event with value 1 in one direction, and value 127 in other direction
   * **3Fh41h** - sends MIDI CC event with value 63 in one direction, and value 65 in other direction
   * **Program change** - increments program on current encoder channel in one direction, and decrements it in other direction
-  * **CC** - sends MIDI CC messages with continuous range (0-127), with positive increments by one in one direction, and negative in other.
-  * **Pitch bend** - sends MIDI Pitch Bend messages (continuous), 0-16383, with positive increments by one in one direction, and negative in other.
+  * **CC 7-bit** - sends MIDI CC messages with continuous range (0-127), with positive increments by one in one direction, and negative in other.
+* **CC 14-bit** - sends MIDI CC messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two MIDI CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Pitch bend** - sends MIDI Pitch Bend messages with continuous range (0-16383), with positive increments by one in one direction, and negative in other.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
   * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
@@ -190,8 +191,9 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 ### Type section
 
 Analog input can be configured as following type:
-  * **Potentiometer/CC** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
-  * **Potentiometer/Note** - Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
+  * **Control change (7-bit)** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
+  * **Control change (14-bit)** - Sends CC messages with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Note** - Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * **FSR** - Used for FSR sensors. This type sends MIDI Note message with velocity being applied pressure on FSR (0-127).
   * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
