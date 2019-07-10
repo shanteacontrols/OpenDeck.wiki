@@ -23,9 +23,9 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Enable/disable section](#enable-disable-section-1)
   * [Invert section](#invert-section-1)
   * [Type section](#type-section-1)
-  * [CC number section](#cc-number-section-1)
-  * [Lower CC limit section](#lower-cc-limit-section)
-  * [Upper CC limit section](#upper-cc-limit-section)
+  * [MIDI ID](#midi-id-2)
+  * [Lower limit section](#lower-limit-section)
+  * [Upper limit section](#upper-limit-section)
   * [MIDI channel](#midi-channel-2)
 - [LED block](#led-block)
   * [Global parameters section](#global-parameters-section)
@@ -37,7 +37,6 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 - [Display block](#display-block)
   * [Hardware section](#hardware-section)
   * [Features section](#features-section)
-
 ## Global block
 
 This block contains parameters applied globally.
@@ -156,7 +155,7 @@ Encoders can have several encoding types:
 
 ### MIDI ID
 
-All encoders send CC events. Each encoder can have any CC number between 0-127. By default, encoder has same CC number as its index (encoder 0 sends CC 0, encoder 1 sends CC 1 etc.)
+Each encoder can have assigned any MIDI ID between 0-127. By default, encoder has same MIDI ID as its index (encoder 0 has ID 0, encoder 1 has ID 1 etc.).
 
 ### MIDI channel
 
@@ -193,24 +192,24 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 Analog input can be configured as following type:
   * **Control change (7-bit)** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
   * **Control change (14-bit)** - Sends CC messages with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
-  * **Note** - Sends Note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
-  * **FSR** - Used for FSR sensors. This type sends MIDI Note message with velocity being applied pressure on FSR (0-127).
-  * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 is configured as button, that button is configured in button block with button index 65.
+  * **Note** - Sends note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
+  * **FSR** - Used for FSR sensors. This type sends note message with velocity being applied pressure on FSR (0-127).
+  * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 (1 in web configurator) is configured as button, that button is configured in button block with button index 65 (or 66 in web configurator)
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
   * **Pitch Bend** - Type used to send pitch bend messages with 14-bit range (0-16383).
 
-### CC number section
+### MIDI ID
 
-All analog inputs can have any CC number between 0-127. When FSR type is used, this number is used as MIDI note value. By default, analog input has same CC number as its index (analog input 0 sends CC 0, analog input 1 sends CC 1 etc.)
+Each analog input can have assigned any MIDI ID between 0-127. By default, analog input has same MIDI ID as its index (analog input 0 has ID 0, analog input 1 has ID 1 etc.).
 
-### Lower CC limit section
+### Lower limit section
 
-Default lower CC limit is 0. When any other lower limit is used, default CC range 0-127 gets scaled.
+Default lower limit is 0. When any other lower limit is used, default range 0-127 gets scaled.
 
-### Upper CC limit section
+### Upper limit section
 
-Default upper CC limit is 127. When any other upper limit is used, default CC range 0-127 gets scaled.
+Default upper limit is 127. When any other upper limit is used, default range 0-127 gets scaled.
 
 ### MIDI channel
 
