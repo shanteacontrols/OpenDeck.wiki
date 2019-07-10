@@ -147,7 +147,7 @@ Encoders can have several encoding types:
   * **3Fh41h** - Sends CC message with value 63 in one direction, and value 65 in other direction.
   * **Program change** - Increments program on current encoder channel in one direction, and decrements it in other direction.
   * **CC 7-bit** - Sends CC message with continuous range (0-127), with positive increments by one in one direction, and negative in other.
-  * **CC 14-bit** - Sends CC message with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **CC 14-bit** - Also called "High resolution MIDI" in Ableton DAW. Sends CC message with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Pitch bend** - Sends Pitch Bend message with continuous range (0-16383), with positive increments by one in one direction, and negative in other.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
@@ -191,7 +191,7 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 
 Analog input can be configured as following type:
   * **Control change (7-bit)** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
-  * **Control change (14-bit)** - Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Control change (14-bit)** - Also called "High resolution MIDI" in Ableton DAW. Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Note** - Sends note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * **FSR** - Used for FSR sensors. This type sends note message with velocity being applied pressure on FSR (0-127).
   * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 (1 in web configurator) is configured as button, that button is configured in button block with button index 65 (or 66 in web configurator). Every other analog input setting is ignored once this option is enabled.
