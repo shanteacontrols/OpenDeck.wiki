@@ -53,6 +53,10 @@ The tables below list correct way of connecting the pins between the programmer 
 
 _Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header._
 
+Each Arduino board contains ICSP header on which all the listed are located (except for the reset pin - for this use case use pin 10):
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/icsp.jpg "ICSP pinout")
+
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
