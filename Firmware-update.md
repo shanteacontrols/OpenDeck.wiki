@@ -141,6 +141,7 @@ Note: Mac OS X 10.13 or higher is required.
         4 - Arduino Leonardo
         5 - Arduino Pro Micro
         6 - Teensy++ 2.0
+        7 - Arduino Mega6mux
 
 5) Once the board is selected, FW update process will be finished usually within 30 seconds, depending on the board. After that, terminal window will automatically close and board will automatically load the new firmware.
 
