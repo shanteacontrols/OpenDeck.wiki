@@ -466,7 +466,7 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
 
-Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout.
+Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. Recommended resistance for potentiometers on OpenDeck boards is 10k.
 
 ### Official OpenDeck board
 
