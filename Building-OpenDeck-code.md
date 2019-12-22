@@ -55,20 +55,7 @@ OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/O
 
 # Building the code
 
-OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with `fw_` are used to compile the firmware, and targets starting with `boot_` are used to compile bootloaders. The following targets are available:
-
-* `fw_opendeck` - Firmware for the official OpenDeck board.
-* `fw_leonardo` - Firmware for the Arduino Leonardo board.
-* `fw_promicro` - Firmware for the Arduino Pro Micro board.
-* `fw_teensy2pp` - Firmware for the Teensy++ 2.0 board.
-* `fw_mega` - Firmware for the Arduino Mega board (Main MCU - ATmega2560).
-* `fw_uno` - Firmware for the Arduino Uno board (Main MCU - ATmega328).
-* `fw_16u2` - Firmware for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards.
-* `fw_8u2` - Firmware for the ATmega8u2 MCU found on older Arduino Mega and Uno boards.
-* `fw_kodama` - Firmware for the custom OpenDeck-based board.
-* `boot_opendeck` - HID bootloader for the official OpenDeck board.
-* `boot_leonardo` - HID bootloader for the Arduino Leonardo board.
-* `boot_16u2` - HID bootloader for the ATmega16u2 MCU usually found on Arduino Mega and Uno boards.  `VARIANT=VARIANT_MEGA` or `VARIANT=VARIANT_UNO` must also be specified depending on which board is being flashed.
+OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with `fw_` are used to compile the firmware, and targets starting with `boot_` are used to compile bootloaders. To see which targets are available, open `targets.txt` file in `src` directory of repository.
 
 The following syntax must be used:
 
