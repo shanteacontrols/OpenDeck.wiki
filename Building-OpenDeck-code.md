@@ -19,7 +19,7 @@ It is assumed here Ubuntu 16.04 or higher is used, or alternatively, same versio
 Run the following commands from terminal to download the necessary packages:
 
     cd
-    sudo apt-get install -y wget make srecord git avrdude
+    sudo apt-get install -y wget make srecord git avrdude exuberant-ctags
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605750 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
     rm avrtoolchain.tar.gz
@@ -39,7 +39,7 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
 
     cd
-    brew install wget make srecord git avrdude grep coreutils
+    brew install wget make srecord git avrdude grep coreutils exuberant-ctags
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605765 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
     rm avrtoolchain.tar.gz
