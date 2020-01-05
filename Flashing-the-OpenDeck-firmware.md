@@ -107,13 +107,13 @@ This error is misleading and can be safely ignored.
 
 ## flash.sh
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". On Linux/WSL, the script should also be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in directory where script is located):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". On Linux/WSL, the script should also be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
-    chmod +x flash.sh && ./flash.sh
+    chmod +x scripts/flash.sh && ./scripts/flash.sh
 
 Running the same command with sudo:
 
-    chmod +x flash.sh && sudo ./flash.sh
+    chmod +x scripts/flash.sh && sudo ./scripts/flash.sh
 
 This script uses binaries located in `bin/compiled` directory.
 
