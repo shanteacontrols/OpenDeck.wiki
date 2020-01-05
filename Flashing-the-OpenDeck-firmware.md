@@ -6,6 +6,8 @@ Supported operating systems for flashing are:
 * Ubuntu 18.04+
 * macOS
 
+Before proceeding, make sure all the necessary [packages are installed](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
+
 - [Arduino as an programmer](#arduino-as-an-programmer)
   * [Arduino IDE](#arduino-ide)
   * [Wiring](#wiring)
