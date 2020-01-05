@@ -39,7 +39,7 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
 
     cd
-    brew install wget make srecord git avrdude grep coreutils ctags
+    brew install wget make srecord git avrdude grep coreutils findutils ctags
     wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605765 -O avrtoolchain.tar.gz
     tar xzf avrtoolchain.tar.gz
     rm avrtoolchain.tar.gz
