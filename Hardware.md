@@ -304,6 +304,10 @@ In total, board has 32 inputs which can be used to connect buttons or encoders.
 
 In total, board has 16 inputs which can be used to connect buttons or encoders.
 
+### STM32F4DISCOVERY
+
+In total, board has 18 inputs which can be used to connect buttons or encoders.
+
 ## Digital outputs
 
 ### Official OpenDeck board
@@ -337,6 +341,10 @@ In total, board has 6 outputs which can be used to connect single color or RGB L
 In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
 
 ### Teensy++ 2.0
+
+In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
+
+### STM32F4DISCOVERY
 
 In total, board has 16 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 5 RGB LEDs can be connected at once.
 
@@ -376,6 +384,10 @@ In total, board supports maximum of 16 analog inputs.
 
 In total, board supports maximum of 8 analog inputs. 
 
+### STM32F4DISCOVERY
+
+In total, board supports maximum of 8 analog inputs. 
+
 ## Schematic
 
 ### Official OpenDeck board
@@ -401,3 +413,7 @@ Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560
 ### Teensy++ 2.0
 
 Available on [this link](https://www.pjrc.com/teensy/schematic2.gif).
+
+### STM32F4DISCOVERY
+
+Available on [this link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf).
