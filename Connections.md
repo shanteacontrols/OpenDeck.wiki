@@ -69,7 +69,7 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 
 ### Official OpenDeck board
 
-Buttons are connected to pin headers marked IH1-IH8 on board. A total of 64 buttons can be connected to those inputs. Table below displays pins on which buttons should be connected on OpenDeck board. 
+Buttons are connected to pin headers marked IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. 
 
 _Note: On the boards before revision v1.2.2. right side of pin header IH7 is labeled incorectly like this (top to bottom):_
 
@@ -186,7 +186,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Uno
 
-A total of 6 buttons can be connected to digital inputs on Arduino Uno. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -210,7 +210,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Pro Micro
 
-A total of 6 buttons can be connected to digital inputs on Arduino Pro Micro. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -232,7 +232,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Leonardo
 
-A total of 8 buttons can be connected to digital inputs on Arduino Leonardo. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -258,7 +258,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-A total of 32 buttons can be connected to digital inputs on Arduino Mega. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -318,7 +318,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Teensy++ 2.0
 
-A total of 16 buttons can be connected to digital inputs on Teensy++ 2.0. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -354,7 +354,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### STM32F4DISCOVERY
 
-A total of 18 buttons can be connected to digital inputs on STM32F4DISCOVERY. Table below displays pins on which buttons should be connected.
+Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -398,7 +398,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 ### Official OpenDeck board
 
-Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on OpenDeck board. Encoders are connected to same pin headers as buttons (IH1-IH8).
+Table below shows pins on which encoders should be connected. Encoders are connected to same pin headers as buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -437,7 +437,7 @@ Since OpenDeck supports 64 digital inputs, 32 is the maximum number of encoders 
 
 ### Arduino Uno
 
-Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Uno board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -447,7 +447,7 @@ Since Arduino Uno supports 6 digital inputs, 3 is the maximum number of encoders
 
 ### Arduino Pro Micro
 
-Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Pro Micro board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -457,7 +457,7 @@ Since Arduino Pro Micro supports 6 digital inputs, 3 is the maximum number of en
 
 ### Arduino Leonardo
 
-Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Leonardo board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -467,7 +467,7 @@ Since Arduino Leonardo supports 6 digital inputs, 3 is the maximum number of enc
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Arduino Mega board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -490,7 +490,7 @@ Since Arduino Mega supports 32 digital inputs, 16 is the maximum number of encod
 
 ### Teensy++ 2.0
 
-Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on Teensy++ 2.0 board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -505,7 +505,7 @@ Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encode
 
 ### STM32F4DISCOVERY
 
-Since STM32F4DISCOVERY supports 18 digital inputs, 9 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on STM32F4DISCOVERY board.
+Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -531,7 +531,7 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 ### Official OpenDeck board
 
-OpenDeck board supports a total of 32 potentiometers. Pin headers for analog inputs are marked AH1-AH4 on board. Table below shows correct way of connecting potentiometers to OpenDeck board.
+Table below shows pins on which potentiometers should be connected.
 
 Note: Official OpenDeck board supports 32 analog connections, however, only 16 3v3/GND connections are available on the analog section on the board. This is on purpose - daisy-chained 3v3/GND connections should be used on two or more (above 8 isn't recommended) analog components to reduce the length of wires in analog wiring. More wires/longer wires can easily result in increased signal noise level which is manifested as erratic analog readouts.
 
@@ -572,7 +572,7 @@ Note: Official OpenDeck board supports 32 analog connections, however, only 16 3
 
 ### Arduino Uno
 
-Arduino Uno board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Uno board.
+Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -585,7 +585,7 @@ Arduino Uno board supports a total of 6 potentiometers. Table below shows correc
 
 ### Arduino Pro Micro
 
-Arduino Pro Micro board supports a total of 4 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Pro Micro board.
+Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -596,7 +596,7 @@ Arduino Pro Micro board supports a total of 4 potentiometers. Table below shows 
 
 ### Arduino Leonardo
 
-Arduino Leonardo board supports a total of 6 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Leonardo board.
+Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -609,7 +609,7 @@ Arduino Leonardo board supports a total of 6 potentiometers. Table below shows c
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Arduino Mega board supports a total of 16 potentiometers. Table below shows correct way of connecting potentiometers to Arduino Mega board.
+Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -632,7 +632,7 @@ Arduino Mega board supports a total of 16 potentiometers. Table below shows corr
 
 ### Teensy++ 2.0
 
-Teensy++ 2.0 board supports a total of 8 potentiometers. Table below shows correct way of connecting potentiometers to Teensy++ 2.0 board.
+Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -647,7 +647,7 @@ Teensy++ 2.0 board supports a total of 8 potentiometers. Table below shows corre
 
 ### STM32F4DISCOVERY
 
-STM32F4DISCOVERY board supports a total of 8 potentiometers. Table below shows correct way of connecting potentiometers to STM32F4DISCOVERY board.
+Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -667,10 +667,11 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
 
 While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
+FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
 
 ### Official OpenDeck board
 
-OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to positive analog voltage. Second pin should be connected to analog signal input. Additionally, FSR requires 1k resistor connected between ground and signal pin, making it the only component which requires external component when connecting it to OpenDeck board. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to OpenDeck board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1       | Pin 2  | Pin 2                        | 
 |-------|-------------|--------|------------------------------| 
@@ -709,7 +710,7 @@ OpenDeck supports a total of 32 FSRs. One pin of FSR should be connected to posi
 
 ### Arduino Uno
 
-Arduino Unoboard supports a total of 6 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Uno board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -722,7 +723,7 @@ Arduino Unoboard supports a total of 6 FSRs. One pin of FSR should be connected 
 
 ### Arduino Pro Micro
 
-Arduino Pro Micro board supports a total of 4 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Pro Micro board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -733,7 +734,7 @@ Arduino Pro Micro board supports a total of 4 FSRs. One pin of FSR should be con
 
 ### Arduino Leonardo
 
-Arduino Leonardo board supports a total of 6 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Leonardo board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -746,7 +747,7 @@ Arduino Leonardo board supports a total of 6 FSRs. One pin of FSR should be conn
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Arduino Mega board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -769,7 +770,7 @@ Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connect
 
 ### Teensy++ 2.0
 
-Teensy++ 2.0 board supports a total of 8 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Teensy++ 2.0 board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -784,7 +785,7 @@ Teensy++ 2.0 board supports a total of 8 FSRs. One pin of FSR should be connecte
 
 ### STM32F4DISCOVERY
 
-STM32F4DISCOVERY board supports a total of 8 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to STM32F4DISCOVERY board.
+Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -807,7 +808,9 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. All LED 
 
 ### Official OpenDeck board
 
-OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contains resistors for LEDs, so external ones aren't required. LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting LEDs to OpenDeck board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
 | LED # | Anode | Cathode | 
 |-------|-------|---------| 
@@ -862,7 +865,9 @@ OpenDeck supports a total of 48 single-color LEDs. OpenDeck board already contai
 
 ### Arduino Uno
 
-Arduino Uno supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Uno board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -875,7 +880,9 @@ Arduino Uno supports a total of 6 single-color LEDs. Note that current-limiting 
 
 ### Arduino Pro Micro
 
-Arduino Pro Micro supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Pro Micro board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -888,7 +895,9 @@ Arduino Pro Micro supports a total of 6 single-color LEDs. Note that current-lim
 
 ### Arduino Leonardo
 
-Arduino Leonardo supports a total of 6 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Leonardo board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -901,7 +910,9 @@ Arduino Leonardo supports a total of 6 single-color LEDs. Note that current-limi
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Arduino Mega supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Arduino Mega board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -924,7 +935,9 @@ Arduino Mega supports a total of 16 single-color LEDs. Note that current-limitin
 
 ### Teensy++ 2.0
 
-Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to Teensy++ 2.0 board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -948,7 +961,9 @@ Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limitin
 
 ### STM32F4DISCOVERY
 
-STM32F4DISCOVERY supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to STM32F4DISCOVERY board.
+Table below shows pins on which LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
@@ -979,7 +994,9 @@ RGB LEDs have four pins.
 
 ### Official OpenDeck board
 
-Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connected to OpenDeck board. RGB LEDs are connected to pin headers marked OH1-OH8 on board. Table below shows correct way of connecting RGB LEDs to OpenDeck board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1002,7 +1019,9 @@ Since RGB LED requires three standard LED pins, only 16 RGB LEDs can be connecte
 
 ### Arduino Uno
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Uno board. Table below shows correct way of connecting RGB LEDs to Arduino Uno board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1011,7 +1030,9 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Pro Micro
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Pro Micro board. Table below shows correct way of connecting RGB LEDs to Arduino Pro Micro board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1021,7 +1042,9 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Leonardo
 
-Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected to Arduino Leonardo board. Table below shows correct way of connecting RGB LEDs to Arduino Leonardo board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1030,7 +1053,9 @@ Since RGB LED requires three standard LED pins, only 2 RGB LEDs can be connected
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Arduino Mega board. Table below shows correct way of connecting RGB LEDs to Arduino Mega board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1042,7 +1067,9 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 
 ### Teensy++ 2.0
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to Teensy++ 2.0 board. Table below shows correct way of connecting RGB LEDs to Teensy++ 2.0 board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
@@ -1054,7 +1081,9 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 
 ### STM32F4DISCOVERY
 
-Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to STM32F4DISCOVERY. Table below shows correct way of connecting RGB LEDs to STM32F4DISCOVERY board.
+Table below shows pins on which RGB LEDs should be connected.
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
