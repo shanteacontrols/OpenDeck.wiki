@@ -381,14 +381,14 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 19       | PA1   | GND with 10k resistor | 5V    | 
-| 20       | PA2   | GND with 10k resistor | 5V    | 
-| 21       | PA3   | GND with 10k resistor | 5V    | 
-| 22       | PB0   | GND with 10k resistor | 5V    | 
-| 23       | PB1   | GND with 10k resistor | 5V    | 
-| 24       | PC1   | GND with 10k resistor | 5V    | 
-| 25       | PC2   | GND with 10k resistor | 5V    | 
-| 26       | PC4   | GND with 10k resistor | 5V    | 
+| 19       | PA1   | GND with 10k resistor | 3V    | 
+| 20       | PA2   | GND with 10k resistor | 3V    | 
+| 21       | PA3   | GND with 10k resistor | 3V    | 
+| 22       | PB0   | GND with 10k resistor | 3V    | 
+| 23       | PB1   | GND with 10k resistor | 3V    | 
+| 24       | PC1   | GND with 10k resistor | 3V    | 
+| 25       | PC2   | GND with 10k resistor | 3V    | 
+| 26       | PC4   | GND with 10k resistor | 3V    | 
 
 ## Rotary encoders
 
@@ -651,14 +651,14 @@ Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | PA1   | GND   | 
-| 2               | 5V    | PA2   | GND   | 
-| 3               | 5V    | PA3   | GND   | 
-| 4               | 5V    | PB0   | GND   | 
-| 5               | 5V    | PB1   | GND   | 
-| 6               | 5V    | PC1   | GND   | 
-| 7               | 5V    | PC2   | GND   | 
-| 8               | 5V    | PC4   | GND   | 
+| 1               | 3V    | PA1   | GND   | 
+| 2               | 3V    | PA2   | GND   | 
+| 3               | 3V    | PA3   | GND   | 
+| 4               | 3V    | PB0   | GND   | 
+| 5               | 3V    | PB1   | GND   | 
+| 6               | 3V    | PC1   | GND   | 
+| 7               | 3V    | PC2   | GND   | 
+| 8               | 3V    | PC4   | GND   | 
 
 ## FSRs
 
@@ -789,14 +789,14 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | PA1  | GND with 1k resistor | 
-| 2     | 5V    | PA2  | GND with 1k resistor | 
-| 3     | 5V    | PA3  | GND with 1k resistor | 
-| 4     | 5V    | PB0  | GND with 1k resistor | 
-| 5     | 5V    | PB1  | GND with 1k resistor | 
-| 6     | 5V    | PC1  | GND with 1k resistor | 
-| 7     | 5V    | PC2  | GND with 1k resistor | 
-| 8     | 5V    | PC4  | GND with 1k resistor | 
+| 1     | 3V    | PA1  | GND with 1k resistor | 
+| 2     | 3V    | PA2  | GND with 1k resistor | 
+| 3     | 3V    | PA3  | GND with 1k resistor | 
+| 4     | 3V    | PB0  | GND with 1k resistor | 
+| 5     | 3V    | PB1  | GND with 1k resistor | 
+| 6     | 3V    | PC1  | GND with 1k resistor | 
+| 7     | 3V    | PC2  | GND with 1k resistor | 
+| 8     | 3V    | PC4  | GND with 1k resistor | 
 
 ## Single-color LEDs
 
