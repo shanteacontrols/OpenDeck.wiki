@@ -128,7 +128,7 @@ This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downlo
 
 ### STM32F4DISCOVERY
 
-This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) AVR microcontroller. Microcontroller is configured to run at 84MHz and it's responsible for communication and hardware control of entire board. OpenDeck firmware uses emulated EEPROM memory using flash with a total capacity of 16kB where all configuration parameters are stored even after the power is unplugged.
+This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) ARM microcontroller. Microcontroller is configured to run at 84MHz and it's responsible for communication and hardware control of entire board. OpenDeck firmware uses emulated EEPROM memory using flash with a total capacity of 16kB where all configuration parameters are stored even after the power is unplugged.
 
 ## USB
 
