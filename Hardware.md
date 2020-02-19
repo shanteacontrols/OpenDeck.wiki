@@ -92,6 +92,10 @@ This board has USB B connector and power jack which can accept 7-12V input. Powe
 
 This board only uses mini USB connector for power.
 
+### STM32F4DISCOVERY
+
+Normally, this board is powered via mini USB connector present on board, while micro USB connector is used only for USB communication. To use only single micro USB for both power and USB communication, PA9 pin should be connected to any 5V pin on board __only__ if OpenDeck firmware is loaded on the board first to avoid damaging the board.
+
 ## Microcontroller
 
 ### Official OpenDeck board
@@ -122,6 +126,10 @@ This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloa
 
 This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
+### STM32F4DISCOVERY
+
+This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) AVR microcontroller. Microcontroller is configured to run at 84MHz and it's responsible for communication and hardware control of entire board. OpenDeck firmware uses emulated EEPROM memory using flash with a total capacity of 16kB where all configuration parameters are stored even after the power is unplugged.
+
 ## USB
 
 ### Official OpenDeck board
@@ -149,6 +157,10 @@ All communication between the board and PC is done via USB-B connector on board.
 ### Teensy++ 2.0
 
 All communication between the board and PC is done via mini USB connector on board.
+
+### STM32F4DISCOVERY
+
+All communication between the board and PC is done via micro USB connector on board.
 
 ## DIN MIDI
 
@@ -193,6 +205,14 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 | MIDI In | MIDI out | 
 |---------|----------|
 | PD2     | PD3      | 
+
+### STM32F4DISCOVERY
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| PB11    | PD8      | 
 
 ## LED indicators
 
