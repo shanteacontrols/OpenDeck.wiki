@@ -261,10 +261,10 @@ In total, the board has 7 LED indicators:
 * USB power indicator: located left to the micro USB connector. Indicates that the USB power is active.
 * Board power indicator: located right to the mini USB connector. Indicates that the board is powered up.
 * LD1 indicator: RGB LED. Indicates the status of communication between the PC and integrated debugger present on board. If mini USB cable is connected to the board, this LED is green. If only micro USB cable is connected, LED is red.
-* DIN MIDI in indicator (LD4): triggered when DIN MIDI traffic is received
-* DIN MIDI out indicator (LD5): triggered when DIN MIDI traffic is sent
-* USB MIDI in indicator (LD3): triggered when USB MIDI traffic is received
-* USB MIDI out indicator (LD6): triggered when USB MIDI traffic is sent
+* DIN MIDI in indicator (LD6): triggered when DIN MIDI traffic is received
+* DIN MIDI out indicator (LD3): triggered when DIN MIDI traffic is sent
+* USB MIDI in indicator (LD5): triggered when USB MIDI traffic is received
+* USB MIDI out indicator (LD4): triggered when USB MIDI traffic is sent
 
 Once the board has been turned on, MIDI traffic indicators indicate state of firmware:
 
