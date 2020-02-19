@@ -7,46 +7,53 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Uno](#arduino-uno)
   * [Arduino Pro Micro](#arduino-pro-micro)
   * [Arduino Leonardo](#arduino-leonardo)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560)
   * [Teensy++ 2.0](#teensy---20)
+  * [STM32F4DISCOVERY](#stm32f4discovery)
 - [Rotary encoders](#rotary-encoders)
   * [Official OpenDeck board](#official-opendeck-board-1)
   * [Arduino Uno](#arduino-uno-1)
   * [Arduino Pro Micro](#arduino-pro-micro-1)
   * [Arduino Leonardo](#arduino-leonardo-1)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-1)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-1)
   * [Teensy++ 2.0](#teensy---20-1)
+  * [STM32F4DISCOVERY](#stm32f4discovery-1)
 - [Potentiometers](#potentiometers)
   * [Official OpenDeck board](#official-opendeck-board-2)
   * [Arduino Uno](#arduino-uno-2)
   * [Arduino Pro Micro](#arduino-pro-micro-2)
   * [Arduino Leonardo](#arduino-leonardo-2)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-2)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-2)
   * [Teensy++ 2.0](#teensy---20-2)
+  * [STM32F4DISCOVERY](#stm32f4discovery-2)
 - [FSRs](#fsrs)
   * [Official OpenDeck board](#official-opendeck-board-3)
   * [Arduino Uno](#arduino-uno-3)
   * [Arduino Pro Micro](#arduino-pro-micro-3)
   * [Arduino Leonardo](#arduino-leonardo-3)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-3)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
   * [Teensy++ 2.0](#teensy---20-3)
+  * [STM32F4DISCOVERY](#stm32f4discovery-3)
 - [Single-color LEDs](#single-color-leds)
   * [Official OpenDeck board](#official-opendeck-board-4)
   * [Arduino Uno](#arduino-uno-4)
   * [Arduino Pro Micro](#arduino-pro-micro-4)
   * [Arduino Leonardo](#arduino-leonardo-4)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-4)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-4)
   * [Teensy++ 2.0](#teensy---20-4)
+  * [STM32F4DISCOVERY](#stm32f4discovery-4)
 - [RGB LEDs](#rgb-leds)
   * [Official OpenDeck board](#official-opendeck-board-5)
   * [Arduino Uno](#arduino-uno-5)
   * [Arduino Pro Micro](#arduino-pro-micro-5)
   * [Arduino Leonardo](#arduino-leonardo-5)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-5)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-5)
   * [Teensy++ 2.0](#teensy---20-5)
+  * [STM32F4DISCOVERY](#stm32f4discovery-5)
 - [Displays](#displays)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-6)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-6)
   * [Teensy++ 2.0](#teensy---20-6)
+  * [STM32F4DISCOVERY](#stm32f4discovery-6)
 
 ## Buttons
 
@@ -345,6 +352,44 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 23       | F6    | GND with 10k resistor | 5V    | 
 | 24       | F7    | GND with 10k resistor | 5V    | 
 
+### STM32F4DISCOVERY
+
+A total of 18 buttons can be connected to digital inputs on STM32F4DISCOVERY. Table below displays pins on which buttons should be connected.
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 1        | PC5   | GND   | 
+| 2        | PE7   | GND   | 
+| 3        | PE9   | GND   | 
+| 4        | PE11  | GND   | 
+| 5        | PE13  | GND   | 
+| 6        | PE15  | GND   | 
+| 7        | PD9   | GND   | 
+| 8        | PD11  | GND   | 
+| 9        | PE8   | GND   | 
+| 10       | PE10  | GND   | 
+| 11       | PE12  | GND   | 
+| 12       | PE14  | GND   | 
+| 13       | PB12  | GND   | 
+| 14       | PD10  | GND   | 
+| 15       | PC8   | GND   | 
+| 16       | PC6   | GND   | 
+| 17       | PC11  | GND   | 
+| 18       | PA15  | GND   | 
+
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 19       | PA1   | GND with 10k resistor | 5V    | 
+| 20       | PA2   | GND with 10k resistor | 5V    | 
+| 21       | PA3   | GND with 10k resistor | 5V    | 
+| 22       | PB0   | GND with 10k resistor | 5V    | 
+| 23       | PB1   | GND with 10k resistor | 5V    | 
+| 24       | PC1   | GND with 10k resistor | 5V    | 
+| 25       | PC2   | GND with 10k resistor | 5V    | 
+| 26       | PC4   | GND with 10k resistor | 5V    | 
+
 ## Rotary encoders
 
 Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
@@ -458,6 +503,22 @@ Since Teensy++ 2.0 supports 16 digital inputs, 8 is the maximum number of encode
 | 7         | A6    | GND   | A2    | 
 | 8         | A7    | GND   | A3    | 
 
+### STM32F4DISCOVERY
+
+Since STM32F4DISCOVERY supports 18 digital inputs, 9 is the maximum number of encoders which can be used. Table below shows pins used to connect encoders on STM32F4DISCOVERY board.
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 1         | PC5   | GND   | PE7    | 
+| 2         | PE9   | GND   | PE11   | 
+| 3         | PE13  | GND   | PE15   | 
+| 4         | PD9   | GND   | PD9    | 
+| 5         | PD11  | GND   | PD11   | 
+| 6         | PE8   | GND   | PE10   | 
+| 7         | PE12  | GND   | PD10   | 
+| 8         | PC8   | GND   | PC6    | 
+| 9         | PC11  | GND   | PA15   | 
+
 ## Potentiometers
 
 Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
@@ -569,7 +630,6 @@ Arduino Mega board supports a total of 16 potentiometers. Table below shows corr
 | 15              | 5V    | A14   | GND   | 
 | 16              | 5V    | A15   | GND   | 
 
-
 ### Teensy++ 2.0
 
 Teensy++ 2.0 board supports a total of 8 potentiometers. Table below shows correct way of connecting potentiometers to Teensy++ 2.0 board.
@@ -584,6 +644,21 @@ Teensy++ 2.0 board supports a total of 8 potentiometers. Table below shows corre
 | 6               | 5V    | F5    | GND   | 
 | 7               | 5V    | F6    | GND   | 
 | 8               | 5V    | F7    | GND   | 
+
+### STM32F4DISCOVERY
+
+STM32F4DISCOVERY board supports a total of 8 potentiometers. Table below shows correct way of connecting potentiometers to STM32F4DISCOVERY board.
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 1               | 5V    | PA1   | GND   | 
+| 2               | 5V    | PA2   | GND   | 
+| 3               | 5V    | PA3   | GND   | 
+| 4               | 5V    | PB0   | GND   | 
+| 5               | 5V    | PB1   | GND   | 
+| 6               | 5V    | PC1   | GND   | 
+| 7               | 5V    | PC2   | GND   | 
+| 8               | 5V    | PC4   | GND   | 
 
 ## FSRs
 
@@ -694,7 +769,7 @@ Arduino Mega board supports a total of 16 FSRs. One pin of FSR should be connect
 
 ### Teensy++ 2.0
 
-Teensy++ 2.0 board supports a total of 16 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Teensy++ 2.0 board.
+Teensy++ 2.0 board supports a total of 8 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to Teensy++ 2.0 board.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -706,6 +781,21 @@ Teensy++ 2.0 board supports a total of 16 FSRs. One pin of FSR should be connect
 | 6     | 5V    | F5   | GND with 1k resistor | 
 | 7     | 5V    | F6   | GND with 1k resistor | 
 | 8     | 5V    | F7   | GND with 1k resistor | 
+
+### STM32F4DISCOVERY
+
+STM32F4DISCOVERY board supports a total of 8 FSRs. One pin of FSR should be connected to positive voltage (5V). Second pin should be connected to analog input. Additionally, FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability. Table below shows correct way of connecting FSRs to STM32F4DISCOVERY board.
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 1     | 5V    | PA1  | GND with 1k resistor | 
+| 2     | 5V    | PA2  | GND with 1k resistor | 
+| 3     | 5V    | PA3  | GND with 1k resistor | 
+| 4     | 5V    | PB0  | GND with 1k resistor | 
+| 5     | 5V    | PB1  | GND with 1k resistor | 
+| 6     | 5V    | PC1  | GND with 1k resistor | 
+| 7     | 5V    | PC2  | GND with 1k resistor | 
+| 8     | 5V    | PC4  | GND with 1k resistor | 
 
 ## Single-color LEDs
 
@@ -855,6 +945,30 @@ Teensy++ 2.0 supports a total of 16 single-color LEDs. Note that current-limitin
 | 15    | C7    | GND     | 
 | 16    | A4    | GND     | 
 
+
+### STM32F4DISCOVERY
+
+STM32F4DISCOVERY supports a total of 16 single-color LEDs. Note that current-limiting resistors are required in order to avoid damage to the board. Table below shows correct way of connecting LEDs to STM32F4DISCOVERY board.
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 1     | PE6   | GND     | 
+| 2     | PE4   | GND     | 
+| 3     | PE2   | GND     | 
+| 4     | PE0   | GND     | 
+| 5     | PB8   | GND     | 
+| 6     | PB4   | GND     | 
+| 7     | PD7   | GND     | 
+| 8     | PD3   | GND     | 
+| 9     | PD1   | GND     | 
+| 10    | PC13  | GND     | 
+| 11    | PE5   | GND     | 
+| 12    | PB7   | GND     | 
+| 13    | PB5   | GND     | 
+| 14    | PD6   | GND     | 
+| 15    | PD2   | GND     | 
+| 16    | PD0   | GND     | 
+
 ## RGB LEDs
 
 RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
@@ -938,6 +1052,18 @@ Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected
 | 4          | C2          | C3            | C1           | GND     | 
 | 5          | C5          | C6            | C7           | GND     | 
 
+### STM32F4DISCOVERY
+
+Since RGB LED requires three standard LED pins, only 5 RGB LEDs can be connected to STM32F4DISCOVERY. Table below shows correct way of connecting RGB LEDs to STM32F4DISCOVERY board.
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 1          | PE6         | PE4           | PE2          | GND     | 
+| 2          | PE0         | PB8           | PB4          | GND     | 
+| 3          | PD7         | PD3           | PD1          | GND     | 
+| 4          | PC13        | PE5           | PB7          | GND     | 
+| 5          | PB5         | PD6           | PD2          | GND     | 
+
 ## Displays
 
 OpenDeck firmware currently supports the following OLED displays via I2C interface (SPI isn't supported):
@@ -950,11 +1076,17 @@ OpenDeck firmware currently supports the following OLED displays via I2C interfa
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x32.jpg)
 
-This support is limited to Arduino Mega 2560 and Teensy++ 2.0 only. Note that only one display can be connected on OpenDeck board.
+This support is limited to the following boards:
+
+* Arduino Mega 2560
+* Teensy++ 2.0 only
+* STM32F4DISCOVERY
+
+Note that only one display can be connected at the time.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-| Signal | Display | Arduino Pin |
+| Signal | Display | Pin         |
 |--------|---------|-------------|
 | Vcc    | Vcc     | +5V         |
 | GND    | GND     | GND         |
@@ -963,9 +1095,18 @@ This support is limited to Arduino Mega 2560 and Teensy++ 2.0 only. Note that on
 
 ### Teensy++ 2.0
 
-| Signal | Display | Arduino Pin |
+| Signal | Display | Pin         |
 |--------|---------|-------------|
 | Vcc    | Vcc     | +5V         |
 | GND    | GND     | GND         |
 | SDA    | SDA     | PD1         |
 | SCL    | SCL     | PD0         |
+
+### STM32F4DISCOVERY
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +5V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | PC9         |
+| SCL    | SCL     | PA8         |
