@@ -123,7 +123,7 @@ Table of Contents
 
 # Message structure
 
-System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on user which is implementing it. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
+System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on implementation. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
 
 * `START`
 * `M_ID_0`
@@ -160,7 +160,17 @@ When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When rec
 
 ## `MESSAGE_PART` byte
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`). Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP` and `AMOUNT` byte is set to `ALL`. In those cases, board will return values for all message parts.
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`) but only for following requests:
+
+   * `GET ALL`
+   * `SET ALL`
+   * `BACKUP ALL`
+
+ If this byte is set to anything other than 0 when `AMOUNT` byte is `SINGLE`, even if the section has more parts, part error will be thrown. In single mode any parameter index can be specified.
+ 
+ For example, if user wants to retrieve all values for section which has 64 parameters, `GET ALL` request will return only values for parameters 1-32 if the message part is set to 0. If the byte is set to 1, it will return values for parameters 33-64. Same logic applies for backup and set requests.
+
+ Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP`. In those cases, board will return values for all message parts. If the `MESSAGE_PART` is set to `7E`, board will also return values for all parts, but one additional ACK message will be sent to indicate the end of retrieval.
 
 ## `SPECIAL_REQUEST_ID`
 
@@ -178,13 +188,13 @@ There are three options available:
 
 `WISH` value: `0`
 
-Used to retrieve one or more parameters from the board.
+Used to retrieve one or all parameters from the board.
 
 ### `SET`
 
 `WISH` value: `1`
 
-Used to set one or more parameters to new value.
+Used to set one or all parameters to new value.
 
 ### `BACKUP`
 
@@ -276,7 +286,7 @@ After the board responds to handshake request, user can continue with board conf
 
 `SPECIAL_REQUEST_ID` value : `2`
 
-Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. OpenDeck board is configured for single-byte values, so this request will return `1`. `2` is returned if board is configured to use two-byte protocol.
+Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
@@ -287,10 +297,12 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 
 `SPECIAL_REQUEST_ID` value : `3`
 
+Used to retrieve maximum number of parameter values per single SysEx message.
+
 * Request: `F0 00 53 43 00 00 03 F7`
 * Response: `F0 00 53 43 01 00 20 F7`
 
-Response returns 32 (`20` in hex notation).
+Response returns 32 (`20` in hex notation) in this case.
 
 ### Custom requests
 
@@ -317,35 +329,52 @@ This request will return firmware version currently running on board using three
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v1.5.0.
 
-#### Hardware version
+#### Hardware UID and version
 
 `SPECIAL_REQUEST_ID` value : `42`
 
-This request will return current version of OpenDeck board. First byte is board ID which specifies board variant. Current board variants are:
+This request will return UID and hardware revision of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
 
-* `0` - Official OpenDeck board
-* `1` - Arduino Leonardo
-* `2` - Arduino Mega
-* `3` - Arduino Pro Micro
-* `4` - Arduino Uno
+* Official OpenDeck board
+  * `01 5B 2A 55`
+* Arduino Leonardo
+  * `01 34 32 7C`
+* Arduino Mega
+  * `01 5C 6E 3A`
+* Arduino Pro Micro
+  * `01 2E 38 1D`
+* Arduino Uno
+  * `01 0B 78 32`
+* Teensy++ 2.0
+  * `01 64 08 04`
+* DubFocus
+  * `01 05 4B 44`
+* Bergamot
+  * `01 2C 44 3E`
+* STM32F4 Discovery
+  * `01 6D 36 14`
+* Jamiel
+  * `01 4E 7E 26`
+* Jose
+  * `01 45 38 09`
 
-Following three bytes are in same format as firmware version (major.minor.revision), although revision is unused in software. Because of this, value returned will always be 0.
+Following three bytes are in same format as firmware version (major.minor.revision), although revision is unused in firmware. Because of this, value returned will always be 0.
 
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 01 00 00 01 02 00 F7`
+* Response: `F0 00 53 43 01 5B 2A 55 01 02 00 F7`
 
 Response indicates that current board variant is OpenDeck and its hardware revision is v1.2.0. For Arduino boards, hardware revision always reads as v1.0.0.
 
-#### Firmware and hardware version
+#### Firmware, hardware UID and hardware version
 
 `SPECIAL_REQUEST_ID` value : `43`
 
 This request will return firmware and hardware version in one response. 
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response: `F0 00 53 43 01 00 01 05 00 00 01 02 00 F7`
+* Response: `F0 00 53 43 01 04 00 08 5B 2A 55 01 02 00 F7`
 
-Response indicates firmware version v1.5.0, official OpenDeck board variant and hardware revision v1.2.0. See dedicated firmware and hardware version message description for more details.
+Response indicates firmware version v4.0.8, official OpenDeck board variant and hardware revision v1.2.0. See dedicated firmware and hardware version message description for more details.
 
 #### Number of supported components
 
@@ -356,7 +385,7 @@ This request is used to find out maximum number of supported components on OpenD
 * Request: `F0 00 53 43 00 00 4D F7`
 * Response: `F0 00 53 43 01 00 60 20 20 30 F7`
 
-Returned values start after 6th byte, in following order:
+Returned values start after 6th byte, in following order (values for official OpenDeck board):
 
 * Maximum number of buttons (96) - This represents maximum number of digital inputs and analog inputs combined since analog inputs can be converted to digital inputs (see [here](#button)).
 * Maximum number of encoders (32)
@@ -376,7 +405,7 @@ This request will simply reboot the board.
 
 `SPECIAL_REQUEST_ID` value : `55`
 
-This request will first reset the board, and then boot the board into bootloader mode.
+This request will reboot the board into bootloader mode.
 
 * Request: `F0 00 53 43 00 00 55 F7`
 * Response: No response
