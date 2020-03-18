@@ -32,7 +32,7 @@ Table of Contents
     + [Custom requests](#custom-requests)
       - [Firmware version](#firmware-version)
       - [Hardware UID and version](#hardware-uid-and-version)
-      - [Firmware, hardware UID and hardware version](#firmware--hardware-uid-and-hardware-version)
+      - [Firmware, hardware UID and hardware version](#firmware-hardware-uid-and-hardware-version)
       - [Number of supported components](#number-of-supported-components)
       - [Reboot](#reboot)
       - [Bootloader mode](#bootloader-mode)
