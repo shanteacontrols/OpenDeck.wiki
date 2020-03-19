@@ -1,5 +1,4 @@
-This section will explain in depth OpenDeck System Exclusive protocol and how to configure the board using System Exclusive commands.
-
+This document will explain in depth OpenDeck System Exclusive protocol and how to configure the board using System Exclusive commands.
 *Note 1: numbers written like `this` represent hex notation*
 
 *Note 2: this documentation uses official OpenDeck board for examples of values*
@@ -32,7 +31,7 @@ Table of Contents
     + [Custom requests](#custom-requests)
       - [Firmware version](#firmware-version)
       - [Hardware UID and version](#hardware-uid-and-version)
-      - [Firmware, hardware UID and hardware version](#firmware-hardware-uid-and-hardware-version)
+      - [Firmware, hardware UID and hardware version](#firmware--hardware-uid-and-hardware-version)
       - [Number of supported components](#number-of-supported-components)
       - [Reboot](#reboot)
       - [Bootloader mode](#bootloader-mode)
@@ -40,14 +39,10 @@ Table of Contents
       - [Enable processing](#enable-processing)
       - [Disable processing](#disable-processing)
   * [Configuration messages](#configuration-messages)
-    + [MIDI block](#midi-block)
-      - [Features](#features)
-        * [Standard note off](#standard-note-off)
-        * [Running status](#running-status)
-        * [MIDI merge state](#midi-merge-state)
-        * [DIN MIDI state](#din-midi-state)
+    + [Global block](#global-block)
+      - [MIDI features](#midi-features)
       - [MIDI merge](#midi-merge)
-        * [Merge interface](#merge-interface)
+      - [Presets](#presets)
     + [Button configuration block](#button-configuration-block)
       - [Type](#type)
       - [MIDI message](#midi-message)
@@ -58,35 +53,27 @@ Table of Contents
       - [Enable or disable](#enable-or-disable)
       - [Invert state](#invert-state)
       - [Encoding mode](#encoding-mode)
-        * [7Fh01h encoding](#7fh01h-encoding)
-        * [3Fh41h encoding](#3fh41h-encoding)
-      - [MIDI ID](#midi-id-1)
+      - [MIDI ID / LSB](#midi-id---lsb)
       - [MIDI channel](#midi-channel-1)
       - [Pulses per step](#pulses-per-step)
+      - [Acceleration](#acceleration)
+      - [MIDI ID / MSB](#midi-id---msb)
+      - [Remote sync](#remote-sync)
     + [Analog configuration block](#analog-configuration-block)
       - [Enable or disable](#enable-or-disable-1)
       - [Invert](#invert)
       - [Type](#type-1)
-        * [Potentiometer/CC](#potentiometer-cc)
-        * [Potentiometer/Note](#potentiometer-note)
-        * [FSR](#fsr)
-        * [Button](#button)
-        * [NRPN, 7-bit](#nrpn--7-bit)
-        * [NRPN, 14-bit](#nrpn--14-bit)
-        * [Pitch Bend](#pitch-bend)
-      - [MIDI ID, LSB](#midi-id--lsb)
-      - [MIDI ID, MSB](#midi-id--msb)
-      - [Lower CC limit, LSB](#lower-cc-limit--lsb)
-      - [Lower CC limit, MSB](#lower-cc-limit--msb)
-      - [Upper CC limit, LSB](#upper-cc-limit--lsb)
-      - [Upper CC limit, MSB](#upper-cc-limit--msb)
+      - [MIDI ID / LSB](#midi-id---lsb-1)
+      - [MIDI ID / MSB](#midi-id---msb-1)
+      - [Lower CC limit / LSB](#lower-cc-limit---lsb)
+      - [Lower CC limit / MSB](#lower-cc-limit---msb)
+      - [Upper CC limit / LSB](#upper-cc-limit---lsb)
+      - [Upper CC limit / MSB](#upper-cc-limit---msb)
       - [MIDI channel](#midi-channel-2)
     + [LED configuration block](#led-configuration-block)
       - [LED color testing](#led-color-testing)
       - [LED blink testing](#led-blink-testing)
-      - [Hardware parameters](#hardware-parameters)
-        * [Fade time](#fade-time)
-        * [Start-up animation](#start-up-animation)
+      - [Global settings](#global-settings)
       - [Activation ID](#activation-id)
       - [RGB enable or disable](#rgb-enable-or-disable)
       - [Control type](#control-type)
@@ -458,105 +445,123 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 
 _Note: Bytes marked with asterisk aren't needed in certain scenarios._
 
-`BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are five options available:
+`BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are six options available:
 
-1. MIDI
-2. Button
-3. Encoder
+1. Global
+2. Buttons
+3. Encoders
 4. Analog
-5. LED
+5. LEDs
+6. Display
 
-Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter.
+Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter. For more detailed description of specific options, see the [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
 
-### MIDI block
+### Global block
 
-`BLOCK` value: `0`
+* `BLOCK` value: `0`
+* `SECTION` range: `0` - `2`
 
-MIDI block has the following sections:
+List of sections (`SECTION` value):
 
-1. Features
-2. Merge
+* `0` - MIDI features
+* `1` - MIDI merge
+* `2` - Presets
 
-#### Features
+#### MIDI features
 
-`SECTION` value: `0`
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `3`
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
+List of parameters (`INDEX` value):
 
-By default, all MIDI features are disabled. These are configurable MIDI features (parameters):
+* `0` - Standard note off
+* `1` - Running status
+* `2` - MIDI merge state
+* `3` - DIN MIDI state
 
-##### Standard note off
+Allowed values (`NEW_VALUE` value):
 
-`INDEX` value: `0`
-
-When disabled, note on with velocity 0 will be sent as note off. If enabled, note off event will be sent instead.
-
-##### Running status
-
-`INDEX` value: `1`
-
-This setting applies only to DIN MIDI out and it's used to reduce MIDI traffic. Read more about this feature [here](https://www.midikits.net/midi_analyser/running_status.htm). This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
-
-##### MIDI merge state
-
-`INDEX` value: `2`
-
-When enabled, incoming data from DIN MIDI in port can be merged with the data the board normally produces. DIN MIDI state must be enabled in order to use this option.
-
-##### DIN MIDI state
-
-`INDEX` value: `3`
-
-When enabled, all MIDI traffic is sent to DIN MIDI out port, and DIN MIDI In port is checked for incoming messages. When disabled, both ports are unused.
+* `0` - Disabled
+* `1` - Enabled
 
 #### MIDI merge
 
-`SECTION` value: `1`
+* `SECTION` value: `1`
+* `INDEX` range: `0` (only one parameter)
+* `NEW_VALUE` range: `0` - `3`
+* Default: `0`
 
-This section currently has only one parameter.
+List of parameters (`INDEX` value):
 
-1. Merge interface
+* `0` - Merge type
 
-##### Merge interface
+Allowed values (`NEW_VALUE` value):
 
-`INDEX` value: `0`
+* `0` - DIN to USB
+* `1` - DIN to DIN
+* `2` - OpenDeck master
+* `3` - OpenDeck slave
 
-`NEW_VALUE` value range: `0`-`1`
+#### Presets
 
-Specifies interface on which incoming data from DIN MIDI in port is forwarded to. Following options are available:
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `1`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0`
 
-- `0` - USB
-- `1` - DIN MIDI out
+List of parameters (`INDEX` value):
+
+* `0` - Active preset
+* `1` - Preset preservation state
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Active preset: `0`- `n` (depends on number of supported presets)
+* `1` - Preset preservation state: `0`- `1`
 
 ### Button configuration block
 
-`BLOCK` value: `1`
+* `BLOCK` value: `1`
+* `SECTION` range: `0` - `4`
 
-`INDEX` value range: `0`-`n` - represents button ID. Range depends on supported number of buttons and analog components combined since analog inputs can be converted to digital inputs. On official OpenDeck board, this number is 95. (total 96 components, 64 buttons and 32 analog components).
+List of sections (`SECTION` value):
 
-This block has the following sections:
-
-1. Type
-2. MIDI message
-3. MIDI ID
-4. On velocity
-5. MIDI channel
+* `0` - Type
+* `1` - MIDI message
+* `2` - MIDI ID
+* `3` - On velocity
+* `4` - MIDI channel
 
 #### Type
 
-`SECTION` value: `0`
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (momentary/latching)
+List of parameters (`INDEX` value):
 
-Denotes button type. Type can be momentary, which means that note off is sent as soon as button is released, or latching, which means that note off is sent on second button press. All buttons are configured as momentary by default.
+* Each parameter represents the index of the button
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Momentary
+* `1` - Latching
 
 #### MIDI message
 
-`SECTION` value: `1`
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `NEW_VALUE` range: `0` - `11`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`D`
+List of parameters (`INDEX` value):
 
-The following message types are supported:
+* Each parameter represents the index of the button
+
+Allowed values (`NEW_VALUE` value):
 
 * `0` - Notes
 * `1` - Program change
@@ -568,400 +573,621 @@ The following message types are supported:
 * `7` - MMC Pause
 * `8` - Realtime Clock
 * `9` - Realtime Start
-* `10` - Realtime Continue
-* `11` - Realtime Stop
-* `12` - Realtime Active Sensing
-* `13` - Realtime System Reset
-* `14` - Program Change, increment
-* `15` - Program Change, decrement
-* `16` - No MIDI message
-
-All buttons are configured to send notes by default.
+* `A` - Realtime Continue
+* `B` - Realtime Stop
+* `C` - Realtime Active Sensing
+* `D` - Realtime System Reset
+* `E` - Program Change, increment
+* `F` - Program Change, decrement
+* `10` - No MIDI message
+* `11` - OpenDeck preset change
 
 #### MIDI ID
 
-`SECTION` value: `2`
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: Incrementing (value matches parameter index)
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+List of parameters (`INDEX` value):
 
-Denotes MIDI ID number. Default value is button number (button 0 has default ID 0, button 1 has default ID 1 etc.). ID meaning depends on message type. For notes, it specifies note. For control change, it specifies controller number. For program change, it specifies program. For MMC messages, it specifies channel. For Realtime messages this parameter is ignored.
+* Each parameter represents the index of the button
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `7F`
 
 #### On velocity
 
-`SECTION` value: `3`
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `NEW_VALUE` range: `1` - `7F`
+* Default: `7F`
 
-`NEW_VALUE` value range: `1`-`7F` (1-127)
+List of parameters (`INDEX` value):
 
-Specifies velocity which will be sent when button is pressed. Default value is 127 for all buttons.
+* Each parameter represents the index of the button
+
+Allowed values (`NEW_VALUE` value):
+
+`NEW_VALUE` value range: `1` - `7F`
 
 #### MIDI channel
 
-`SECTION` value: `4`
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `NEW_VALUE` range: `1` - `10`
+* Default: `1`
 
-`NEW_VALUE` value range: `1`-`10` (1-16)
+List of parameters (`INDEX` value):
 
-Specifies MIDI channel for specific button index. MIDI channel 1 is set as default for all buttons.
+* Each parameter represents the index of the button
+
+Allowed values (`NEW_VALUE` value):
+
+* `1` - `10`
 
 ### Encoder configuration block
 
-`BLOCK` value: `2`
+* `BLOCK` value: `2`
+* `SECTION` range: `0` - `8`
 
-`INDEX` value range: `0`-`n` - represents encoder ID. Range depends on supported number of encoders. On official OpenDeck board, this number is 31 (total of 32 supported encoders).
+List of sections (`SECTION` value):
 
-This block has the following sections:
-
-1. Enabled/disabled
-2. Invert state
-3. Encoding mode
-4. MIDI ID
-5. MIDI channel
-
-Two digital inputs are required to connect single encoder.
+* `0` - Enabled/disabled
+* `1` - Invert state
+* `2` - Encoding mode
+* `3` - MIDI ID / LSB
+* `4` - MIDI channel
+* `5` - Pulses per step
+* `6` - Acceleration
+* `7` - MIDI ID / MSB
+* `8` - Remote sync
 
 #### Enable or disable
 
-`SECTION` value: `0`
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
+List of parameters (`INDEX` value):
 
-Enables or disables encoder. All encoders are disabled by default. Enabling encoder disables two buttons. To calculate encoder ID from a button ID see [getEncoderPair](https://github.com/paradajz/OpenDeck/blob/master/src/firmware/board/avr/variants/opendeck/Encoders.cpp#L34) function.
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Enabled
 
 #### Invert state
 
-`SECTION` value: `1`
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (not inverted/inverted)
+List of parameters (`INDEX` value):
 
-When enabled, encoder will send inverted MIDI CC messages in different directions. Default option is disabled for all encoders.
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Enabled
 
 #### Encoding mode
 
-`SECTION` value: `2`
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `8`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (7Fh01h/3Fh41h)
+List of parameters (`INDEX` value):
 
-Denotes encoder encoding mode. There two options:
+* Each parameter represents the index of the encoder
 
-1. 7Fh01h encoding
-2. 3Fh41h encoding
+Allowed values (`NEW_VALUE` value):
 
-Default option is 7Fh01h for all encoders.
+* `0` - 7Fh01h encoding
+* `1` - 3Fh41h encoding
+* `2` - Program change
+* `3` - Control change
+* `4` - Preset change
+* `5` - Pitch bend
+* `6` - NRPN 7-bit
+* `7` - NPRN 8-bit
+* `8` - Control change 14-bit
 
-##### 7Fh01h encoding
+#### MIDI ID / LSB
 
-When this mode is active, encoder will send CC message with value 127 in one direction, and value 1 in other direction.
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: Incrementing (value matches parameter index)
 
-##### 3Fh41h encoding
+List of parameters (`INDEX` value):
 
-When this mode is active, encoder will send CC message with value 63 in one direction, and value 65 in other direction.
+* Each parameter represents the index of the encoder
 
-#### MIDI ID
+Allowed values (`NEW_VALUE` value):
 
-`SECTION` value: `3`
-
-`NEW_VALUE` value range: `0`-`7F` (0-127)
-
-Denotes the MIDI CC number for each encoder. Default value is same as encoder ID.
+* `0` - `7F`
 
 #### MIDI channel
 
-`SECTION` value: `4`
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `1` - `10`
+* Default: `1`
 
-`NEW_VALUE` value range: `1`-`10` (1-16)
+List of parameters (`INDEX` value):
 
-Specifies MIDI channel for specific encoder index. MIDI channel 1 is set as default for all encoders.
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `10`
 
 #### Pulses per step
 
-`SECTION` value: `5`
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `2` - `4`
+* Default: `4`
 
-`NEW_VALUE` value range: `2`-`4` (2-4)
+List of parameters (`INDEX` value):
 
-Specifies amount of steps encoder generates per step. Default value is 4 for all encoders.
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `2` - `4`
+
+#### Acceleration
+
+* `SECTION` value: `6`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `3`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Slow
+* `2` - Medium
+* `3` - Fast
+
+#### MIDI ID / MSB
+
+* `SECTION` value: `7`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `7F`
+
+#### Remote sync
+
+* `SECTION` value: `8`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the encoder
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Enabled
 
 ### Analog configuration block
 
-`BLOCK` value: `3`
+* `BLOCK` value: `3`
+* `SECTION` range: `0` - `8`
 
-`INDEX` value range: `0`-`n` - represents analog ID. Range depends on supported number of analog components. On official OpenDeck board, this number is 31 (total of 32 supported analog components).
+List of sections (`SECTION` value):
 
-This block has the following sections:
-
-1. Enabled/disabled
-2. Invert state
-3. Type
-4. MIDI ID, LSB
-5. MIDI ID, MSB
-5. Lower CC limit, LSB
-6. Lower CC limit, MSB
-7. Upper CC limit, LSB
-8. Upper CC limit, MSB
-9. MIDI channel
+* `0` - Enabled/disabled
+* `1` - Invert state
+* `2` - Type
+* `3` - MIDI ID / LSB
+* `4` - MIDI ID / MSB
+* `5` - Lower CC limit / LSB
+* `6` - Lower CC limit / MSB
+* `7` - Upper CC limit / LSB
+* `8` - Upper CC limit / MSB
+* `9` - MIDI channel
 
 #### Enable or disable
 
-`SECTION` value: `0`
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
+List of parameters (`INDEX` value):
 
-Enables or disables analog input. By default, all analog inputs are disabled.
+* Each parameter represents the index of the analog component
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Enabled
 
 #### Invert
 
-`SECTION` value: `1`
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (not inverted/inverted)
+List of parameters (`INDEX` value):
 
-When enabled, analog input will send inverted MIDI CC messages in each direction. By default, this option is disabled for all analog inputs.
+* Each parameter represents the index of the analog component
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Disabled
+* `1` - Enabled
 
 #### Type
 
-`SECTION` value: `2`
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`5`
+List of parameters (`INDEX` value):
 
-Analog inputs can behave differently based on selected type. Following types are available:
+* Each parameter represents the index of the analog component
 
-* `1` - Potentiometer with CC message
-* `2` - Potentiometer with note message
-* `3` - FSR
-* `4` - Button
-* `5` - NRPN, 7-bit
-* `6` - NRPN, 14-bit
-* `7` - Pitch Bend
+Allowed values (`NEW_VALUE` value):
 
-Default option is potentiometer with CC message for all analog inputs.
+* `0` - Potentiometer with CC message, 7-bit
+* `1` - Potentiometer with note message
+* `2` - FSR
+* `3` - Button
+* `4` - NRPN, 7-bit
+* `5` - NRPN, 14-bit
+* `6` - Pitch Bend
+* `7` - Potentiometer with CC message, 14-bit
 
-##### Potentiometer/CC
+#### MIDI ID / LSB
 
-`NEW_VALUE` value: `0`
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: Incrementing (value matches parameter index)
 
-Most common analog input. Sends CC values with 0-127 value range based on position.
+List of parameters (`INDEX` value):
 
-##### Potentiometer/Note
+* Each parameter represents the index of the analog component
 
-`NEW_VALUE` value: `1`
+Allowed values (`NEW_VALUE` value):
 
-Same as potentiometer with CC message, except that it sends MIDI note with changing velocity instead of CC messages.
+* `0` - `7F`
 
-##### FSR
+#### MIDI ID / MSB
 
-`NEW_VALUE` value: `2`
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: 0
 
-Force-sensitive resistor. Sends MIDI note with velocity. Velocity depends on initially applied pressure. CC number for analog ID used as FSR is used as MIDI note. Note MIDI channel is used.
+List of parameters (`INDEX` value):
 
-##### Button
+* Each parameter represents the index of the analog component
 
-`NEW_VALUE` value: `3`
+Allowed values (`NEW_VALUE` value):
 
-Standard button. Once analog input is configured as button, all settings that can be applied to button become valid. Button ID is calculated as sum of analog input and total number of buttons. For instance, if first analog input is configured as button (index 0), its button index is 64 (there are 64 button inputs on official OpenDeck board, 0-63). Analog inputs cannot be configured as encoders.
+* `0` - `7F`
 
-##### NRPN, 7-bit
+#### Lower CC limit / LSB
 
-`NEW_VALUE` value: `4`
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: 0
 
-Sends 7-bit NRPN messages. 7-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has standard range of 0-127.
+List of parameters (`INDEX` value):
 
-##### NRPN, 14-bit
+* Each parameter represents the index of the analog component
 
-`NEW_VALUE` value: `5`
+Allowed values (`NEW_VALUE` value):
 
-Sends 14-bit NRPN messages. 14-bit NPRN allows sending of CC messages with MIDI ID being 0-16383. CC value has also range of 0-16383.
+* `0` - `7F`
 
-##### Pitch Bend
+#### Lower CC limit / MSB
 
-`NEW_VALUE` value: `6`
+* `SECTION` value: `6`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: 0
 
-Sends 14-bit Pitch Bend messages. Similar to CC message, just with larger range (0-16383).
+List of parameters (`INDEX` value):
 
-#### MIDI ID, LSB
+* Each parameter represents the index of the analog component
 
-`SECTION` value: `3`
+Allowed values (`NEW_VALUE` value):
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+* `0` - `7F`
 
-Denotes lower 7 bits of MIDI ID. Default value is analog ID, ie. first analog input (index 0) has MIDI ID 0, second (index 1) has MIDI ID 1 etc. Meaning of MIDI ID varies depending on specified analog type. For Poteniometer/CC type, it specifies controller number for CC messages. For Potentiometer/Note and FSR types, it specifies note number. For 7-bit and 14-bit NPRN messages, it specifies lower 7-bits of controller number.
+#### Upper CC limit / LSB
 
-#### MIDI ID, MSB
+* `SECTION` value: `7`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: `7F`
 
-`SECTION` value: `4`
+List of parameters (`INDEX` value):
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+* Each parameter represents the index of the analog component
 
-Denotes upper 7 bits of MIDI ID. Used only for 7-bit and 14-bit NPRN messages where it specifies upper 7-bits of controller number.
+Allowed values (`NEW_VALUE` value):
 
-#### Lower CC limit, LSB
+* `0` - `7F`
 
-`SECTION` value ID: `5`
+#### Upper CC limit / MSB
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+* `SECTION` value: `8`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: `0`
 
-Denotes lower 7-bits of minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled.
+List of parameters (`INDEX` value):
 
-#### Lower CC limit, MSB
+* Each parameter represents the index of the analog component
 
-`SECTION` value ID: `6`
+Allowed values (`NEW_VALUE` value):
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
-
-Denotes upper 7 bits of minimum CC value. Default value is 0. If any other value is specified, CC range gets scaled. Used only for 14-bit NRPN messages.
-
-#### Upper CC limit, LSB
-
-`SECTION` value ID: `7`
-
-`NEW_VALUE` value range: `0`-`7F` (0-127)
-
-Denotes lower 7 bits of maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled.
-
-#### Upper CC limit, MSB
-
-`SECTION` value ID: `8`
-
-`NEW_VALUE` value range: `0`-`7F` (0-127)
-
-Denotes upper 7 bits of maximum CC value. Default value is 127. If any other value is specified, CC range gets scaled. Used only for 14-bit NRPN messages. Together with LSB byte of upper CC limit, default value is 16383 for those messages.
+* `0` - `7F`
 
 #### MIDI channel
 
-`SECTION` value: `9`
+* `SECTION` value: `8`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `1` - `10`
+* Default: `1`
 
-`NEW_VALUE` value range: `1`-`10` (1-16)
+List of parameters (`INDEX` value):
 
-Specifies MIDI channel for specific analog index. MIDI channel 1 is set as default for all analog inputs.
+* Each parameter represents the index of the analog component
+
+Allowed values (`NEW_VALUE` value):
+
+* `1` - `10`
 
 ### LED configuration block
 
-`BLOCK` value: `4`
+* `BLOCK` value: `4`
+* `SECTION` range: `0` - `6`
 
-This block has the following sections:
+List of sections (`SECTION` value):
 
-1. LED color testing
-2. LED blink testing
-3. Hardware parameters
-4. Activation note
-5. RGB enabled/disabled
-6. Control type
-7. MIDI channel
+* `0` - LED color testing
+* `1` - LED blink testing
+* `2` - Global settings
+* `3` - Activation note
+* `4` - RGB enabled/disabled
+* `5` - Control type
+* `6` - MIDI channel
 
 #### LED color testing
 
-`SECTION` value: `0`
+*Note: this is not persistent setting*
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `0` - `7`
 
-`NEW_VALUE` value range: `0`-`7` (0-7)
+List of parameters (`INDEX` value):
 
-This setting isn't persistent, that is, when board is rebooted all LEDs are off. `NEW_VALUE` byte represents LED color. Table below shows correct values for specific colors.
+* Each parameter represents the index of the LED
 
-| `NEW_VALUE` | LED color      |
-|-------------|----------------|
-| 0           | Off (no color) |
-| 1           | Red            |
-| 2           | Green          |
-| 3           | Yellow         |
-| 4           | Blue           |
-| 5           | Magenta        |
-| 6           | Cyan           |
-| 7           | White          |
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Off (no color)
+* `1` - Red
+* `2` - Green
+* `3` - Yellow
+* `4` - Blue
+* `5` - Magenta
+* `6` - Cyan
+* `7` - White
 
 When testing single color LED, color setting is ignored. When using `GET` message in this section for single color LED, Red color is returned (value `1`).
 
 #### LED blink testing
 
-`SECTION` value: `1`
+*Note: this is not persistent setting. LED must be turned on for this setting to take any effect.*
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `0` - `1`
 
-`NEW_VALUE` value range: `0`-`1` (0-1)
+List of parameters (`INDEX` value):
 
-This setting isn't persistent, that is, when board is rebooted all LEDs are off. LED must be turned on for this setting to take any effect.
+* Each parameter represents the index of the LED
 
-Board supports up to 48 single color LEDs, or 16 RGB LEDs.
+Allowed values (`NEW_VALUE` value):
 
-#### Hardware parameters
+* `0` - Disabled
+* `1` - Enabled
 
-`SECTION` value: `2`
+#### Global settings
 
-`INDEX` value range: `0`-`2`
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `2`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0`
 
-LED block has several hardware parameters which can be configured.
+List of parameters (`INDEX` value):
 
-1. Fade time
-2. Start-up animation
+* `0` - Blink with MIDI clock
+* `1` - Fade speed
+* `2` - Enable startup animation
 
-##### Fade time
+Allowed values (`NEW_VALUE` value):
 
-`INDEX` value: `1`
-
-`NEW_VALUE` value range: `0`-`A` (0-10)
-
-Speed at which LEDs reach on or off state. Default value is 0, which means fading is disabled by default.
-
-##### Start-up animation
-
-`INDEX` value: `2`
-
-`NEW_VALUE` value range: `0`-`1` (enabled/disabled)
-
-Start-up animation. When enabled, all connected LEDs will slowly turn on and then turn off. Default value is `0` (disabled).
+* `0` - Enable blink with MIDI clock: `0`- `1`
+* `1` - Fade speed: `0`- `1`
+* `2` - Enable startup animation: `0`- `10`
 
 #### Activation ID
 
-`SECTION` value: `3`
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: Incrementing (value matches parameter index)
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+List of parameters (`INDEX` value):
 
-`NEW_VALUE` value range: `0`-`7F` (0-127)
+* Each parameter represents the index of the LED
 
-Sets the MIDI note/CC number which controls the LED. By default, activation note is same as LED ID, so, activation note for LED with index 0 is 0, note for LED with index 1 is 1 etc. For more info about controlling LEDs, [see here](https://github.com/paradajz/OpenDeck/wiki/LED-control).
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `7F`
 
 #### RGB enable or disable
 
-`SECTION` value: `4`
+*Note: Even though number of supported RGB LEDs is total number of LEDs divided by 3, this command takes as an argument single-color LED index.*
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 48. Even though number of supported RGB LEDs is total number of LEDs divided by 3, this command takes as an argument total number of LEDs. Reason for this is to enable copying of MIDI channel, local control and activation ID parameters from current calculated RGB LED index/color to other two LEDs (RGB LED is three normal LEDs handled as one LED in firmware). For instance, RGB LED 1 is actually single LED 1, 9 and 17. As an example, LED 1 has assigned MIDI channel 1, LED 9 has MIDI channel 2 and LED 17 has MIDI channel 3. If RGB LED enable command is requested for LED 17, LEDs 1, 9 and 17 will all have MIDI channel 3. Same is valid for local control and activation ID parameters.
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
 
-`NEW_VALUE` value range: `0`-`1` (disabled/enabled)
+List of parameters (`INDEX` value):
 
-Enables or disables RGB LED. All RGB LEDs are disabled by default. Enabling RGB LED disables three single LEDs. To find RGB ID from single LED ID, see [getRGBID](https://github.com/paradajz/OpenDeck/blob/master/src/firmware/board/avr/variants/opendeck/LEDs.cpp#L46) function.
+* Each parameter represents the index of the LED
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `1`
 
 #### Control type
 
-`SECTION` value: `5`
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `0` - `9`
+* Default: `0`
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+List of parameters (`INDEX` value):
 
-`NEW_VALUE` value range: `0`-`5`
+* Each parameter represents the index of the LED
 
-Specifies LED control type. The following LED control types are available:
+Allowed values (`NEW_VALUE` value):
 
-  * MIDI in, Note+CC (`NEW_VALUE`: `0`)
-  * Local - Note (`NEW_VALUE`: `1`)
-  * MIDI in, CC+Note (`NEW_VALUE`: `2`)
-  * Local - CC (`NEW_VALUE`: `3`)
-  * MIDI in, Program change (`NEW_VALUE`: `4`)
-  * Local - Program change (`NEW_VALUE`: `5`)
-
-See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
+* `0` - MIDI in / Note for LED state, CC for LED blinking
+* `1` - Local / Note for LED state, no blinking
+* `2` - MIDI in / CC for LED state, Note for LED blinking
+* `3` - Local / CC for LED state, no blinking
+* `4` - MIDI in / Program change for LED state, no blinking
+* `5` - Local / Program change for LED state, no blinking
+* `6` - MIDI in / Note for LED state and LED blinking
+* `7` - Local / Note for LED state and LED blinking
+* `8` - MIDI in / CC for LED state and LED blinking
+* `9` - Local / CC for LED state and LED blinking
 
 #### Activation velocity
 
-`SECTION` value: `6`
+* `SECTION` value: `6`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `1` - `7F`
+* Default: `7F`
 
-`INDEX` value range: `0`-`n` - represents LED ID. Range depends on supported number of LEDs. On official OpenDeck board, this number is 47 (total of 48 supported LEDs).
+List of parameters (`INDEX` value):
 
-`NEW_VALUE` value range: `1`-`127`
+* Each parameter represents the index of the LED
 
-Specifies velocity which will turn on single-color LED. Default value is 127. Any other velocity other than configured one will turn the LED off. For RGB LEDs, [velocity-table](https://github.com/paradajz/OpenDeck/wiki/LED-control#state-color-handling) is used.
+Allowed values (`NEW_VALUE` value):
+
+* `1` - `7F`
 
 #### MIDI channel
 
+* `SECTION` value: `7`
+* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `NEW_VALUE` range: `1` - `10`
+* Default: `1`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the LED
+
 `SECTION` value: `7`
 
-`NEW_VALUE` value range: `1`-`10` (1-16)
+Allowed values (`NEW_VALUE` value):
 
-Specifies incoming MIDI channel which will control specific LED index. MIDI channel 1 is set as default for all LEDs.
+* `1` - `10`
+
+### Display configuration block
+
+* `BLOCK` value: `5`
+* `SECTION` range: `0` - `1`
+
+List of sections (`SECTION` value):
+
+* `0` - Features
+* `1` - Settings
+
+#### Features
+
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `4`
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Enable display
+* `1` - Welcome message on startup
+* `2` - SW/HW version info on startup
+* `3` - MIDI event retention
+* `4` - Alternate MIDI display
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `1`
+
+#### Settings
+
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `3`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Display controller
+* `1` - Display resolution
+* `2` - MIDI event time
+* `3` - Octave normalization value
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Display controller:
+  * `0` - Invalid
+  * `1` - SSD1306
+* `1` - Display resolution:
+  * `0` - Invalid
+  * `1` - 128x64
+  * `2` - 128x32
+* `2` - MIDI event time: `1`- `5`
+* `3` - Octave normalization value: `0` - `7F`
 
 ## Component info messages
 
