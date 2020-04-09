@@ -401,7 +401,7 @@ In total, board supports maximum of 8 analog inputs.
 
 ### Official OpenDeck board
 
-Available on [this link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/v1.2.0/OpenDeck-r1.2.0.pdf).
+Available on [this link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/OpenDeck-r1.2.2.pdf).
 
 ### Arduino Uno
 
