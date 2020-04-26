@@ -129,15 +129,15 @@ Note: Mac OS X 10.13 or higher is required. On Linux, script should be run with 
 
 4) Select the board on which to update the firmware. Following text should appear (taken on Linux):
 
-Info: In case of errors please run this script with super-user rights.
-Please select the board for which you want to update firmware:
-     1	bergamot
-     2	leonardo
-     3	mega2560
-     4	mega2560_jose
-     5	promicro
-     6	teensy2pp
-     7	uno
+    Info: In case of errors please run this script with super-user rights.
+    Please select the board for which you want to update firmware:
+         1	bergamot
+         2	leonardo
+         3	mega2560
+         4	mega2560_jose
+         5	promicro
+         6	teensy2pp
+         7	uno
 
 5) Once the board is selected, FW update process will be finished usually within 30 seconds, depending on the board. After that, terminal window will automatically close and board will automatically load the new firmware.
 
