@@ -120,7 +120,7 @@ To update the firmware on these boards, follow these steps:
 2) Extract downloaded OpenDeck release archive file and go to `scripts` directory
 3) Depending on your OS, do the following:
 
-* Windows: Open `hid_dfu_windows.bat` in `scripts` directory
+* Windows: Open `hid_dfu.bat` in `scripts` directory
 * Mac OS X / Linux: Open terminal window in root OpenDeck directory and type the following:
 
 `chmod +x scripts/hid_dfu.sh && ./scripts/hid_dfu.sh`
