@@ -120,28 +120,24 @@ To update the firmware on these boards, follow these steps:
 2) Extract downloaded OpenDeck release archive file and go to `scripts` directory
 3) Depending on your OS, do the following:
 
-* Windows: Open `hid_dfu_windows.bat`
-* Mac OS X: Open terminal window in `scripts` directory and type the following:
+* Windows: Open `hid_dfu_windows.bat` in `scripts` directory
+* Mac OS X / Linux: Open terminal window in root OpenDeck directory and type the following:
 
-`chmod +x hid_dfu_mac.sh && ./hid_dfu_mac.sh`
+`chmod +x scripts/hid_dfu.sh && ./scripts/hid_dfu.sh`
 
-Note: Mac OS X 10.13 or higher is required.
-
-* Linux: Open terminal window in `scripts` directory and type the following:
-
-`chmod +x hid_dfu_linux.sh && ./hid_dfu_linux.sh`
+Note: Mac OS X 10.13 or higher is required. On Linux, script should be run with sudo.
 
 4) Select the board on which to update the firmware. Following text should appear (taken on Linux):
 
-        Info: In case of errors please run this script with super-user rights.
-        Please select the board for which you want to update firmware:
-        1 - Official OpenDeck board
-        2 - Arduino Mega
-        3 - Arduino Uno
-        4 - Arduino Leonardo
-        5 - Arduino Pro Micro
-        6 - Teensy++ 2.0
-        7 - Arduino Mega6mux
+Info: In case of errors please run this script with super-user rights.
+Please select the board for which you want to update firmware:
+     1	bergamot
+     2	leonardo
+     3	mega2560
+     4	mega2560_jose
+     5	promicro
+     6	teensy2pp
+     7	uno
 
 5) Once the board is selected, FW update process will be finished usually within 30 seconds, depending on the board. After that, terminal window will automatically close and board will automatically load the new firmware.
 
