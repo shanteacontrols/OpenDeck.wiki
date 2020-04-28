@@ -116,7 +116,7 @@ Official OpenDeck board version v1.2.1 and up, as well as all other Arduino/Teen
 
 To update the firmware on these boards, follow these steps:
 
-1) Reboot board to bootloader mode
+1) [Reboot board to bootloader mode)(#bootloader-entry)
 2) Extract downloaded OpenDeck release archive file and go to `scripts` directory
 3) Depending on your OS, do the following:
 
