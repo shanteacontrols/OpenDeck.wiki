@@ -55,7 +55,7 @@ OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/O
 
 # Building the code
 
-OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. In general, targets starting with `fw_` are used to compile the firmware, and targets starting with `boot_` are used to compile bootloaders. To see which targets are available, open `targets.txt` file in `src` directory of repository.
+OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. To see which targets are available, open `targets.json` file in root directory of repository.
 
 The following syntax must be used:
 
