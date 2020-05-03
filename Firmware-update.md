@@ -6,16 +6,13 @@ Firmware on all OpenDeck boards can be updated using built-in bootloader, which 
     + [Web UI](#web-ui)
     + [SysEx](#sysex)
   * [Hardware-based entry](#hardware-based-entry)
-    + [Official OpenDeck board v1.1.x](#official-opendeck-board-v11x)
-    + [Official OpenDeck boards v1.2.x](#official-opendeck-boards-v12x)
+    + [Official OpenDeck boards](#official-opendeck-boards)
     + [Arduino Uno](#arduino-uno)
     + [Arduino Mega](#arduino-mega)
     + [Arduino Leonardo](#arduino-leonardo)
     + [Arduino Pro Micro](#arduino-pro-micro)
     + [Teensy++ 2.0](#teensy---20)
 - [Updating firmware](#updating-firmware)
-  * [Official OpenDeck boards v1.1.x and v1.2.0](#official-opendeck-boards-v11x-and-v120)
-  * [Every other OpenDeck board](#every-other-opendeck-board)
 
 ## Getting new firmware
 
@@ -51,16 +48,7 @@ To activate bootloader mode manually by sending SysEx message, send the followin
 
 Hardware-based bootloader entry can always be used even if OpenDeck firmware is corrupted. For this reason, it is not possible to "brick" the OpenDeck boards when firmware update is performed. This method varies on different boards.
 
-#### Official OpenDeck board v1.1.x
-
-This board can be booted into bootloader mode by using MIDI cable using following steps:
-
-1) Unplug the board from PC
-2) Connect MIDI in port to MIDI out port
-3) Connect the board to PC
-4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on) and unplug MIDI cable from the board
-
-#### Official OpenDeck boards v1.2.x
+#### Official OpenDeck boards
 
 These board variants have two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with following steps:
 
@@ -87,30 +75,6 @@ Connect GND and MISO pins located on the ATmega2560 programming header together 
 ## Updating firmware
 
 **IMPORTANT: After the firmware update, board sometimes initializes the internal EEPROM memory which can take some time. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case. After this process is done, LED indicators on the board blink alternatively few times.**
-
-### Official OpenDeck boards v1.1.x and v1.2.0
-
-These boards use [LUFA Mass storage bootloader](http://fourwalledcubicle.com/blog/2013/03/magic/) for firmware updating. When the board is in bootloader mode it will show on PC as removable drive called "OpenDeck".
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_disk.png)
-_Windows OS showing the OpenDeck drive_
-
-The drive contains two files: `EEPROM.BIN` and `FLASH.BIN`.
-
-![OPENDECK drive contents](https://github.com/paradajz/OpenDeck/blob/master/bin/img/btldr_contents.png)
-
-`EEPROM.BIN` file contains all configuration data stored on board. `FLASH.BIN` file is firmware currently on board.
-
-If you're using macOS, please note that this bootloader is incompatible with Finder app. Finder tries to copy some files to every drive which "confuses" this bootloader. Because of this, firmware cannot be updated using Finder. Please use terminal to copy only `FLASH.bin` to OpenDeck drive or some other file manager.
-
-When updating new firmware, several steps are necessary:
-
-1) Enter bootloader mode
-2) Delete the existing `FLASH.BIN` file
-3) Copy new `FLASH.bin` on drive. If any warnings appear, ignore them. `FLASH.bin` can be located in directory under `bin/compiled/opendeck/` in extracted OpenDeck release.
-4) Eject the drive - **Do not** just unplug the board from USB port because the board will stay in Firmware update mode that way, even though firmware will actually be updated. If using Windows, please use "Eject" command available when right-clicking the drive. **"Safely remove drive" option won't work in Windows**. When using other OS, use the appropriate command.
-
-### Every other OpenDeck board
 
 Official OpenDeck board version v1.2.1 and up, as well as all other Arduino/Teensy boards are using [LUFA HID bootloader](http://fourwalledcubicle.com/blog/2013/03/the-new-lufa-bootloader/).
 
