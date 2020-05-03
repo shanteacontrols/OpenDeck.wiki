@@ -55,7 +55,7 @@ The tables below list correct way of connecting the pins between the programmer 
 
 _Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header._
 
-Each Arduino board contains ICSP header on which all the listed are located (except for the reset pin - for this use case use pin 10):
+Each Arduino board contains ICSP header on which all the listed pins are located (except for the reset pin - for this use case use pin 10):
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/icsp.jpg "ICSP pinout")
 
