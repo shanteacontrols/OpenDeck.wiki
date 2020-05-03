@@ -20,7 +20,7 @@ Latest OpenDeck firmware version can be always found in [releases](https://githu
 
 ## Bootloader entry
 
-All OpenDeck boards with bootloader support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version. Once the board has received bootloader mode request, the board will first slowly fade out any connected and turned on LEDs on the board until they're turned off. After this two integrated LEDs on board will be turned on. Depending on the board variant, OpenDeck uses different bootloaders and therefore, different firmware update procedures.
+All OpenDeck boards with bootloader support two ways of activating firmware update (bootloader) mode. First one is through software, and second through hardware. Note that software trigger can be used only if OpenDeck firmware isn't corrupted. Hardware triggering differs depending on the board version. Once the board has received bootloader mode request, it will automatically reboot. After this two integrated LEDs on board will be turned on.
 
 ### Software-based entry
 
