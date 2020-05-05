@@ -18,14 +18,20 @@ It is assumed here Ubuntu 16.04 or higher is used, or alternatively, same versio
 
 Run the following commands from terminal to download the necessary packages:
 
-    cd
-    sudo apt-get install -y wget make srecord git avrdude exuberant-ctags
-    git clone https://github.com/Synapseware/avr-toolchain
-    tar xzf avr-toolchain/toolchain/avr8-gnu-toolchain-3.6.2.1759-linux.any.x86_64.tar.gz
-    rm avrtoolchain.tar.gz
-    sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
-    echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bashrc
-    source ~/.bashrc
+```
+cd
+sudo apt-get install -y wget make srecord git avrdude exuberant-ctags
+git clone https://github.com/Synapseware/avr-toolchain
+tar xzf avr-toolchain/toolchain/avr8-gnu-toolchain-3.6.2.1759-linux.any.x86_64.tar.gz
+rm avrtoolchain.tar.gz
+sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
+wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/RC2.1/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2 -O armtoolchain.tar.bz2
+tar xjf armtoolchain.tar.bz2
+rm armtoolchain.tar.bz2
+sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
+echo 'export PATH="/usr/local/avr/bin:/usr/local/arm-none-abi/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
 
 Notes if using Ubuntu 18.04:
 
@@ -38,14 +44,17 @@ Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/
 
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
 
-    cd
-    brew install wget make srecord git avrdude grep coreutils findutils ctags
-    wget http://www.microchip.com/mymicrochip/filehandler.aspx?ddocname=en605765 -O avrtoolchain.tar.gz
-    tar xzf avrtoolchain.tar.gz
-    rm avrtoolchain.tar.gz
-    sudo ln -s $(pwd)/avr8-gnu-toolchain-darwin_x86_64/ /usr/local/avr
-    echo 'export PATH="/usr/local/avr/bin:$PATH"' >> ~/.bash_profile
-    source ~/.bash_profile
+```
+cd
+brew tap osx-cross/avr
+brew install git wget avr-gcc coreutils findutils srecord jq avrdude grep ctags
+wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-mac.tar.bz2 -O armtoolchain.tar.bz2
+tar xjf armtoolchain.tar.bz2
+rm armtoolchain.tar.bz2
+sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
+echo 'export PATH="/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bash_profile
+source ~/.bash_profile
+```
 
 # Cloning OpenDeck repository
 
