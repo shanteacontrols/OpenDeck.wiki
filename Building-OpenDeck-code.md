@@ -20,7 +20,7 @@ Run the following commands from terminal to download the necessary packages:
 
 ```
 cd
-sudo apt-get install -y wget make srecord git avrdude exuberant-ctags
+sudo apt-get install -y wget make srecord git avrdude
 git clone https://github.com/Synapseware/avr-toolchain
 tar xzf avr-toolchain/toolchain/avr8-gnu-toolchain-3.6.2.1759-linux.any.x86_64.tar.gz
 rm avrtoolchain.tar.gz
