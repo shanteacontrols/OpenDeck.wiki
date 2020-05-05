@@ -29,7 +29,7 @@ wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/RC2.1/gcc
 tar xjf armtoolchain.tar.bz2
 rm armtoolchain.tar.bz2
 sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
-echo 'export PATH="/usr/local/avr/bin:/usr/local/arm-none-abi/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="/usr/local/avr/bin:/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
