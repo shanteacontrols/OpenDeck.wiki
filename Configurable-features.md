@@ -35,7 +35,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Activation velocity section](#activation-velocity-section)
   * [MIDI channel](#midi-channel-3)
 - [Display block](#display-block)
-  * [Hardware section](#hardware-section)
+  * [Settings section](#settings-section)
   * [Features section](#features-section)
 ## Global block
 
@@ -268,21 +268,21 @@ Each LED can have assigned any MIDI channel (1-16) which will control the select
 
 This block is used to configure display connected to OpenDeck boards.
 
-### Hardware section
+### Settings section
 
-This section is used to configure hardware controller on display. Section has the following settings:
+This section has the following settings:
 
-* **Display enabled** - Controls whether the display usage is enabled or not.
 * **Display controller** - Specifies controller used on display. Currently only SSD1306 controller is supported.
 * **Display resolution** - Specifies display resolution. Currently supported resolutions are 128x64px and 128x32px.
+* **MIDI event time** - Specifies time in seconds the last MIDI event will stay on the display if MIDI event retention isn't enabled. If value 0 is set, it will be interpreted as infinite message duration, that is, last sent/received MIDI message will stay on display until it's powered off.
+* **Octave normalization** - Used to increase or decrease octave display when note display is used instead of MIDI note number.
 * **I2C address** - Sets the I2C address of the display.
 
 ### Features section
 
 This section controls various display settings:
 
+* **Display enabled** - Controls whether the display usage is enabled or not.
 * **Welcome message on startup** - If enabled, "Welcome!" text will be displayed one character at the time when the board is powered on.
 * **Version info on startup** - If enabled, firmware and board version will be displayed when the board is powered on. If welcome message is enabled as well, this info will be displayed after that message.
-* **MIDI event retention** - If enabled, last MIDI input or output event will stay on display indefinitely.
-* **MIDI event time** - Specifies time in seconds the last MIDI event will stay on the display if MIDI event retention isn't enabled. Allowed values are 1-5 seconds.
 * **Alternate note display** - When disabled, MIDI notes will be displayed as numbers (0-127). Otherwise, note/octave notation will be used instead (ie. C#4). Disabled by default.
