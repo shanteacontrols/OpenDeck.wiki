@@ -100,7 +100,7 @@ Buttons can send following messages:
   * **Change OpenDeck preset** - No MIDI message is being sent (sent on press only - button type is ignored).
   * **None** - No MIDI message is being sent.
   * **Multi Value IncReset Note** - Each successive press will send MIDI note with increasing velocity. In this mode, velocity value is treated like step value by which each next sent velocity value is summed. For example, if velocity is set to 32, first sent MIDI note will have velocity 32, then 64, then 96 etc. Once the value reaches 127, next press will start from configured velocity (step) value. Sent on press only - button type is ignored.
-   * **Multi Value IncDec Note** - Similar to Multi Value IncReset Note mode - once the velocity reaches maximum value, next press will decrement the value until 0 is reached. This is more akin to how the actual multi-position switches behave.  Sent on press only - button type is ignored.
+   * **Multi Value IncDec Note** - Similar to Multi Value IncReset Note mode - once the velocity reaches maximum value, next presses will decrement the value until 0 is reached. This is more akin to how the actual multi-position switches behave.  Sent on press only - button type is ignored.
    * **Multi Value IncReset CC** - Same as Multi Value IncReset Note, only CC message is sent instead of Note.
    * **Multi Value IncDec CC** - Same as Multi Value IncDec Note, only CC message is sent instead of Note.
   
