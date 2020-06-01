@@ -275,6 +275,7 @@ This section is used to configure hardware controller on display. Section has th
 * **Display enabled** - Controls whether the display usage is enabled or not.
 * **Display controller** - Specifies controller used on display. Currently only SSD1306 controller is supported.
 * **Display resolution** - Specifies display resolution. Currently supported resolutions are 128x64px and 128x32px.
+* **I2C address** - Sets the I2C address of the display.
 
 ### Features section
 
