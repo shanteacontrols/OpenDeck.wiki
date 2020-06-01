@@ -581,6 +581,10 @@ Allowed values (`NEW_VALUE` value):
 * `F` - Program Change, decrement
 * `10` - No MIDI message
 * `11` - OpenDeck preset change
+* `12` - Multi Value IncReset Note
+* `13` - Multi Value IncDec Note
+* `14` - Multi Value IncReset CC
+* `15` - Multi Value IncReset CC
 
 #### MIDI ID
 
