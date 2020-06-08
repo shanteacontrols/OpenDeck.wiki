@@ -1,0 +1,1 @@
+OpenDeck firmware uses JSON files as descriptors of the entire board. JSON file specifies what hardware the board uses, what is supported on board (displays, DIN MIDI, bootloader etc.) and which pins on MCU are used for what. This document will describe all available options when creating new board variant.
