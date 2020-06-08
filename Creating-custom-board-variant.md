@@ -2,4 +2,4 @@ OpenDeck firmware uses JSON files as descriptors of the entire board. JSON file 
 
 ## File location
 
-JSON descriptor file should be placed in `targets` directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGETNAME=json_file_name_without_extension`).
+JSON descriptor file should be placed in `targets` directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGETNAME=json_file_name_without_extension`). For example, create empty file called my_custom_board.json
