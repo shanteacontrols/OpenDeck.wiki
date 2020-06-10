@@ -31,6 +31,14 @@ The following attributes describe the MCU used on custom board:
     * `stm32f405`
     * `stm32f407`
 
+Complete example to configure ATmega2560 MCU:
+
+```
+  arch: "avr"
+  mcuFamily: "avr8"
+  mcu: "atmega2560"
+```
+
 ## Peripherals
 
 Attributes listed below can be used to define all peripherals connected to the custom board variant. All peripheral attributes are optional. If any of the attributes below is omitted in the YAML file, omitted peripheral will not be initialized and used.
