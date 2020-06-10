@@ -13,13 +13,13 @@ key: value
 
 The following attributes describe the MCU used on custom board:
 
-* `arch` - MCU architecture. Allowed values are:
+* `arch` - MCU architecture. Non-optional. Allowed values are:
   * `avr`
   * `stm32`
-* `mcuFamily` - Line of microcontrollers used. Allowed values are:
+* `mcuFamily` - Line of microcontrollers used. Non-optional. Allowed values are:
   * For `avr` arch only `avr8` is allowed
   * For `stm32` arch only `f4` is allowed
-* `mcu` - MCU model used. Allowed values are:
+* `mcu` - MCU model used. Non-optional. Allowed values are:
   * For `avr/avr8`:
     * `atmega8u2`
     * `atmega16u2`
