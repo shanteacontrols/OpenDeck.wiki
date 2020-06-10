@@ -47,3 +47,10 @@ If not defined, effect is the same as setting this attribute to `false`.
 
 If set to true, board has DIN MIDI.
   * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
+* `display` - Used to define whether or not the board supports I2C display connection connection. This attribute has the following options:
+  * `use` - Can be set to:
+    * `true`
+    * `false`
+
+If set to true, board supports display.
+  * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
