@@ -42,15 +42,11 @@ Attributes listed below can be used to define all peripherals connected to the c
 If not defined, effect is the same as setting this attribute to `false`.
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This attribute has the following options:
   * `use` - Can be set to:
-    * `true`
-    * `false`
-
-If set to true, board has DIN MIDI.
+    * `true` - Board supports DIN MIDI.
+    * `false` - Board doesn't support DIN MIDI.
   * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
 * `display` - Used to define whether or not the board supports I2C display connection connection. This attribute has the following options:
   * `use` - Can be set to:
-    * `true`
-    * `false`
-
-If set to true, board supports display.
+    * `true` - Board supports display.
+    * `false` - Board doesn't support display.
   * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
