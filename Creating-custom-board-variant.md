@@ -53,3 +53,7 @@ Attributes listed below can be used to define all peripherals connected to the c
     * `true` - Board supports touchscreen.
     * `false` - Board doesn't support touchscreen.
   * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
+
+## Buttons
+
+There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` attribute.
