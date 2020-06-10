@@ -59,8 +59,41 @@ Attributes listed below can be used to define all peripherals connected to the c
 There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` attribute:
 
   * `type`
-    * `none`
-    * `native`
-    * `shiftRegister`
-    * `matrix`
+    * `none` - No buttons are used on board variant.
+    * `native` - Buttons are connected directly to MCU pins.
+    * `shiftRegister` - 74HC165 shift register(s) are used to read button states.
+    * `matrix` - Matrix setup is used with 74HC165 shift register to read rows and 74HC138 decoder to select active column.
+
+### Native
+
+If `native` type for buttons is used, buttons are connected directly to MCU pins. The following argument can be used for buttons if this type is specified:
+
+  * `extPullups` - Specifies whether to use external pull-up resistors or not. If set to `false` or not specified, internal pull-ups on MCU will be used.
+
+The following method of specifying pins shall be used in this mode:
+
+```
+pins:
+-
+  port: "A"
+  index: 0
+-
+  port: "B"
+  index: 0
+```
+
+Complete example of configuration in this mode with 2 buttons:
+
+```
+ buttons:
+   type: "native"
+   extPullups: true
+   pins:
+   -
+     port: "B"
+     index: 15
+   -
+     port: "B"
+     index: 14
+```
 
