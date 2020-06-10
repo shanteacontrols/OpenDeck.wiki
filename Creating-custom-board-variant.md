@@ -33,13 +33,11 @@ The following attributes describe the MCU used on custom board:
 
 ## Peripherals
 
-Attributes listed below can be used to define all peripherals connected to the custom board variant. All peripheral attributes are optional.
+Attributes listed below can be used to define all peripherals connected to the custom board variant. All peripheral attributes are optional. If any of the attributes below is omitted in the YAML file, omitted peripheral will not be initialized and used.
 
 * `usb` - Used to define whether or not the board has USB connection. Allowed values are:
   * `true`
   * `false`
-
-If not defined, effect is the same as setting this attribute to `false`.
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This attribute has the following options:
   * `use` - Can be set to:
     * `true` - Board supports DIN MIDI.
