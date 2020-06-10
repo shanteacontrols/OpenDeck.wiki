@@ -56,4 +56,11 @@ Attributes listed below can be used to define all peripherals connected to the c
 
 ## Buttons
 
-There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` attribute.
+There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` attribute:
+
+  * `type`
+    * `none`
+    * `native`
+    * `shiftRegister`
+    * `matrix`
+
