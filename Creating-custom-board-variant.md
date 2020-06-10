@@ -38,7 +38,12 @@ Attributes listed below can be used to define all peripherals connected to the c
 * `usb` - Used to define whether or not the board has USB connection. Allowed values are:
   * `true`
   * `false`
+
 If not defined, effect is the same as setting this attribute to `false`.
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This attribute has the following options:
-  * `use` - Can be set to `true` or `false`. If set to true, board has DIN MIDI.
-  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to.
+  * `use` - Can be set to:
+    * `true`
+    * `false`
+
+If set to true, board has DIN MIDI.
+  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
