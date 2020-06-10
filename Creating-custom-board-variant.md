@@ -35,7 +35,10 @@ The following attributes describe the MCU used on custom board:
 
 Attributes listed below can be used to define all peripherals connected to the custom board variant. All peripheral attributes are optional.
 
-* `usb` - Used to define whether or not the board has USB connection. Allowed values are `true` and `false`. If not defined, effect is the same as setting this attribute to `false`.
+* `usb` - Used to define whether or not the board has USB connection. Allowed values are:
+  * `true`
+  * `false`
+If not defined, effect is the same as setting this attribute to `false`.
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This attribute has the following options:
   * `use` - Can be set to `true` or `false`. If set to true, board has DIN MIDI.
   * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to.
