@@ -13,6 +13,6 @@ key: value
 
 The following attributes describe the MCU used on custom board:
 
-`arch`
-`mcuFamily`
-`mcu`
+* `arch`
+* `mcuFamily`
+* `mcu`
