@@ -13,6 +13,20 @@ key: value
 
 The following attributes describe the MCU used on custom board:
 
-* `arch`
-* `mcuFamily`
-* `mcu`
+* `arch` - MCU architecture. Allowed values are:
+  * avr
+  * stm32
+* `mcuFamily` - Line of microcontrollers used. Allowed values are:
+  * For AVR only `avr8` is allowed
+  * For stm32 only `f4` is allowed
+* `mcu` - MCU model used. Allowed values are:
+  * For `avr/avr8`:
+    * `atmega8u2`
+    * `atmega16u2`
+    * `atmega32u4`
+    * `atmega328p`
+    * `atmega2560`
+    * `at90usb1286`
+  * For `stm32/f4`:
+    * `stm32f405`
+    * `stm32f407`
