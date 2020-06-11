@@ -9,7 +9,7 @@ YAML descriptor file should be placed in `targets` directory in root OpenDeck re
 key: value
 ```
 
-In OpenDeck descriptor files, value can be string, in which case double quotation marks are needed ("value"), boolean (`true` or `false`) or integer values (`0`, `1` etc.)
+In OpenDeck descriptor files, value can be string, in which case double quotation marks are needed (`"value"`), boolean (`true` or `false`) or integer values (`0`, `1` etc.)
 
 ## MCU
 
