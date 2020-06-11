@@ -55,13 +55,13 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Teensy++ 2.0](#teensy---20-6)
   * [STM32F4DISCOVERY](#stm32f4discovery-6)
 - [DIN MIDI](#din-midi)
-  * [Official OpenDeck board](#official-opendeck-board-3)
-  * [Arduino Uno](#arduino-uno-3)
-  * [Arduino Pro Micro](#arduino-pro-micro-3)
-  * [Arduino Leonardo](#arduino-leonardo-3)
-  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
-  * [Teensy++ 2.0](#teensy---20-3)
-  * [STM32F4DISCOVERY](#stm32f4discovery-3)
+  * [Official OpenDeck board](#official-opendeck-board-6)
+  * [Arduino Uno](#arduino-uno-6)
+  * [Arduino Pro Micro](#arduino-pro-micro-6)
+  * [Arduino Leonardo](#arduino-leonardo-6)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-7)
+  * [Teensy++ 2.0](#teensy---20-7)
+  * [STM32F4DISCOVERY](#stm32f4discovery-7)
 
 ## Buttons
 
