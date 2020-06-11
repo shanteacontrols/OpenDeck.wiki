@@ -11,7 +11,7 @@ key: value
 
 ## MCU
 
-The following attributes describe the MCU used on custom board:
+The following keys describe the MCU used on custom board:
 
 * `arch` - MCU architecture. Non-optional. Allowed values are:
   * `avr`
@@ -41,26 +41,44 @@ Complete example to configure ATmega2560 MCU:
 
 ## Peripherals
 
-Attributes listed below can be used to define all peripherals connected to the custom board variant. All peripheral attributes are optional. If any of the attributes below is omitted in the YAML file, omitted peripheral will not be initialized and used.
+Keys listed below can be used to define all MCU peripherals used on custom board variant. All peripheral keys are optional. If any of the keys below is omitted in the YAML file, omitted peripheral will not be initialized and used.
 
 * `usb` - Used to define whether or not the board has USB connection. Allowed values are:
   * `true`
   * `false`
-* `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This attribute has the following options:
+* `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This key has the following sub-keys:
   * `use` - Can be set to:
     * `true` - Board supports DIN MIDI.
     * `false` - Board doesn't support DIN MIDI.
-  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
-* `display` - Used to define whether or not the board supports I2C display connection. This attribute has the following options:
+  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` sub-key is set to `true`. If `use` is `false`, value is ignored.
+* `display` - Used to define whether or not the board supports I2C display connection. This key has the following sub-keys:
   * `use` - Can be set to:
     * `true` - Board supports display.
     * `false` - Board doesn't support display.
-  * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
-* `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. This attribute has the following options:
+  * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
+* `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. This key has the following sub-keys:
   * `use` - Can be set to:
     * `true` - Board supports touchscreen.
     * `false` - Board doesn't support touchscreen.
-  * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Must be set if `use` attribute is set to `true`. If `use` is `false`, value is ignored.
+  * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
+
+In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, enabled display connection on I2C channel 2 and disabled touchscreen:
+
+```
+---
+  arch: "stm32"
+  mcuFamily: "f4"
+  mcu: "stm32f407"
+  usb: true
+  dinMIDI:
+    use: true
+    uartChannel: 2
+  display:
+    use: true
+    i2cChannel: 2
+  touchscreen:
+    use: false
+```
 
 ## Buttons
 
