@@ -159,9 +159,9 @@ Following pins need to be configured in this setup:
    * `clock`
    * `latch`
  * Columns: 74HC138 decoder is used with the following pins
-   * `A0`
-   * `A1`
-   * `A2`
+   * `decA0`
+   * `decA1`
+   * `decA2`
 
 Complete configuration example of board which uses 6 rows / 8 columns button matrix setup for a total of 48 buttons:
 
@@ -193,7 +193,7 @@ Complete configuration example of board which uses 6 rows / 8 columns button mat
 
 ## LEDs
 
-There are two groups of LEDs which can be configured on OpenDeck boards: internal and external. Internal LEDs are used to configure integrated LEDs on board which can be used to indicate MIDI traffic and bootloader mode. External LEDs are LEDs which are connected to the MCU by user. In both modes, the following key can be used:
+There are two groups of LEDs which can be configured on OpenDeck boards: internal and external. Internal LEDs are used to configure integrated LEDs on board which are used to indicate MIDI traffic. External LEDs are LEDs which are connected to the MCU by user. In both modes, the following key can be used:
 
 * `invert` - Specifies whether to use inverted logic to control LEDs. Boolean. Optional. If set to `true`, high logic signal is used to turn the LED off. If set to `false` or omitted, high logic signal is used to turn the LED on.
 
@@ -290,9 +290,9 @@ The following sub-keys are needed in this setup:
 Following pins need to be configured in this setup:
  * Rows: All MCU pins on which rows are connected shall be listed here
  * Columns: 74HC238 decoder is used with the following pins:
-   * `A0`
-   * `A1`
-   * `A2`
+   * `decA0`
+   * `decA1`
+   * `decA2`
 
 Complete configuration example of board which uses 6 rows / 8 columns LED matrix setup for a total of 48 LEDs:
 
@@ -337,7 +337,116 @@ Complete configuration example of board which uses 6 rows / 8 columns LED matrix
 
 Keys to configure internal LEDs go under `internal` key for LED configuration in YAML file.
 
-If no internal LEDs are used on board, this section can be omitted. Otherwise, the following attributes shall be set:
+If no internal LEDs are used on board, this section can be omitted. Otherwise, the following keys shall be set:
 
 * `present` - Specifies whether internal LEDs are used or nor. Boolean. If set to `true`, internal LEDs are used.
+* `pins` - Specifies pins on internal LEDs are connected. Pins are split into two groups:
+  * `din` - Specifies LEDs used to indicate DIN MIDI traffic
+  * `usb` - Specifies LEDs used to indicate USB MIDI traffic
 
+`din` and `usb` groups are futher split into following groups:
+  * `rx` - Defines LED used to indicate incoming MIDI traffic.
+  * `tx` - Defines LED used to indicate outgoing MIDI traffic.
+
+`rx` and `tx` groups require `port` and `index` keys to define pin.
+
+Complete configuration example of board which uses internal LEDs:
+
+```
+leds:
+  internal:
+    present: true
+    invert: true
+    pins:
+      din:
+        rx:
+          port: "D"
+          index: 5
+        tx:
+          port: "B"
+          index: 0
+      usb:
+        rx:
+          port: "D"
+          index: 5
+        tx:
+          port: "B"
+          index: 
+```
+
+_Note: if the board only has 2 LEDs, `din` and `usb` groups should be configured to use the same pins._
+
+## Analog
+
+There are several supported ways using which analog components can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
+
+  * `type` - String.
+    * `"none"` - No analog components are used on board variant.
+    * `"native"` - Analog components are connected directly to MCU pins.
+    * `"4067"` - Analog components are connected to 4067 analog multiplexer(s).
+
+The following key can be used regarless of analog component type:
+
+  * `extReference` - Specifies whether the MCU uses built-in analog reference voltage or external one. Boolean. If set to `true`, external voltage reference will be used. If set to `false` or if omitted, internal reference voltage will be used.
+
+### Native
+
+If `"native"` type for buttons is used, analog components are connected directly to MCU pins. The following keys shall be used in this mode:
+
+  * `pins` - List of pins on which buttons are connected to MCU. Each pin has `port` and `index` keys.
+
+Complete example of configuration in this mode with 2 analog components:
+
+```
+ analog:
+   type: "native"
+   extReference: true
+   pins:
+   -
+     port: "F"
+     index: 0
+   -
+     port: "F"
+     index: 1
+```
+
+### 4067
+
+In this mode, 4067 analog multiplexers are used to connect analog components. The following keys shall be used in this mode:
+
+  * `multiplexers` - Specifies amount of used multiplexers. Integer. Maximum amount of multiplexers in this setup isn't specified, but reasonable number shall be used since time needed to process all the analog components increases with added amount of multiplexers.
+
+Following pins need to be configured in this setup:
+  * `s0` - Select pin 0 on multiplexer.
+  * `s1` - Select pin 1 on multiplexer.
+  * `s2` - Select pin 2 on multiplexer.
+  * `s3` - Select pin 3 on multiplexer.
+  * `z0` - Common multiplexer pin which is connected to analog input on MCU. Amount of these pins depends on specified number of multiplexers. If 2 multiplexers are used, `z1` shall be defined as well. For three, `z2` must be specified etc.
+
+Complete example of configuration in this mode with 2 4067 multiplexers:
+
+```
+analog:
+  extReference: true
+  type: "4067"
+  multiplexers: 4
+  pins:
+    s0:
+      port: "B"
+      index: 3
+    s1:
+      port: "B"
+      index: 1
+    s2:
+      port: "E"
+      index: 6
+    s3:
+      port: "B"
+      index: 2
+    z0:
+      port: "F"
+      index: 7
+    z1:
+      port: "F"
+      index: 6
+```
