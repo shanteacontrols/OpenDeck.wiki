@@ -260,3 +260,195 @@ Complete configuration example of board which uses ATmega2560 and 6 rows / 8 col
         port: "L"
         index: 0
 ```
+
+## LEDs
+
+There are two groups of LEDs which can be configured on OpenDeck boards: internal and external. Internal LEDs are used to configure integrated LEDs on board which can be used to indicate MIDI traffic and bootloader mode. External LEDs are LEDs which are connected to the MCU by user. In both modes, the following key can be used:
+
+* `invert` - Specifies whether to use inverted logic to control LEDs. Boolean. Optional. If set to `true`, high logic signal is used to turn the LED off. If set to `false` or omitted, high logic signal is used to turn the LED on.
+
+### External LEDs
+
+Keys to configure external LEDs go under `external` key for LED configuration in YAML file.
+
+There are several supported ways using which external LEDs can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
+
+  * `type` - String.
+    * `"none"` - No LEDs are used on board variant.
+    * `"native"` - LEDs are connected directly to MCU pins.
+    * `"shiftRegister"` - 74HC595 shift register(s) are used to set LED states.
+    * `"matrix"` - Matrix setup is used with 74HC238 decoder and ULN2803 Darlington array to control columns and mosfets are connected directly to MCU pins.
+
+#### Native
+
+If `"native"` type for LEDs is used, LEDs are connected directly to MCU pins.
+
+The following method of specifying pins on which LEDs are connected to MCU shall be used in this mode:
+
+```
+pins:
+-
+  port: "A"
+  index: 0
+-
+  port: "B"
+  index: 0
+```
+
+Complete example of configuration in this mode with 2 LEDs:
+
+```
+ leds:
+   external:
+     type: "native"
+     invert: false
+     pins:
+     -
+       port: "B"
+       index: 15
+     -
+       port: "B"
+       index: 14
+```
+
+### Shift register
+
+In this mode, 74HC595 shift registers are used to set LED states. The following sub-keys are needed:
+
+`shiftRegisters` - Specifies the amount of connected registers. 74HC595 registers can be daisy-chained by connecting Q7S pin (pin 9) from one shift register to DS pin (pin 14) to another. Maximum amount of registers in this setup isn't specified, but reasonable number shall be used.
+
+`pins` - Specifies pins on which 74HC595 registers are connected to MCU. Example configuration:
+
+```
+pins:
+  data:
+    port: "D"
+    index: 3
+  clock:
+    port: "D"
+    index: 4
+  latch:
+    port: "D"
+    index: 5
+  enable:
+    port: "C"
+    index: 7
+```
+
+_Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
+
+Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 LEDs without any peripherals used except USB:
+
+```
+---
+  arch: "avr"
+  mcuFamily: "avr8"
+  mcu: "atmega32u4"
+  usb: true
+  dinMIDI:
+    use: false
+  display:
+    use: false
+  touchscreen:
+    use: false
+  leds:
+    external:
+      type: "shiftRegister"
+      shiftRegisters: 2
+      invert: false
+      pins:
+        data:
+          port: "D"
+          index: 2
+        clock:
+          port: "D"
+          index: 0
+        latch:
+          port: "D"
+          index: 1
+        enable:
+          port: "C"
+          index: 7
+```
+
+### Matrix
+
+In matrix setup, single 74HC165 register is used to read all rows (therefore maximum amount of supported rows is currently 8) and 74HCC138 decoder is used to control columns in rows (therefore maximum amount of supported columns is currently 8). 8x8 matrix gives a total of 64 buttons.
+
+The following sub-keys are needed in this setup:
+
+`rows`: Defines total number of rows. Integer. Maximum is 8.
+`columns`: Defines total number of columns. Integer. Maximum is 8.
+
+Following pins need to be configured in this setup:
+ * Rows: 74HC165 shift register is used with the following pins:
+   * `data`
+   * `clock`
+   * `latch`
+ * Columns: 74HC138 decoder is used with the following pins
+   * `A0`
+   * `A1`
+   * `A2`
+
+To define pins, the following configuration is used:
+
+```
+pins:
+  data:
+    port: "G"
+    index: 2
+  clock:
+    port: "G"
+    index: 1
+  latch:
+    port: "G"
+    index: 0
+  decA0:
+    port: "L"
+    index: 2
+  decA1:
+    port: "L"
+    index: 1
+  decA2:
+    port: "L"
+    index: 0
+```
+
+Complete configuration example of board which uses ATmega2560 and 6 rows / 8 columns button matrix setup for a total of 48 buttons:
+
+```
+---
+  arch: "avr"
+  mcuFamily: "avr8"
+  mcu: "atmega2560"
+  usb: false
+  dinMIDI:
+    use: false
+  display:
+    use: false
+  touchscreen:
+    use: false
+  buttons:
+    type: "matrix"
+    rows: 6
+    columns: 8
+    pins:
+      data:
+        port: "G"
+        index: 2
+      clock:
+        port: "G"
+        index: 1
+      latch:
+        port: "G"
+        index: 0
+      decA0:
+        port: "L"
+        index: 2
+      decA1:
+        port: "L"
+        index: 1
+      decA2:
+        port: "L"
+        index: 0
+```
