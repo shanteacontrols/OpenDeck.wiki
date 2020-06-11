@@ -1,5 +1,24 @@
 OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file specifies what hardware the board uses, what is supported on board (displays, DIN MIDI, bootloader etc.) and which pins on MCU are used for what. This document will describe all available options when creating new board variant.
 
+- [File location](#file-location)
+- [MCU](#mcu)
+- [Peripherals](#peripherals)
+- [Buttons](#buttons)
+  * [Native](#native)
+  * [Shift register](#shift-register)
+  * [Matrix](#matrix)
+- [LEDs](#leds)
+  * [External LEDs](#external-leds)
+    + [Native](#native-1)
+    + [Shift register](#shift-register-1)
+    + [Matrix](#matrix-1)
+  * [Internal LEDs](#internal-leds)
+- [Analog](#analog)
+  * [Native](#native-2)
+  * [4067](#4067)
+- [Examples](#examples)
+- [Building custom configuration](#building-custom-configuration)
+
 ## File location
 
 YAML descriptor file should be placed in [`targets`](https://github.com/paradajz/OpenDeck/tree/master/targets) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGETNAME=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
