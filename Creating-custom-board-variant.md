@@ -150,7 +150,7 @@ pins:
 
 _Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
 
-Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 buttons without any peripherals used:
+Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 buttons without any peripherals used except USB:
 
 ```
 ---
@@ -179,3 +179,84 @@ Complete configuration example of board which uses ATmega32u4 and 2 shift regist
         index: 5
 ```
 
+### Matrix
+
+In matrix setup, single 74HC165 register is used to read all rows (therefore maximum amount of supported rows is currently 8) and 74HCC138 decoder is used to control columns in rows (therefore maximum amount of supported columns is currently 8). 8x8 matrix gives a total of 64 buttons.
+
+The following sub-keys are needed in this setup:
+
+`rows`: Defines total number of rows. Integer. Maximum is 8.
+`columns`: Defines total number of columns. Integer. Maximum is 8.
+
+Following pins need to be configured in this setup:
+ * Rows: 74HC165 shift register is used with the following pins:
+   * `data`
+   * `clock`
+   * `latch`
+ * Columns: 74HC138 decoder is used with the following pins
+   * `A0`
+   * `A1`
+   * `A2`
+
+To define pins, the following configuration is used:
+
+```
+pins:
+  data:
+    port: "G"
+    index: 2
+  clock:
+    port: "G"
+    index: 1
+  latch:
+    port: "G"
+    index: 0
+  decA0:
+    port: "L"
+    index: 2
+  decA1:
+    port: "L"
+    index: 1
+  decA2:
+    port: "L"
+    index: 0
+```
+
+Complete configuration example of board which uses ATmega2560 and 6 rows / 8 columns button matrix setup for a total of 48 buttons:
+
+```
+---
+  arch: "avr"
+  mcuFamily: "avr8"
+  mcu: "atmega2560"
+  usb: false
+  dinMIDI:
+    use: false
+  display:
+    use: false
+  touchscreen:
+    use: false
+  buttons:
+    type: "matrix"
+    rows: 6
+    columns: 8
+    pins:
+      data:
+        port: "G"
+        index: 2
+      clock:
+        port: "G"
+        index: 1
+      latch:
+        port: "G"
+        index: 0
+      decA0:
+        port: "L"
+        index: 2
+      decA1:
+        port: "L"
+        index: 1
+      decA2:
+        port: "L"
+        index: 0
+```
