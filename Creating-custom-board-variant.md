@@ -69,7 +69,6 @@ _Note: If DIN MIDI and touchscreen share the same UART channel, only one of thos
 In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, enabled display connection on I2C channel 0 and disabled touchscreen:
 
 ```
----
   arch: "stm32"
   mcuFamily: "f4"
   mcu: "stm32f407"
@@ -150,20 +149,10 @@ pins:
 
 _Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
 
-Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 buttons without any peripherals used except USB:
+Complete configuration example of board which uses 2 shift registers for a total of 16 buttons:
 
 ```
 ---
-  arch: "avr"
-  mcuFamily: "avr8"
-  mcu: "atmega32u4"
-  usb: true
-  dinMIDI:
-    use: false
-  display:
-    use: false
-  touchscreen:
-    use: false
   buttons:
     type: "shiftRegister"
     shiftRegisters: 2
@@ -222,20 +211,10 @@ pins:
     index: 0
 ```
 
-Complete configuration example of board which uses ATmega2560 and 6 rows / 8 columns button matrix setup for a total of 48 buttons:
+Complete configuration example of board which uses 6 rows / 8 columns button matrix setup for a total of 48 buttons:
 
 ```
 ---
-  arch: "avr"
-  mcuFamily: "avr8"
-  mcu: "atmega2560"
-  usb: false
-  dinMIDI:
-    use: false
-  display:
-    use: false
-  touchscreen:
-    use: false
   buttons:
     type: "matrix"
     rows: 6
@@ -295,7 +274,7 @@ pins:
   index: 0
 ```
 
-Complete example of configuration in this mode with 2 LEDs:
+Complete example of external LED configuration in this mode with 2 LEDs:
 
 ```
  leds:
@@ -337,20 +316,9 @@ pins:
 
 _Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
 
-Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 LEDs without any peripherals used except USB:
+Complete configuration example of board which uses 2 shift registers for a total of 16 LEDs:
 
 ```
----
-  arch: "avr"
-  mcuFamily: "avr8"
-  mcu: "atmega32u4"
-  usb: true
-  dinMIDI:
-    use: false
-  display:
-    use: false
-  touchscreen:
-    use: false
   leds:
     external:
       type: "shiftRegister"
