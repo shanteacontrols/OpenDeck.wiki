@@ -86,19 +86,19 @@ In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, 
 
 ## Buttons
 
-There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` attribute:
+There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
 
-  * `type`
-    * `none` - No buttons are used on board variant.
-    * `native` - Buttons are connected directly to MCU pins.
-    * `shiftRegister` - 74HC165 shift register(s) are used to read button states.
-    * `matrix` - Matrix setup is used with 74HC165 shift register to read rows and 74HC138 decoder to select active column.
+  * `type` - String.
+    * `"none"` - No buttons are used on board variant.
+    * `"native"` - Buttons are connected directly to MCU pins.
+    * `"shiftRegister"` - 74HC165 shift register(s) are used to read button states.
+    * `"matrix"` - Matrix setup is used with 74HC165 shift register to read rows and 74HC138 decoder to select active column.
 
 ### Native
 
-If `native` type for buttons is used, buttons are connected directly to MCU pins. The following argument can be used for buttons if this type is specified:
+If `"native"` type for buttons is used, buttons are connected directly to MCU pins. The following argument can be used for buttons if this type is specified:
 
-  * `extPullups` - Specifies whether to use external pull-up resistors or not. If set to `false` or not specified, internal pull-ups on MCU will be used.
+  * `extPullups` - Specifies whether to use external pull-up resistors or not. Boolean. If set to `false` or not specified, internal pull-ups on MCU will be used. Used only if `type` sub-key has value `"native`", otherwise it's ignored.
 
 The following method of specifying pins shall be used in this mode:
 
