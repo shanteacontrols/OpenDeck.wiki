@@ -33,3 +33,7 @@ Explains how to setup development environment necessary in order to compile Open
 9. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 
 Explains how to load OpenDeck firmware to supported boards.
+
+10. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
+
+Explains how to create custom board variant which runs OpenDeck firmware.
