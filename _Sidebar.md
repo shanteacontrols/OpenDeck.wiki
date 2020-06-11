@@ -9,3 +9,4 @@ Contents
 7. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
 8. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 9. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
+10. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
