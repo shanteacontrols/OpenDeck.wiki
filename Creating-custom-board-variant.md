@@ -9,27 +9,29 @@ YAML descriptor file should be placed in `targets` directory in root OpenDeck re
 key: value
 ```
 
+In OpenDeck descriptor files, value can be string, in which case double quotation marks are needed ("value"), boolean (`true` or `false`) or integer values (`0`, `1` etc.)
+
 ## MCU
 
 The following keys describe the MCU used on custom board:
 
-* `arch` - MCU architecture. Non-optional. Allowed values are:
-  * `avr`
-  * `stm32`
-* `mcuFamily` - Line of microcontrollers used. Non-optional. Allowed values are:
-  * For `avr` arch only `avr8` is allowed
-  * For `stm32` arch only `f4` is allowed
-* `mcu` - MCU model used. Non-optional. Allowed values are:
-  * For `avr/avr8`:
-    * `atmega8u2`
-    * `atmega16u2`
-    * `atmega32u4`
-    * `atmega328p`
-    * `atmega2560`
-    * `at90usb1286`
-  * For `stm32/f4`:
-    * `stm32f405`
-    * `stm32f407`
+* `arch` - MCU architecture. String. Non-optional. Allowed values are:
+  * `"avr"`
+  * `"stm32"`
+* `mcuFamily` - Line of microcontrollers used. String. Non-optional. Allowed values are:
+  * For `"avr"` arch only `"avr8"` is allowed
+  * For `"stm32"` arch only `"f4"` is allowed
+* `mcu` - MCU model used. String. Non-optional. Allowed values are:
+  * For `"avr"/"avr8"`:
+    * `"atmega8u2"`
+    * `"atmega16u2"`
+    * `"atmega32u4"`
+    * `"atmega328p"`
+    * `"atmega2560"`
+    * `"at90usb1286"`
+  * For `"stm32"/"f4"`:
+    * `"stm32f405"`
+    * `"stm32f407"`
 
 Complete example to configure ATmega2560 MCU:
 
@@ -43,26 +45,26 @@ Complete example to configure ATmega2560 MCU:
 
 Keys listed below can be used to define all MCU peripherals used on custom board variant. All peripheral keys are optional. If any of the keys below is omitted in the YAML file, omitted peripheral will not be initialized and used.
 
-* `usb` - Used to define whether or not the board has USB connection. Allowed values are:
+* `usb` - Used to define whether or not the board has USB connection. Boolean. Allowed values are:
   * `true`
   * `false`
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. This key has the following sub-keys:
-  * `use` - Can be set to:
+  * `use` - Boolean. Can be set to:
     * `true` - Board supports DIN MIDI.
     * `false` - Board doesn't support DIN MIDI.
-  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Must be set if `use` sub-key is set to `true`. If `use` is `false`, value is ignored.
+  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Integer. Must be set if `use` sub-key is set to `true`. If `use` is `false`, value is ignored.
 * `display` - Used to define whether or not the board supports I2C display connection. This key has the following sub-keys:
-  * `use` - Can be set to:
+  * `use` - Boolean. Can be set to:
     * `true` - Board supports display.
     * `false` - Board doesn't support display.
-  * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
+  * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Integer. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
 * `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. This key has the following sub-keys:
-  * `use` - Can be set to:
+  * `use` - Boolean. Can be set to:
     * `true` - Board supports touchscreen.
     * `false` - Board doesn't support touchscreen.
-  * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
+  * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Integer. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
 
-In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, enabled display connection on I2C channel 2 and disabled touchscreen:
+In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, enabled display connection on I2C channel 0 and disabled touchscreen:
 
 ```
 ---
@@ -75,7 +77,7 @@ In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, 
     uartChannel: 2
   display:
     use: true
-    i2cChannel: 2
+    i2cChannel: 0
   touchscreen:
     use: false
 ```
