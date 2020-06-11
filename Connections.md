@@ -54,6 +54,14 @@ _Note: When configuring components using SysEx, component ID is number specified
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-6)
   * [Teensy++ 2.0](#teensy---20-6)
   * [STM32F4DISCOVERY](#stm32f4discovery-6)
+- [DIN MIDI](#din-midi)
+  * [Official OpenDeck board](#official-opendeck-board-3)
+  * [Arduino Uno](#arduino-uno-3)
+  * [Arduino Pro Micro](#arduino-pro-micro-3)
+  * [Arduino Leonardo](#arduino-leonardo-3)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
+  * [Teensy++ 2.0](#teensy---20-3)
+  * [STM32F4DISCOVERY](#stm32f4discovery-3)
 
 ## Buttons
 
@@ -1139,3 +1147,53 @@ Note that only one display can be connected at the time.
 | GND    | GND     | GND         |
 | SDA    | SDA     | PC9         |
 | SCL    | SCL     | PA8         |
+
+## DIN MIDI
+
+### Official OpenDeck board
+
+Board contains two DIN MIDI connectors labeled input and output. 
+
+### Arduino Uno
+
+DIN MIDI isn't supported on this board.
+
+### Arduino Pro Micro
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|----------|---------|
+| Pin 0    | Pin 1   | 
+
+### Arduino Leonardo
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| Pin 0   | Pin 1    | 
+
+### Arduino Mega2560 / Meduino Mega2560
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| Pin 19  | Pin 18   | 
+
+### Teensy++ 2.0
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| PD2     | PD3      | 
+
+### STM32F4DISCOVERY
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| PB11    | PD8      | 
