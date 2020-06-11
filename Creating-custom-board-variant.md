@@ -64,8 +64,6 @@ Keys listed below can be used to define all MCU peripherals used on custom board
     * `false` - Board doesn't support touchscreen.
   * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Integer. Must be set if `use` key is set to `true`. If `use` is `false`, value is ignored.
 
-_Note: If DIN MIDI and touchscreen share the same UART channel, only one of those peripherals can be used at any given time._
-
 In the example below, USB is enabled, DIN MIDI is used on channel 2, display connection is enabled on I2C channel 0 and touchscreen is disabled:
 
 ```
@@ -79,6 +77,8 @@ In the example below, USB is enabled, DIN MIDI is used on channel 2, display con
   touchscreen:
     use: false
 ```
+
+_Note: If DIN MIDI and touchscreen share the same UART channel, only one of those peripherals can be used at any given time._
 
 ## Buttons
 
