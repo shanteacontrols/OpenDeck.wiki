@@ -96,17 +96,7 @@ If `"native"` type for buttons is used, buttons are connected directly to MCU pi
 
   * `extPullups` - Specifies whether to use external pull-up resistors or not. Boolean. If set to `false` or not specified, internal pull-ups on MCU will be used. Used only if `type` sub-key has value `"native`", otherwise it's ignored.
 
-The following method of specifying pins on which buttons are connected to MCU shall be used in this mode:
-
-```
-pins:
--
-  port: "A"
-  index: 0
--
-  port: "B"
-  index: 0
-```
+  * `pins` - List of pins on which buttons are connected to MCU. Each pin has `port` and `index` keys.
 
 Complete example of configuration in this mode with 2 buttons:
 
@@ -129,27 +119,14 @@ In this mode, 74HC165 shift registers are used to read button states. The follow
 
 `shiftRegisters` - Specifies the amount of connected registers. 74HC165 registers can be daisy-chained by connecting DS pin (pin 10) from one shift register to Q7 pin (pin 9) to another. Maximum amount of registers in this setup isn't specified, but reasonable number shall be used since time needed to process all the buttons increases with added amount of registers.
 
-`pins` - Specifies pins on which 74HC165 registers are connected to MCU. Example configuration:
-
-```
-pins:
-  data:
-    port: "D"
-    index: 3
-  clock:
-    port: "D"
-    index: 4
-  latch:
-    port: "D"
-    index: 5
-```
-
-_Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
+`pins` - Specifies pins on which 74HC165 registers are connected to MCU. Each pin has `port` and `index` keys. Required pins are the following:
+  * `data`
+  * `clock`
+  * `latch`
 
 Complete configuration example of board which uses 2 shift registers for a total of 16 buttons:
 
 ```
----
   buttons:
     type: "shiftRegister"
     shiftRegisters: 2
@@ -164,6 +141,8 @@ Complete configuration example of board which uses 2 shift registers for a total
         port: "D"
         index: 5
 ```
+
+_Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
 
 ### Matrix
 
@@ -338,82 +317,55 @@ Complete configuration example of board which uses 2 shift registers for a total
 
 ### Matrix
 
-In matrix setup, single 74HC165 register is used to read all rows (therefore maximum amount of supported rows is currently 8) and 74HCC138 decoder is used to control columns in rows (therefore maximum amount of supported columns is currently 8). 8x8 matrix gives a total of 64 buttons.
+In matrix setup, 74HC238 decoder is used in combination with ULN2803A sink to control columns (therefore maximum amount of supported columns is currently 8) row pins are connected either directly to MCU or via MOSFETS (recommended to avoid sourcing current from MCU). In both cases, single resistor should be used between MCU pin and row. Small value is recommended (100 ohms or less).
 
 The following sub-keys are needed in this setup:
 
-`rows`: Defines total number of rows. Integer. Maximum is 8.
+`rows`: Defines total number of rows. Integer.
 `columns`: Defines total number of columns. Integer. Maximum is 8.
 
 Following pins need to be configured in this setup:
- * Rows: 74HC165 shift register is used with the following pins:
-   * `data`
-   * `clock`
-   * `latch`
- * Columns: 74HC138 decoder is used with the following pins
+ * Rows: All MCU pins on which rows are connected shall be listed here
+ * Columns: 74HC238 decoder is used with the following pins:
    * `A0`
    * `A1`
    * `A2`
 
-To define pins, the following configuration is used:
+Complete external LED configuration example of board which uses 6 rows / 8 columns LED matrix setup for a total of 48 LEDs:
 
 ```
-pins:
-  data:
-    port: "G"
-    index: 2
-  clock:
-    port: "G"
-    index: 1
-  latch:
-    port: "G"
-    index: 0
-  decA0:
-    port: "L"
-    index: 2
-  decA1:
-    port: "L"
-    index: 1
-  decA2:
-    port: "L"
-    index: 0
-```
-
-Complete configuration example of board which uses ATmega2560 and 6 rows / 8 columns button matrix setup for a total of 48 buttons:
-
-```
----
-  arch: "avr"
-  mcuFamily: "avr8"
-  mcu: "atmega2560"
-  usb: false
-  dinMIDI:
-    use: false
-  display:
-    use: false
-  touchscreen:
-    use: false
-  buttons:
-    type: "matrix"
-    rows: 6
-    columns: 8
-    pins:
-      data:
-        port: "G"
-        index: 2
-      clock:
-        port: "G"
-        index: 1
-      latch:
-        port: "G"
-        index: 0
-      decA0:
-        port: "L"
-        index: 2
-      decA1:
-        port: "L"
-        index: 1
-      decA2:
-        port: "L"
-        index: 0
+  leds:
+    external:
+      type: "matrix"
+      columns: 8
+      rows: 6
+      pins:
+        decA0:
+          port: "L"
+          index: 5
+        decA1:
+          port: "L"
+          index: 4
+        decA2:
+          port: "L"
+          index: 3
+        rows:
+          -
+            port: "H"
+            index: 3
+          -
+            port: "H"
+            index: 4
+          -
+            port: "H"
+            index: 5
+          -
+            port: "E"
+            index: 3
+          -
+            port: "E"
+            index: 4
+          -
+            port: "E"
+            index: 5
 ```
