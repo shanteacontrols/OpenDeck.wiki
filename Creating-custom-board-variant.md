@@ -450,3 +450,15 @@ analog:
       port: "F"
       index: 6
 ```
+
+## Examples
+
+For examples of different configurations, check the [`targets`](https://github.com/paradajz/OpenDeck/tree/master/targets) directory in repository.
+
+## Building custom configuration
+
+If the configuration is correctly specified, it can be built using the make build system. For example, if the configuration named `my_custom_conf.yml` exists in `targets` directory, in order to build it, go into `src` directory and execute the following command:
+
+    make TARGETNAME=my_custom_conf
+
+For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
