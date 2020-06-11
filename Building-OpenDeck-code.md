@@ -21,6 +21,7 @@ Run the following commands from terminal to download the necessary packages:
 ```
 cd
 sudo apt-get install -y wget make srecord git avrdude
+sudo snap install yq
 git clone https://github.com/Synapseware/avr-toolchain
 tar xzf avr-toolchain/toolchain/avr8-gnu-toolchain-3.6.2.1759-linux.any.x86_64.tar.gz
 rm avrtoolchain.tar.gz
@@ -47,7 +48,7 @@ Run the following commands from terminal to download the necessary packages (ass
 ```
 cd
 brew tap osx-cross/avr
-brew install git wget avr-gcc coreutils findutils srecord avrdude grep
+brew install git wget avr-gcc coreutils findutils srecord avrdude grep yq
 wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-mac.tar.bz2 -O armtoolchain.tar.bz2
 tar xjf armtoolchain.tar.bz2
 rm armtoolchain.tar.bz2
