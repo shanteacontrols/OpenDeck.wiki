@@ -66,12 +66,9 @@ Keys listed below can be used to define all MCU peripherals used on custom board
 
 _Note: If DIN MIDI and touchscreen share the same UART channel, only one of those peripherals can be used at any given time._
 
-In the example below, STM32F407 MCU is used with enabled DIN MIDI on channel 2, enabled display connection on I2C channel 0 and disabled touchscreen:
+In the example below, USB is enabled, DIN MIDI is used on channel 2, display connection is enabled on I2C channel 0 and touchscreen is disabled:
 
 ```
-  arch: "stm32"
-  mcuFamily: "f4"
-  mcu: "stm32f407"
   usb: true
   dinMIDI:
     use: true
