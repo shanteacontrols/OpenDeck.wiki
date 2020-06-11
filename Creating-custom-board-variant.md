@@ -100,7 +100,7 @@ If `"native"` type for buttons is used, buttons are connected directly to MCU pi
 
   * `extPullups` - Specifies whether to use external pull-up resistors or not. Boolean. If set to `false` or not specified, internal pull-ups on MCU will be used. Used only if `type` sub-key has value `"native`", otherwise it's ignored.
 
-The following method of specifying pins shall be used in this mode:
+The following method of specifying pins on which buttons are connected to MCU shall be used in this mode:
 
 ```
 pins:
@@ -125,5 +125,57 @@ Complete example of configuration in this mode with 2 buttons:
    -
      port: "B"
      index: 14
+```
+
+### Shift register
+
+In this mode, 74HC165 shift registers are used to read button states. The following sub-keys are needed:
+
+`shiftRegisters` - Specifies the amount of connected registers. 74HC165 registers can be daisy-chained by connecting DS pin (pin 10) from one shift register to Q7 pin (pin 9) to another. Maximum amount of registers in this setup isn't specified, but reasonable number shall be used since time needed to process all the buttons increases with added amount of registers.
+
+`pins` - Specifies pins on which 74HC165 registers are connected to MCU. Example configuration:
+
+```
+pins:
+  data:
+    port: "D"
+    index: 3
+  clock:
+    port: "D"
+    index: 4
+  latch:
+    port: "D"
+    index: 5
+```
+
+_Note: Even if multiple shift registers are used, only 3 pins are required on MCU._
+
+Complete configuration example of board which uses ATmega32u4 and 2 shift registers for a total of 16 buttons without any peripherals used:
+
+```
+---
+  arch: "avr"
+  mcuFamily: "avr8"
+  mcu: "atmega32u4"
+  usb: true
+  dinMIDI:
+    use: false
+  display:
+    use: false
+  touchscreen:
+    use: false
+  buttons:
+    type: "shiftRegister"
+    shiftRegisters: 2
+    pins:
+      data:
+        port: "D"
+        index: 3
+      clock:
+        port: "D"
+        index: 4
+      latch:
+        port: "D"
+        index: 5
 ```
 
