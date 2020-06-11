@@ -241,7 +241,7 @@ Complete example of external LED configuration in this mode with 2 LEDs:
        index: 14
 ```
 
-### Shift register
+#### Shift register
 
 In this mode, 74HC595 shift registers are used to set LED states. The following sub-keys are needed:
 
@@ -278,7 +278,7 @@ Complete configuration example of board which uses 2 shift registers for a total
 
 _Note: Even if multiple shift registers are used, only 4 pins are required on MCU._
 
-### Matrix
+#### Matrix
 
 In matrix setup, 74HC238 decoder is used in combination with ULN2803A sink to control columns (therefore maximum amount of supported columns is currently 8) row pins are connected either directly to MCU or via MOSFETS (recommended to avoid sourcing current from MCU). In both cases, single resistor should be used between MCU pin and row. Small value is recommended (100 ohms or less).
 
@@ -332,3 +332,12 @@ Complete configuration example of board which uses 6 rows / 8 columns LED matrix
             port: "E"
             index: 5
 ```
+
+### Internal LEDs
+
+Keys to configure internal LEDs go under `internal` key for LED configuration in YAML file.
+
+If no internal LEDs are used on board, this section can be omitted. Otherwise, the following attributes shall be set:
+
+* `present` - Specifies whether internal LEDs are used or nor. Boolean. If set to `true`, internal LEDs are used.
+
