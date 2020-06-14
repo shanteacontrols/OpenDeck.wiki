@@ -2,6 +2,7 @@ This section describes supported microcontrollers which are used for supported O
 
 ## ATmega32u4
 
+* 8-bit architecture
 * 1kB of EEPROM memory
 * 32kB of Flash memory
 * 2.5kB of RAM
@@ -23,6 +24,7 @@ This section describes supported microcontrollers which are used for supported O
 
 ## ATmega2560
 
+* 8-bit architecture
 * 4kB of EEPROM memory
 * 256kB of Flash memory
 * 8kB of RAM
@@ -47,6 +49,7 @@ This section describes supported microcontrollers which are used for supported O
 
 ## ATmega328P
 
+* 8-bit architecture
 * 1kB of EEPROM memory
 * 32kB of Flash memory
 * 2kB of RAM
@@ -68,6 +71,7 @@ This section describes supported microcontrollers which are used for supported O
 
 ## ATmega8u2
 
+* 8-bit architecture
 * 0.5kB of EEPROM memory
 * 8kB of Flash memory
 * 0.5kB of RAM
@@ -84,6 +88,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 
 ## ATmega16u2
 
+* 8-bit architecture
 * 0.5kB of EEPROM memory
 * 16kB of Flash memory
 * 0.5kB of RAM
@@ -100,6 +105,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 
 ## AT90USB1286
 
+* 8-bit architecture
 * 4kB of EEPROM memory
 * 128kB of Flash memory
 * 8kB of RAM
