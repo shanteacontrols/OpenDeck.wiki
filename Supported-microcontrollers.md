@@ -15,6 +15,7 @@ This section describes supported microcontrollers which are used for supported O
 |---------|----------|
 | 0       | D2  | D3 | 
 
+
 ## I2C pinout
 
 | Channel | SDA  | SCL | 
