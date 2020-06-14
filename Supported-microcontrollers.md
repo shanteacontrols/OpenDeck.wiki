@@ -15,7 +15,6 @@ This section describes supported microcontrollers which are used for supported O
 |---------|-----|----|
 | 0       | D2  | D3 | 
 
-
 ## I2C pinout
 
 | Channel | SDA  | SCL | 
@@ -31,6 +30,21 @@ This section describes supported microcontrollers which are used for supported O
 * 4 UART channels
 * 1 I2C channel
 
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 |
+| 1       | D2  | D3 |
+| 2       | D2  | D3 |
+| 3       | D2  | D3 | 
+
+## I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | D1   | D0  | 
+
 ## ATmega328P
 
 * 1kB of EEPROM memory
@@ -39,6 +53,18 @@ This section describes supported microcontrollers which are used for supported O
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
 * 1 UART channel
 * 1 I2C channel
+
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+
+## I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | D1   | D0  | 
 
 ## ATmega8u2
 
@@ -50,6 +76,12 @@ This section describes supported microcontrollers which are used for supported O
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+
 ## ATmega16u2
 
 * 0.5kB of EEPROM memory
@@ -60,6 +92,12 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+
 ## AT90USB1286
 
 * 4kB of EEPROM memory
@@ -68,3 +106,15 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
 * 1 UART channel
 * 1 I2C channel
+
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+
+## I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | D1   | D0  | 
