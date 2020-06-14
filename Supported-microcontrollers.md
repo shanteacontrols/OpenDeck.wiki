@@ -27,7 +27,7 @@ This section describes supported microcontrollers which are used for supported O
 * 256kB of Flash memory
 * 8kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
-* 4 UART channels
+* 2 UART channels
 * 1 I2C channel
 
 ### UART pinout
@@ -36,8 +36,6 @@ This section describes supported microcontrollers which are used for supported O
 |---------|-----|----|
 | 0       | D2  | D3 |
 | 1       | D2  | D3 |
-| 2       | D2  | D3 |
-| 3       | D2  | D3 | 
 
 ### I2C pinout
 
