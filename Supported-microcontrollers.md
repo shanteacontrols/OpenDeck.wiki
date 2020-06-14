@@ -12,14 +12,14 @@ This section describes supported microcontrollers which are used for supported O
 ## UART pinout
 
 | Channel | Rx  | Tx | 
-|---------|----------|
+|---------|-----|----|
 | 0       | D2  | D3 | 
 
 
 ## I2C pinout
 
 | Channel | SDA  | SCL | 
-|---------|------------|
+|---------|------|-----|
 | 0       | D1   | D0  | 
 
 ## ATmega2560
