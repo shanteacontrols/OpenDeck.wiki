@@ -38,6 +38,7 @@ Table of Contents
       - [Factory reset](#factory-reset)
       - [Enable processing](#enable-processing)
       - [Disable processing](#disable-processing)
+      - [Number of supported presets](#number-of-supported-presets)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI features](#midi-features)
@@ -303,6 +304,7 @@ Custom requests on OpenDeck board are:
 7. Factory reset
 8. Enable processing
 9. Disable processing
+10. Number of supported presets
 
 #### Firmware version
 
@@ -424,6 +426,17 @@ When this message is sent to board, the data processing of digital inputs and ou
 
 * Request: `F0 00 53 43 00 00 64 F7`
 * Response: `F0 00 53 43 01 00 F7`
+
+#### Number of supported presets
+
+`SPECIAL_REQUEST_ID` value : `50`
+
+This request is used to find out maximum number of supported presets on OpenDeck board.
+
+* Request: `F0 00 53 43 00 00 50 F7`
+* Response: `F0 00 53 43 01 01 F7`
+
+In this example, response is 1, which means maximum number of supported presets is 1.
 
 ## Configuration messages
 
