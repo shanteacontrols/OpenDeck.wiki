@@ -9,13 +9,13 @@ This section describes supported microcontrollers which are used for supported O
 * 1 UART channel
 * 1 I2C channel
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
 | 0       | D2  | D3 | 
 
-## I2C pinout
+### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
@@ -30,7 +30,7 @@ This section describes supported microcontrollers which are used for supported O
 * 4 UART channels
 * 1 I2C channel
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
@@ -39,7 +39,7 @@ This section describes supported microcontrollers which are used for supported O
 | 2       | D2  | D3 |
 | 3       | D2  | D3 | 
 
-## I2C pinout
+### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
@@ -54,13 +54,13 @@ This section describes supported microcontrollers which are used for supported O
 * 1 UART channel
 * 1 I2C channel
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
 | 0       | D2  | D3 | 
 
-## I2C pinout
+### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
@@ -76,7 +76,7 @@ This section describes supported microcontrollers which are used for supported O
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
@@ -92,7 +92,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
@@ -107,13 +107,13 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 * 1 UART channel
 * 1 I2C channel
 
-## UART pinout
+### UART pinout
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
 | 0       | D2  | D3 | 
 
-## I2C pinout
+### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
