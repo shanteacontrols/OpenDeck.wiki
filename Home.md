@@ -1,6 +1,6 @@
-1. [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
+1. [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards)
 
-Explains the hardware present on OpenDeck boards.
+Lists supported OpenDeck boards and components on those boards.
 
 2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 
