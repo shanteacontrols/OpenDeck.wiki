@@ -25,6 +25,14 @@ This section describes hardware for every board compatible with OpenDeck firmwar
   * [Teensy++ 2.0](#teensy---20-2)
   * [STM32F4DISCOVERY](#stm32f4discovery-2)
 - [LED indicators](#led-indicators)
+  * [Official OpenDeck board](#official-opendeck-board-3)
+  * [Arduino Uno](#arduino-uno-3)
+  * [Arduino Pro Micro](#arduino-pro-micro-3)
+  * [Arduino Leonardo](#arduino-leonardo-3)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
+  * [Teensy++ 2.0](#teensy---20-3)
+  * [STM32F4DISCOVERY](#stm32f4discovery-3)
+- [Digital inputs](#digital-inputs)
   * [Official OpenDeck board](#official-opendeck-board-4)
   * [Arduino Uno](#arduino-uno-4)
   * [Arduino Pro Micro](#arduino-pro-micro-4)
@@ -32,7 +40,7 @@ This section describes hardware for every board compatible with OpenDeck firmwar
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-4)
   * [Teensy++ 2.0](#teensy---20-4)
   * [STM32F4DISCOVERY](#stm32f4discovery-4)
-- [Digital inputs](#digital-inputs)
+- [Digital outputs](#digital-outputs)
   * [Official OpenDeck board](#official-opendeck-board-5)
   * [Arduino Uno](#arduino-uno-5)
   * [Arduino Pro Micro](#arduino-pro-micro-5)
@@ -40,7 +48,7 @@ This section describes hardware for every board compatible with OpenDeck firmwar
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-5)
   * [Teensy++ 2.0](#teensy---20-5)
   * [STM32F4DISCOVERY](#stm32f4discovery-5)
-- [Digital outputs](#digital-outputs)
+- [Analog inputs](#analog-inputs)
   * [Official OpenDeck board](#official-opendeck-board-6)
   * [Arduino Uno](#arduino-uno-6)
   * [Arduino Pro Micro](#arduino-pro-micro-6)
@@ -48,7 +56,7 @@ This section describes hardware for every board compatible with OpenDeck firmwar
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-6)
   * [Teensy++ 2.0](#teensy---20-6)
   * [STM32F4DISCOVERY](#stm32f4discovery-6)
-- [Analog inputs](#analog-inputs)
+- [DIN MIDI](#din-midi)
   * [Official OpenDeck board](#official-opendeck-board-7)
   * [Arduino Uno](#arduino-uno-7)
   * [Arduino Pro Micro](#arduino-pro-micro-7)
@@ -162,8 +170,6 @@ All communication between the board and PC is done via mini USB connector on boa
 ### STM32F4DISCOVERY
 
 All communication between the board and PC is done via micro USB connector on board.
-
-
 
 ## LED indicators
 
@@ -338,6 +344,38 @@ In total, board supports maximum of 8 analog inputs.
 ### STM32F4DISCOVERY
 
 In total, board supports maximum of 8 analog inputs. 
+
+## DIN MIDI
+
+### Official OpenDeck board
+
+Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+
+### Arduino Uno
+
+DIN MIDI isn't supported on this board.
+
+### Arduino Pro Micro
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+
+### Arduino Leonardo
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+
+### Arduino Mega2560 / Meduino Mega2560
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+
+### Teensy++ 2.0
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+
+### STM32F4DISCOVERY
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
 
 ## Schematic
 
