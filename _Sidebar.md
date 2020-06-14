@@ -1,6 +1,6 @@
 Contents
 
-1. [Hardware](https://github.com/paradajz/OpenDeck/wiki/Hardware)
+1. [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards)
 2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 4. [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
