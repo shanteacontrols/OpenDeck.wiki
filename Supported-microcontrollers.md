@@ -1,4 +1,4 @@
-This section describes supported microcontrollers which are used for supported OpenDeck boards and which can be used to create custom board variants.
+This section describes supported microcontrollers which are used for supported OpenDeck boards and which can be used to create custom board variants. It also lists peripherals for each MCU which can be used in OpenDeck firmware.
 
 ## ATmega32u4
 
@@ -6,6 +6,20 @@ This section describes supported microcontrollers which are used for supported O
 * 32kB of Flash memory
 * 2.5kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 1 UART channel
+* 1 I2C channel
+
+## UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|----------|
+| 0       | D2  | D3 | 
+
+## I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------------|
+| 0       | D1   | D0  | 
 
 ## ATmega2560
 
@@ -13,6 +27,8 @@ This section describes supported microcontrollers which are used for supported O
 * 256kB of Flash memory
 * 8kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 4 UART channels
+* 1 I2C channel
 
 ## ATmega328P
 
@@ -20,6 +36,8 @@ This section describes supported microcontrollers which are used for supported O
 * 32kB of Flash memory
 * 2kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 1 UART channel
+* 1 I2C channel
 
 ## ATmega8u2
 
@@ -27,6 +45,7 @@ This section describes supported microcontrollers which are used for supported O
 * 8kB of Flash memory
 * 0.5kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 1 UART channel
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
@@ -36,6 +55,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 * 16kB of Flash memory
 * 0.5kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 1 UART channel
 
 _Note: recommeded to use only as USB link between the MCUs which don't support USB such as ATmega2560 or ATmega328P since regular OpenDeck firmware doesn't fit in this MCU._
 
@@ -45,3 +65,5 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 * 128kB of Flash memory
 * 8kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 1 UART channel
+* 1 I2C channel
