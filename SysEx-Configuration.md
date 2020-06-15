@@ -82,6 +82,9 @@ Table of Contents
       - [Control type](#control-type)
       - [Activation velocity](#activation-velocity)
       - [MIDI channel](#midi-channel-3)
+    + [Display configuration block](#display-configuration-block)
+      - [Features](#features)
+      - [Settings](#settings)
   * [Component info messages](#component-info-messages)
   * [Status messages](#status-messages)
     + [Request](#request)
@@ -108,7 +111,6 @@ Table of Contents
     + [Example #3: MIDI channel 5 for all available channels](#example--3--midi-channel-5-for-all-available-channels)
   * [BACKUP command](#backup-command)
     + [Example #1: All hardware parameters for LED block](#example--1--all-hardware-parameters-for-led-block)
-
 
 # Message structure
 
