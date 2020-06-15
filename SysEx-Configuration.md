@@ -444,6 +444,8 @@ In this example, response is 1, which means maximum number of supported presets 
 
 #### Bootloader support
 
+`SPECIAL_REQUEST_ID` value : `51`
+
 This request is used to find out whether the board supports bootloader.
 
 * Request: `F0 00 53 43 00 00 51 F7`
