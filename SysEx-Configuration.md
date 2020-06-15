@@ -39,6 +39,7 @@ Table of Contents
       - [Enable processing](#enable-processing)
       - [Disable processing](#disable-processing)
       - [Number of supported presets](#number-of-supported-presets)
+      - [Bootloader support](#bootloader-support)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI features](#midi-features)
@@ -437,6 +438,15 @@ This request is used to find out maximum number of supported presets on OpenDeck
 * Response: `F0 00 53 43 01 01 F7`
 
 In this example, response is 1, which means maximum number of supported presets is 1.
+
+#### Bootloader support
+
+This request is used to find out whether the board supports bootloader.
+
+* Request: `F0 00 53 43 00 00 51 F7`
+* Response: `F0 00 53 43 01 01 F7`
+
+In this example, response is 1, which means the board supports bootloader.
 
 ## Configuration messages
 
