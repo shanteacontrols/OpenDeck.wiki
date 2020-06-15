@@ -104,7 +104,6 @@ _Note: If DIN MIDI and touchscreen share the same UART channel, only one of thos
 There are several supported ways using which buttons can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
 
   * `type` - String.
-    * `"none"` - No buttons are used on board variant.
     * `"native"` - Buttons are connected directly to MCU pins.
     * `"shiftRegister"` - 74HC165 shift register(s) are used to read button states.
     * `"matrix"` - Matrix setup is used with 74HC165 shift register to read rows and 74HC138 decoder to select active column.
@@ -223,7 +222,6 @@ Keys to configure external LEDs go under `external` key for LED configuration in
 There are several supported ways using which external LEDs can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
 
   * `type` - String.
-    * `"none"` - No LEDs are used on board variant.
     * `"native"` - LEDs are connected directly to MCU pins.
     * `"shiftRegister"` - 74HC595 shift register(s) are used to set LED states.
     * `"matrix"` - Matrix setup is used with 74HC238 decoder and ULN2803 Darlington array to control columns and mosfets are connected directly to MCU pins.
@@ -400,7 +398,6 @@ _Note: if the board only has 2 LEDs, `din` and `usb` groups should be configured
 There are several supported ways using which analog components can be connected to the boards running OpenDeck firmware. This is described using `type` sub-key:
 
   * `type` - String.
-    * `"none"` - No analog components are used on board variant.
     * `"native"` - Analog components are connected directly to MCU pins.
     * `"4067"` - Analog components are connected to 4067 analog multiplexer(s).
 
