@@ -16,6 +16,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
 - [Analog](#analog)
   * [Native](#native-2)
   * [4067](#4067)
+  * [4051](#4051)
 - [Examples](#examples)
 - [Building custom configuration](#building-custom-configuration)
 
@@ -400,8 +401,9 @@ There are several supported ways using which analog components can be connected 
   * `type` - String.
     * `"native"` - Analog components are connected directly to MCU pins.
     * `"4067"` - Analog components are connected to 4067 analog multiplexer(s).
+    * `"4051"` - Analog components are connected to 4051 analog multiplexer(s).
 
-The following key can be used regarless of analog component type:
+The following key can be used regardless of analog component type:
 
   * `extReference` - Specifies whether the MCU uses built-in analog reference voltage or external one. Boolean. If set to `true`, external voltage reference will be used. If set to `false` or if omitted, internal reference voltage will be used.
 
@@ -466,6 +468,10 @@ analog:
       port: "F"
       index: 6
 ```
+
+### 4051
+
+Exactly the same as [4067](#4067), but without `s3` pin being defined.
 
 ## Examples
 
