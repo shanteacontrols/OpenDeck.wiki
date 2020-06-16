@@ -1,4 +1,4 @@
-1. [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
+1. [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 
 Lists supported microcontrollers on which OpenDeck firmware can be loaded.
 
