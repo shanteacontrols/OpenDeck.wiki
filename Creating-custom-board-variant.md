@@ -53,6 +53,8 @@ The following keys describe the MCU used on custom board:
     * `"stm32f405"`
     * `"stm32f407"`
 
+Also read more detailed page listing all supported microcontrollers and their peripherals on [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers) wiki page.
+
 Complete example to configure ATmega2560 MCU:
 
 ```
