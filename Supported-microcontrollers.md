@@ -163,7 +163,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 |---------|-----|-----|
 | 0       | A10 | A9  | 
 | 1       | A3  | A2  | 
-| 2       | C11 | C10 | 
+| 2       | B11 | B10 | 
 | 3       | A1  | A0  | 
 | 4       | D2  | C12 | 
 | 5       | C7  | C6  | 
@@ -174,7 +174,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 |---------|------|-----|
 | 0       | B7   | B6  | 
 | 1       | B11  | B10 | 
-| 2       | C9   | C8  | 
+| 2       | C9   | A8  | 
 
 ## STM32F407VGT
 
@@ -191,7 +191,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 |---------|-----|-----|
 | 0       | A10 | A9  | 
 | 1       | A3  | A2  | 
-| 2       | D8  | D9  | 
+| 2       | B11 | B10 | 
 | 3       | A1  | A0  | 
 | 4       | D2  | C12 | 
 | 5       | C7  | C6  | 
@@ -200,6 +200,6 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | B7   | B6  | 
+| 0       | B9   | B6  | 
 | 1       | B11  | B10 | 
-| 2       | C9   | C8  | 
+| 2       | C9   | A8  | 
