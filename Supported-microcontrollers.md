@@ -1,5 +1,28 @@
 This section describes supported microcontrollers which are used for supported OpenDeck boards and which can be used to create custom board variants. It also lists peripherals for each MCU which can be used in OpenDeck firmware.
 
+- [ATmega32u4](#atmega32u4)
+  * [UART pinout](#uart-pinout)
+  * [I2C pinout](#i2c-pinout)
+- [ATmega2560](#atmega2560)
+  * [UART pinout](#uart-pinout-1)
+  * [I2C pinout](#i2c-pinout-1)
+- [ATmega328P](#atmega328p)
+  * [UART pinout](#uart-pinout-2)
+  * [I2C pinout](#i2c-pinout-2)
+- [ATmega8u2](#atmega8u2)
+  * [UART pinout](#uart-pinout-3)
+- [ATmega16u2](#atmega16u2)
+  * [UART pinout](#uart-pinout-4)
+- [AT90USB1286](#at90usb1286)
+  * [UART pinout](#uart-pinout-5)
+  * [I2C pinout](#i2c-pinout-3)
+- [STM32F405](#stm32f405)
+  * [UART pinout](#uart-pinout-6)
+  * [I2C pinout](#i2c-pinout-4)
+- [STM32F407](#stm32f407)
+  * [UART pinout](#uart-pinout-7)
+  * [I2C pinout](#i2c-pinout-5)
+
 ## ATmega32u4
 
 * 8-bit architecture
