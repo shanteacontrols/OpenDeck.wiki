@@ -124,3 +124,59 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 | Channel | SDA  | SCL | 
 |---------|------|-----|
 | 0       | D1   | D0  | 
+
+## STM32F405
+
+* 32-bit architecture
+* 1024kB of Flash memory (~128kB of EEPROM memory is simulated within flash space)
+* 192kB of RAM
+* Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 6 UART channels
+* 3 I2C channels
+
+### UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+
+### I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | D1   | D0  | 
+| 0       | D1   | D0  | 
+| 0       | D1   | D0  | 
+
+## STM32F407
+
+* 32-bit architecture
+* 1024kB of Flash memory (~128kB of EEPROM memory is simulated within flash space)
+* 192kB of RAM
+* Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
+* 6 UART channels
+* 3 I2C channels
+
+### UART pinout
+
+| Channel | Rx  | Tx | 
+|---------|-----|----|
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+| 0       | D2  | D3 | 
+
+### I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | D1   | D0  | 
+| 0       | D1   | D0  | 
+| 0       | D1   | D0  | 
