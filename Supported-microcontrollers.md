@@ -36,10 +36,10 @@ This section describes supported microcontrollers which are used for supported O
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
-| 0       | D2  | D3 |
+| 0       | E0  | E1 |
 | 1       | D2  | D3 |
-| 2       | D2  | D3 |
-| 3       | D2  | D3 |
+| 2       | H0  | H1 |
+| 3       | J0  | J1 |
 
 ### I2C pinout
 
@@ -61,13 +61,13 @@ This section describes supported microcontrollers which are used for supported O
 
 | Channel | Rx  | Tx | 
 |---------|-----|----|
-| 0       | D2  | D3 | 
+| 0       | D0  | D1 | 
 
 ### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | D1   | D0  | 
+| 0       | C4   | C5  | 
 
 ## ATmega8u2
 
