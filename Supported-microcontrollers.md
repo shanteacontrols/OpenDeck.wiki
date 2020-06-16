@@ -16,10 +16,10 @@ This section describes supported microcontrollers which are used for supported O
 - [AT90USB1286](#at90usb1286)
   * [UART pinout](#uart-pinout-5)
   * [I2C pinout](#i2c-pinout-3)
-- [STM32F405](#stm32f405)
+- [STM32F405RGT](#stm32f405rgt)
   * [UART pinout](#uart-pinout-6)
   * [I2C pinout](#i2c-pinout-4)
-- [STM32F407](#stm32f407)
+- [STM32F407VGT](#stm32f407vgt)
   * [UART pinout](#uart-pinout-7)
   * [I2C pinout](#i2c-pinout-5)
 
@@ -148,7 +148,7 @@ _Note: recommeded to use only as USB link between the MCUs which don't support U
 |---------|------|-----|
 | 0       | D1   | D0  | 
 
-## STM32F405
+## STM32F405RGT
 
 * 32-bit architecture
 * 1024kB of Flash memory (~128kB of EEPROM memory is simulated within flash space)
