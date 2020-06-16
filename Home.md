@@ -4,7 +4,7 @@ Lists supported microcontrollers on which OpenDeck firmware can be loaded.
 
 2. [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards)
 
-Lists supported OpenDeck boards and components on those boards.
+Lists officially supported OpenDeck boards and components on those boards.
 
 3. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 
