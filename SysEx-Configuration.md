@@ -284,6 +284,8 @@ Depending on how the protocol is configured, requested and new values can have e
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
 
+Response to custom requests will also be formatted in two byte format but not for predefined requests (only for custom requests).
+
 #### Values per message request
 
 `SPECIAL_REQUEST_ID` value : `3`
