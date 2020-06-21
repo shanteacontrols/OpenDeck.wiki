@@ -31,8 +31,8 @@ Table of Contents
       - [Values per message request](#values-per-message-request)
     + [Custom requests](#custom-requests)
       - [Firmware version](#firmware-version)
-      - [Hardware UID and version](#hardware-uid-and-version)
-      - [Firmware, hardware UID and hardware version](#firmware--hardware-uid-and-hardware-version)
+      - [Hardware UID](#hardware-uid)
+      - [Firmware version and hardware UID](#firmware-version-and-hardware-uid)
       - [Number of supported components](#number-of-supported-components)
       - [Reboot](#reboot)
       - [Bootloader mode](#bootloader-mode)
@@ -302,8 +302,8 @@ Response returns 32 (`20` in hex notation) in this case.
 Custom requests on OpenDeck board are:
 
 1. Firmware version
-2. Hardware version
-3. Firmware and hardware version
+2. Hardware UID
+3. Firmware version and hardware UID
 4. Number of supported components
 5. Reboot
 6. Bootloader mode
@@ -323,11 +323,11 @@ This request will return firmware version currently running on board using three
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v1.5.0.
 
-#### Hardware UID and version
+#### Hardware UID
 
 `SPECIAL_REQUEST_ID` value : `42`
 
-This request will return UID and hardware revision of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
+This request will return UID of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
 
 * Official OpenDeck board
   * `01 5B 2A 55`
@@ -352,23 +352,21 @@ This request will return UID and hardware revision of OpenDeck board. UID is com
 * Jose
   * `01 45 38 09`
 
-Following three bytes are in same format as firmware version (major.minor.revision), although revision is unused in firmware. Because of this, value returned will always be 0.
-
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 01 5B 2A 55 01 02 00 F7`
+* Response: `F0 00 53 43 01 5B 2A 55 F7`
 
-Response indicates that current board variant is OpenDeck and its hardware revision is v1.2.0. For Arduino boards, hardware revision always reads as v1.0.0.
+Response indicates that current board variant is OpenDeck.
 
-#### Firmware, hardware UID and hardware version
+#### Firmware version and hardware UID
 
 `SPECIAL_REQUEST_ID` value : `43`
 
-This request will return firmware and hardware version in one response. 
+This request will return firmware version and hardware UID in one response.
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response: `F0 00 53 43 01 04 00 08 5B 2A 55 01 02 00 F7`
+* Response: `F0 00 53 43 01 04 00 08 5B 2A 55F7`
 
-Response indicates firmware version v4.0.8, official OpenDeck board variant and hardware revision v1.2.0. See dedicated firmware and hardware version message description for more details.
+Response indicates firmware version v4.0.8 on official OpenDeck board variant.
 
 #### Number of supported components
 
