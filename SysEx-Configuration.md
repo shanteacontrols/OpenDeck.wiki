@@ -153,17 +153,17 @@ When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When rec
 
 ## `MESSAGE_PART` byte
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 33-64, `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`) but only for following requests:
+SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 32-63 (numbering starts from 0), `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`) but only for following requests:
 
    * `GET ALL`
    * `SET ALL`
    * `BACKUP ALL`
 
- If this byte is set to anything other than 0 when `AMOUNT` byte is `SINGLE`, even if the section has more parts, part error will be thrown. In single mode any parameter index can be specified.
+If this byte is set to anything other than 0 when `AMOUNT` byte is `SINGLE`, even if the section has more parts, part error will be thrown. In single mode any parameter index can be specified.
  
- For example, if user wants to retrieve all values for section which has 64 parameters, `GET ALL` request will return only values for parameters 1-32 if the message part is set to 0. If the byte is set to 1, it will return values for parameters 33-64. Same logic applies for backup and set requests.
+For example, if user wants to retrieve all values for section which has 64 parameters, `GET ALL` request will return only values for parameters 0-31 if the message part is set to 0. If the byte is set to 1, it will return values for parameters 32-63. Same logic applies for backup and set requests.
 
- Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP`. In those cases, board will return values for all message parts. If the `MESSAGE_PART` is set to `7E`, board will also return values for all parts, but one additional ACK message will be sent to indicate the end of retrieval.
+Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP`. In those cases, board will return values for all message parts. If the `MESSAGE_PART` is set to `7E`, board will also return values for all parts, but one additional ACK message will be sent to indicate the end of retrieval.
 
 ## `SPECIAL_REQUEST_ID`
 
@@ -253,11 +253,12 @@ Values returned as a result of special requests are hardcoded and cannot be chan
 
 ### Predefined requests
 
-There are three predefined requests:
+There are four predefined requests:
 
 1. Handshake request
 2. Value size request
 3. Values per message request
+4. Connection closure request
 
 #### Handshake request
 
@@ -279,7 +280,7 @@ After the board responds to handshake request, user can continue with board conf
 
 `SPECIAL_REQUEST_ID` value : `2`
 
-Depending on how the protocol is configured, requested and new values can have either one or two bytes. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
+Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
