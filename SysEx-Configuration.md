@@ -280,12 +280,13 @@ After the board responds to handshake request, user can continue with board conf
 
 `SPECIAL_REQUEST_ID` value : `2`
 
-Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
+Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383 (14-bit maximum). Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response: `F0 00 53 43 01 00 02 F7`
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
+
 In case 2-byte protocol variant is used, the following decoding technique should be used:
 
 * Wanted value: 10000
