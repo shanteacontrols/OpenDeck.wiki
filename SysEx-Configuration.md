@@ -283,7 +283,7 @@ After the board responds to handshake request, user can continue with board conf
 Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383. Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
-* Response: `F0 00 53 43 01 00 01 F7`
+* Response: `F0 00 53 43 01 00 02 F7`
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
 
@@ -322,9 +322,9 @@ Custom requests on OpenDeck board are:
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
 * Request: `F0 00 53 43 00 00 56 F7`
-* Response: `F0 00 53 43 01 00 01 05 00 F7`
+* Response: `F0 00 53 43 01 00 05 00 00 F7`
 
-When converted to decimal system, firmware version (as of date of this writing) reads as v1.5.0.
+When converted to decimal system, firmware version (as of date of this writing) reads as v5.0.0.
 
 #### Hardware UID
 
