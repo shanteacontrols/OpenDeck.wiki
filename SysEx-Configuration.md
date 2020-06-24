@@ -367,7 +367,7 @@ Response indicates that current board variant is Arduino Mega.
 This request will return firmware version and hardware UID in one response.
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response: `F0 00 53 43 01 04 00 08 5B 2A 55F7`
+* Response: `F0 00 53 43 01 04 00 08 5B 2A 55 F7`
 
 Response indicates firmware version v4.0.8 on official OpenDeck board variant.
 
