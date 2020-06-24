@@ -286,8 +286,52 @@ Depending on how the protocol is configured, values returned for custom special 
 * Response: `F0 00 53 43 01 00 02 F7`
 
 Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
+In case 2-byte protocol variant is used, the following decoding technique should be used:
 
-Response to custom requests will also be formatted in two byte format but not for predefined requests (only for custom requests).
+* Wanted value: 10000
+* SysEx bytes: `78 16`
+
+`78` is higher byte and `16` is lower byte. Below is C++ code example which can be used to split the 14-bit value into two 7-bit ones:
+
+```
+void split14bit(uint16_t value, uint8_t& high, uint8_t& low)
+{
+    uint8_t newHigh = (value >> 8) & 0xFF;
+    uint8_t newLow  = value & 0xFF;
+    newHigh         = (newHigh << 1) & 0x7F;
+
+    if ((newLow >> 7) & 0x01)
+        newHigh |= 0x01;
+    else
+        newHigh &= ~0x01;
+
+    newLow &= 0x7F;
+    high = newHigh;
+    low  = newLow;
+}
+```
+
+C++ code below can be used to decode two 7-bit values into single 14-bit value:
+
+```
+void mergeTo14bit(uint16_t& value, uint8_t high, uint8_t low)
+{
+    if (high & 0x01)
+        low |= (1 << 7);
+    else
+        low &= ~(1 << 7);
+
+    high >>= 1;
+
+    uint16_t joined;
+
+    joined = high;
+    joined <<= 8;
+    joined |= low;
+
+    value = joined;
+}
+```
 
 #### Values per message request
 
