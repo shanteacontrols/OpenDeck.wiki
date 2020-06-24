@@ -127,9 +127,11 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 * `AMOUNT`
 * `BLOCK`
 * `SECTION`
-* `INDEX`
-* `NEW_VALUE`
+* `INDEX*`
+* `NEW_VALUE*`
 * `STOP`
+
+_Note: depending on protocol configuration `INDEX` and `NEW_VALUE` values can be represented either by single or two bytes._
 
 ## `START` byte
 
