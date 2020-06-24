@@ -290,9 +290,9 @@ Returned data for each request starts after `MESSAGE_PART` byte. In this case, t
 In case 2-byte protocol variant is used, the following decoding technique should be used:
 
 * Wanted value: 10000
-* SysEx bytes: `78 16`
+* SysEx bytes: `4E 10`
 
-`78` is higher byte and `16` is lower byte. Below is C++ code example which can be used to split the 14-bit value into two 7-bit ones:
+`4E` is higher byte and `10` is lower byte. Below is C++ code example which can be used to split the 14-bit value into two 7-bit ones:
 
 ```
 void split14bit(uint16_t value, uint8_t& high, uint8_t& low)
