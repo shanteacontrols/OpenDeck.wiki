@@ -1037,7 +1037,7 @@ Allowed values (`NEW_VALUE` value):
 
 #### MIDI channel
 
-* `SECTION` value: `8`
+* `SECTION` value: `9`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
 * `NEW_VALUE` range: `1` - `10`
 * Default: `1`
