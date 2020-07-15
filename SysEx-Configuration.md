@@ -1123,8 +1123,8 @@ List of parameters (`INDEX` value):
 Allowed values (`NEW_VALUE` value):
 
 * `0` - Enable blink with MIDI clock: `0`- `1`
-* `1` - Fade speed: `0`- `1`
-* `2` - Enable startup animation: `0`- `10`
+* `1` - Fade speed: `0`- `A`
+* `2` - Enable startup animation: `0`- `1`
 
 #### Activation ID
 
