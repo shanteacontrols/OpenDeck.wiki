@@ -1255,6 +1255,7 @@ List of parameters (`INDEX` value):
 * `1` - Display resolution
 * `2` - MIDI event time
 * `3` - Octave normalization value
+* `4` - I2C address
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1267,6 +1268,9 @@ Allowed values (`NEW_VALUE` value):
   * `2` - 128x32
 * `2` - MIDI event time: `1`- `5`
 * `3` - Octave normalization value: `0` - `7F`
+* `4` - I2C address. Valid addresses are:
+  * `0x78`
+  * `0x7A`
 
 ## Component info messages
 
