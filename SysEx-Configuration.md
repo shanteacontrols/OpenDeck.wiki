@@ -1236,8 +1236,7 @@ List of parameters (`INDEX` value):
 * `0` - Enable display
 * `1` - Welcome message on startup
 * `2` - SW/HW version info on startup
-* `3` - MIDI event retention
-* `4` - Alternate MIDI display
+* `3` - Alternate MIDI display
 
 Allowed values (`NEW_VALUE` value):
 
