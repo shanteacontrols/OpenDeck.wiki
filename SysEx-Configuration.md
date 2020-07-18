@@ -1332,6 +1332,8 @@ Each request sent to board receives response (except for factory reset and reboo
 * `A` - New value error
 * `B` - Message length error
 * `C` - Write error
+* `D` - Not supported error
+* `E` - Read error
 
 ### Request
 
