@@ -100,6 +100,8 @@ Table of Contents
     + [New value error](#new-value-error)
     + [Message length error](#message-length-error)
     + [Write error](#write-error)
+    + [Not supported error](#not-supported-error)
+    + [Read error](#read-error)
 - [Configuration examples](#configuration-examples)
   * [GET command](#get-command)
     + [Example #1: MIDI ID for analog component 5](#example--1--midi-id-for-analog-component-5)
@@ -1434,6 +1436,22 @@ This error is returned when request is too short.
 This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged (less likely) or if new value is incorrect (more likely).
 
 Message: `F0 00 53 43 0C MESSAGE_PART F7`
+
+### Not supported error
+
+* Response: `D`
+
+This error is returned when the requested block, section or index aren't supported on the board.
+
+Message: `F0 00 53 43 0D MESSAGE_PART F7`
+
+### Read error
+
+* Response: `E`
+
+This error is returned when the reading of requested index fails.
+
+Message: `F0 00 53 43 0E MESSAGE_PART F7`
 
 # Configuration examples
 
