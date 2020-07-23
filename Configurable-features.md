@@ -49,6 +49,7 @@ This section allows configuration of several features related to sending and rec
 * **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option. Note: Not available on Arduino Uno. 
 * **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
 * **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
+* **Pass USB messages to DIN** - If enabled, all incoming USB messages will be passed to DIN MIDI out. If DIN to USB MIDI merge is enabled with this option, OpenDeck board can be used as full DIN to USB MIDI converter or SysEx programmer for devices without USB MIDI support.
 
 ### MIDI merge
 
