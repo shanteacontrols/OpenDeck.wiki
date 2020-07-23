@@ -110,9 +110,6 @@ Table of Contents
   * [SET command](#set-command)
     + [Example #1: Turn LED 1 on](#example--1--turn-led-1-on)
     + [Example #2: Send program change on button 36](#example--2--send-program-change-on-button-36)
-    + [Example #3: MIDI channel 5 for all available channels](#example--3--midi-channel-5-for-all-available-channels)
-  * [BACKUP command](#backup-command)
-    + [Example #1: All hardware parameters for LED block](#example--1--all-hardware-parameters-for-led-block)
 
 # Message structure
 
@@ -134,6 +131,8 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 * `STOP`
 
 _Note: depending on protocol configuration `INDEX` and `NEW_VALUE` values can be represented either by single or two bytes._
+
+Each response to a request is a copy of request with changed status byte and appended data before last byte if needed (depending on request).
 
 ## `START` byte
 
@@ -169,7 +168,7 @@ Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BA
 
 ## `SPECIAL_REQUEST_ID`
 
-This byte is used on special messages to perform specific task. See [here](#special-requests).
+This byte is used only for special messages to perform specific task. Not present in standard requests and responses. See [here](#special-requests).
 
 ## `WISH` byte
 
@@ -269,14 +268,14 @@ There are four predefined requests:
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Handshake request enables SysEx configuration.
 
 * Request: `F0 00 53 43 00 00 01 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Response: `F0 00 53 43 01 00 01 F7`
 
-Like request, every response always has three manufacturer ID bytes after `START` byte. Fifth byte (`01`) is `MESSAGE_STATUS` byte. Since the request was valid, this byte is set to `1`. Sixth byte (`00`) refers to `MESSAGE_PART` and is always `0` on special requests. Last byte is always SysEx `STOP` byte.
+The only changed byte in response is status byte, which is set to `1`, meaning that the request is valid and response can be sent without errors.
 
 After the board responds to handshake request, user can continue with board configuration. While in SysEx configuration mode, board sends additional component IDs (see [here](#component-info-messages)) which aren't necessary during the normal operation, but are needed to identify component sending MIDI input. To reduce amount of data that is being sent, it is recommended to disable SysEx configuration after configuration is finished. To close SysEx connection, following message should be used:
 
 * Request: `F0 00 53 43 00 00 00 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Response: `F0 00 53 43 01 00 00 F7`
 
 #### Value size request
 
@@ -285,9 +284,9 @@ After the board responds to handshake request, user can continue with board conf
 Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383 (14-bit maximum). Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
-* Response: `F0 00 53 43 01 00 02 F7`
+* Response: `F0 00 53 43 01 00 02 01 F7`
 
-Returned data for each request starts after `MESSAGE_PART` byte. In this case, there is only one value to be returned (`1`).
+Returned data for each request starts after last request byte. In this case, there is only one value to be returned (`1`).
 
 In case 2-byte protocol variant is used, the following decoding technique should be used:
 
@@ -343,7 +342,7 @@ void mergeTo14bit(uint16_t& value, uint8_t high, uint8_t low)
 Used to retrieve maximum number of parameter values per single SysEx message.
 
 * Request: `F0 00 53 43 00 00 03 F7`
-* Response: `F0 00 53 43 01 00 20 F7`
+* Response: `F0 00 53 43 01 00 03 20 F7`
 
 Response returns 32 (`20` in hex notation) in this case.
 
@@ -369,7 +368,7 @@ Custom requests on OpenDeck board are:
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
 * Request: `F0 00 53 43 00 00 56 F7`
-* Response: `F0 00 53 43 01 00 05 00 00 F7`
+* Response: `F0 00 53 43 01 00 56 05 00 00 F7`
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v5.0.0.
 
@@ -403,9 +402,9 @@ This request will return UID of OpenDeck board. UID is composed of four bytes an
   * `63 52 36 30`
 
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 09 10 00 12 F7`
+* Response: `F0 00 53 43 01 00 42 2B 13 44 7A F7`
 
-Response indicates that current board variant is Arduino Mega.
+Response indicates that current board variant is STM32F4 Discovery.
 
 #### Firmware version and hardware UID
 
@@ -414,9 +413,9 @@ Response indicates that current board variant is Arduino Mega.
 This request will return firmware version and hardware UID in one response.
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response: `F0 00 53 43 01 04 00 08 5B 2A 55 F7`
+* Response: `F0 00 53 43 01 00 43 05 00 00 2B 13 44 7A F7`
 
-Response indicates firmware version v4.0.8 on official OpenDeck board variant.
+Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 
 #### Number of supported components
 
@@ -425,14 +424,14 @@ Response indicates firmware version v4.0.8 on official OpenDeck board variant.
 This request is used to find out maximum number of supported components on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response: `F0 00 53 43 01 00 60 20 20 30 F7`
+* Response: `F0 00 53 43 01 00 4D 19 08 08 10 F7`
 
-Returned values start after 6th byte, in following order (values for official OpenDeck board):
+Returned values start after 6th byte, in following order (values for STM32F4 Discovery board):
 
-* Maximum number of buttons (96) - This represents maximum number of digital inputs and analog inputs combined since analog inputs can be converted to digital inputs (see [here](#button)).
-* Maximum number of encoders (32)
-* Maximum number of analog inputs (32)
-* Maximum number of LEDs (48)
+* Maximum number of buttons (25) - This represents maximum number of digital inputs and analog inputs combined since analog inputs can be converted to digital inputs (see [here](#button)).
+* Maximum number of encoders (8)
+* Maximum number of analog inputs (8)
+* Maximum number of LEDs (16)
 
 #### Reboot
 
@@ -470,7 +469,7 @@ When this message is sent to board, the board will restore all configurable para
 When this message is sent to board, the data processing of digital inputs and outputs is enabled.
 
 * Request: `F0 00 53 43 00 00 65 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Response: `F0 00 53 43 01 00 65 F7`
 
 #### Disable processing
 
@@ -479,7 +478,9 @@ When this message is sent to board, the data processing of digital inputs and ou
 When this message is sent to board, the data processing of digital inputs and outputs is disabled.
 
 * Request: `F0 00 53 43 00 00 64 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Response: `F0 00 53 43 01 00 64 F7`
+
+__Note: this is not permanent setting - processing is enabled again on next board boot or if enabled via SysEx command.
 
 #### Number of supported presets
 
@@ -488,9 +489,9 @@ When this message is sent to board, the data processing of digital inputs and ou
 This request is used to find out maximum number of supported presets on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 50 F7`
-* Response: `F0 00 53 43 01 01 F7`
+* Response: `F0 00 53 43 01 00 50 0A F7`
 
-In this example, response is 1, which means maximum number of supported presets is 1.
+In this example, response is 10, which means maximum number of supported presets is 10.
 
 #### Bootloader support
 
@@ -499,7 +500,7 @@ In this example, response is 1, which means maximum number of supported presets 
 This request is used to find out whether the board supports bootloader.
 
 * Request: `F0 00 53 43 00 00 51 F7`
-* Response: `F0 00 53 43 01 01 F7`
+* Response: `F0 00 53 43 01 00 51 01 F7`
 
 In this example, response is 1, which means the board supports bootloader.
 
@@ -1355,15 +1356,11 @@ Code: `2`
 
 This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
-* Response: `F0 00 53 43 02 MESSAGE_PART F7`
-
 ### Handshake error
 
 Code: `3`
 
 This error is returned when request is correct, but handshake request hasn't been sent to board (or SysEx connection has been closed).
-
-* Response: `F0 00 53 43 03 00 F7`
 
 ### Wish error
 
@@ -1371,15 +1368,11 @@ Code: `4`
 
 This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKUP`.
 
-* Response: `F0 00 53 43 04 MESSAGE_PART F7`
-
 ### Amount error
 
 Error code: `5`
 
 This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
-
-* Response: `F0 00 53 43 05 MESSAGE_PART F7`
 
 ### Block error
 
@@ -1387,15 +1380,11 @@ Error code: `6`
 
 This error is returned when `BLOCK` byte is incorrect.
 
-* Response: `F0 00 53 43 06 MESSAGE_PART F7`
-
 ### Section error
 
 Error code: `7`
 
 This error is returned when `SECTION` byte is incorrect.
-
-* Response: `F0 00 53 43 07 MESSAGE_PART F7`
 
 ### Part error
 
@@ -1403,15 +1392,11 @@ Code: `8`
 
 This error is returned when message part is incorrect.
 
-* Response: `F0 00 53 43 08 MESSAGE_PART F7`
-
 ### Index error
 
 Error code: `9`
 
 This error is returned when wanted parameter is incorrect.
-
-* Response: `F0 00 53 43 09 MESSAGE_PART F7`
 
 ### New value error
 
@@ -1419,15 +1404,11 @@ Error code: `A`
 
 This error is returned when `NEW_VALUE` is incorrect.
 
-* Response: `F0 00 53 43 0A MESSAGE_PART F7`
-
 ### Message length error
 
 Error code: `B`
 
 This error is returned when request is too short.
-
-* Response: `F0 00 53 43 0B MESSAGE_PART F7`
 
 ### Write error
 
@@ -1435,23 +1416,17 @@ This error is returned when request is too short.
 
 This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged (less likely) or if new value is incorrect (more likely).
 
-Message: `F0 00 53 43 0C MESSAGE_PART F7`
-
 ### Not supported error
 
 * Response: `D`
 
 This error is returned when the requested block, section or index aren't supported on the board.
 
-Message: `F0 00 53 43 0D MESSAGE_PART F7`
-
 ### Read error
 
 * Response: `E`
 
 This error is returned when the reading of requested index fails.
-
-Message: `F0 00 53 43 0E MESSAGE_PART F7`
 
 # Configuration examples
 
@@ -1472,13 +1447,13 @@ User wants to find out MIDI ID for analog component 5.
 * `INDEX`: `5`
 
 * Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
-* Response: `F0 00 53 43 01 00 05 F7`
+* Response: `F0 00 53 43 01 00 00 00 03 03 05 05 F7`
 
-When `WISH` is `GET`, wanted parameters are listed after `MESSAGE_PART` byte. In this case, MIDI ID for analog component 5 is 5, therefore, last byte is 5.
+Like each response, this one is also a copy of the request. If data is requested from the board, the data starts after the copy of the request. In this case MIDI ID for analog component 5 is 5, therefore, last byte (before end byte) is 5.
 
 ### Example #2: Encoding mode for all encoders
 
-User wants to find out encoding mode for all encoders. OpenDeck supports total of 32 encoders, and number of parameters per SysEx message is 32, so in this case, we can set `MESSAGE_PART` byte to 0.
+User wants to find out encoding mode for all encoders.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: 0
@@ -1486,13 +1461,14 @@ User wants to find out encoding mode for all encoders. OpenDeck supports total o
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
 * `SECTION`: [Encoding mode](#encoding-mode) (`2`)
+* `INDEX`: 0
 
-`INDEX` byte doesn't need to be specified since `AMOUNT` is `ALL`.
+`INDEX` byte has to be specified even when `AMOUNT` byte is set to `ALL`, however, its value is ignored. In this case it is set to `0`.
 
-* Request: `F0 00 53 43 00 00 00 01 02 02 F7`
-* Response: `F0 00 53 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+* Request: `F0 00 53 43 00 00 00 01 02 02 00 F7`
+* Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 F7`
 
-Response returned 32 values for 32 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 32  values are `0`.
+Response returned 8 values for 8 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 8  values are `0`.
 
 ### Example #3: Notes for all buttons
 
@@ -1504,11 +1480,18 @@ User wants to get notes for all buttons. Official OpenDeck board supports 96 but
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Buttons](#button-configuration-block) (`1`)
 * `SECTION`: [MIDI ID](#midi-id) (`2`)
+* `INDEX`: 0
 
-* Request: `F0 00 53 43 00 7F 00 01 01 02 F7`
-* Response 1: `F0 00 53 43 01 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
-* Response 2: `F0 00 53 43 01 01 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
-* Response 3: `F0 00 53 43 01 02 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
+* Request: `F0 00 53 43 00 7F 00 01 01 02 00 F7`
+* Response 1: `F0 00 53 43 00 7F 00 01 01 02 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
+
+If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
+
+* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 F7`
+
+Once this message has been received, the stream of messages is finished.
 
 ## SET command
 
@@ -1527,8 +1510,8 @@ User wants to turn LED 1 (index 0) on.
 
 `NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing)). To turn LED off, value `0` needs to be specified.
 
-* Request: `F0 00 53 43 00 00 01 00 04 05 00 71 F7`
-* Response: `F0 00 53 43 01 00 F7`
+* Request: `F0 00 53 43 00 00 01 00 04 05 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 00 04 05 00 01 F7`
 
 ### Example #2: Send program change on button 36
 
@@ -1544,44 +1527,4 @@ User wants to configure button 36 to send program change event instead of note e
 * `NEW_VALUE`: Program change (`1`)
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
-* Response: `F0 00 53 43 01 01 F7`
-
-When `WISH` is `SET`, response contains only manufacturer ID bytes, message status and message part.
-
-### Example #3: MIDI channel 5 for all available channels
-
-User wants to set all MIDI channels to channel 5.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `0`
-* `WISH`: `SET` (`1`)
-* `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [MIDI](#midi-configuration-block) (`0`)
-* `SECTION`: [Channels](#channels) (`1`)
-* `INDEX` byte isn't needed since `WISH` is `SET` and `AMOUNT` is `ALL`.
-* `NEW_VALUE`: 05 05 05 05
-
-* Request: `F0 00 53 43 00 00 01 01 00 01 05 05 05 05 F7`
-* Response: `F0 00 53 43 41 F7`
-
-When `WISH` byte is `SET`, and `AMOUNT` is `ALL`, all parameters within section must be specified. MIDI channel section has four channels, therefore four channels are listed after `SECTION` byte.
-
-## BACKUP command
-
-### Example #1: All hardware parameters for LED block
-
-User wants to backup all parameter values for LED block, Hardware parameters section.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `7F` (All parts)
-* `WISH`: `BACKUP` (`2`)
-* `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [Hardware parameters](#hardware-parameters) (`0`)
-* `INDEX`: No index necessary
-* `NEW_VALUE` No new value necessary
-
-* Request: `F0 00 53 43 00 7F 02 01 04 00 F7`
-* Response: `F0 00 53 43 00 00 01 01 04 00 02 00 00 F7`
-
-Response can be sent back to board since it's converted to request.
+* Response: `F0 00 53 43 01 01 01 00 01 01 04 01 F7`
