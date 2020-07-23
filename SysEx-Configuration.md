@@ -549,7 +549,7 @@ List of sections (`SECTION` value):
 #### MIDI features
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `3`
+* `INDEX` range: `0` - `4`
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -559,6 +559,7 @@ List of parameters (`INDEX` value):
 * `1` - Running status
 * `2` - MIDI merge state
 * `3` - DIN MIDI state
+* `4` - Pass USB messages to DIN MIDI
 
 Allowed values (`NEW_VALUE` value):
 
