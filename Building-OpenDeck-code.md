@@ -34,13 +34,6 @@ echo 'export PATH="/usr/local/avr/bin:/usr/local/arm-none-eabi/bin:$PATH"' >> ~/
 source ~/.bashrc
 ```
 
-Notes if using Ubuntu 18.04:
-
-Due to the [following bug](https://bugs.launchpad.net/ubuntu/+source/glibc/+bug/1772918), following commands should also be used on Ubuntu 18.04 for the time being:
-
-    echo 'export LANG=C' >> ~/.bashrc
-    source ~/.bashrc
-
 ## macOS
 
 Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
