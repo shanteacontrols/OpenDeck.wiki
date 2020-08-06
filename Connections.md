@@ -1,7 +1,5 @@
 This section will explain how to connect various components to OpenDeck-compatible boards.
 
-_Note: When configuring components using SysEx, component ID is number specified in one of the tables below diminished by 1, ie. SysEx index for Button #1 is 0._
-
 - [Buttons](#buttons)
   * [Official OpenDeck board](#official-opendeck-board)
   * [Arduino Uno](#arduino-uno)
@@ -90,107 +88,107 @@ _Thanks to Jazzy Gerard for reporting this!_
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | R1    | C1    | 
-| 2        | R1    | C2    | 
-| 3        | R1    | C3    | 
-| 4        | R1    | C4    | 
-| 5        | R1    | C5    | 
-| 6        | R1    | C6    | 
-| 7        | R1    | C7    | 
-| 8        | R1    | C8    | 
-| 9        | R2    | C1    | 
-| 10       | R2    | C2    | 
-| 11       | R2    | C3    | 
-| 12       | R2    | C4    | 
-| 13       | R2    | C5    | 
-| 14       | R2    | C6    | 
-| 15       | R2    | C7    | 
-| 16       | R2    | C8    | 
-| 17       | R3    | C1    | 
-| 18       | R3    | C2    | 
-| 19       | R3    | C3    | 
-| 20       | R3    | C4    | 
-| 21       | R3    | C5    | 
-| 22       | R3    | C6    | 
-| 23       | R3    | C7    | 
-| 24       | R3    | C8    | 
-| 25       | R4    | C1    | 
-| 26       | R4    | C2    | 
-| 27       | R4    | C3    | 
-| 28       | R4    | C4    | 
-| 29       | R4    | C5    | 
-| 30       | R4    | C6    | 
-| 31       | R4    | C7    | 
-| 32       | R4    | C8    | 
-| 33       | R5    | C1    | 
-| 34       | R5    | C2    | 
-| 35       | R5    | C3    | 
-| 36       | R5    | C4    | 
-| 37       | R5    | C5    | 
-| 38       | R5    | C6    | 
-| 39       | R5    | C7    | 
-| 40       | R5    | C8    | 
-| 41       | R6    | C1    | 
-| 42       | R6    | C2    | 
-| 43       | R6    | C3    | 
-| 44       | R6    | C4    | 
-| 45       | R6    | C5    | 
-| 46       | R6    | C6    | 
-| 47       | R6    | C7    | 
-| 48       | R6    | C8    | 
-| 49       | R7    | C1    | 
-| 50       | R7    | C2    | 
-| 51       | R7    | C3    | 
-| 52       | R7    | C4    | 
-| 53       | R7    | C5    | 
-| 54       | R7    | C6    | 
-| 55       | R7    | C7    | 
-| 56       | R7    | C8    | 
-| 57       | R8    | C1    | 
-| 58       | R8    | C2    | 
-| 59       | R8    | C3    | 
-| 60       | R8    | C4    | 
-| 61       | R8    | C5    | 
-| 62       | R8    | C6    | 
-| 63       | R8    | C7    | 
-| 64       | R8    | C8    | 
+| 0        | R1    | C1    | 
+| 1        | R1    | C2    | 
+| 2        | R1    | C3    | 
+| 3        | R1    | C4    | 
+| 4        | R1    | C5    | 
+| 5        | R1    | C6    | 
+| 6        | R1    | C7    | 
+| 7        | R1    | C8    | 
+| 8        | R2    | C1    | 
+| 9        | R2    | C2    | 
+| 10       | R2    | C3    | 
+| 11       | R2    | C4    | 
+| 12       | R2    | C5    | 
+| 13       | R2    | C6    | 
+| 14       | R2    | C7    | 
+| 15       | R2    | C8    | 
+| 16       | R3    | C1    | 
+| 17       | R3    | C2    | 
+| 18       | R3    | C3    | 
+| 19       | R3    | C4    | 
+| 20       | R3    | C5    | 
+| 21       | R3    | C6    | 
+| 22       | R3    | C7    | 
+| 23       | R3    | C8    | 
+| 24       | R4    | C1    | 
+| 25       | R4    | C2    | 
+| 26       | R4    | C3    | 
+| 27       | R4    | C4    | 
+| 28       | R4    | C5    | 
+| 29       | R4    | C6    | 
+| 30       | R4    | C7    | 
+| 31       | R4    | C8    | 
+| 32       | R5    | C1    | 
+| 33       | R5    | C2    | 
+| 34       | R5    | C3    | 
+| 35       | R5    | C4    | 
+| 36       | R5    | C5    | 
+| 37       | R5    | C6    | 
+| 38       | R5    | C7    | 
+| 39       | R5    | C8    | 
+| 40       | R6    | C1    | 
+| 41       | R6    | C2    | 
+| 42       | R6    | C3    | 
+| 43       | R6    | C4    | 
+| 44       | R6    | C5    | 
+| 45       | R6    | C6    | 
+| 46       | R6    | C7    | 
+| 47       | R6    | C8    | 
+| 48       | R7    | C1    | 
+| 49       | R7    | C2    | 
+| 50       | R7    | C3    | 
+| 51       | R7    | C4    | 
+| 52       | R7    | C5    | 
+| 53       | R7    | C6    | 
+| 54       | R7    | C7    | 
+| 55       | R7    | C8    | 
+| 56       | R8    | C1    | 
+| 57       | R8    | C2    | 
+| 58       | R8    | C3    | 
+| 59       | R8    | C4    | 
+| 60       | R8    | C5    | 
+| 61       | R8    | C6    | 
+| 62       | R8    | C7    | 
+| 63       | R8    | C8    | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1   | Pin 1                 | Pin 2       | 
 |----------|---------|-----------------------|-------------| 
-| 65       | AH1-1   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 66       | AH1-2   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 67       | AH1-3   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 68       | AH1-4   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 69       | AH1-5   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 70       | AH1-6   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 71       | AH1-7   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 72       | AH1-8   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 73       | AH1-9   | GND with 10k resistor | AH2/AH4 3v3 | 
-| 74       | AH1-10  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 75       | AH1-11  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 76       | AH1-12  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 77       | AH1-13  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 78       | AH1-14  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 79       | AH1-15  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 80       | AH1-16  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 81       | AH3-17  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 82       | AH3-18  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 83       | AH3-19  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 84       | AH3-20  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 85       | AH3-21  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 86       | AH3-22  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 87       | AH3-23  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 88       | AH3-24  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 89       | AH3-25  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 90       | AH3-26  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 91       | AH3-27  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 92       | AH3-28  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 93       | AH3-29  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 94       | AH3-30  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 95       | AH3-31  | GND with 10k resistor | AH2/AH4 3v3 | 
-| 96       | AH3-32  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 64       | AH1-1   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 65       | AH1-2   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 66       | AH1-3   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 67       | AH1-4   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 68       | AH1-5   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 69       | AH1-6   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 70       | AH1-7   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 71       | AH1-8   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 72       | AH1-9   | GND with 10k resistor | AH2/AH4 3v3 | 
+| 73       | AH1-10  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 74       | AH1-11  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 75       | AH1-12  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 76       | AH1-13  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 77       | AH1-14  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 78       | AH1-15  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 79       | AH1-16  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 80       | AH3-17  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 81       | AH3-18  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 82       | AH3-19  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 83       | AH3-20  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 84       | AH3-21  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 85       | AH3-22  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 86       | AH3-23  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 87       | AH3-24  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 88       | AH3-25  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 89       | AH3-26  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 90       | AH3-27  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 91       | AH3-28  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 92       | AH3-29  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 93       | AH3-30  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 94       | AH3-31  | GND with 10k resistor | AH2/AH4 3v3 | 
+| 95       | AH3-32  | GND with 10k resistor | AH2/AH4 3v3 | 
 
 ### Arduino Uno
 
@@ -198,23 +196,23 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | 2     | GND   | 
-| 2        | 3     | GND   | 
-| 3        | 4     | GND   | 
-| 4        | 5     | GND   | 
-| 5        | 6     | GND   | 
-| 6        | 7     | GND   | 
+| 0        | 2     | GND   | 
+| 1        | 3     | GND   | 
+| 2        | 4     | GND   | 
+| 3        | 5     | GND   | 
+| 4        | 6     | GND   | 
+| 5        | 7     | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 7        | A0    | GND with 10k resistor | 5V    | 
-| 8        | A1    | GND with 10k resistor | 5V    | 
-| 9        | A2    | GND with 10k resistor | 5V    | 
-| 10       | A3    | GND with 10k resistor | 5V    | 
-| 11       | A4    | GND with 10k resistor | 5V    | 
-| 12       | A5    | GND with 10k resistor | 5V    | 
+| 6        | A0    | GND with 10k resistor | 5V    | 
+| 7        | A1    | GND with 10k resistor | 5V    | 
+| 8        | A2    | GND with 10k resistor | 5V    | 
+| 9        | A3    | GND with 10k resistor | 5V    | 
+| 10       | A4    | GND with 10k resistor | 5V    | 
+| 11       | A5    | GND with 10k resistor | 5V    | 
 
 ### Arduino Pro Micro
 
@@ -222,21 +220,21 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | 2     | GND   | 
-| 2        | 3     | GND   | 
-| 3        | 4     | GND   | 
-| 4        | 5     | GND   | 
-| 5        | 6     | GND   | 
-| 6        | 7     | GND   | 
+| 0        | 2     | GND   | 
+| 1        | 3     | GND   | 
+| 2        | 4     | GND   | 
+| 3        | 5     | GND   | 
+| 4        | 6     | GND   | 
+| 5        | 7     | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 7        | A0    | GND with 10k resistor | 5V    | 
-| 8        | A1    | GND with 10k resistor | 5V    | 
-| 9        | A2    | GND with 10k resistor | 5V    | 
-| 10       | A3    | GND with 10k resistor | 5V    | 
+| 6        | A0    | GND with 10k resistor | 5V    | 
+| 7        | A1    | GND with 10k resistor | 5V    | 
+| 8        | A2    | GND with 10k resistor | 5V    | 
+| 9        | A3    | GND with 10k resistor | 5V    | 
 
 ### Arduino Leonardo
 
