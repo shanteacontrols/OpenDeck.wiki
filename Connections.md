@@ -242,25 +242,25 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | 2     | GND   | 
-| 2        | 3     | GND   | 
-| 3        | 4     | GND   | 
-| 4        | 5     | GND   | 
-| 5        | 6     | GND   | 
-| 6        | 7     | GND   | 
-| 7        | SCK   | GND   | 
-| 8        | MISO  | GND   | 
+| 0        | 2     | GND   | 
+| 1        | 3     | GND   | 
+| 2        | 4     | GND   | 
+| 3        | 5     | GND   | 
+| 4        | 6     | GND   | 
+| 5        | 7     | GND   | 
+| 6        | SCK   | GND   | 
+| 7        | MISO  | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
-| 9        | A0    | GND with 10k resistor | 5V    | 
-| 10       | A1    | GND with 10k resistor | 5V    | 
-| 11       | A2    | GND with 10k resistor | 5V    | 
-| 12       | A3    | GND with 10k resistor | 5V    | 
-| 13       | A4    | GND with 10k resistor | 5V    | 
-| 14       | A5    | GND with 10k resistor | 5V    | 
+| 8        | A0    | GND with 10k resistor | 5V    | 
+| 9        | A1    | GND with 10k resistor | 5V    | 
+| 10       | A2    | GND with 10k resistor | 5V    | 
+| 11       | A3    | GND with 10k resistor | 5V    | 
+| 12       | A4    | GND with 10k resistor | 5V    | 
+| 13       | A5    | GND with 10k resistor | 5V    | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -268,59 +268,59 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | 52    | GND   | 
-| 2        | 50    | GND   | 
-| 3        | 48    | GND   | 
-| 4        | 46    | GND   | 
-| 5        | 44    | GND   | 
-| 6        | 42    | GND   | 
-| 7        | 40    | GND   | 
-| 8        | 38    | GND   | 
-| 9        | 36    | GND   | 
-| 10       | 34    | GND   | 
-| 11       | 32    | GND   | 
-| 12       | 30    | GND   | 
-| 13       | 28    | GND   | 
-| 14       | 26    | GND   | 
-| 15       | 24    | GND   | 
-| 16       | 22    | GND   | 
-| 17       | 53    | GND   | 
-| 18       | 51    | GND   | 
-| 19       | 49    | GND   | 
-| 20       | 47    | GND   | 
-| 21       | 45    | GND   | 
-| 22       | 43    | GND   | 
-| 23       | 41    | GND   | 
-| 24       | 39    | GND   | 
-| 25       | 37    | GND   | 
-| 26       | 35    | GND   | 
-| 27       | 33    | GND   | 
-| 28       | 31    | GND   | 
-| 29       | 29    | GND   | 
-| 30       | 27    | GND   | 
-| 31       | 25    | GND   | 
-| 32       | 23    | GND   | 
+| 0        | 52    | GND   | 
+| 1        | 50    | GND   | 
+| 2        | 48    | GND   | 
+| 3        | 46    | GND   | 
+| 4        | 44    | GND   | 
+| 5        | 42    | GND   | 
+| 6        | 40    | GND   | 
+| 7        | 38    | GND   | 
+| 8        | 36    | GND   | 
+| 9        | 34    | GND   | 
+| 10       | 32    | GND   | 
+| 11       | 30    | GND   | 
+| 12       | 28    | GND   | 
+| 13       | 26    | GND   | 
+| 14       | 24    | GND   | 
+| 15       | 22    | GND   | 
+| 16       | 53    | GND   | 
+| 17       | 51    | GND   | 
+| 18       | 49    | GND   | 
+| 19       | 47    | GND   | 
+| 20       | 45    | GND   | 
+| 21       | 43    | GND   | 
+| 22       | 41    | GND   | 
+| 23       | 39    | GND   | 
+| 24       | 37    | GND   | 
+| 25       | 35    | GND   | 
+| 26       | 33    | GND   | 
+| 27       | 31    | GND   | 
+| 28       | 29    | GND   | 
+| 29       | 27    | GND   | 
+| 30       | 25    | GND   | 
+| 31       | 23    | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
-| 33       | A0    | GND with 10k resistor | 5V    |
-| 34       | A1    | GND with 10k resistor | 5V    |
-| 35       | A2    | GND with 10k resistor | 5V    |
-| 36       | A3    | GND with 10k resistor | 5V    |
-| 37       | A4    | GND with 10k resistor | 5V    |
-| 38       | A5    | GND with 10k resistor | 5V    |
-| 39       | A6    | GND with 10k resistor | 5V    |
-| 40       | A7    | GND with 10k resistor | 5V    |
-| 41       | A8    | GND with 10k resistor | 5V    |
-| 42       | A9    | GND with 10k resistor | 5V    |
-| 43       | A10   | GND with 10k resistor | 5V    |
-| 44       | A11   | GND with 10k resistor | 5V    |
-| 45       | A12   | GND with 10k resistor | 5V    |
-| 46       | A13   | GND with 10k resistor | 5V    |
-| 47       | A14   | GND with 10k resistor | 5V    |
-| 48       | A15   | GND with 10k resistor | 5V    |
+| 32       | A0    | GND with 10k resistor | 5V    |
+| 33       | A1    | GND with 10k resistor | 5V    |
+| 34       | A2    | GND with 10k resistor | 5V    |
+| 35       | A3    | GND with 10k resistor | 5V    |
+| 36       | A4    | GND with 10k resistor | 5V    |
+| 37       | A5    | GND with 10k resistor | 5V    |
+| 38       | A6    | GND with 10k resistor | 5V    |
+| 39       | A7    | GND with 10k resistor | 5V    |
+| 40       | A8    | GND with 10k resistor | 5V    |
+| 41       | A9    | GND with 10k resistor | 5V    |
+| 42       | A10   | GND with 10k resistor | 5V    |
+| 43       | A11   | GND with 10k resistor | 5V    |
+| 44       | A12   | GND with 10k resistor | 5V    |
+| 45       | A13   | GND with 10k resistor | 5V    |
+| 46       | A14   | GND with 10k resistor | 5V    |
+| 47       | A15   | GND with 10k resistor | 5V    |
 
 ### Teensy++ 2.0
 
@@ -328,35 +328,35 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | B6    | GND   | 
-| 2        | B5    | GND   | 
-| 3        | B4    | GND   | 
-| 4        | B3    | GND   | 
-| 5        | B2    | GND   | 
-| 6        | B1    | GND   | 
-| 7        | B0    | GND   | 
-| 8        | E7    | GND   | 
-| 9        | E6    | GND   | 
-| 10       | A0    | GND   | 
-| 11       | A5    | GND   | 
-| 12       | A1    | GND   | 
-| 13       | A6    | GND   | 
-| 14       | A2    | GND   | 
-| 15       | A7    | GND   | 
-| 16       | A3    | GND   | 
+| 0        | B6    | GND   | 
+| 1        | B5    | GND   | 
+| 2        | B4    | GND   | 
+| 3        | B3    | GND   | 
+| 4        | B2    | GND   | 
+| 5        | B1    | GND   | 
+| 6        | B0    | GND   | 
+| 7        | E7    | GND   | 
+| 8        | E6    | GND   | 
+| 9        | A0    | GND   | 
+| 10       | A5    | GND   | 
+| 11       | A1    | GND   | 
+| 12       | A6    | GND   | 
+| 13       | A2    | GND   | 
+| 14       | A7    | GND   | 
+| 15       | A3    | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 17       | F0    | GND with 10k resistor | 5V    | 
-| 18       | F1    | GND with 10k resistor | 5V    | 
-| 19       | F2    | GND with 10k resistor | 5V    | 
-| 20       | F3    | GND with 10k resistor | 5V    | 
-| 21       | F4    | GND with 10k resistor | 5V    | 
-| 22       | F5    | GND with 10k resistor | 5V    | 
-| 23       | F6    | GND with 10k resistor | 5V    | 
-| 24       | F7    | GND with 10k resistor | 5V    | 
+| 16       | F0    | GND with 10k resistor | 5V    | 
+| 17       | F1    | GND with 10k resistor | 5V    | 
+| 18       | F2    | GND with 10k resistor | 5V    | 
+| 19       | F3    | GND with 10k resistor | 5V    | 
+| 20       | F4    | GND with 10k resistor | 5V    | 
+| 21       | F5    | GND with 10k resistor | 5V    | 
+| 22       | F6    | GND with 10k resistor | 5V    | 
+| 23       | F7    | GND with 10k resistor | 5V    | 
 
 ### STM32F4DISCOVERY
 
