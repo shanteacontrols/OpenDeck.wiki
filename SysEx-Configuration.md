@@ -424,14 +424,15 @@ Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 This request is used to find out maximum number of supported components on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response: `F0 00 53 43 01 00 4D 19 08 08 10 F7`
+* Response: `F0 00 53 43 01 00 4D 19 08 08 10 00 F7`
 
 Returned values start after 6th byte, in following order (values for STM32F4 Discovery board):
 
-* Maximum number of buttons (25) - This represents maximum number of digital inputs and analog inputs combined since analog inputs can be converted to digital inputs (see [here](#button)).
+* Maximum number of buttons (25) - This represents sum of maximum number of digital inputs, analog inputs and touchscreen buttons.
 * Maximum number of encoders (8)
 * Maximum number of analog inputs (8)
 * Maximum number of LEDs (16)
+* Maximum number of touchscreen buttons (0)
 
 #### Reboot
 
