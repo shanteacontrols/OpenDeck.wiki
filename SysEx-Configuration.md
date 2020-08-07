@@ -431,7 +431,7 @@ Returned values start after 6th byte, in following order (values for STM32F4 Dis
 * Maximum number of buttons (25) - This represents sum of maximum number of digital inputs, analog inputs and touchscreen buttons.
 * Maximum number of encoders (8)
 * Maximum number of analog inputs (8)
-* Maximum number of LEDs (16)
+* Maximum number of LEDs (16) - This is sum of maximum number of physical LEDs and touchscreen buttons since they can be also used as indicators (in this case max number of touchscreen buttons is 0)
 * Maximum number of touchscreen buttons (0)
 
 #### Reboot
