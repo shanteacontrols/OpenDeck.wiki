@@ -364,37 +364,37 @@ Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
-| 1        | PC5   | GND   | 
-| 2        | PE7   | GND   | 
-| 3        | PE9   | GND   | 
-| 4        | PE11  | GND   | 
-| 5        | PE13  | GND   | 
-| 6        | PE15  | GND   | 
-| 7        | PD9   | GND   | 
-| 8        | PD11  | GND   | 
-| 9        | PE8   | GND   | 
-| 10       | PE10  | GND   | 
-| 11       | PE12  | GND   | 
-| 12       | PE14  | GND   | 
-| 13       | PB12  | GND   | 
-| 14       | PD10  | GND   | 
-| 15       | PC8   | GND   | 
-| 16       | PC6   | GND   | 
-| 17       | PC11  | GND   | 
-| 18       | PA15  | GND   | 
+| 0        | PC5   | GND   | 
+| 1        | PE7   | GND   | 
+| 2        | PE9   | GND   | 
+| 3        | PE11  | GND   | 
+| 4        | PE13  | GND   | 
+| 5        | PE15  | GND   | 
+| 6        | PD9   | GND   | 
+| 7        | PD11  | GND   | 
+| 8        | PE8   | GND   | 
+| 9        | PE10  | GND   | 
+| 10       | PE12  | GND   | 
+| 11       | PE14  | GND   | 
+| 12       | PB12  | GND   | 
+| 13       | PD10  | GND   | 
+| 14       | PC8   | GND   | 
+| 15       | PC6   | GND   | 
+| 16       | PC11  | GND   | 
+| 17       | PA15  | GND   | 
 
 Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 19       | PA1   | GND with 10k resistor | 3V    | 
-| 20       | PA2   | GND with 10k resistor | 3V    | 
-| 21       | PA3   | GND with 10k resistor | 3V    | 
-| 22       | PB0   | GND with 10k resistor | 3V    | 
-| 23       | PB1   | GND with 10k resistor | 3V    | 
-| 24       | PC1   | GND with 10k resistor | 3V    | 
-| 25       | PC2   | GND with 10k resistor | 3V    | 
-| 26       | PC4   | GND with 10k resistor | 3V    | 
+| 18       | PA1   | GND with 10k resistor | 3V    | 
+| 19       | PA2   | GND with 10k resistor | 3V    | 
+| 20       | PA3   | GND with 10k resistor | 3V    | 
+| 21       | PB0   | GND with 10k resistor | 3V    | 
+| 22       | PB1   | GND with 10k resistor | 3V    | 
+| 23       | PC1   | GND with 10k resistor | 3V    | 
+| 24       | PC2   | GND with 10k resistor | 3V    | 
+| 25       | PC4   | GND with 10k resistor | 3V    | 
 
 ## Rotary encoders
 
@@ -408,38 +408,38 @@ Table below shows pins on which encoders should be connected. Encoders are conne
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | R1    | C1    | R2    | 
-| 2         | R1    | C2    | R2    | 
-| 3         | R1    | C3    | R2    | 
-| 4         | R1    | C4    | R2    | 
-| 5         | R1    | C5    | R2    | 
-| 6         | R1    | C6    | R2    | 
-| 7         | R1    | C7    | R2    | 
-| 8         | R1    | C8    | R2    | 
-| 9         | R3    | C1    | R4    | 
-| 10        | R3    | C2    | R4    | 
-| 11        | R3    | C3    | R4    | 
-| 12        | R3    | C4    | R4    | 
-| 13        | R3    | C5    | R4    | 
-| 14        | R3    | C6    | R4    | 
-| 15        | R3    | C7    | R4    | 
-| 16        | R3    | C8    | R4    | 
-| 17        | R5    | C1    | R6    | 
-| 18        | R5    | C2    | R6    | 
-| 19        | R5    | C3    | R6    | 
-| 20        | R5    | C4    | R6    | 
-| 21        | R5    | C5    | R6    | 
-| 22        | R5    | C6    | R6    | 
-| 23        | R5    | C7    | R6    | 
-| 24        | R5    | C8    | R6    | 
-| 25        | R7    | C1    | R8    | 
-| 26        | R7    | C2    | R8    | 
-| 27        | R7    | C3    | R8    | 
-| 28        | R7    | C4    | R8    | 
-| 29        | R7    | C5    | R8    | 
-| 30        | R7    | C6    | R8    | 
-| 31        | R7    | C7    | R8    | 
-| 32        | R7    | C8    | R8    | 
+| 0         | R1    | C1    | R2    | 
+| 1         | R1    | C2    | R2    | 
+| 2         | R1    | C3    | R2    | 
+| 3         | R1    | C4    | R2    | 
+| 4         | R1    | C5    | R2    | 
+| 5         | R1    | C6    | R2    | 
+| 6         | R1    | C7    | R2    | 
+| 7         | R1    | C8    | R2    | 
+| 8         | R3    | C1    | R4    | 
+| 9         | R3    | C2    | R4    | 
+| 10        | R3    | C3    | R4    | 
+| 11        | R3    | C4    | R4    | 
+| 12        | R3    | C5    | R4    | 
+| 13        | R3    | C6    | R4    | 
+| 14        | R3    | C7    | R4    | 
+| 15        | R3    | C8    | R4    | 
+| 16        | R5    | C1    | R6    | 
+| 17        | R5    | C2    | R6    | 
+| 18        | R5    | C3    | R6    | 
+| 19        | R5    | C4    | R6    | 
+| 20        | R5    | C5    | R6    | 
+| 21        | R5    | C6    | R6    | 
+| 22        | R5    | C7    | R6    | 
+| 23        | R5    | C8    | R6    | 
+| 24        | R7    | C1    | R8    | 
+| 25        | R7    | C2    | R8    | 
+| 26        | R7    | C3    | R8    | 
+| 27        | R7    | C4    | R8    | 
+| 28        | R7    | C5    | R8    | 
+| 29        | R7    | C6    | R8    | 
+| 30        | R7    | C7    | R8    | 
+| 31        | R7    | C8    | R8    | 
 
 ### Arduino Uno
 
@@ -447,9 +447,9 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | 2     | GND   | 3     | 
-| 2         | 4     | GND   | 5     | 
-| 3         | 6     | GND   | 7     | 
+| 0         | 2     | GND   | 3     | 
+| 1         | 4     | GND   | 5     | 
+| 2         | 6     | GND   | 7     | 
 
 ### Arduino Pro Micro
 
@@ -457,9 +457,9 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | 2     | GND   | 3     | 
-| 2         | 4     | GND   | 5     | 
-| 3         | 6     | GND   | 7     | 
+| 0         | 2     | GND   | 3     | 
+| 1         | 4     | GND   | 5     | 
+| 2         | 6     | GND   | 7     | 
 
 ### Arduino Leonardo
 
@@ -467,9 +467,9 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | 2     | GND   | 3     | 
-| 2         | 4     | GND   | 5     | 
-| 3         | 6     | GND   | 7     | 
+| 0         | 2     | GND   | 3     | 
+| 1         | 4     | GND   | 5     | 
+| 2         | 6     | GND   | 7     | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -477,22 +477,22 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | 52    | GND   | 50    | 
-| 2         | 48    | GND   | 46    | 
-| 3         | 44    | GND   | 42    | 
-| 4         | 40    | GND   | 38    | 
-| 5         | 36    | GND   | 34    | 
-| 6         | 32    | GND   | 30    | 
-| 7         | 28    | GND   | 26    | 
-| 8         | 24    | GND   | 22    | 
-| 9         | 53    | GND   | 51    | 
-| 10        | 49    | GND   | 47    | 
-| 11        | 45    | GND   | 43    | 
-| 12        | 41    | GND   | 39    | 
-| 13        | 37    | GND   | 35    | 
-| 14        | 33    | GND   | 31    | 
-| 15        | 29    | GND   | 27    | 
-| 16        | 25    | GND   | 23    | 
+| 0         | 52    | GND   | 50    | 
+| 1         | 48    | GND   | 46    | 
+| 2         | 44    | GND   | 42    | 
+| 3         | 40    | GND   | 38    | 
+| 4         | 36    | GND   | 34    | 
+| 5         | 32    | GND   | 30    | 
+| 6         | 28    | GND   | 26    | 
+| 7         | 24    | GND   | 22    | 
+| 8         | 53    | GND   | 51    | 
+| 9         | 49    | GND   | 47    | 
+| 10        | 45    | GND   | 43    | 
+| 11        | 41    | GND   | 39    | 
+| 12        | 37    | GND   | 35    | 
+| 13        | 33    | GND   | 31    | 
+| 14        | 29    | GND   | 27    | 
+| 15        | 25    | GND   | 23    | 
 
 ### Teensy++ 2.0
 
@@ -500,14 +500,14 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | B6    | GND   | B5    | 
-| 2         | B4    | GND   | B3    | 
-| 3         | B2    | GND   | B1    | 
-| 4         | B0    | GND   | E7    | 
-| 5         | E6    | GND   | A0    | 
-| 6         | A5    | GND   | A1    | 
-| 7         | A6    | GND   | A2    | 
-| 8         | A7    | GND   | A3    | 
+| 0         | B6    | GND   | B5    | 
+| 1         | B4    | GND   | B3    | 
+| 2         | B2    | GND   | B1    | 
+| 3         | B0    | GND   | E7    | 
+| 4         | E6    | GND   | A0    | 
+| 5         | A5    | GND   | A1    | 
+| 6         | A6    | GND   | A2    | 
+| 7         | A7    | GND   | A3    | 
 
 ### STM32F4DISCOVERY
 
@@ -515,15 +515,15 @@ Table below shows pins on which encoders should be connected.
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 1         | PC5   | GND   | PE7    | 
-| 2         | PE9   | GND   | PE11   | 
-| 3         | PE13  | GND   | PE15   | 
-| 4         | PD9   | GND   | PD9    | 
-| 5         | PD11  | GND   | PD11   | 
-| 6         | PE8   | GND   | PE10   | 
-| 7         | PE12  | GND   | PD10   | 
-| 8         | PC8   | GND   | PC6    | 
-| 9         | PC11  | GND   | PA15   | 
+| 0         | PC5   | GND   | PE7    | 
+| 1         | PE9   | GND   | PE11   | 
+| 2         | PE13  | GND   | PE15   | 
+| 3         | PD9   | GND   | PD9    | 
+| 4         | PD11  | GND   | PD11   | 
+| 5         | PE8   | GND   | PE10   | 
+| 6         | PE12  | GND   | PD10   | 
+| 7         | PC8   | GND   | PC6    | 
+| 8         | PC11  | GND   | PA15   | 
 
 ## Potentiometers
 
@@ -543,38 +543,38 @@ Note: Official OpenDeck board supports 32 analog connections, however, only 16 3
 
 | Potentiometer # | Pin 1          | Pin 2   | Pin 3          | 
 |-----------------|----------------|---------|----------------| 
-| 1               | AH2/AH4 GND    | AH1-1   | AH2/AH4 3v3    | 
-| 2               | AH2/AH4 GND    | AH1-2   | AH2/AH4 3v3    | 
-| 3               | AH2/AH4 GND    | AH1-3   | AH2/AH4 3v3    | 
-| 4               | AH2/AH4 GND    | AH1-4   | AH2/AH4 3v3    | 
-| 5               | AH2/AH4 GND    | AH1-5   | AH2/AH4 3v3    | 
-| 6               | AH2/AH4 GND    | AH1-6   | AH2/AH4 3v3    | 
-| 7               | AH2/AH4 GND    | AH1-7   | AH2/AH4 3v3    | 
-| 8               | AH2/AH4 GND    | AH1-8   | AH2/AH4 3v3    | 
-| 9               | AH2/AH4 GND    | AH1-9   | AH2/AH4 3v3    | 
-| 10              | AH2/AH4 GND    | AH1-10  | AH2/AH4 3v3    | 
-| 11              | AH2/AH4 GND    | AH1-11  | AH2/AH4 3v3    | 
-| 12              | AH2/AH4 GND    | AH1-12  | AH2/AH4 3v3    | 
-| 13              | AH2/AH4 GND    | AH1-13  | AH2/AH4 3v3    | 
-| 14              | AH2/AH4 GND    | AH1-14  | AH2/AH4 3v3    | 
-| 15              | AH2/AH4 GND    | AH1-15  | AH2/AH4 3v3    | 
-| 16              | AH2/AH4 GND    | AH1-16  | AH2/AH4 3v3    | 
-| 17              | AH2/AH4 GND    | AH3-17  | AH2/AH4 3v3    | 
-| 18              | AH2/AH4 GND    | AH3-18  | AH2/AH4 3v3    | 
-| 19              | AH2/AH4 GND    | AH3-19  | AH2/AH4 3v3    | 
-| 20              | AH2/AH4 GND    | AH3-20  | AH2/AH4 3v3    | 
-| 21              | AH2/AH4 GND    | AH3-21  | AH2/AH4 3v3    | 
-| 22              | AH2/AH4 GND    | AH3-22  | AH2/AH4 3v3    | 
-| 23              | AH2/AH4 GND    | AH3-23  | AH2/AH4 3v3    | 
-| 24              | AH2/AH4 GND    | AH3-24  | AH2/AH4 3v3    | 
-| 25              | AH2/AH4 GND    | AH3-25  | AH2/AH4 3v3    | 
-| 26              | AH2/AH4 GND    | AH3-26  | AH2/AH4 3v3    | 
-| 27              | AH2/AH4 GND    | AH3-27  | AH2/AH4 3v3    | 
-| 28              | AH2/AH4 GND    | AH3-28  | AH2/AH4 3v3    | 
-| 29              | AH2/AH4 GND    | AH3-29  | AH2/AH4 3v3    | 
-| 30              | AH2/AH4 GND    | AH3-30  | AH2/AH4 3v3    | 
-| 31              | AH2/AH4 GND    | AH3-31  | AH2/AH4 3v3    | 
-| 32              | AH2/AH4 GND    | AH3-32  | AH2/AH4 3v3    | 
+| 0               | AH2/AH4 GND    | AH1-1   | AH2/AH4 3v3    | 
+| 1               | AH2/AH4 GND    | AH1-2   | AH2/AH4 3v3    | 
+| 2               | AH2/AH4 GND    | AH1-3   | AH2/AH4 3v3    | 
+| 3               | AH2/AH4 GND    | AH1-4   | AH2/AH4 3v3    | 
+| 4               | AH2/AH4 GND    | AH1-5   | AH2/AH4 3v3    | 
+| 5               | AH2/AH4 GND    | AH1-6   | AH2/AH4 3v3    | 
+| 6               | AH2/AH4 GND    | AH1-7   | AH2/AH4 3v3    | 
+| 7               | AH2/AH4 GND    | AH1-8   | AH2/AH4 3v3    | 
+| 8               | AH2/AH4 GND    | AH1-9   | AH2/AH4 3v3    | 
+| 9               | AH2/AH4 GND    | AH1-10  | AH2/AH4 3v3    | 
+| 10              | AH2/AH4 GND    | AH1-11  | AH2/AH4 3v3    | 
+| 11              | AH2/AH4 GND    | AH1-12  | AH2/AH4 3v3    | 
+| 12              | AH2/AH4 GND    | AH1-13  | AH2/AH4 3v3    | 
+| 13              | AH2/AH4 GND    | AH1-14  | AH2/AH4 3v3    | 
+| 14              | AH2/AH4 GND    | AH1-15  | AH2/AH4 3v3    | 
+| 15              | AH2/AH4 GND    | AH1-16  | AH2/AH4 3v3    | 
+| 16              | AH2/AH4 GND    | AH3-17  | AH2/AH4 3v3    | 
+| 17              | AH2/AH4 GND    | AH3-18  | AH2/AH4 3v3    | 
+| 18              | AH2/AH4 GND    | AH3-19  | AH2/AH4 3v3    | 
+| 19              | AH2/AH4 GND    | AH3-20  | AH2/AH4 3v3    | 
+| 20              | AH2/AH4 GND    | AH3-21  | AH2/AH4 3v3    | 
+| 21              | AH2/AH4 GND    | AH3-22  | AH2/AH4 3v3    | 
+| 22              | AH2/AH4 GND    | AH3-23  | AH2/AH4 3v3    | 
+| 23              | AH2/AH4 GND    | AH3-24  | AH2/AH4 3v3    | 
+| 24              | AH2/AH4 GND    | AH3-25  | AH2/AH4 3v3    | 
+| 25              | AH2/AH4 GND    | AH3-26  | AH2/AH4 3v3    | 
+| 26              | AH2/AH4 GND    | AH3-27  | AH2/AH4 3v3    | 
+| 27              | AH2/AH4 GND    | AH3-28  | AH2/AH4 3v3    | 
+| 28              | AH2/AH4 GND    | AH3-29  | AH2/AH4 3v3    | 
+| 29              | AH2/AH4 GND    | AH3-30  | AH2/AH4 3v3    | 
+| 30              | AH2/AH4 GND    | AH3-31  | AH2/AH4 3v3    | 
+| 31              | AH2/AH4 GND    | AH3-32  | AH2/AH4 3v3    | 
 
 ### Arduino Uno
 
@@ -582,12 +582,12 @@ Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | A0    | GND   | 
-| 2               | 5V    | A1    | GND   | 
-| 3               | 5V    | A2    | GND   | 
-| 4               | 5V    | A3    | GND   | 
-| 5               | 5V    | A4    | GND   | 
-| 6               | 5V    | A5    | GND   | 
+| 0               | 5V    | A0    | GND   | 
+| 1               | 5V    | A1    | GND   | 
+| 2               | 5V    | A2    | GND   | 
+| 3               | 5V    | A3    | GND   | 
+| 4               | 5V    | A4    | GND   | 
+| 5               | 5V    | A5    | GND   | 
 
 ### Arduino Pro Micro
 
@@ -595,10 +595,10 @@ Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | A0    | GND   | 
-| 2               | 5V    | A1    | GND   | 
-| 3               | 5V    | A2    | GND   | 
-| 4               | 5V    | A3    | GND   | 
+| 0               | 5V    | A0    | GND   | 
+| 1               | 5V    | A1    | GND   | 
+| 2               | 5V    | A2    | GND   | 
+| 3               | 5V    | A3    | GND   | 
 
 ### Arduino Leonardo
 
@@ -606,12 +606,12 @@ Table below shows pins on which potentiometers should be connected.
 
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | A0    | GND   | 
-| 2               | 5V    | A1    | GND   | 
-| 3               | 5V    | A2    | GND   | 
-| 4               | 5V    | A3    | GND   | 
-| 5               | 5V    | A4    | GND   | 
-| 6               | 5V    | A5    | GND   | 
+| 0               | 5V    | A0    | GND   | 
+| 1               | 5V    | A1    | GND   | 
+| 2               | 5V    | A2    | GND   | 
+| 3               | 5V    | A3    | GND   | 
+| 4               | 5V    | A4    | GND   | 
+| 5               | 5V    | A5    | GND   | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -619,22 +619,22 @@ Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | A0    | GND   | 
-| 2               | 5V    | A1    | GND   | 
-| 3               | 5V    | A2    | GND   | 
-| 4               | 5V    | A3    | GND   | 
-| 5               | 5V    | A4    | GND   | 
-| 6               | 5V    | A5    | GND   | 
-| 7               | 5V    | A6    | GND   | 
-| 8               | 5V    | A7    | GND   | 
-| 9               | 5V    | A8    | GND   | 
-| 10              | 5V    | A9    | GND   | 
-| 11              | 5V    | A10   | GND   | 
-| 12              | 5V    | A11   | GND   | 
-| 13              | 5V    | A12   | GND   | 
-| 14              | 5V    | A13   | GND   | 
-| 15              | 5V    | A14   | GND   | 
-| 16              | 5V    | A15   | GND   | 
+| 0               | 5V    | A0    | GND   | 
+| 1               | 5V    | A1    | GND   | 
+| 2               | 5V    | A2    | GND   | 
+| 3               | 5V    | A3    | GND   | 
+| 4               | 5V    | A4    | GND   | 
+| 5               | 5V    | A5    | GND   | 
+| 6               | 5V    | A6    | GND   | 
+| 7               | 5V    | A7    | GND   | 
+| 8               | 5V    | A8    | GND   | 
+| 9               | 5V    | A9    | GND   | 
+| 10              | 5V    | A10   | GND   | 
+| 11              | 5V    | A11   | GND   | 
+| 12              | 5V    | A12   | GND   | 
+| 13              | 5V    | A13   | GND   | 
+| 14              | 5V    | A14   | GND   | 
+| 15              | 5V    | A15   | GND   | 
 
 ### Teensy++ 2.0
 
@@ -642,14 +642,14 @@ Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 5V    | F0    | GND   | 
-| 2               | 5V    | F1    | GND   | 
-| 3               | 5V    | F2    | GND   | 
-| 4               | 5V    | F3    | GND   | 
-| 5               | 5V    | F4    | GND   | 
-| 6               | 5V    | F5    | GND   | 
-| 7               | 5V    | F6    | GND   | 
-| 8               | 5V    | F7    | GND   | 
+| 0               | 5V    | F0    | GND   | 
+| 1               | 5V    | F1    | GND   | 
+| 2               | 5V    | F2    | GND   | 
+| 3               | 5V    | F3    | GND   | 
+| 4               | 5V    | F4    | GND   | 
+| 5               | 5V    | F5    | GND   | 
+| 6               | 5V    | F6    | GND   | 
+| 7               | 5V    | F7    | GND   | 
 
 ### STM32F4DISCOVERY
 
@@ -657,14 +657,14 @@ Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 1               | 3V    | PA1   | GND   | 
-| 2               | 3V    | PA2   | GND   | 
-| 3               | 3V    | PA3   | GND   | 
-| 4               | 3V    | PB0   | GND   | 
-| 5               | 3V    | PB1   | GND   | 
-| 6               | 3V    | PC1   | GND   | 
-| 7               | 3V    | PC2   | GND   | 
-| 8               | 3V    | PC4   | GND   | 
+| 0               | 3V    | PA1   | GND   | 
+| 1               | 3V    | PA2   | GND   | 
+| 2               | 3V    | PA3   | GND   | 
+| 3               | 3V    | PB0   | GND   | 
+| 4               | 3V    | PB1   | GND   | 
+| 5               | 3V    | PC1   | GND   | 
+| 6               | 3V    | PC2   | GND   | 
+| 7               | 3V    | PC4   | GND   | 
 
 ## FSRs
 
