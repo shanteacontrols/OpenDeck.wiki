@@ -41,7 +41,7 @@ Table of Contents
       - [Disable processing](#disable-processing)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
-      - [Backup](#backup)
+      - [Backup](#backup-#1)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI features](#midi-features)
