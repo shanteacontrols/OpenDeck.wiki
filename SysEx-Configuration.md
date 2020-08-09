@@ -41,6 +41,7 @@ Table of Contents
       - [Disable processing](#disable-processing)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
+      - [Backup](#backup)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI features](#midi-features)
@@ -504,6 +505,22 @@ This request is used to find out whether the board supports bootloader.
 * Response: `F0 00 53 43 01 00 51 01 F7`
 
 In this example, response is 1, which means the board supports bootloader.
+
+#### Backup
+
+`SPECIAL_REQUEST_ID` value : `1B`
+
+This request is used to perform full backup of all stored parameters on board for all presets.
+
+* Request: `F0 00 53 43 00 00 1B F7`
+
+Response consists of the following messages:
+
+1) `F0 00 53 43 01 00 1B F7`
+2) Messages formatted like `SET` messages with currently configured values. These messages can be then sent back to the board.
+3) `F0 00 53 43 01 00 1B F7`
+
+Note: Full backup takes a while.
 
 ## Configuration messages
 
