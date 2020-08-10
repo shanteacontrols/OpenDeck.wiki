@@ -351,16 +351,16 @@ Response returns 32 (`20` in hex notation) in this case.
 
 Custom requests on OpenDeck board are:
 
-1. Firmware version
-2. Hardware UID
-3. Firmware version and hardware UID
-4. Number of supported components
-5. Reboot
-6. Bootloader mode
-7. Factory reset
-8. Enable processing
-9. Disable processing
-10. Number of supported presets
+* Firmware version
+* Hardware UID
+* Firmware version and hardware UID
+* Number of supported components
+* Reboot
+* Bootloader mode
+* Factory reset
+* Enable processing
+* Disable processing
+* Number of supported presets
 
 #### Firmware version
 
@@ -537,21 +537,20 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * `BLOCK`
 * `SECTION`
 * `INDEX`
-* `NEW_VALUE`*
+* `NEW_VALUE`
 * `STOP`
 
-_Note: Bytes marked with asterisk aren't needed in certain scenarios._
+`BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. The following blocks are available:
 
-`BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. There are six options available:
+* Global
+* Buttons
+* Encoders
+* Analog
+* LEDs
+* Display
+* Touchscreen
 
-1. Global
-2. Buttons
-3. Encoders
-4. Analog
-5. LEDs
-6. Display
-
-Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter. For more detailed description of specific options, see the [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
+Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
 
 ### Global block
 
@@ -1309,10 +1308,10 @@ Component info messages have similar structure to special requests:
 * `INDEX`
 * `END`
 
-`MESSAGE_STATUS` is always `01`(`ACK`).
+`MESSAGE_STATUS` is always `1`(`ACK`).
 `SPECIAL_MESSAGE_ID` value: `49`.
 
-`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`) or analog (`3`).
+`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
 
 `INDEX` is the component ID.
 
@@ -1433,13 +1432,13 @@ This error is returned when request is too short.
 
 * Response: `C`
 
-This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged (less likely) or if new value is incorrect (more likely).
+This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged.
 
 ### Not supported error
 
 * Response: `D`
 
-This error is returned when the requested block, section or index aren't supported on the board.
+This error is returned when the requested parameter isn't supported on the board.
 
 ### Read error
 
@@ -1449,11 +1448,13 @@ This error is returned when the reading of requested index fails.
 
 # Configuration examples
 
-## GET command
+## Single byte protocol variant
+
+### GET command
 
 *Note: All `GET` examples assume default board configuration.*
 
-### Example #1: MIDI ID for analog component 5
+#### Example #1: MIDI ID for analog component 5
 
 User wants to find out MIDI ID for analog component 5.
 
@@ -1464,13 +1465,14 @@ User wants to find out MIDI ID for analog component 5.
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
 * `SECTION`: [MIDI ID](#midi-id-lsb) (`3`)
 * `INDEX`: `5`
+* `NEW_VALUE`: `0` (unused but required)
 
-* Request: `F0 00 53 43 00 00 00 00 03 03 05 F7`
-* Response: `F0 00 53 43 01 00 00 00 03 03 05 05 F7`
+* Request: `F0 00 53 43 00 00 00 00 03 03 05 00 F7`
+* Response: `F0 00 53 43 01 00 00 00 03 03 05 00 05 F7`
 
 Like each response, this one is also a copy of the request. If data is requested from the board, the data starts after the copy of the request. In this case MIDI ID for analog component 5 is 5, therefore, last byte (before end byte) is 5.
 
-### Example #2: Encoding mode for all encoders
+#### Example #2: Encoding mode for all encoders
 
 User wants to find out encoding mode for all encoders.
 
@@ -1480,16 +1482,15 @@ User wants to find out encoding mode for all encoders.
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
 * `SECTION`: [Encoding mode](#encoding-mode) (`2`)
-* `INDEX`: 0
+* `INDEX`: 0 (unused but required)
+* `NEW_VALUE`: 0 (unused but required)
 
-`INDEX` byte has to be specified even when `AMOUNT` byte is set to `ALL`, however, its value is ignored. In this case it is set to `0`.
-
-* Request: `F0 00 53 43 00 00 00 01 02 02 00 F7`
-* Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 F7`
+* Request: `F0 00 53 43 00 00 00 01 02 02 00 00 F7`
+* Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 F7`
 
 Response returned 8 values for 8 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 8  values are `0`.
 
-### Example #3: Notes for all buttons
+#### Example #3: Notes for all buttons
 
 User wants to get notes for all buttons. Official OpenDeck board supports 96 buttons (64 on digital inputs and 32 on analog). Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, second with same byte set to `1` and third with `MESSAGE_PART` being `2`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
 
@@ -1500,21 +1501,22 @@ User wants to get notes for all buttons. Official OpenDeck board supports 96 but
 * `BLOCK`: [Buttons](#button-configuration-block) (`1`)
 * `SECTION`: [MIDI ID](#midi-id) (`2`)
 * `INDEX`: 0
+* `NEW_VALUE`: 0
 
-* Request: `F0 00 53 43 00 7F 00 01 01 02 00 F7`
-* Response 1: `F0 00 53 43 00 7F 00 01 01 02 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
-* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
-* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
+* Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 F7`
+* Response 1: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
+* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
 
 If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
 
-* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 F7`
+* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 00 F7`
 
 Once this message has been received, the stream of messages is finished.
 
-## SET command
+### SET command
 
-### Example #1: Turn LED 1 on
+#### Example #1: Turn LED 1 on
 
 User wants to turn LED 1 (index 0) on.
 
@@ -1532,7 +1534,7 @@ User wants to turn LED 1 (index 0) on.
 * Request: `F0 00 53 43 00 00 01 00 04 05 00 01 F7`
 * Response: `F0 00 53 43 01 00 01 00 04 05 00 01 F7`
 
-### Example #2: Send program change on button 36
+#### Example #2: Send program change on button 36
 
 User wants to configure button 36 to send program change event instead of note event.
 
