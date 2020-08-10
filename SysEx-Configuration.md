@@ -1479,7 +1479,7 @@ User wants to find out MIDI ID for analog component 5.
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id-lsb-1) (`3`)
+* `SECTION`: [MIDI ID](#midi-id--lsb-1) (`3`)
 * `INDEX`: `5`
 * `NEW_VALUE`: `0` (unused but required)
 
