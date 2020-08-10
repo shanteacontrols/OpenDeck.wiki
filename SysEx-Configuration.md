@@ -820,7 +820,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `7F`
+* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
@@ -986,7 +986,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
+* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
@@ -1016,7 +1016,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `5`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
+* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
 * Default: 0
 
 List of parameters (`INDEX` value):
@@ -1046,8 +1046,8 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `7`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
-* Default: `7F`
+* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
+* Default: `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
 
 List of parameters (`INDEX` value):
 
