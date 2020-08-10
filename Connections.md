@@ -820,54 +820,54 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 
 | LED # | Anode | Cathode | 
 |-------|-------|---------| 
-| 1     | R1    | C1      | 
-| 2     | R1    | C2      | 
-| 3     | R1    | C3      | 
-| 4     | R1    | C4      | 
-| 5     | R1    | C5      | 
-| 6     | R1    | C6      | 
-| 7     | R1    | C7      | 
-| 8     | R1    | C8      | 
-| 9     | R2    | C1      | 
-| 10    | R2    | C2      | 
-| 11    | R2    | C3      | 
-| 12    | R2    | C4      | 
-| 13    | R2    | C5      | 
-| 14    | R2    | C6      | 
-| 15    | R2    | C7      | 
-| 16    | R2    | C8      | 
-| 17    | R3    | C1      | 
-| 18    | R3    | C2      | 
-| 19    | R3    | C3      | 
-| 20    | R3    | C4      | 
-| 21    | R3    | C5      | 
-| 22    | R3    | C6      | 
-| 23    | R3    | C7      | 
-| 24    | R3    | C8      | 
-| 25    | R4    | C1      | 
-| 26    | R4    | C2      | 
-| 27    | R4    | C3      | 
-| 28    | R4    | C4      | 
-| 29    | R4    | C5      | 
-| 30    | R4    | C6      | 
-| 31    | R4    | C7      | 
-| 32    | R4    | C8      | 
-| 33    | R5    | C1      | 
-| 34    | R5    | C2      | 
-| 35    | R5    | C3      | 
-| 36    | R5    | C4      | 
-| 37    | R5    | C5      | 
-| 38    | R5    | C6      | 
-| 39    | R5    | C7      | 
-| 40    | R5    | C8      | 
-| 41    | R6    | C1      | 
-| 42    | R6    | C2      | 
-| 43    | R6    | C3      | 
-| 44    | R6    | C4      | 
-| 45    | R6    | C5      | 
-| 46    | R6    | C6      | 
-| 47    | R6    | C7      | 
-| 48    | R6    | C8      | 
+| 0     | R1    | C1      | 
+| 1     | R1    | C2      | 
+| 2     | R1    | C3      | 
+| 3     | R1    | C4      | 
+| 4     | R1    | C5      | 
+| 5     | R1    | C6      | 
+| 6     | R1    | C7      | 
+| 7     | R1    | C8      | 
+| 8     | R2    | C1      | 
+| 9     | R2    | C2      | 
+| 10    | R2    | C3      | 
+| 11    | R2    | C4      | 
+| 12    | R2    | C5      | 
+| 13    | R2    | C6      | 
+| 14    | R2    | C7      | 
+| 15    | R2    | C8      | 
+| 16    | R3    | C1      | 
+| 17    | R3    | C2      | 
+| 18    | R3    | C3      | 
+| 19    | R3    | C4      | 
+| 20    | R3    | C5      | 
+| 21    | R3    | C6      | 
+| 22    | R3    | C7      | 
+| 23    | R3    | C8      | 
+| 24    | R4    | C1      | 
+| 25    | R4    | C2      | 
+| 26    | R4    | C3      | 
+| 27    | R4    | C4      | 
+| 28    | R4    | C5      | 
+| 29    | R4    | C6      | 
+| 30    | R4    | C7      | 
+| 31    | R4    | C8      | 
+| 32    | R5    | C1      | 
+| 33    | R5    | C2      | 
+| 34    | R5    | C3      | 
+| 35    | R5    | C4      | 
+| 36    | R5    | C5      | 
+| 37    | R5    | C6      | 
+| 38    | R5    | C7      | 
+| 39    | R5    | C8      | 
+| 40    | R6    | C1      | 
+| 41    | R6    | C2      | 
+| 42    | R6    | C3      | 
+| 43    | R6    | C4      | 
+| 44    | R6    | C5      | 
+| 45    | R6    | C6      | 
+| 46    | R6    | C7      | 
+| 47    | R6    | C8      | 
 
 ### Arduino Uno
 
@@ -877,12 +877,12 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | 8     | GND     | 
-| 2     | 9     | GND     | 
-| 3     | 10    | GND     | 
-| 4     | 11    | GND     | 
-| 5     | 12    | GND     | 
-| 6     | 13    | GND     | 
+| 0     | 8     | GND     | 
+| 1     | 9     | GND     | 
+| 2     | 10    | GND     | 
+| 3     | 11    | GND     | 
+| 4     | 12    | GND     | 
+| 5     | 13    | GND     | 
 
 ### Arduino Pro Micro
 
@@ -892,12 +892,12 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | 8     | GND     | 
-| 2     | 9     | GND     | 
-| 3     | 10    | GND     | 
-| 4     | 16    | GND     | 
-| 5     | 14    | GND     | 
-| 6     | 15    | GND     | 
+| 0     | 8     | GND     | 
+| 1     | 9     | GND     | 
+| 2     | 10    | GND     | 
+| 3     | 16    | GND     | 
+| 4     | 14    | GND     | 
+| 5     | 15    | GND     | 
 
 ### Arduino Leonardo
 
@@ -907,12 +907,12 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | 8     | GND     | 
-| 2     | 9     | GND     | 
-| 3     | 10    | GND     | 
-| 4     | 11    | GND     | 
-| 5     | 12    | GND     | 
-| 6     | 13    | GND     | 
+| 0     | 8     | GND     | 
+| 1     | 9     | GND     | 
+| 2     | 10    | GND     | 
+| 3     | 11    | GND     | 
+| 4     | 12    | GND     | 
+| 5     | 13    | GND     | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -922,22 +922,22 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | 17    | GND     | 
-| 2     | 16    | GND     | 
-| 3     | 15    | GND     | 
-| 4     | 14    | GND     | 
-| 5     | 2     | GND     | 
-| 6     | 3     | GND     | 
-| 7     | 4     | GND     | 
-| 8     | 5     | GND     | 
-| 9     | 6     | GND     | 
-| 10    | 7     | GND     | 
-| 11    | 8     | GND     | 
-| 12    | 9     | GND     | 
-| 13    | 10    | GND     | 
-| 14    | 11    | GND     | 
-| 15    | 12    | GND     | 
-| 16    | 13    | GND     | 
+| 0     | 17    | GND     | 
+| 1     | 16    | GND     | 
+| 2     | 15    | GND     | 
+| 3     | 14    | GND     | 
+| 4     | 2     | GND     | 
+| 5     | 3     | GND     | 
+| 6     | 4     | GND     | 
+| 7     | 5     | GND     | 
+| 8     | 6     | GND     | 
+| 9     | 7     | GND     | 
+| 10    | 8     | GND     | 
+| 11    | 9     | GND     | 
+| 12    | 10    | GND     | 
+| 13    | 11    | GND     | 
+| 14    | 12    | GND     | 
+| 15    | 13    | GND     | 
 
 ### Teensy++ 2.0
 
@@ -947,22 +947,22 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | B7    | GND     | 
-| 2     | D4    | GND     | 
-| 3     | D5    | GND     | 
-| 4     | D6    | GND     | 
-| 5     | D7    | GND     | 
-| 6     | E0    | GND     | 
-| 7     | E1    | GND     | 
-| 8     | C0    | GND     | 
-| 9     | C1    | GND     | 
-| 10    | C2    | GND     | 
-| 11    | C3    | GND     | 
-| 12    | C4    | GND     | 
-| 13    | C5    | GND     | 
-| 14    | C6    | GND     | 
-| 15    | C7    | GND     | 
-| 16    | A4    | GND     | 
+| 0     | B7    | GND     | 
+| 1     | D4    | GND     | 
+| 2     | D5    | GND     | 
+| 3     | D6    | GND     | 
+| 4     | D7    | GND     | 
+| 5     | E0    | GND     | 
+| 6     | E1    | GND     | 
+| 7     | C0    | GND     | 
+| 8     | C1    | GND     | 
+| 9     | C2    | GND     | 
+| 10    | C3    | GND     | 
+| 11    | C4    | GND     | 
+| 12    | C5    | GND     | 
+| 13    | C6    | GND     | 
+| 14    | C7    | GND     | 
+| 15    | A4    | GND     | 
 
 
 ### STM32F4DISCOVERY
@@ -973,22 +973,22 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 1     | PE6   | GND     | 
-| 2     | PE4   | GND     | 
-| 3     | PE2   | GND     | 
-| 4     | PE0   | GND     | 
-| 5     | PB8   | GND     | 
-| 6     | PB4   | GND     | 
-| 7     | PD7   | GND     | 
-| 8     | PD3   | GND     | 
-| 9     | PD1   | GND     | 
-| 10    | PC13  | GND     | 
-| 11    | PE5   | GND     | 
-| 12    | PB7   | GND     | 
-| 13    | PB5   | GND     | 
-| 14    | PD6   | GND     | 
-| 15    | PD2   | GND     | 
-| 16    | PD0   | GND     | 
+| 0     | PE6   | GND     | 
+| 1     | PE4   | GND     | 
+| 2     | PE2   | GND     | 
+| 3     | PE0   | GND     | 
+| 4     | PB8   | GND     | 
+| 5     | PB4   | GND     | 
+| 6     | PD7   | GND     | 
+| 7     | PD3   | GND     | 
+| 8     | PD1   | GND     | 
+| 9     | PC13  | GND     | 
+| 10    | PE5   | GND     | 
+| 11    | PB7   | GND     | 
+| 12    | PB5   | GND     | 
+| 13    | PD6   | GND     | 
+| 14    | PD2   | GND     | 
+| 15    | PD0   | GND     | 
 
 ## RGB LEDs
 
@@ -1006,22 +1006,22 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | R1          | R2            | R3           | C1      | 
-| 2          | R1          | R2            | R3           | C2      | 
-| 3          | R1          | R2            | R3           | C3      | 
-| 4          | R1          | R2            | R3           | C4      | 
-| 5          | R1          | R2            | R3           | C5      | 
-| 6          | R1          | R2            | R3           | C6      | 
-| 7          | R1          | R2            | R3           | C7      | 
-| 8          | R1          | R2            | R3           | C8      | 
-| 9          | R4          | R5            | R6           | C1      | 
-| 10         | R4          | R5            | R6           | C2      | 
-| 11         | R4          | R5            | R6           | C3      | 
-| 12         | R4          | R5            | R6           | C4      | 
-| 13         | R4          | R5            | R6           | C5      | 
-| 14         | R4          | R5            | R6           | C6      | 
-| 15         | R4          | R5            | R6           | C7      | 
-| 16         | R4          | R5            | R6           | C8      | 
+| 0          | R1          | R2            | R3           | C1      | 
+| 1          | R1          | R2            | R3           | C2      | 
+| 2          | R1          | R2            | R3           | C3      | 
+| 3          | R1          | R2            | R3           | C4      | 
+| 4          | R1          | R2            | R3           | C5      | 
+| 5          | R1          | R2            | R3           | C6      | 
+| 6          | R1          | R2            | R3           | C7      | 
+| 7          | R1          | R2            | R3           | C8      | 
+| 8          | R4          | R5            | R6           | C1      | 
+| 9          | R4          | R5            | R6           | C2      | 
+| 10         | R4          | R5            | R6           | C3      | 
+| 11         | R4          | R5            | R6           | C4      | 
+| 12         | R4          | R5            | R6           | C5      | 
+| 13         | R4          | R5            | R6           | C6      | 
+| 14         | R4          | R5            | R6           | C7      | 
+| 15         | R4          | R5            | R6           | C8      | 
 
 ### Arduino Uno
 
@@ -1031,8 +1031,8 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | 8           | 9             | 10           | GND     | 
-| 2          | 11          | 12            | 13           | GND     |
+| 0          | 8           | 9             | 10           | GND     | 
+| 1          | 11          | 12            | 13           | GND     |
 
 ### Arduino Pro Micro
 
@@ -1042,8 +1042,8 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | 8           | 9             | 10           | GND     | 
-| 2          | 16          | 14            | 15           | GND     |  
+| 0          | 8           | 9             | 10           | GND     | 
+| 1          | 16          | 14            | 15           | GND     |  
 
 
 ### Arduino Leonardo
@@ -1054,8 +1054,8 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | 8           | 9             | 10           | GND     | 
-| 2          | 11          | 12            | 13           | GND     |
+| 0          | 8           | 9             | 10           | GND     | 
+| 1          | 11          | 12            | 13           | GND     |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -1065,11 +1065,11 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | 17          | 16            | 15           | GND     | 
-| 2          | 14          | 2             | 3            | GND     | 
-| 3          | 4           | 5             | 6            | GND     | 
-| 4          | 7           | 8             | 9            | GND     | 
-| 5          | 10          | 11            | 12           | GND     | 
+| 0          | 17          | 16            | 15           | GND     | 
+| 1          | 14          | 2             | 3            | GND     | 
+| 2          | 4           | 5             | 6            | GND     | 
+| 3          | 7           | 8             | 9            | GND     | 
+| 4          | 10          | 11            | 12           | GND     | 
 
 ### Teensy++ 2.0
 
@@ -1079,11 +1079,11 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | B7          | D4            | D5           | GND     | 
-| 2          | D6          | D7            | E0           | GND     | 
-| 3          | E1          | C0            | C1           | GND     | 
-| 4          | C2          | C3            | C1           | GND     | 
-| 5          | C5          | C6            | C7           | GND     | 
+| 0          | B7          | D4            | D5           | GND     | 
+| 1          | D6          | D7            | E0           | GND     | 
+| 2          | E1          | C0            | C1           | GND     | 
+| 3          | C2          | C3            | C1           | GND     | 
+| 4          | C5          | C6            | C7           | GND     | 
 
 ### STM32F4DISCOVERY
 
@@ -1093,11 +1093,11 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
-| 1          | PE6         | PE4           | PE2          | GND     | 
-| 2          | PE0         | PB8           | PB4          | GND     | 
-| 3          | PD7         | PD3           | PD1          | GND     | 
-| 4          | PC13        | PE5           | PB7          | GND     | 
-| 5          | PB5         | PD6           | PD2          | GND     | 
+| 0          | PE6         | PE4           | PE2          | GND     | 
+| 1          | PE0         | PB8           | PB4          | GND     | 
+| 2          | PD7         | PD3           | PD1          | GND     | 
+| 3          | PC13        | PE5           | PB7          | GND     | 
+| 4          | PB5         | PD6           | PD2          | GND     | 
 
 ## Displays
 
