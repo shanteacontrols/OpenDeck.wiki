@@ -881,6 +881,8 @@ Allowed values (`NEW_VALUE` value):
 
 #### MIDI ID / MSB
 
+*Note: this section is unavailable in two-byte protocol variant.*
+
 * `SECTION` value: `7`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
 * `NEW_VALUE` range: `0` - `7F`
@@ -999,6 +1001,8 @@ Allowed values (`NEW_VALUE` value):
 
 #### MIDI ID / MSB
 
+*Note: this section is unavailable in two-byte protocol variant.*
+
 * `SECTION` value: `4`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
 * `NEW_VALUE` range: `0` - `7F`
@@ -1029,6 +1033,8 @@ Allowed values (`NEW_VALUE` value):
 
 #### Lower CC limit / MSB
 
+*Note: this section is unavailable in two-byte protocol variant.*
+
 * `SECTION` value: `6`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
 * `NEW_VALUE` range: `0` - `7F`
@@ -1058,6 +1064,8 @@ Allowed values (`NEW_VALUE` value):
 * `0` - `7F`
 
 #### Upper CC limit / MSB
+
+*Note: this section is unavailable in two-byte protocol variant.*
 
 * `SECTION` value: `8`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
