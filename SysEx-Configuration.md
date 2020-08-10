@@ -1500,8 +1500,8 @@ User wants to get notes for all buttons. Official OpenDeck board supports 96 but
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Buttons](#button-configuration-block) (`1`)
 * `SECTION`: [MIDI ID](#midi-id) (`2`)
-* `INDEX`: 0
-* `NEW_VALUE`: 0
+* `INDEX`: 0 (unused but required)
+* `NEW_VALUE`: 0 (unused but required)
 
 * Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 F7`
 * Response 1: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
