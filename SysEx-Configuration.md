@@ -41,7 +41,7 @@ Table of Contents
       - [Disable processing](#disable-processing)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
-      - [Backup](#backup-1)
+      - [Backup](#backup)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI features](#midi-features)
@@ -104,14 +104,14 @@ Table of Contents
     + [Not supported error](#not-supported-error)
     + [Read error](#read-error)
 - [Configuration examples](#configuration-examples)
-  * [GET command](#get-command)
-    + [Example #1: MIDI ID for analog component 5](#example--1--midi-id-for-analog-component-5)
-    + [Example #2: Encoding mode for all encoders](#example--2--encoding-mode-for-all-encoders)
-    + [Example #3: Notes for all buttons](#example--3--notes-for-all-buttons)
-  * [SET command](#set-command)
-    + [Example #1: Turn LED 1 on](#example--1--turn-led-1-on)
-    + [Example #2: Send program change on button 36](#example--2--send-program-change-on-button-36)
-
+  * [Single byte protocol variant](#single-byte-protocol-variant)
+    + [GET command](#get-command)
+      - [Example #1: MIDI ID for analog component 5](#example--1--midi-id-for-analog-component-5)
+      - [Example #2: Encoding mode for all encoders](#example--2--encoding-mode-for-all-encoders)
+      - [Example #3: Notes for all buttons](#example--3--notes-for-all-buttons)
+    + [SET command](#set-command)
+      - [Example #1: Turn LED 1 on](#example--1--turn-led-1-on)
+      - [Example #2: Send program change on button 36](#example--2--send-program-change-on-button-36)
 # Message structure
 
 System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on implementation. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
