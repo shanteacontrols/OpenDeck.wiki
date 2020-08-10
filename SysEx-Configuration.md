@@ -482,7 +482,7 @@ When this message is sent to board, the data processing of digital inputs and ou
 * Request: `F0 00 53 43 00 00 64 F7`
 * Response: `F0 00 53 43 01 00 64 F7`
 
-__Note: this is not permanent setting - processing is enabled again on next board boot or if enabled via SysEx command.
+__Note: this is not permanent setting - processing is enabled again on next board boot or if enabled via SysEx command.__
 
 #### Number of supported presets
 
