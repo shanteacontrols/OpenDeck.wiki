@@ -1667,3 +1667,19 @@ User wants to configure button 36 to send program change event instead of note e
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 00 04 00 01 F7`
 * Response: `F0 00 53 43 01 01 01 00 01 01 00 04 00 01 F7`
+
+#### Example #3: Set upper CC limit to 4100 for potentiometer 5
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: [Analog](#analog-configuration-block) (`3`)
+* `SECTION`: [MIDI message](#midi-message) (`3`)
+* `INDEX MSB`: `0`
+* `INDEX LSB`: `5`
+* `NEW_VALUE MSB`: `32`
+* `NEW_VALUE LSB`: `4`
+
+* Request: `F0 00 53 43 00 00 01 00 03 03 00 05 32 04 F7`
+* Response: `F0 00 53 43 01 00 01 00 03 03 00 05 32 04 F7`
