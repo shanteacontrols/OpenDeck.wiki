@@ -681,38 +681,38 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1       | Pin 2  | Pin 2                        | 
 |-------|-------------|--------|------------------------------| 
-| 1     | AH2/AH4 3v3 | AH1-1  | AH2/AH4 GND with 1k resistor | 
-| 2     | AH2/AH4 3v3 | AH1-2  | AH2/AH4 GND with 1k resistor | 
-| 3     | AH2/AH4 3v3 | AH1-3  | AH2/AH4 GND with 1k resistor | 
-| 4     | AH2/AH4 3v3 | AH1-4  | AH2/AH4 GND with 1k resistor | 
-| 5     | AH2/AH4 3v3 | AH1-5  | AH2/AH4 GND with 1k resistor | 
-| 6     | AH2/AH4 3v3 | AH1-6  | AH2/AH4 GND with 1k resistor | 
-| 7     | AH2/AH4 3v3 | AH1-7  | AH2/AH4 GND with 1k resistor | 
-| 8     | AH2/AH4 3v3 | AH1-8  | AH2/AH4 GND with 1k resistor | 
-| 9     | AH2/AH4 3v3 | AH1-9  | AH2/AH4 GND with 1k resistor | 
-| 10    | AH2/AH4 3v3 | AH1-10 | AH2/AH4 GND with 1k resistor | 
-| 11    | AH2/AH4 3v3 | AH1-11 | AH2/AH4 GND with 1k resistor | 
-| 12    | AH2/AH4 3v3 | AH1-12 | AH2/AH4 GND with 1k resistor | 
-| 13    | AH2/AH4 3v3 | AH1-13 | AH2/AH4 GND with 1k resistor | 
-| 14    | AH2/AH4 3v3 | AH1-14 | AH2/AH4 GND with 1k resistor | 
-| 15    | AH2/AH4 3v3 | AH1-15 | AH2/AH4 GND with 1k resistor | 
-| 16    | AH2/AH4 3v3 | AH1-16 | AH2/AH4 GND with 1k resistor | 
-| 17    | AH2/AH4 3v3 | AH3-17 | AH2/AH4 GND with 1k resistor | 
-| 18    | AH2/AH4 3v3 | AH3-18 | AH2/AH4 GND with 1k resistor | 
-| 19    | AH2/AH4 3v3 | AH3-19 | AH2/AH4 GND with 1k resistor | 
-| 20    | AH2/AH4 3v3 | AH3-20 | AH2/AH4 GND with 1k resistor | 
-| 21    | AH2/AH4 3v3 | AH3-21 | AH2/AH4 GND with 1k resistor | 
-| 22    | AH2/AH4 3v3 | AH3-22 | AH2/AH4 GND with 1k resistor | 
-| 23    | AH2/AH4 3v3 | AH3-23 | AH2/AH4 GND with 1k resistor | 
-| 24    | AH2/AH4 3v3 | AH3-24 | AH2/AH4 GND with 1k resistor | 
-| 25    | AH2/AH4 3v3 | AH3-25 | AH2/AH4 GND with 1k resistor | 
-| 26    | AH2/AH4 3v3 | AH3-26 | AH2/AH4 GND with 1k resistor | 
-| 27    | AH2/AH4 3v3 | AH3-27 | AH2/AH4 GND with 1k resistor | 
-| 28    | AH2/AH4 3v3 | AH3-28 | AH2/AH4 GND with 1k resistor | 
-| 29    | AH2/AH4 3v3 | AH3-29 | AH2/AH4 GND with 1k resistor | 
-| 30    | AH2/AH4 3v3 | AH3-30 | AH2/AH4 GND with 1k resistor | 
-| 31    | AH2/AH4 3v3 | AH3-31 | AH2/AH4 GND with 1k resistor | 
-| 32    | AH2/AH4 3v3 | AH3-32 | AH2/AH4 GND with 1k resistor | 
+| 0     | AH2/AH4 3v3 | AH1-1  | AH2/AH4 GND with 1k resistor | 
+| 1     | AH2/AH4 3v3 | AH1-2  | AH2/AH4 GND with 1k resistor | 
+| 2     | AH2/AH4 3v3 | AH1-3  | AH2/AH4 GND with 1k resistor | 
+| 3     | AH2/AH4 3v3 | AH1-4  | AH2/AH4 GND with 1k resistor | 
+| 4     | AH2/AH4 3v3 | AH1-5  | AH2/AH4 GND with 1k resistor | 
+| 5     | AH2/AH4 3v3 | AH1-6  | AH2/AH4 GND with 1k resistor | 
+| 6     | AH2/AH4 3v3 | AH1-7  | AH2/AH4 GND with 1k resistor | 
+| 7     | AH2/AH4 3v3 | AH1-8  | AH2/AH4 GND with 1k resistor | 
+| 8     | AH2/AH4 3v3 | AH1-9  | AH2/AH4 GND with 1k resistor | 
+| 9     | AH2/AH4 3v3 | AH1-10 | AH2/AH4 GND with 1k resistor | 
+| 10    | AH2/AH4 3v3 | AH1-11 | AH2/AH4 GND with 1k resistor | 
+| 11    | AH2/AH4 3v3 | AH1-12 | AH2/AH4 GND with 1k resistor | 
+| 12    | AH2/AH4 3v3 | AH1-13 | AH2/AH4 GND with 1k resistor | 
+| 13    | AH2/AH4 3v3 | AH1-14 | AH2/AH4 GND with 1k resistor | 
+| 14    | AH2/AH4 3v3 | AH1-15 | AH2/AH4 GND with 1k resistor | 
+| 15    | AH2/AH4 3v3 | AH1-16 | AH2/AH4 GND with 1k resistor | 
+| 16    | AH2/AH4 3v3 | AH3-17 | AH2/AH4 GND with 1k resistor | 
+| 17    | AH2/AH4 3v3 | AH3-18 | AH2/AH4 GND with 1k resistor | 
+| 18    | AH2/AH4 3v3 | AH3-19 | AH2/AH4 GND with 1k resistor | 
+| 19    | AH2/AH4 3v3 | AH3-20 | AH2/AH4 GND with 1k resistor | 
+| 20    | AH2/AH4 3v3 | AH3-21 | AH2/AH4 GND with 1k resistor | 
+| 21    | AH2/AH4 3v3 | AH3-22 | AH2/AH4 GND with 1k resistor | 
+| 22    | AH2/AH4 3v3 | AH3-23 | AH2/AH4 GND with 1k resistor | 
+| 23    | AH2/AH4 3v3 | AH3-24 | AH2/AH4 GND with 1k resistor | 
+| 24    | AH2/AH4 3v3 | AH3-25 | AH2/AH4 GND with 1k resistor | 
+| 25    | AH2/AH4 3v3 | AH3-26 | AH2/AH4 GND with 1k resistor | 
+| 26    | AH2/AH4 3v3 | AH3-27 | AH2/AH4 GND with 1k resistor | 
+| 27    | AH2/AH4 3v3 | AH3-28 | AH2/AH4 GND with 1k resistor | 
+| 28    | AH2/AH4 3v3 | AH3-29 | AH2/AH4 GND with 1k resistor | 
+| 29    | AH2/AH4 3v3 | AH3-30 | AH2/AH4 GND with 1k resistor | 
+| 30    | AH2/AH4 3v3 | AH3-31 | AH2/AH4 GND with 1k resistor | 
+| 31    | AH2/AH4 3v3 | AH3-32 | AH2/AH4 GND with 1k resistor | 
 
 ### Arduino Uno
 
@@ -720,12 +720,12 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | A0   | GND with 1k resistor | 
-| 2     | 5V    | A1   | GND with 1k resistor | 
-| 3     | 5V    | A2   | GND with 1k resistor | 
-| 4     | 5V    | A3   | GND with 1k resistor |
-| 5     | 5V    | A4   | GND with 1k resistor | 
-| 6     | 5V    | A5   | GND with 1k resistor |
+| 0     | 5V    | A0   | GND with 1k resistor | 
+| 1     | 5V    | A1   | GND with 1k resistor | 
+| 2     | 5V    | A2   | GND with 1k resistor | 
+| 3     | 5V    | A3   | GND with 1k resistor |
+| 4     | 5V    | A4   | GND with 1k resistor | 
+| 5     | 5V    | A5   | GND with 1k resistor |
 
 ### Arduino Pro Micro
 
@@ -733,10 +733,10 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | A0   | GND with 1k resistor | 
-| 2     | 5V    | A1   | GND with 1k resistor | 
-| 3     | 5V    | A2   | GND with 1k resistor | 
-| 4     | 5V    | A3   | GND with 1k resistor |
+| 0     | 5V    | A0   | GND with 1k resistor | 
+| 1     | 5V    | A1   | GND with 1k resistor | 
+| 2     | 5V    | A2   | GND with 1k resistor | 
+| 3     | 5V    | A3   | GND with 1k resistor |
 
 ### Arduino Leonardo
 
@@ -744,12 +744,12 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | A0   | GND with 1k resistor | 
-| 2     | 5V    | A1   | GND with 1k resistor | 
-| 3     | 5V    | A2   | GND with 1k resistor | 
-| 4     | 5V    | A3   | GND with 1k resistor |
-| 5     | 5V    | A4   | GND with 1k resistor | 
-| 6     | 5V    | A5   | GND with 1k resistor |
+| 0     | 5V    | A0   | GND with 1k resistor | 
+| 1     | 5V    | A1   | GND with 1k resistor | 
+| 2     | 5V    | A2   | GND with 1k resistor | 
+| 3     | 5V    | A3   | GND with 1k resistor |
+| 4     | 5V    | A4   | GND with 1k resistor | 
+| 5     | 5V    | A5   | GND with 1k resistor |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -757,22 +757,22 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | A0   | GND with 1k resistor | 
-| 2     | 5V    | A1   | GND with 1k resistor | 
-| 3     | 5V    | A2   | GND with 1k resistor | 
-| 4     | 5V    | A3   | GND with 1k resistor | 
-| 5     | 5V    | A4   | GND with 1k resistor | 
-| 6     | 5V    | A5   | GND with 1k resistor | 
-| 7     | 5V    | A6   | GND with 1k resistor | 
-| 8     | 5V    | A7   | GND with 1k resistor | 
-| 9     | 5V    | A8   | GND with 1k resistor | 
-| 10    | 5V    | A9   | GND with 1k resistor | 
-| 11    | 5V    | A10  | GND with 1k resistor | 
-| 12    | 5V    | A11  | GND with 1k resistor | 
-| 13    | 5V    | A12  | GND with 1k resistor | 
-| 14    | 5V    | A13  | GND with 1k resistor | 
-| 15    | 5V    | A14  | GND with 1k resistor | 
-| 16    | 5V    | A15  | GND with 1k resistor | 
+| 0     | 5V    | A0   | GND with 1k resistor | 
+| 1     | 5V    | A1   | GND with 1k resistor | 
+| 2     | 5V    | A2   | GND with 1k resistor | 
+| 3     | 5V    | A3   | GND with 1k resistor | 
+| 4     | 5V    | A4   | GND with 1k resistor | 
+| 5     | 5V    | A5   | GND with 1k resistor | 
+| 6     | 5V    | A6   | GND with 1k resistor | 
+| 7     | 5V    | A7   | GND with 1k resistor | 
+| 8     | 5V    | A8   | GND with 1k resistor | 
+| 9     | 5V    | A9   | GND with 1k resistor | 
+| 10    | 5V    | A10  | GND with 1k resistor | 
+| 11    | 5V    | A11  | GND with 1k resistor | 
+| 12    | 5V    | A12  | GND with 1k resistor | 
+| 13    | 5V    | A13  | GND with 1k resistor | 
+| 14    | 5V    | A14  | GND with 1k resistor | 
+| 15    | 5V    | A15  | GND with 1k resistor | 
 
 ### Teensy++ 2.0
 
@@ -780,14 +780,14 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 5V    | F0   | GND with 1k resistor | 
-| 2     | 5V    | F1   | GND with 1k resistor | 
-| 3     | 5V    | F2   | GND with 1k resistor | 
-| 4     | 5V    | F3   | GND with 1k resistor | 
-| 5     | 5V    | F4   | GND with 1k resistor | 
-| 6     | 5V    | F5   | GND with 1k resistor | 
-| 7     | 5V    | F6   | GND with 1k resistor | 
-| 8     | 5V    | F7   | GND with 1k resistor | 
+| 0     | 5V    | F0   | GND with 1k resistor | 
+| 1     | 5V    | F1   | GND with 1k resistor | 
+| 2     | 5V    | F2   | GND with 1k resistor | 
+| 3     | 5V    | F3   | GND with 1k resistor | 
+| 4     | 5V    | F4   | GND with 1k resistor | 
+| 5     | 5V    | F5   | GND with 1k resistor | 
+| 6     | 5V    | F6   | GND with 1k resistor | 
+| 7     | 5V    | F7   | GND with 1k resistor | 
 
 ### STM32F4DISCOVERY
 
@@ -795,14 +795,14 @@ Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
-| 1     | 3V    | PA1  | GND with 1k resistor | 
-| 2     | 3V    | PA2  | GND with 1k resistor | 
-| 3     | 3V    | PA3  | GND with 1k resistor | 
-| 4     | 3V    | PB0  | GND with 1k resistor | 
-| 5     | 3V    | PB1  | GND with 1k resistor | 
-| 6     | 3V    | PC1  | GND with 1k resistor | 
-| 7     | 3V    | PC2  | GND with 1k resistor | 
-| 8     | 3V    | PC4  | GND with 1k resistor | 
+| 0     | 3V    | PA1  | GND with 1k resistor | 
+| 1     | 3V    | PA2  | GND with 1k resistor | 
+| 2     | 3V    | PA3  | GND with 1k resistor | 
+| 3     | 3V    | PB0  | GND with 1k resistor | 
+| 4     | 3V    | PB1  | GND with 1k resistor | 
+| 5     | 3V    | PC1  | GND with 1k resistor | 
+| 6     | 3V    | PC2  | GND with 1k resistor | 
+| 7     | 3V    | PC4  | GND with 1k resistor | 
 
 ## Single-color LEDs
 
