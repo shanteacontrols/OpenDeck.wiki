@@ -1677,7 +1677,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI message](#midi-message) (`3`)
+* `SECTION`: [MIDI message](#lower-cc-limit--lsb) (`3`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `32`
