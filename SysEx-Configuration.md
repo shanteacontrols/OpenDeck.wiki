@@ -1555,3 +1555,107 @@ User wants to configure button 36 to send program change event instead of note e
 
 * Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
 * Response: `F0 00 53 43 01 01 01 00 01 01 04 01 F7`
+
+## Two byte protocol variant
+
+### GET command
+
+*Note: All `GET` examples assume default board configuration.*
+
+#### Example #1: MIDI ID for analog component 5
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: `0`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: [Analog](#analog-configuration-block) (`3`)
+* `SECTION`: [MIDI ID](#midi-id-lsb) (`3`)
+* `INDEX MSB`: `0`
+* `INDEX LSB`: `5`
+* `NEW_VALUE MSB`: `0` (unused but required)
+* `NEW_VALUE MSB`: `0` (unused but required)
+
+* Request: `F0 00 53 43 00 00 00 00 03 03 00 05 00 00 F7`
+* Response: `F0 00 53 43 01 00 00 00 03 03 00 05 00 00 00 05 F7`
+
+#### Example #2: Encoding mode for all encoders
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: 0
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
+* `SECTION`: [Encoding mode](#encoding-mode) (`2`)
+* `INDEX MSB`: 0 (unused but required)
+* `INDEX LSB`: 0 (unused but required)
+* `NEW_VALUE MSB`: 0 (unused but required)
+* `NEW_VALUE LSB`: 0 (unused but required)
+
+* Request: `F0 00 53 43 00 00 00 01 02 02 00 00 00 00 F7`
+* Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
+
+#### Example #3: Notes for all buttons
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: `7F`
+* `WISH`: `GET` (`0`)
+* `AMOUNT`: `ALL` (`1`)
+* `BLOCK`: [Buttons](#button-configuration-block) (`1`)
+* `SECTION`: [MIDI ID](#midi-id) (`2`)
+* `INDEX MSB`: 0 (unused but required)
+* `INDEX LSB`: 0 (unused but required)
+* `NEW_VALUE MSB`: 0 (unused but required)
+* `NEW_VALUE LSB`: 0 (unused but required)
+
+* Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 00 F7`
+
+* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
+* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
+
+* Response 1: `F0 00 53 43 01 00 00 01 01 02 00 00 00 00 00 00 00 01 00 02 00 03 00 04 00 05 00 06 00 07 00 08 00 09 00 0A 00 0B 00 0C 00 0D 00 0E 00 0F 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 18 00 19 00 1A 00 1B 00 1C 00 1D 00 1E 00 1F F7`
+
+* Response 2: `F0 00 53 43 01 01 00 01 01 02 00 00 00 00 00 20 00 21 00 22 00 23 00 24 00 25 00 26 00 27 00 28 00 29 00 2A 00 2B 00 2C 00 2D 00 2E 00 2F 00 30 00 31 00 32 00 33 00 34 00 35 00 36 00 37 00 38 00 39 00 3A 00 3B 00 3C 00 3D 00 3E 00 3F F7`
+
+* Response 3: F0 00 53 43 01 02 00 01 01 02 00 00 00 00 00 40 00 41 00 42 00 43 00 44 00 45 00 46 00 47 00 48 00 49 00 4A 00 4B 00 4C 00 4D 00 4E 00 4F 00 50 00 51 00 52 00 53 00 54 00 55 00 56 00 57 00 58 00 59 00 5A 00 5B 00 5C 00 5D 00 5E 00 5F F7`
+
+If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
+
+* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 00 00 00 00 00 F7`
+
+Once this message has been received, the stream of messages is finished.
+
+### SET command
+
+#### Example #1: Turn LED 1 on
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
+* `SECTION`: [LED color testing](#led-color-testing) (`5`)
+* `INDEX MSB`: `0` (LED 1)
+* `INDEX LSB`: `0` (LED 1)
+* `NEW_VALUE MSB`: `0`
+* `NEW_VALUE LSB`: `1`
+
+* Request: `F0 00 53 43 00 00 01 00 04 05 00 00 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 00 04 05 00 00 00 01 F7`
+
+#### Example #2: Send program change on button 36
+
+User wants to configure button 36 to send program change event instead of note event.
+
+* `MESSAGE_STATUS`: `0` ([Request](#request))
+* `MESSAGE_PART`: `1`
+* `WISH`: `SET` (`1`)
+* `AMOUNT`: `SINGLE` (`0`)
+* `BLOCK`: [Button](#button-configuration-block) (`1`)
+* `SECTION`: [MIDI message](#midi-message) (`1`)
+* `INDEX MSB`: `0`
+* `INDEX LSB`: `4`
+* `NEW_VALUE MSB`: `1`
+* `NEW_VALUE LSB`: `1`
+
+* Request: `F0 00 53 43 00 01 01 00 01 01 00 04 00 01 F7`
+* Response: `F0 00 53 43 01 01 01 00 01 01 00 04 00 01 F7`
