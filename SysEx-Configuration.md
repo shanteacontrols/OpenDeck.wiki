@@ -369,7 +369,8 @@ Custom requests on OpenDeck board are:
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
 * Request: `F0 00 53 43 00 00 56 F7`
-* Response: `F0 00 53 43 01 00 56 05 00 00 F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 56 05 00 00 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 56 00 05 00 00 00 00 F7`
 
 When converted to decimal system, firmware version (as of date of this writing) reads as v5.0.0.
 
@@ -403,7 +404,8 @@ This request will return UID of OpenDeck board. UID is composed of four bytes an
   * `63 52 36 30`
 
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response: `F0 00 53 43 01 00 42 2B 13 44 7A F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 42 2B 13 44 7A F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 42 00 2B 00 13 00 44 00 7A F7`
 
 Response indicates that current board variant is STM32F4 Discovery.
 
@@ -414,7 +416,8 @@ Response indicates that current board variant is STM32F4 Discovery.
 This request will return firmware version and hardware UID in one response.
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response: `F0 00 53 43 01 00 43 05 00 00 2B 13 44 7A F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 43 05 00 00 2B 13 44 7A F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 43 00 05 00 00 00 00 00 2B 00 13 00 44 00 7A F7`
 
 Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 
@@ -425,7 +428,8 @@ Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 This request is used to find out maximum number of supported components on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response: `F0 00 53 43 01 00 4D 19 08 08 10 00 F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 4D 19 08 08 10 00 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 4D 00 19 00 08 00 08 00 10 00 00 F7`
 
 Returned values start after 6th byte, in following order (values for STM32F4 Discovery board):
 
@@ -491,7 +495,8 @@ When this message is sent to board, the data processing of digital inputs and ou
 This request is used to find out maximum number of supported presets on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 50 F7`
-* Response: `F0 00 53 43 01 00 50 0A F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 50 0A F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 50 00 0A F7`
 
 In this example, response is 10, which means maximum number of supported presets is 10.
 
@@ -502,7 +507,8 @@ In this example, response is 10, which means maximum number of supported presets
 This request is used to find out whether the board supports bootloader.
 
 * Request: `F0 00 53 43 00 00 51 F7`
-* Response: `F0 00 53 43 01 00 51 01 F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 51 01 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 51 00 01 F7`
 
 In this example, response is 1, which means the board supports bootloader.
 
