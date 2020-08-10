@@ -536,7 +536,7 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * `AMOUNT`
 * `BLOCK`
 * `SECTION`
-* `INDEX`*
+* `INDEX`
 * `NEW_VALUE`*
 * `STOP`
 
