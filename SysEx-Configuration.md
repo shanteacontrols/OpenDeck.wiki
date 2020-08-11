@@ -296,9 +296,9 @@ Depending on how the protocol is configured, returned values and `INDEX` and `NE
 
 * Request: `F0 00 53 43 00 00 02 F7`
 * Response / single byte protocol: `F0 00 53 43 01 00 02 01 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 02 00 01 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 02 00 02 F7`
 
-Returned data for each request starts after last request byte. In this case, there is only one value to be returned (`1`).
+Returned data for each request starts after last request byte. In this case, there is only one value to be returned (`1` in single byte protocol and `2` in two byte protocol, composed of two bytes).
 
 In case 2-byte protocol variant is used, the following decoding technique should be used:
 
