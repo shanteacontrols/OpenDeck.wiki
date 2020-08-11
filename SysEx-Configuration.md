@@ -13,7 +13,7 @@ Table of Contents
   * [Manufacturer bytes](#manufacturer-bytes)
   * [`MESSAGE_STATUS` byte](#message-status-byte)
   * [`MESSAGE_PART` byte](#message-part-byte)
-  * [`SPECIAL_REQUEST_ID`](#special-request-id-)
+  * [`SPECIAL_REQUEST_ID`](#special_request_id)
   * [`WISH` byte](#wish-byte)
     + [`GET`](#get-)
     + [`SET`](#set-)
