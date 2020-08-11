@@ -13,7 +13,7 @@ Before proceeding, make sure all the necessary [packages are installed](https://
   * [Wiring](#wiring)
     + [Programmer board pinout](#programmer-board-pinout)
     + [Target board pinout](#target-board-pinout)
-    + [Arduino Mega and Uno](#arduino-mega-and-uno)
+    + [Arduino Mega](#arduino-mega)
 - [Flashing](#flashing)
   * [Misleading errors](#misleading-errors)
   * [flash.sh](#flashsh)
@@ -69,32 +69,30 @@ _Important: If you're using electrolytic capacitor like the one in the picture, 
 
 Table below shows pinout for various boards.
 
-| Signal | Uno/ATmega328P   | Leonardo/ATmega32u4 | Pro Micro/ATmega32u4 | Mega2560/ATmega2560  | Uno and Mega2560/ATmega16u2  | Teensy++ 2.0 |
-|--------|-------|----------|-----------|-------|-------|-------|
-| MOSI   | 11    | 16       | 16        | 51    | MOSI  | PB2   |
-| MISO   | 12    | 14       | 14        | 50    | MISO  | PB3   |
-| SCK    | 13    | 15       | 15        | 52    | SCK   | PB1   |
-| GND    | GND   | GND      | GND       | GND   | GND   | GND   |
-| 5V     | 5V    | 5V       | 5V        | 5V    | 5V    | 5V    |
-| Reset  | Reset | Reset    | Reset     | Reset | Reset | Reset |
+| Signal | Mega2560/ATmega2560  | Mega2560/ATmega16u2  | Teensy++ 2.0 |
+|--------|----------------------|----------------------|--------------|
+| MOSI   | 51                   | MOSI                 | PB2          |
+| MISO   | 50                   | MISO                 | PB3          |
+| SCK    | 52                   | SCK                  | PB1          |
+| GND    | GND                  | GND                  | GND          |
+| 5V     | 5V                   | 5V                   | 5V           |
+| Reset  | Reset                | Reset                | Reset        |
 
-Easiest way to connect Uno, Leonardo and Mega target boards to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
+Easiest Mega target board to ArduinoISP is to use 6-pin IDC cable from programming header on Arduino used as ISP to appropriate header on target board, with reset wire on cable from ArduinoISP (second wire from the left on the cable) being cut and connected to pin 10 on ArduinoISP, as shown on the picture below.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_03_target.jpg "Connection between programmer and target board.")
 
-### Arduino Mega and Uno
+### Arduino Mega
 
-Arduino Mega and Arduino Uno have two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 for Mega and ATmega328P for Uno (main MCUs). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
+Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 (unsupported) on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 (main MCU). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
-
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/uno_headers.jpg "Programming headers on Arduino Uno")
 
 # Flashing
 
 There are two ways using which supported boards can be flashed. Requirement for each is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages). Flashing using the flashing script is recommended way since the script uses already pre-built binaries found in bin directory. Those binaries also contain bootloader merged with OpenDeck firmware. Use the makefile only if you know what are you doing!
 
-**IMPORTANT: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case. After this process is done, LED indicators on the board blink alternatively few times.**
+**IMPORTANT: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case.
 
 ## Misleading errors
 
