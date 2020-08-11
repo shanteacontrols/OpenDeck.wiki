@@ -292,10 +292,11 @@ After the board responds to handshake request, user can continue with board conf
 
 `SPECIAL_REQUEST_ID` value : `2`
 
-Depending on how the protocol is configured, values returned for custom special requests and `INDEX` and `NEW_VALUE` values in configuration messages can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383 (14-bit maximum). Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
+Depending on how the protocol is configured, returned values and `INDEX` and `NEW_VALUE` values in requests can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383 (14-bit maximum). Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
 
 * Request: `F0 00 53 43 00 00 02 F7`
-* Response: `F0 00 53 43 01 00 02 01 F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 02 01 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 02 00 01 F7`
 
 Returned data for each request starts after last request byte. In this case, there is only one value to be returned (`1`).
 
@@ -353,7 +354,8 @@ void mergeTo14bit(uint16_t& value, uint8_t high, uint8_t low)
 Used to retrieve maximum number of parameter values per single SysEx message.
 
 * Request: `F0 00 53 43 00 00 03 F7`
-* Response: `F0 00 53 43 01 00 03 20 F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 03 20 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 03 00 20 F7`
 
 Response returns 32 (`20` in hex notation) in this case.
 
