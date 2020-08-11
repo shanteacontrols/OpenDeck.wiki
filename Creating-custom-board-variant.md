@@ -43,10 +43,7 @@ The following keys describe the MCU used on custom board:
   * For `"stm32"` arch only `"f4"` is allowed
 * `mcu` - MCU model used. String. Non-optional. Allowed values are:
   * For `"avr"/"avr8"`:
-    * `"atmega8u2"`
     * `"atmega16u2"`
-    * `"atmega32u4"`
-    * `"atmega328p"`
     * `"atmega2560"`
     * `"at90usb1286"`
   * For `"stm32"/"f4"`:
