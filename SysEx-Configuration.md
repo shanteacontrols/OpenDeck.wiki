@@ -1337,7 +1337,7 @@ Component info messages have similar structure to special requests:
 
 `BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
 
-`INDEX` is the component ID.
+`INDEX` is the component ID. Depending on protocol variant, `INDEX` is either 1 or 2 bytes long.
 
 Unlike all other special messages, this message isn't sent to board - it's received from the board. This message is sent when SysEx configuration is enabled. It's used primarily for identifying component sending MIDI data.
 
@@ -1348,7 +1348,8 @@ User has enabled analog input 1 (index 0).
 
 When user moves potentiometer (default option for analog input), `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled analog input 1 (index 0).
 
-* Component info message: `F0 00 53 43 01 00 49 03 00 F7`
+* Component info message / single byte protocol: `F0 00 53 43 01 00 49 03 00 F7`
+* Component info message / two byte protocol: `F0 00 53 43 01 00 49 03 00 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
