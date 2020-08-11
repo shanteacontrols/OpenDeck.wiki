@@ -46,9 +46,9 @@ This block contains parameters applied globally.
 This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
 
 * **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
-* **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option. Note: Not available on Arduino Uno. 
-* **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
-* **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports. Note: Not available on Arduino Uno.
+* **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
+* **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature.
+* **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports.
 * **Pass USB messages to DIN** - If enabled, all incoming USB messages will be passed to DIN MIDI out. If DIN to USB MIDI merge is enabled with this option, OpenDeck board can be used as full DIN to USB MIDI converter or SysEx programmer for devices without USB MIDI support.
 
 ### MIDI merge
@@ -60,7 +60,7 @@ MIDI merge section currently has only one parameter: Merge type. Merge type can 
 * **OpenDeck master** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
 * **OpenDeck slave** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
-DIN MIDI must be enabled to use this feature. Note: Not available on Arduino Uno.
+DIN MIDI must be enabled to use this feature.
 
 ### Presets
 
