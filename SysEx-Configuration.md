@@ -89,7 +89,7 @@ Table of Contents
   * [Component info messages](#component-info-messages)
   * [Status messages](#status-messages)
     + [Request](#request)
-    + [Response (ACK)](#response-ack-)
+    + [Response (ACK)](#response-ack)
     + [Status error](#status-error)
     + [Handshake error](#handshake-error)
     + [Wish error](#wish-error)
