@@ -2,49 +2,31 @@ This section will explain how to connect various components to OpenDeck-compatib
 
 - [Buttons](#buttons)
   * [Official OpenDeck board](#official-opendeck-board)
-  * [Arduino Uno](#arduino-uno)
-  * [Arduino Pro Micro](#arduino-pro-micro)
-  * [Arduino Leonardo](#arduino-leonardo)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
   * [Teensy++ 2.0](#teensy---20)
   * [STM32F4DISCOVERY](#stm32f4discovery)
 - [Rotary encoders](#rotary-encoders)
   * [Official OpenDeck board](#official-opendeck-board-1)
-  * [Arduino Uno](#arduino-uno-1)
-  * [Arduino Pro Micro](#arduino-pro-micro-1)
-  * [Arduino Leonardo](#arduino-leonardo-1)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-1)
   * [Teensy++ 2.0](#teensy---20-1)
   * [STM32F4DISCOVERY](#stm32f4discovery-1)
 - [Potentiometers](#potentiometers)
   * [Official OpenDeck board](#official-opendeck-board-2)
-  * [Arduino Uno](#arduino-uno-2)
-  * [Arduino Pro Micro](#arduino-pro-micro-2)
-  * [Arduino Leonardo](#arduino-leonardo-2)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-2)
   * [Teensy++ 2.0](#teensy---20-2)
   * [STM32F4DISCOVERY](#stm32f4discovery-2)
 - [FSRs](#fsrs)
   * [Official OpenDeck board](#official-opendeck-board-3)
-  * [Arduino Uno](#arduino-uno-3)
-  * [Arduino Pro Micro](#arduino-pro-micro-3)
-  * [Arduino Leonardo](#arduino-leonardo-3)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-3)
   * [Teensy++ 2.0](#teensy---20-3)
   * [STM32F4DISCOVERY](#stm32f4discovery-3)
 - [Single-color LEDs](#single-color-leds)
   * [Official OpenDeck board](#official-opendeck-board-4)
-  * [Arduino Uno](#arduino-uno-4)
-  * [Arduino Pro Micro](#arduino-pro-micro-4)
-  * [Arduino Leonardo](#arduino-leonardo-4)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-4)
   * [Teensy++ 2.0](#teensy---20-4)
   * [STM32F4DISCOVERY](#stm32f4discovery-4)
 - [RGB LEDs](#rgb-leds)
   * [Official OpenDeck board](#official-opendeck-board-5)
-  * [Arduino Uno](#arduino-uno-5)
-  * [Arduino Pro Micro](#arduino-pro-micro-5)
-  * [Arduino Leonardo](#arduino-leonardo-5)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-5)
   * [Teensy++ 2.0](#teensy---20-5)
   * [STM32F4DISCOVERY](#stm32f4discovery-5)
@@ -54,9 +36,6 @@ This section will explain how to connect various components to OpenDeck-compatib
   * [STM32F4DISCOVERY](#stm32f4discovery-6)
 - [DIN MIDI](#din-midi)
   * [Official OpenDeck board](#official-opendeck-board-6)
-  * [Arduino Uno](#arduino-uno-6)
-  * [Arduino Pro Micro](#arduino-pro-micro-6)
-  * [Arduino Leonardo](#arduino-leonardo-6)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-7)
   * [Teensy++ 2.0](#teensy---20-7)
   * [STM32F4DISCOVERY](#stm32f4discovery-7)
@@ -189,78 +168,6 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 93       | AH3-30  | GND with 10k resistor | AH2/AH4 3v3 | 
 | 94       | AH3-31  | GND with 10k resistor | AH2/AH4 3v3 | 
 | 95       | AH3-32  | GND with 10k resistor | AH2/AH4 3v3 | 
-
-### Arduino Uno
-
-Table below displays pins on which buttons should be connected.
-
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 0        | 2     | GND   | 
-| 1        | 3     | GND   | 
-| 2        | 4     | GND   | 
-| 3        | 5     | GND   | 
-| 4        | 6     | GND   | 
-| 5        | 7     | GND   | 
-
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
-
-| Button # | Pin 1 | Pin 1                 | Pin 2 | 
-|----------|-------|-----------------------|-------|
-| 6        | A0    | GND with 10k resistor | 5V    | 
-| 7        | A1    | GND with 10k resistor | 5V    | 
-| 8        | A2    | GND with 10k resistor | 5V    | 
-| 9        | A3    | GND with 10k resistor | 5V    | 
-| 10       | A4    | GND with 10k resistor | 5V    | 
-| 11       | A5    | GND with 10k resistor | 5V    | 
-
-### Arduino Pro Micro
-
-Table below displays pins on which buttons should be connected.
-
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 0        | 2     | GND   | 
-| 1        | 3     | GND   | 
-| 2        | 4     | GND   | 
-| 3        | 5     | GND   | 
-| 4        | 6     | GND   | 
-| 5        | 7     | GND   | 
-
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
-
-| Button # | Pin 1 | Pin 1                 | Pin 2 | 
-|----------|-------|-----------------------|-------|
-| 6        | A0    | GND with 10k resistor | 5V    | 
-| 7        | A1    | GND with 10k resistor | 5V    | 
-| 8        | A2    | GND with 10k resistor | 5V    | 
-| 9        | A3    | GND with 10k resistor | 5V    | 
-
-### Arduino Leonardo
-
-Table below displays pins on which buttons should be connected.
-
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 0        | 2     | GND   | 
-| 1        | 3     | GND   | 
-| 2        | 4     | GND   | 
-| 3        | 5     | GND   | 
-| 4        | 6     | GND   | 
-| 5        | 7     | GND   | 
-| 6        | SCK   | GND   | 
-| 7        | MISO  | GND   | 
-
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
-
-| Button # | Pin 1 | Pin 1                 | Pin 2 |
-|----------|-------|-----------------------|-------|
-| 8        | A0    | GND with 10k resistor | 5V    | 
-| 9        | A1    | GND with 10k resistor | 5V    | 
-| 10       | A2    | GND with 10k resistor | 5V    | 
-| 11       | A3    | GND with 10k resistor | 5V    | 
-| 12       | A4    | GND with 10k resistor | 5V    | 
-| 13       | A5    | GND with 10k resistor | 5V    | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -441,36 +348,6 @@ Table below shows pins on which encoders should be connected. Encoders are conne
 | 30        | R7    | C7    | R8    | 
 | 31        | R7    | C8    | R8    | 
 
-### Arduino Uno
-
-Table below shows pins on which encoders should be connected. 
-
-| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------|-------|-------|-------| 
-| 0         | 2     | GND   | 3     | 
-| 1         | 4     | GND   | 5     | 
-| 2         | 6     | GND   | 7     | 
-
-### Arduino Pro Micro
-
-Table below shows pins on which encoders should be connected. 
-
-| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------|-------|-------|-------| 
-| 0         | 2     | GND   | 3     | 
-| 1         | 4     | GND   | 5     | 
-| 2         | 6     | GND   | 7     | 
-
-### Arduino Leonardo
-
-Table below shows pins on which encoders should be connected. 
-
-| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------|-------|-------|-------| 
-| 0         | 2     | GND   | 3     | 
-| 1         | 4     | GND   | 5     | 
-| 2         | 6     | GND   | 7     | 
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 Table below shows pins on which encoders should be connected. 
@@ -576,43 +453,6 @@ Note: Official OpenDeck board supports 32 analog connections, however, only 16 3
 | 30              | AH2/AH4 GND    | AH3-31  | AH2/AH4 3v3    | 
 | 31              | AH2/AH4 GND    | AH3-32  | AH2/AH4 3v3    | 
 
-### Arduino Uno
-
-Table below shows pins on which potentiometers should be connected.
-
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 0               | 5V    | A0    | GND   | 
-| 1               | 5V    | A1    | GND   | 
-| 2               | 5V    | A2    | GND   | 
-| 3               | 5V    | A3    | GND   | 
-| 4               | 5V    | A4    | GND   | 
-| 5               | 5V    | A5    | GND   | 
-
-### Arduino Pro Micro
-
-Table below shows pins on which potentiometers should be connected.
-
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 0               | 5V    | A0    | GND   | 
-| 1               | 5V    | A1    | GND   | 
-| 2               | 5V    | A2    | GND   | 
-| 3               | 5V    | A3    | GND   | 
-
-### Arduino Leonardo
-
-Table below shows pins on which potentiometers should be connected.
-
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 0               | 5V    | A0    | GND   | 
-| 1               | 5V    | A1    | GND   | 
-| 2               | 5V    | A2    | GND   | 
-| 3               | 5V    | A3    | GND   | 
-| 4               | 5V    | A4    | GND   | 
-| 5               | 5V    | A5    | GND   | 
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 Table below shows pins on which potentiometers should be connected.
@@ -713,43 +553,6 @@ Table below shows pins on which FSRs should be connected.
 | 29    | AH2/AH4 3v3 | AH3-30 | AH2/AH4 GND with 1k resistor | 
 | 30    | AH2/AH4 3v3 | AH3-31 | AH2/AH4 GND with 1k resistor | 
 | 31    | AH2/AH4 3v3 | AH3-32 | AH2/AH4 GND with 1k resistor | 
-
-### Arduino Uno
-
-Table below shows pins on which FSRs should be connected.
-
-| FSR # | Pin 1 | Pin 2 | Pin 2               | 
-|-------|-------|------|----------------------| 
-| 0     | 5V    | A0   | GND with 1k resistor | 
-| 1     | 5V    | A1   | GND with 1k resistor | 
-| 2     | 5V    | A2   | GND with 1k resistor | 
-| 3     | 5V    | A3   | GND with 1k resistor |
-| 4     | 5V    | A4   | GND with 1k resistor | 
-| 5     | 5V    | A5   | GND with 1k resistor |
-
-### Arduino Pro Micro
-
-Table below shows pins on which FSRs should be connected.
-
-| FSR # | Pin 1 | Pin 2 | Pin 2               | 
-|-------|-------|------|----------------------| 
-| 0     | 5V    | A0   | GND with 1k resistor | 
-| 1     | 5V    | A1   | GND with 1k resistor | 
-| 2     | 5V    | A2   | GND with 1k resistor | 
-| 3     | 5V    | A3   | GND with 1k resistor |
-
-### Arduino Leonardo
-
-Table below shows pins on which FSRs should be connected.
-
-| FSR # | Pin 1 | Pin 2 | Pin 2               | 
-|-------|-------|------|----------------------| 
-| 0     | 5V    | A0   | GND with 1k resistor | 
-| 1     | 5V    | A1   | GND with 1k resistor | 
-| 2     | 5V    | A2   | GND with 1k resistor | 
-| 3     | 5V    | A3   | GND with 1k resistor |
-| 4     | 5V    | A4   | GND with 1k resistor | 
-| 5     | 5V    | A5   | GND with 1k resistor |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -869,51 +672,6 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 | 46    | R6    | C7      | 
 | 47    | R6    | C8      | 
 
-### Arduino Uno
-
-Table below shows pins on which LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| LED # | Anode | Cathode | 
-|-------|------ |---------| 
-| 0     | 8     | GND     | 
-| 1     | 9     | GND     | 
-| 2     | 10    | GND     | 
-| 3     | 11    | GND     | 
-| 4     | 12    | GND     | 
-| 5     | 13    | GND     | 
-
-### Arduino Pro Micro
-
-Table below shows pins on which LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| LED # | Anode | Cathode | 
-|-------|------ |---------| 
-| 0     | 8     | GND     | 
-| 1     | 9     | GND     | 
-| 2     | 10    | GND     | 
-| 3     | 16    | GND     | 
-| 4     | 14    | GND     | 
-| 5     | 15    | GND     | 
-
-### Arduino Leonardo
-
-Table below shows pins on which LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| LED # | Anode | Cathode | 
-|-------|------ |---------| 
-| 0     | 8     | GND     | 
-| 1     | 9     | GND     | 
-| 2     | 10    | GND     | 
-| 3     | 11    | GND     | 
-| 4     | 12    | GND     | 
-| 5     | 13    | GND     | 
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 Table below shows pins on which LEDs should be connected.
@@ -1023,40 +781,6 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 | 14         | R4          | R5            | R6           | C7      | 
 | 15         | R4          | R5            | R6           | C8      | 
 
-### Arduino Uno
-
-Table below shows pins on which RGB LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 0          | 8           | 9             | 10           | GND     | 
-| 1          | 11          | 12            | 13           | GND     |
-
-### Arduino Pro Micro
-
-Table below shows pins on which RGB LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 0          | 8           | 9             | 10           | GND     | 
-| 1          | 16          | 14            | 15           | GND     |  
-
-
-### Arduino Leonardo
-
-Table below shows pins on which RGB LEDs should be connected.
-
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
-
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 0          | 8           | 9             | 10           | GND     | 
-| 1          | 11          | 12            | 13           | GND     |
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 Table below shows pins on which RGB LEDs should be connected.
@@ -1151,26 +875,6 @@ Note that only one display can be connected at the time.
 ### Official OpenDeck board
 
 Board contains two DIN MIDI connectors labeled input and output. 
-
-### Arduino Uno
-
-DIN MIDI isn't supported on this board.
-
-### Arduino Pro Micro
-
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
-
-| MIDI In | MIDI out | 
-|----------|---------|
-| Pin 0    | Pin 1   | 
-
-### Arduino Leonardo
-
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
-
-| MIDI In | MIDI out | 
-|---------|----------|
-| Pin 0   | Pin 1    | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
