@@ -2,73 +2,46 @@ This section describes hardware for every board compatible with OpenDeck firmwar
 
 - [Power](#power)
   * [Official OpenDeck board](#official-opendeck-board)
-  * [Arduino Uno](#arduino-uno)
-  * [Arduino Pro Micro](#arduino-pro-micro)
-  * [Arduino Leonardo](#arduino-leonardo)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560)
   * [Teensy++ 2.0](#teensy---20)
   * [STM32F4DISCOVERY](#stm32f4discovery)
 - [Microcontroller](#microcontroller)
   * [Official OpenDeck board](#official-opendeck-board-1)
-  * [Arduino Uno](#arduino-uno-1)
-  * [Arduino Pro Micro](#arduino-pro-micro-1)
-  * [Arduino Leonardo](#arduino-leonardo-1)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-1)
   * [Teensy++ 2.0](#teensy---20-1)
   * [STM32F4DISCOVERY](#stm32f4discovery-1)
 - [USB](#usb)
   * [Official OpenDeck board](#official-opendeck-board-2)
-  * [Arduino Uno](#arduino-uno-2)
-  * [Arduino Pro Micro](#arduino-pro-micro-2)
-  * [Arduino Leonardo](#arduino-leonardo-2)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-2)
   * [Teensy++ 2.0](#teensy---20-2)
   * [STM32F4DISCOVERY](#stm32f4discovery-2)
 - [LED indicators](#led-indicators)
   * [Official OpenDeck board](#official-opendeck-board-3)
-  * [Arduino Uno](#arduino-uno-3)
-  * [Arduino Pro Micro](#arduino-pro-micro-3)
-  * [Arduino Leonardo](#arduino-leonardo-3)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
   * [Teensy++ 2.0](#teensy---20-3)
   * [STM32F4DISCOVERY](#stm32f4discovery-3)
 - [Digital inputs](#digital-inputs)
   * [Official OpenDeck board](#official-opendeck-board-4)
-  * [Arduino Uno](#arduino-uno-4)
-  * [Arduino Pro Micro](#arduino-pro-micro-4)
-  * [Arduino Leonardo](#arduino-leonardo-4)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-4)
   * [Teensy++ 2.0](#teensy---20-4)
   * [STM32F4DISCOVERY](#stm32f4discovery-4)
 - [Digital outputs](#digital-outputs)
   * [Official OpenDeck board](#official-opendeck-board-5)
-  * [Arduino Uno](#arduino-uno-5)
-  * [Arduino Pro Micro](#arduino-pro-micro-5)
-  * [Arduino Leonardo](#arduino-leonardo-5)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-5)
   * [Teensy++ 2.0](#teensy---20-5)
   * [STM32F4DISCOVERY](#stm32f4discovery-5)
 - [Analog inputs](#analog-inputs)
   * [Official OpenDeck board](#official-opendeck-board-6)
-  * [Arduino Uno](#arduino-uno-6)
-  * [Arduino Pro Micro](#arduino-pro-micro-6)
-  * [Arduino Leonardo](#arduino-leonardo-6)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-6)
   * [Teensy++ 2.0](#teensy---20-6)
   * [STM32F4DISCOVERY](#stm32f4discovery-6)
 - [DIN MIDI](#din-midi)
   * [Official OpenDeck board](#official-opendeck-board-7)
-  * [Arduino Uno](#arduino-uno-7)
-  * [Arduino Pro Micro](#arduino-pro-micro-7)
-  * [Arduino Leonardo](#arduino-leonardo-7)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-7)
   * [Teensy++ 2.0](#teensy---20-7)
   * [STM32F4DISCOVERY](#stm32f4discovery-7)
 - [Schematic](#schematic)
   * [Official OpenDeck board](#official-opendeck-board-8)
-  * [Arduino Uno](#arduino-uno-8)
-  * [Arduino Pro Micro](#arduino-pro-micro-8)
-  * [Arduino Leonardo](#arduino-leonardo-8)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-8)
   * [Teensy++ 2.0](#teensy---20-8)
   * [STM32F4DISCOVERY](#stm32f4discovery-8)
@@ -80,18 +53,6 @@ All OpenDeck-supported boards can run in standalone mode without PC. The boards 
 ### Official OpenDeck board
 
 This board only uses USB B connector for power.
-
-### Arduino Uno
-
-This board has USB B connector and power jack which can accept 7-12V input. Power can be applied to any connector.
-
-### Arduino Pro Micro
-
-This board only uses micro USB connector for power.
-
-### Arduino Leonardo
-
-This board only uses micro USB connector for power.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -115,18 +76,6 @@ This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloa
 
 Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
-### Arduino Uno
-
-This board is based on 8-bit Atmel [ATmega328P](http://ww1.microchip.com/downloads/en/DeviceDoc/ATmega328_P%20AVR%20MCU%20with%20picoPower%20Technology%20Data%20Sheet%2040001984A.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 512 bytes of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega328P doesn't have native USB capabilities.
-
-### Arduino Pro Micro
-
-This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
-
-### Arduino Leonardo
-
-This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2549-8-bit-AVR-Microcontroller-ATmega640-1280-1281-2560-2561_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega2560 doesn't have native USB capabilities.
@@ -146,18 +95,6 @@ This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontro
 All communication between the board and PC is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
-
-### Arduino Uno
-
-All communication between the board and PC is done via USB-B connector on board.
-
-### Arduino Pro Micro
-
-All communication between the board and PC is done via micro USB connector on board.
-
-### Arduino Leonardo
-
-All communication between the board and PC is done via micro USB connector on board.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -186,18 +123,6 @@ Once the board has been turned on, IN and OUT indicators indicate state of firmw
 * Both LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
 * LED indicators switch on and off alternatively 3 times: OpenDeck firmware running, new firmware detected.
 * Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
-
-### Arduino Uno
-
-Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
-
-### Arduino Pro Micro
-
-Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
-
-### Arduino Leonardo
-
-Same LED indicator setup as [official OpenDeck board](https://github.com/paradajz/OpenDeck/wiki/Hardware#official-opendeck-board-4).
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -241,18 +166,6 @@ Only one column is active at the time, which means matrix uses row-scanning. It 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
 
-### Arduino Uno
-
-In total, board has 6 digital inputs which can be used to connect buttons or encoders. 
-
-### Arduino Pro Micro
-
-In total, board has 6 digital inputs which can be used to connect buttons or encoders. 
-
-### Arduino Leonardo
-
-In total, board has 8 digital inputs which can be used to connect buttons or encoders.
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 In total, board has 32 inputs which can be used to connect buttons or encoders.
@@ -280,18 +193,6 @@ Additional voltage regulator is used to power the output matrix. Regulator has r
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
-
-### Arduino Uno
-
-In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
-
-### Arduino Pro Micro
-
-In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
-
-### Arduino Leonardo
-
-In total, board has 6 outputs which can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 2 RGB LEDs can be connected at once.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -321,18 +222,6 @@ All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
 
-### Arduino Uno
-
-In total, board supports maximum of 6 analog inputs. 
-
-### Arduino Pro Micro
-
-In total, board supports maximum of 4 analog inputs. 
-
-### Arduino Leonardo
-
-In total, board supports maximum of 6 analog inputs. 
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 In total, board supports maximum of 16 analog inputs. 
@@ -353,18 +242,6 @@ Board contains two DIN MIDI connectors (input and ouput). Input connection uses 
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
 
-### Arduino Uno
-
-DIN MIDI isn't supported on this board.
-
-### Arduino Pro Micro
-
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
-
-### Arduino Leonardo
-
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
-
 ### Arduino Mega2560 / Meduino Mega2560
 
 This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
@@ -382,18 +259,6 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 ### Official OpenDeck board
 
 Available on [this link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/OpenDeck-r1.2.2.pdf).
-
-### Arduino Uno
-
-Available on [this link](https://www.arduino.cc/en/uploads/Main/Arduino_Uno_Rev3-schematic.pdf).
-
-### Arduino Pro Micro
-
-Available on [this link](http://cdn.sparkfun.com/datasheets/Dev/Arduino/Boards/Pro_Micro_v13b.pdf).
-
-### Arduino Leonardo
-
-Available on [this link](https://www.arduino.cc/en/uploads/Main/arduino-leonardo-schematic_3b.pdf).
 
 ### Arduino Mega2560 / Meduino Mega2560
 
