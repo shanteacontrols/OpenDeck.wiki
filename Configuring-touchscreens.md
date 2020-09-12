@@ -74,3 +74,15 @@ For touch release event, the following command shall be used:
 `printh 65 00 <button_index> ff ff ff`
 
 Make sure button index is unique for each added "Hotspot" element.
+
+To make indicator/LED simulation work, a new page should be added with picture element. The image must have exact same layout as the original image, just with elements in either on or off state, depending in which state they are in the first image.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_12.png)
+
+There is nothing else to configure in the editor for this feature to work.
+
+Once the layout is done, click on upload button in the toolbar.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_14.png)
+
+A new dialog will appear. COM port on which the screen is connected should be selected. Recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
