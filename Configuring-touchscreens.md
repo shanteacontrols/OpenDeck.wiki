@@ -22,3 +22,9 @@ To start creating the interface for these screens, first download the [Nextion e
 Once the editor is installed, create a new project from the File menu.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_01.png)
+
+On the next screen, choose your Nextion model and screen orientation.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_02.png)
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_03.png)
