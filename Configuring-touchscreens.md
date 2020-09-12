@@ -50,3 +50,15 @@ For all other pages, make sure to set "sta" atribute to "no background". Otherwi
 To add a picture to a page, click on "Picture" element in the toolbox.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_07.png)
+
+Picture element called "pic0" will be selected by default. Click on "pic" attribute to select the picture this element will contain and select one of the previously added pictures. Once that is done, full-screen image will appear.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_08.png)
+
+To add a button to a page, click on "Hotspot" element in the toolbox.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_09.png)
+
+New element will appear on the page called "m0" which can be dragged around and resized. Place it in a location where your button is located and size it properly.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_10.png)
