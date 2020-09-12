@@ -85,4 +85,8 @@ Once the layout is done, click on upload button in the toolbar.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_14.png)
 
-A new dialog will appear. COM port on which the screen is connected should be selected. Recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+A new dialog will appear. COM port on which the screen is connected should be selected.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_15.png)
+
+Recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
