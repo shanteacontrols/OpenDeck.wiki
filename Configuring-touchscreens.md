@@ -29,6 +29,14 @@ On the next screen, choose your Nextion model and screen orientation.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_03.png)
 
-After these steps are done, blank project is created. To add images to the project, click on "+" sign in the "Picture" section below the Toolbox.
+After these steps are done, blank project is created. To add images to the project, click on "+" sign in the "Picture" section below the Toolbox. Make sure the added images have the same resolution as the touchscreen which is being used.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_04.png)
+
+After the images have been added, they will be shown in the same section.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_05.png)
+
+Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0". OpenDeck firmware actually ignores the first screen on touchscreen and jumps to second screen once the firmware is loaded. This way it's very easy to tell whether the communication with the display is working or not. First page can be just a static image, like a logo, or can be just left blank. In case image is used, configure the "sta" page attribute to "image" value. Once this is selected, a list of images added previously will appear. Only one can be selected.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_06.png)
