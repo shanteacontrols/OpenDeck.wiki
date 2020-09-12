@@ -28,3 +28,7 @@ On the next screen, choose your Nextion model and screen orientation.
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_02.png)
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_03.png)
+
+After these steps are done, blank project is created. To add images to the project, click on "+" sign in the "Picture" section below the Toolbox.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_04.png)
