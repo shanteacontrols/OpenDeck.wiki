@@ -41,3 +41,7 @@ Explains how to load OpenDeck firmware to supported boards.
 11. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
 
 Explains how to create custom board variant which runs OpenDeck firmware.
+
+12. [Configuring touchscreens](https://github.com/paradajz/OpenDeck/wiki/Configuring-touchscreens)
+
+Explains how to create interface compatible with OpenDeck firmware on supported touchscreen displays.
