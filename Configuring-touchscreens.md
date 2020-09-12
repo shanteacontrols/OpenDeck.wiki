@@ -3,7 +3,7 @@ OpenDeck firmware currently supports touchscreens from the following manufacture
 * Nextion
 * Stone HMI / Viewtech
 
-Currently supported features of these touchscreens are:
+Currently supported features on these touchscreens are:
 
 * Buttons - touch areas can be defined on touchscreen which then represent buttons in OpenDeck firmware. The firmware makes no distinction between regular, physical buttons and touchscreen buttons - [every single feature](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#button-block) which is available for normal buttons is also available for touchscreen buttons. For official OpenDeck board, total supported amount of touchscreen buttons is [hardcoded to 64](https://github.com/paradajz/OpenDeck/blob/master/targets/opendeck2.yml#L15). Web interface will simply append total number of supported touchscreen buttons to the total number of supported physical buttons, so configuration is exactly the same as for physical buttons.
 
