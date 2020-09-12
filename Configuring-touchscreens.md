@@ -40,3 +40,13 @@ After the images have been added, they will be shown in the same section.
 Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0". OpenDeck firmware actually ignores the first screen on touchscreen and jumps to second screen once the firmware is loaded. This way it's very easy to tell whether the communication with the display is working or not. First page can be just a static image, like a logo, or it can be left blank. In case image is used, configure the "sta" page attribute to "image" value. Once this is selected, a list of images added previously will appear. Only one can be selected.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_06.png)
+
+Next, click on "+" sign on the "Page" section to add new page.
+
+For all other pages, make sure to set "sta" atribute to "no background". Otherwise, screen will first load background and then user image which will slow down its response.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_13.png)
+
+To add a picture to a page, click on "Picture" element in the toolbox.
+
+![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_07.png)
