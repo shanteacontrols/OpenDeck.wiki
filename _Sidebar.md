@@ -11,3 +11,4 @@ Contents
 9. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 10. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 11. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
+12. [Configuring touchscreens](https://github.com/paradajz/OpenDeck/wiki/Configuring-touchscreens)
