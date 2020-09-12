@@ -17,7 +17,7 @@ Currently supported features on these touchscreens are:
 
 Each Nextion display has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
 
-To start creating the interface for these screens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through WINE have failed, so Windows is a hard requirement for this.
+To start creating the interface for these screens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through [WINE](https://www.winehq.org/) have failed, so Windows is a hard requirement for this.
 
 Once the editor is installed, create a new project from the File menu.
 
