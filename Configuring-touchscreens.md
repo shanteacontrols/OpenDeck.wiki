@@ -5,7 +5,7 @@ OpenDeck firmware currently supports touchscreens from the following manufacture
 
 Both these manufacturers offer similar solutions. They have in common the fact that their displays already come with graphics MCU so there is no need to perform heavy graphical processing in the firmware. The way these displays are controlled is via simple serial commands. They also come with easy to use graphical user interface used to create touchscreen layout.
 
-_Note: My own experience has shown that for at least DJ purposes, resistive screens are better than capacitive ones. For this kind of need, quite often fast-paced movements towards screen are required to quickly toggle something on or off. Normally when this action is performed, finger is also quickly lifted from the screen. Sadly, capactive screens have issues registering that - often this kind of movement is done without finger being fully on the screen so that it can be registered on capacitive screen, however, on resistive screen the only thing that matters is the pressing force._
+_Note: My own experience has shown that for at least DJ purposes, resistive screens are better than capacitive ones. For this kind of need, quite often fast-paced movements towards screen are required to quickly toggle something on or off. Normally when this action is performed, finger is also quickly lifted from the screen. Sadly, capactive screens have issues registering that - often this kind of movement is done without finger being fully on the screen so that it can be registered on capacitive screen, however, on resistive screen the only thing that matters is the pressing force, therefore, they have no issues with registering those kinds of movements._
 
 Currently supported features on these touchscreens are:
 
