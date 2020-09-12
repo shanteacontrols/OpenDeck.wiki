@@ -5,6 +5,8 @@ OpenDeck firmware currently supports touchscreens from the following manufacture
 
 Both these manufacturers offer similar solutions. They have in common the fact that their displays already come with graphics MCU so there is no need to perform heavy graphical processing in the firmware. The way these displays are controlled is via simple serial commands. They also come with easy to use graphical user interface used to create touchscreen layout.
 
+_Note: My own experience has shown that for at least DJ purposes, resistive screens are better than capacitive ones. For this kind of need, quite often fast-paced movements towards screen are required to quickly toggle something on or off. Normally when this action is performed, finger is also quickly lifted from the screen. Sadly, capactive screens have issues registering that - often this kind of movement is done without finger being fully on the screen so that it can be registered on capacitive screen, however, on resistive screen the only thing that matters is the pressing force._
+
 Currently supported features on these touchscreens are:
 
 * Buttons - touch areas can be defined on touchscreen which then represent buttons in OpenDeck firmware. The firmware makes no distinction between regular, physical buttons and touchscreen buttons - [every single feature](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#button-block) which is available for normal buttons is also available for touchscreen buttons. For official OpenDeck board, total supported amount of touchscreen buttons is [hardcoded to 64](https://github.com/paradajz/OpenDeck/blob/master/targets/opendeck2.yml#L15). Web interface will simply append total number of supported touchscreen buttons to the total number of supported physical buttons, so configuration is exactly the same as for physical buttons.
@@ -13,4 +15,4 @@ Currently supported features on these touchscreens are:
 
 ## Nextion
 
-
+Each Nextion display has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
