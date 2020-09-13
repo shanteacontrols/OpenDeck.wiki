@@ -457,40 +457,40 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 
 #### v2.0 and above
 
-| Potentiometer # | Pin 1 (GND)      | Pin 2   | Pin 3          | 
-|-----------------|------------------|---------|----------------| 
-| 0               | AH1/AH3 left pin | AH1-1   | AH2/AH4 3v3    | 
-| 1               | AH1/AH3 left pin | AH1-2   | AH2/AH4 3v3    | 
-| 2               | AH1/AH3 left pin | AH1-3   | AH2/AH4 3v3    | 
-| 3               | AH1/AH3 left pin | AH1-4   | AH2/AH4 3v3    | 
-| 4               | AH1/AH3 left pin | AH1-5   | AH2/AH4 3v3    | 
-| 5               | AH1/AH3 left pin | AH1-6   | AH2/AH4 3v3    | 
-| 6               | AH1/AH3 left pin | AH1-7   | AH2/AH4 3v3    | 
-| 7               | AH1/AH3 left pin | AH1-8   | AH2/AH4 3v3    | 
-| 8               | AH1/AH3 left pin | AH1-9   | AH2/AH4 3v3    | 
-| 9               | AH1/AH3 left pin | AH1-10  | AH2/AH4 3v3    | 
-| 10              | AH1/AH3 left pin | AH1-11  | AH2/AH4 3v3    | 
-| 11              | AH1/AH3 left pin | AH1-12  | AH2/AH4 3v3    | 
-| 12              | AH1/AH3 left pin | AH1-13  | AH2/AH4 3v3    | 
-| 13              | AH1/AH3 left pin | AH1-14  | AH2/AH4 3v3    | 
-| 14              | AH1/AH3 left pin | AH1-15  | AH2/AH4 3v3    | 
-| 15              | AH1/AH3 left pin | AH1-16  | AH2/AH4 3v3    | 
-| 16              | AH1/AH3 left pin | AH3-17  | AH2/AH4 3v3    | 
-| 17              | AH1/AH3 left pin | AH3-18  | AH2/AH4 3v3    | 
-| 18              | AH1/AH3 left pin | AH3-19  | AH2/AH4 3v3    | 
-| 19              | AH1/AH3 left pin | AH3-20  | AH2/AH4 3v3    | 
-| 20              | AH1/AH3 left pin | AH3-21  | AH2/AH4 3v3    | 
-| 21              | AH1/AH3 left pin | AH3-22  | AH2/AH4 3v3    | 
-| 22              | AH1/AH3 left pin | AH3-23  | AH2/AH4 3v3    | 
-| 23              | AH1/AH3 left pin | AH3-24  | AH2/AH4 3v3    | 
-| 24              | AH1/AH3 left pin | AH3-25  | AH2/AH4 3v3    | 
-| 25              | AH1/AH3 left pin | AH3-26  | AH2/AH4 3v3    | 
-| 26              | AH1/AH3 left pin | AH3-27  | AH2/AH4 3v3    | 
-| 27              | AH1/AH3 left pin | AH3-28  | AH2/AH4 3v3    | 
-| 28              | AH1/AH3 left pin | AH3-29  | AH2/AH4 3v3    | 
-| 29              | AH1/AH3 left pin | AH3-30  | AH2/AH4 3v3    | 
-| 30              | AH1/AH3 left pin | AH3-31  | AH2/AH4 3v3    | 
-| 31              | AH1/AH3 left pin | AH3-32  | AH2/AH4 3v3    | 
+| Potentiometer # | Pin 1 (GND)    | Pin 2 (signal)   | Pin 3 (Vcc)     | 
+|-----------------|----------------|------------------|-----------------| 
+| 0               | AH1-0 left pin | AH1-0 middle pin | AH1-0 right pin | 
+| 1               | AH1-1 left pin | AH1-1 middle pin | AH1-1 right pin | 
+| 2               | AH1-2 left pin | AH1-2 middle pin | AH1-2 right pin | 
+| 3               | AH1-3 left pin | AH1-3 middle pin | AH1-3 right pin |
+| 4               | AH1-4 left pin | AH1-4 middle pin | AH1-4 right pin |
+| 5               | AH1-5 left pin | AH1-5 middle pin | AH1-5 right pin |
+| 6               | AH1-6 left pin | AH1-6 middle pin | AH1-6 right pin |
+| 7               | AH1-7 left pin | AH1-7 middle pin | AH1-7 right pin |
+| 8               | AH2-0 left pin | AH2-0 middle pin | AH2-0 right pin |
+| 9               | AH2-1 left pin | AH2-1 middle pin | AH2-1 right pin |
+| 10              | AH2-2 left pin | AH2-2 middle pin | AH2-2 right pin |
+| 11              | AH2-3 left pin | AH2-3 middle pin | AH2-3 right pin |
+| 12              | AH2-4 left pin | AH2-4 middle pin | AH2-4 right pin |
+| 13              | AH2-5 left pin | AH2-5 middle pin | AH2-5 right pin |
+| 14              | AH2-6 left pin | AH2-6 middle pin | AH2-6 right pin |
+| 15              | AH2-7 left pin | AH2-7 middle pin | AH2-7 right pin |
+| 16              | AH3-0 left pin | AH3-0 middle pin | AH3-0 right pin |
+| 17              | AH3-1 left pin | AH3-1 middle pin | AH3-1 right pin |
+| 18              | AH3-2 left pin | AH3-2 middle pin | AH3-2 right pin |
+| 19              | AH3-3 left pin | AH3-3 middle pin | AH3-3 right pin |
+| 20              | AH3-4 left pin | AH3-4 middle pin | AH3-4 right pin |
+| 21              | AH3-5 left pin | AH3-5 middle pin | AH3-5 right pin |
+| 22              | AH3-6 left pin | AH3-6 middle pin | AH3-6 right pin |
+| 23              | AH3-7 left pin | AH3-7 middle pin | AH3-7 right pin |
+| 24              | AH4-0 left pin | AH4-0 middle pin | AH4-0 right pin |
+| 25              | AH4-1 left pin | AH4-1 middle pin | AH4-1 right pin |
+| 26              | AH4-2 left pin | AH4-2 middle pin | AH4-2 right pin |
+| 27              | AH4-3 left pin | AH4-3 middle pin | AH4-3 right pin |
+| 28              | AH4-4 left pin | AH4-4 middle pin | AH4-4 right pin |
+| 29              | AH4-5 left pin | AH4-5 middle pin | AH4-5 right pin |
+| 30              | AH4-6 left pin | AH4-6 middle pin | AH4-6 right pin |
+| 31              | AH4-7 left pin | AH4-7 middle pin | AH4-7 right pin |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
