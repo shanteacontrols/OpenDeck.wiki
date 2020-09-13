@@ -910,4 +910,13 @@ OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens a
 
 Common feature for all supported touchscreens is that they interface with the microcontroller using UART, so only 2 data lines are required: Rx and Tx.
 
-__IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can be powered directly from the board.__
+__IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can usually be powered directly from the board. Always check the screen datasheet for power requirements. Most screens are operated from +5V, however some require larger voltage.__
+
+### Arduino Mega2560 / Meduino Mega2560
+
+| Screen  | OpenDeck board pin |
+|--------|---------------------|
+| Vcc    | +5V*                |
+| GND    | GND                 |
+| Rx     | 18                  |
+| Tx     | 19                  |
