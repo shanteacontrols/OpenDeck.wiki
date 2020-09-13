@@ -905,4 +905,5 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens and all [Viewtech SDW](http://viewtech.cn/products/show.php?lang=cn&id=404) displays. [Stone HMI](http://stone-hmi.com/filedownload/172795) displays are supported as well, however they are just global variant of Viewtech displays - they both have the same instruction set and work the same way even though they use different model naming.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_touchscreen.jpg)
+
 *Nextion touchscreen display*
