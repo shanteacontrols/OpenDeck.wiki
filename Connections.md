@@ -933,9 +933,9 @@ _Note: Only boards v2.0 and above are supported._
 | Signal | Display | Pin                  |
 |--------|---------|---------------------------------------|
 | Vcc    | Vcc     | Any +3V on analog headers (right pin) |
-| GND    | GND     | CONN6 pin 3                           |
-| SDA    | SDA     | CONN6 pin 1                           |
-| SCL    | SCL     | CONN6 pin 2                           |
+| GND    | GND     | CONN6 pin 3 (bottom)                  |
+| SDA    | SDA     | CONN6 pin 1 (top)                     |
+| SCL    | SCL     | CONN6 pin 2 (middle)                  |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -1013,9 +1013,9 @@ _Note: Only boards v2.0 and above are supported._
 | Screen  | Pin                       |
 |---------|---------------------------|
 | Vcc     | N/A (use external supply) |
-| GND     | CONN7 pin 3               |
-| Rx      | CONN7 pin 2               |
-| Tx      | CONN7 pin 1               |
+| GND     | CONN7 pin 3 (bottom)      |
+| Rx      | CONN7 pin 2 (middle)      |
+| Tx      | CONN7 pin 1 (top)         |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
