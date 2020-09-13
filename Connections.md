@@ -61,7 +61,7 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 
 ### Official OpenDeck board
 
-Buttons are connected to pin headers marked IH1-IH8 on board. Table below displays pins on which buttons should be connected on OpenDeck board. 
+Buttons are connected to pin headers marked IH1-IH8 on board.
 
 _Note: On the boards before revision v1.2.2. right side of pin header IH7 is labeled incorectly like this (top to bottom):_
 
@@ -139,7 +139,7 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 62       | R8    | C7    | 
 | 63       | R8    | C8    | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1   | Pin 1                 | Pin 2       | 
 |----------|---------|-----------------------|-------------| 
@@ -178,8 +178,6 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Table below displays pins on which buttons should be connected.
-
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
 | 0        | 52    | GND   | 
@@ -215,7 +213,7 @@ Table below displays pins on which buttons should be connected.
 | 30       | 25    | GND   | 
 | 31       | 23    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
@@ -238,8 +236,6 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 
 ### Teensy++ 2.0
 
-Table below displays pins on which buttons should be connected.
-
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
 | 0        | B6    | GND   | 
@@ -259,7 +255,7 @@ Table below displays pins on which buttons should be connected.
 | 14       | A7    | GND   | 
 | 15       | A3    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
@@ -273,8 +269,6 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 23       | F7    | GND with 10k resistor | 5V    | 
 
 ### STM32F4DISCOVERY
-
-Table below displays pins on which buttons should be connected.
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -297,7 +291,7 @@ Table below displays pins on which buttons should be connected.
 | 16       | PC11  | GND   | 
 | 17       | PA15  | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Table below shows button IDs and pins on which to connect buttons on analog inputs (button pins are interchangeable). Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
@@ -318,7 +312,7 @@ Rotary encoder is a device which converts motion into a certain code (usually [G
 
 ### Official OpenDeck board
 
-Table below shows pins on which encoders should be connected. Encoders are connected to same pin headers as buttons (IH1-IH8).
+Encoders are connected to same pin headers as buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -357,8 +351,6 @@ Table below shows pins on which encoders should be connected. Encoders are conne
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Table below shows pins on which encoders should be connected. 
-
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
 | 0         | 52    | GND   | 50    | 
@@ -380,8 +372,6 @@ Table below shows pins on which encoders should be connected.
 
 ### Teensy++ 2.0
 
-Table below shows pins on which encoders should be connected. 
-
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
 | 0         | B6    | GND   | B5    | 
@@ -394,8 +384,6 @@ Table below shows pins on which encoders should be connected.
 | 7         | A7    | GND   | A3    | 
 
 ### STM32F4DISCOVERY
-
-Table below shows pins on which encoders should be connected. 
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -420,8 +408,6 @@ Potentiometer is a variable resistor. Depending on its position, resistance acro
 Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. Recommended resistance for potentiometers on OpenDeck boards is 10k.
 
 ### Official OpenDeck board
-
-Table below shows pins on which potentiometers should be connected.
 
 _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available on the analog section on the board. On these boards daisy-chained 3v3/GND connections should be used in order to be able to connect all 32 analog components._ On OpenDeck board v2.0 and above all three pins (GND, signal, Vcc) are available for all analog components.
 
@@ -500,8 +486,6 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 31              | AH4-7 left pin | AH4-7 middle pin | AH4-7 right pin |
 
 ### Arduino Mega2560 / Meduino Mega2560
-
-Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -523,8 +507,6 @@ Table below shows pins on which potentiometers should be connected.
 | 15              | 5V    | A15   | GND   | 
 
 ### Teensy++ 2.0
-
-Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -538,8 +520,6 @@ Table below shows pins on which potentiometers should be connected.
 | 7               | 5V    | F7    | GND   | 
 
 ### STM32F4DISCOVERY
-
-Table below shows pins on which potentiometers should be connected.
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
@@ -563,7 +543,7 @@ FSR requires 1k resistor connected between ground and signal pin. While not nece
 
 ### Official OpenDeck board
 
-Table below shows pins on which FSRs should be connected.
+#### Before v2.0
 
 | FSR # | Pin 1       | Pin 2  | Pin 2                        | 
 |-------|-------------|--------|------------------------------| 
@@ -639,8 +619,6 @@ Table below shows pins on which FSRs should be connected.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Table below shows pins on which FSRs should be connected.
-
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
 | 0     | 5V    | A0   | GND with 1k resistor | 
@@ -662,8 +640,6 @@ Table below shows pins on which FSRs should be connected.
 
 ### Teensy++ 2.0
 
-Table below shows pins on which FSRs should be connected.
-
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
 | 0     | 5V    | F0   | GND with 1k resistor | 
@@ -676,8 +652,6 @@ Table below shows pins on which FSRs should be connected.
 | 7     | 5V    | F7   | GND with 1k resistor | 
 
 ### STM32F4DISCOVERY
-
-Table below shows pins on which FSRs should be connected.
 
 | FSR # | Pin 1 | Pin 2 | Pin 2               | 
 |-------|-------|------|----------------------| 
@@ -699,8 +673,6 @@ Single-color LED is a simple component which emits light when voltage is applied
 Anode is usually longer of the two LED pins and cathode is shorter leg. All LED colors are supported.
 
 ### Official OpenDeck board
-
-Table below shows pins on which LEDs should be connected.
 
 __Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
@@ -757,8 +729,6 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Table below shows pins on which LEDs should be connected.
-
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | LED # | Anode | Cathode | 
@@ -781,8 +751,6 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 15    | 13    | GND     | 
 
 ### Teensy++ 2.0
-
-Table below shows pins on which LEDs should be connected.
 
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
@@ -807,8 +775,6 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 
 ### STM32F4DISCOVERY
-
-Table below shows pins on which LEDs should be connected.
 
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
@@ -841,8 +807,6 @@ RGB LEDs have four pins.
 
 ### Official OpenDeck board
 
-Table below shows pins on which RGB LEDs should be connected.
-
 __Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
@@ -866,8 +830,6 @@ __Note: OpenDeck board already contains resistors for LEDs, so external ones are
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-Table below shows pins on which RGB LEDs should be connected.
-
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
@@ -880,8 +842,6 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 ### Teensy++ 2.0
 
-Table below shows pins on which RGB LEDs should be connected.
-
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
@@ -893,8 +853,6 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 4          | C5          | C6            | C7           | GND     | 
 
 ### STM32F4DISCOVERY
-
-Table below shows pins on which RGB LEDs should be connected.
 
 __Note: current-limiting resistors are required in order to avoid damage to the board.__
 
@@ -964,7 +922,7 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -972,7 +930,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -980,7 +938,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F4DISCOVERY
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Table below lists the pins which should be used. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
