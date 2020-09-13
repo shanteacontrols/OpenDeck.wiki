@@ -835,13 +835,16 @@ OpenDeck firmware currently supports the following OLED displays via I2C interfa
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x32.jpg)
 
-This support is limited to the following boards:
-
-* Arduino Mega 2560
-* Teensy++ 2.0 only
-* STM32F4DISCOVERY
-
 Note that only one display can be connected at the time.
+
+### Official OpenDeck board
+
+| Signal | Display | Pin                  |
+|--------|---------|----------------------|
+| Vcc    | Vcc     | +3V on analog header |
+| GND    | GND     | CONN6 pin 3          |
+| SDA    | SDA     | CONN6 pin 1          |
+| SCL    | SCL     | CONN6 pin 2          |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -910,13 +913,22 @@ OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens a
 
 Common feature for all supported touchscreens is that they interface with the microcontroller using UART, so only 2 data lines are required: Rx and Tx.
 
-__IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can usually be powered directly from the board. Always check the screen datasheet for power requirements. Most screens are operated from +5V, however some require larger voltage.__
+__IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can usually be powered directly from the board if the board provides +5V pin. Always check the screen datasheet for power requirements. Most screens are operated from +5V, however some require larger voltage.__
+
+### Official OpenDeck board
+
+| Screen  | Pin                       |
+|---------|---------------------------|
+| Vcc     | N/A (use external supply) |
+| GND     | CONN7 pin 3               |
+| Rx      | CONN7 pin 2               |
+| Tx      | CONN7 pin 1               |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-| Screen  | OpenDeck board pin |
-|--------|---------------------|
-| Vcc    | +5V*                |
-| GND    | GND                 |
-| Rx     | 18                  |
-| Tx     | 19                  |
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | 18   |
+| Tx      | 19   |
