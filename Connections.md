@@ -923,11 +923,11 @@ Note that only one display can be connected at the time.
 ### Official OpenDeck board
 
 | Signal | Display | Pin                  |
-|--------|---------|----------------------|
-| Vcc    | Vcc     | +3V on analog header |
-| GND    | GND     | CONN6 pin 3          |
-| SDA    | SDA     | CONN6 pin 1          |
-| SCL    | SCL     | CONN6 pin 2          |
+|--------|---------|---------------------------------------|
+| Vcc    | Vcc     | Any +3V on analog headers (right pin) |
+| GND    | GND     | CONN6 pin 3                           |
+| SDA    | SDA     | CONN6 pin 1                           |
+| SCL    | SCL     | CONN6 pin 2                           |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
