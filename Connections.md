@@ -416,7 +416,9 @@ Potentiometer has three pins. On rotary potentiometers, left and right pin need 
 
 Table below shows pins on which potentiometers should be connected.
 
-Note: Official OpenDeck board supports 32 analog connections, however, only 16 3v3/GND connections are available on the analog section on the board. This is on purpose - daisy-chained 3v3/GND connections should be used on two or more (above 8 isn't recommended) analog components to reduce the length of wires in analog wiring. More wires/longer wires can easily result in increased signal noise level which is manifested as erratic analog readouts.
+_Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available on the analog section on the board. On these boards daisy-chained 3v3/GND connections should be used in order to be able to connect all 32 analog components._ On OpenDeck board v2.0 and above all three pins (GND, signal, Vcc) are available for all analog components.
+
+#### Before v2.0
 
 | Potentiometer # | Pin 1          | Pin 2   | Pin 3          | 
 |-----------------|----------------|---------|----------------| 
@@ -452,6 +454,43 @@ Note: Official OpenDeck board supports 32 analog connections, however, only 16 3
 | 29              | AH2/AH4 GND    | AH3-30  | AH2/AH4 3v3    | 
 | 30              | AH2/AH4 GND    | AH3-31  | AH2/AH4 3v3    | 
 | 31              | AH2/AH4 GND    | AH3-32  | AH2/AH4 3v3    | 
+
+#### v2.0 and above
+
+| Potentiometer # | Pin 1 (GND)      | Pin 2   | Pin 3          | 
+|-----------------|------------------|---------|----------------| 
+| 0               | AH1/AH3 left pin | AH1-1   | AH2/AH4 3v3    | 
+| 1               | AH1/AH3 left pin | AH1-2   | AH2/AH4 3v3    | 
+| 2               | AH1/AH3 left pin | AH1-3   | AH2/AH4 3v3    | 
+| 3               | AH1/AH3 left pin | AH1-4   | AH2/AH4 3v3    | 
+| 4               | AH1/AH3 left pin | AH1-5   | AH2/AH4 3v3    | 
+| 5               | AH1/AH3 left pin | AH1-6   | AH2/AH4 3v3    | 
+| 6               | AH1/AH3 left pin | AH1-7   | AH2/AH4 3v3    | 
+| 7               | AH1/AH3 left pin | AH1-8   | AH2/AH4 3v3    | 
+| 8               | AH1/AH3 left pin | AH1-9   | AH2/AH4 3v3    | 
+| 9               | AH1/AH3 left pin | AH1-10  | AH2/AH4 3v3    | 
+| 10              | AH1/AH3 left pin | AH1-11  | AH2/AH4 3v3    | 
+| 11              | AH1/AH3 left pin | AH1-12  | AH2/AH4 3v3    | 
+| 12              | AH1/AH3 left pin | AH1-13  | AH2/AH4 3v3    | 
+| 13              | AH1/AH3 left pin | AH1-14  | AH2/AH4 3v3    | 
+| 14              | AH1/AH3 left pin | AH1-15  | AH2/AH4 3v3    | 
+| 15              | AH1/AH3 left pin | AH1-16  | AH2/AH4 3v3    | 
+| 16              | AH1/AH3 left pin | AH3-17  | AH2/AH4 3v3    | 
+| 17              | AH1/AH3 left pin | AH3-18  | AH2/AH4 3v3    | 
+| 18              | AH1/AH3 left pin | AH3-19  | AH2/AH4 3v3    | 
+| 19              | AH1/AH3 left pin | AH3-20  | AH2/AH4 3v3    | 
+| 20              | AH1/AH3 left pin | AH3-21  | AH2/AH4 3v3    | 
+| 21              | AH1/AH3 left pin | AH3-22  | AH2/AH4 3v3    | 
+| 22              | AH1/AH3 left pin | AH3-23  | AH2/AH4 3v3    | 
+| 23              | AH1/AH3 left pin | AH3-24  | AH2/AH4 3v3    | 
+| 24              | AH1/AH3 left pin | AH3-25  | AH2/AH4 3v3    | 
+| 25              | AH1/AH3 left pin | AH3-26  | AH2/AH4 3v3    | 
+| 26              | AH1/AH3 left pin | AH3-27  | AH2/AH4 3v3    | 
+| 27              | AH1/AH3 left pin | AH3-28  | AH2/AH4 3v3    | 
+| 28              | AH1/AH3 left pin | AH3-29  | AH2/AH4 3v3    | 
+| 29              | AH1/AH3 left pin | AH3-30  | AH2/AH4 3v3    | 
+| 30              | AH1/AH3 left pin | AH3-31  | AH2/AH4 3v3    | 
+| 31              | AH1/AH3 left pin | AH3-32  | AH2/AH4 3v3    | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
