@@ -1008,6 +1008,8 @@ __IMPORTANT: For screens larger than 5", regardless of manufacturer, use externa
 
 ### Official OpenDeck board
 
+_Note: Only boards v2.0 and above are supported._
+
 | Screen  | Pin                       |
 |---------|---------------------------|
 | Vcc     | N/A (use external supply) |
