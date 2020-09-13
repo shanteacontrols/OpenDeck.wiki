@@ -928,6 +928,8 @@ Note that only one display can be connected at the time.
 
 ### Official OpenDeck board
 
+_Note: Only boards v2.0 and above are supported._
+
 | Signal | Display | Pin                  |
 |--------|---------|---------------------------------------|
 | Vcc    | Vcc     | Any +3V on analog headers (right pin) |
