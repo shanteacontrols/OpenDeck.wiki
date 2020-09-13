@@ -59,6 +59,8 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
+Additional buttons on all OpenDeck boards can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin connected to signal pin should be also connected to GND via 10k resistor to avoid jumping of values.
+
 ### Official OpenDeck board
 
 Buttons are connected to pin headers marked IH1-IH8 on board.
@@ -139,7 +141,7 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 62       | R8    | C7    | 
 | 63       | R8    | C8    | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Analog inputs are marked AH1-AH8 on board. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+#### Analog inputs
 
 | Button # | Pin 1   | Pin 1                 | Pin 2       | 
 |----------|---------|-----------------------|-------------| 
@@ -213,7 +215,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 30       | 25    | GND   | 
 | 31       | 23    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+#### Analog inputs
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
@@ -255,7 +257,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 14       | A7    | GND   | 
 | 15       | A3    | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+#### Analog inputs
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
@@ -291,7 +293,7 @@ Additional buttons can be connected to analog inputs. Note that analog input has
 | 16       | PC11  | GND   | 
 | 17       | PA15  | GND   | 
 
-Additional buttons can be connected to analog inputs. Note that analog input has to be [converted to digital input](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#button) in software in order to connect button to it. Button pin not connected to positive voltage should be connected to GND via 10k resistor to avoid jumping of values.
+#### Analog inputs
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
