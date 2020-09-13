@@ -907,3 +907,7 @@ OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens a
 ![Nextion touchscreen display](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_touchscreen.jpg)
 
 *Nextion touchscreen display*
+
+Common feature for all supported touchscreens is that they interface with the microcontroller using UART, so only 2 data lines are required: Rx and Tx.
+
+__IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can be powered directly from the board.__
