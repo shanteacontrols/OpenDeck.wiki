@@ -46,7 +46,7 @@ wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-n
 tar xjf armtoolchain.tar.bz2
 rm armtoolchain.tar.bz2
 sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
-echo 'export PATH="/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bash_profile
+echo 'export PATH="/usr/local/opt/binutils/bin:/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bash_profile
 source ~/.bash_profile
 ```
 
