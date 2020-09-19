@@ -41,7 +41,7 @@ Run the following commands from terminal to download the necessary packages (ass
 ```
 cd
 brew tap osx-cross/avr
-brew install git wget avr-gcc coreutils findutils srecord avrdude grep yq
+brew install git wget avr-gcc coreutils findutils srecord avrdude grep yq objcopy
 wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-mac.tar.bz2 -O armtoolchain.tar.bz2
 tar xjf armtoolchain.tar.bz2
 rm armtoolchain.tar.bz2
