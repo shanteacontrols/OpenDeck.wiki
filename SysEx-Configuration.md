@@ -86,6 +86,16 @@ Table of Contents
     + [Display configuration block](#display-configuration-block)
       - [Features](#features)
       - [Settings](#settings)
+    + [Touchscreen configuration block](#touchscreen-configuration-block)
+      - [Global settings](#global-settings-1)
+      - [X position](#x-position)
+      - [Y position](#y-position)
+      - [Width position](#width-position)
+      - [Height position](#height-position)
+      - [Screen index of button/icon in on state](#screen-index-of-button-icon-in-on-state)
+      - [Screen index of button/icon in off state](#screen-index-of-button-icon-in-off-state)
+      - [Button changes screen](#button-changes-screen)
+      - [Screen to switch to](#screen-to-switch-to)
   * [Component info messages](#component-info-messages)
   * [Status messages](#status-messages)
     + [Request](#request)
@@ -1169,7 +1179,7 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - Enable blink with MIDI clock: `0`- `1`
+* `0` - Blink with MIDI clock: `0`- `1`
 * `1` - Fade speed: `0`- `A`
 * `2` - Enable startup animation: `0`- `1`
 
@@ -1318,6 +1328,99 @@ Allowed values (`NEW_VALUE` value):
 * `4` - I2C address. Valid addresses are:
   * `0x78`
   * `0x7A`
+
+### Touchscreen configuration block
+
+* `BLOCK` value: `6`
+* `SECTION` range: `0` - `8`
+
+List of sections (`SECTION` value):
+
+* `0` - Global settings
+* `1` - X position
+* `2` - Y position
+* `3` - Width
+* `4` - Height
+* `5` - Screen index of button/icon in on state
+* `6` - Screen index of button/icon in off state
+* `7` - Button changes screen
+* `8` - Screen to switch to
+
+#### Global settings
+
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `1`
+* `NEW_VALUE` range: Custom for each parameter
+
+List of parameters (`INDEX` value):
+
+* `0` - Enable touchscreen
+* `1` - Touchscreen model
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Enable touchscreen:
+  * `0` - Disabled
+  * `1` - Enabled
+* `1` - Touchscreen model:
+  * `0` - Nextion
+  * `1` - Viewtech/Stone HMI
+
+#### X position
+
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `1024` (set depending on screen resolution)
+* Default: `0`
+
+#### Y position
+
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `600` (set depending on screen resolution)
+* Default: `0`
+
+#### Width position
+
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `1024` (set depending on screen resolution)
+* Default: `0`
+
+#### Height position
+
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `600` (set depending on screen resolution)
+* Default: `0`
+
+#### Screen index of button/icon in on state
+
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `15`
+* Default: `0`
+
+#### Screen index of button/icon in off state
+
+* `SECTION` value: `6`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `15`
+* Default: `0`
+
+#### Button changes screen
+
+* `SECTION` value: `7`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `1`
+* Default: `0`
+
+#### Screen to switch to
+
+* `SECTION` value: `8`
+* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `NEW_VALUE` range: `0` - `15`
+* Default: `0`
 
 ## Component info messages
 
@@ -1490,7 +1593,7 @@ User wants to find out MIDI ID for analog component 5.
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id--lsb-1) (`3`)
+* `SECTION`: [MIDI ID](#midi-id-lsb-1) (`3`)
 * `INDEX`: `5`
 * `NEW_VALUE`: `0` (unused but required)
 
@@ -1590,7 +1693,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id--lsb-1) (`3`)
+* `SECTION`: [MIDI ID](#midi-id-lsb-1) (`3`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `0` (unused but required)
@@ -1688,7 +1791,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [Lower CC limit / LSB](#lower-cc-limit--lsb) (`3`)
+* `SECTION`: [Lower CC limit / LSB](#lower-cc-limit-lsb) (`3`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `32`
