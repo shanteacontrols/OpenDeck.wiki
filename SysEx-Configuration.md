@@ -406,6 +406,8 @@ This request will return UID of OpenDeck board. UID is composed of four bytes an
   * `18 3A 4C 18`
 * Arduino Mega
   * `09 10 00 12`
+* Arduino Mega 6mux
+  * `15 76 26 28`
 * Arduino Pro Micro
   * `1B 6B 21 62`
 * Arduino Uno
@@ -426,8 +428,6 @@ This request will return UID of OpenDeck board. UID is composed of four bytes an
   * `2B 13 44 7A`
 * Jamiel
   * `7d 0C 6C 50`
-* Jose
-  * `03 6D 44 1E`
 * Cardamom
   * `63 52 36 30`
 
