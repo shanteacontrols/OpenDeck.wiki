@@ -412,8 +412,14 @@ This request will return UID of OpenDeck board. UID is composed of four bytes an
   * `69 43 0E 3F`
 * Teensy++ 2.0
   * `70 0B 40 1E`
-* DubFocus
+* DubFocus v1
   * `39 5C 6D 5D`
+* DubFocus 12
+  * `55 4A 6D 29`
+* DubFocus 16
+  * `3D 46 48 19`
+* OpenDeck v2
+  * `7A 38 29 13`
 * Bergamot
   * `30 6A 6B 15`
 * STM32F4 Discovery
