@@ -632,8 +632,6 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - DIN to USB
 * `1` - DIN to DIN
-* `2` - OpenDeck master
-* `3` - OpenDeck slave
 
 #### Presets
 
