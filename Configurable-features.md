@@ -57,8 +57,6 @@ MIDI merge section currently has only one parameter: Merge type. Merge type can 
 
 * **DIN to USB** - When configured, all input from DIN MIDI in will be forwarded to USB interface.
 * **DIN to DIN** - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
-* **OpenDeck master** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI. One board in chain must be specified as master. Data from all other boards (slaves) in the chain is forwarded to OpenDeck master, and everything sent to master board via USB is forwarded to all slave boards.
-* **OpenDeck slave** - This type is used when daisy-chaining more OpenDeck boards via DIN MIDI.
 
 DIN MIDI must be enabled to use this feature.
 
