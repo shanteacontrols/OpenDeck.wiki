@@ -440,6 +440,8 @@ Following pins need to be configured in this setup:
   * `s3` - Select pin 3 on multiplexer.
   * `z0` - Common multiplexer pin which is connected to analog input on MCU. Amount of these pins depends on specified number of multiplexers. If 2 multiplexers are used, `z1` shall be defined as well. For three, `z2` must be specified etc.
 
+Note: Select pins (`sx`) are shared between all multiplexers.
+
 Complete example of configuration in this mode with 2 4067 multiplexers:
 
 ```
