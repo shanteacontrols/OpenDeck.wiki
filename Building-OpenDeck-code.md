@@ -69,75 +69,77 @@ The following syntax must be used:
 
     make TARGET=<target>
 
-To compile the code for Arduino Leonardo as an example, first change directory to `OpenDeck/src`. Next, run the following command:
+To compile the code for Arduino Mega2560 as an example, first change directory to `OpenDeck/src`. Next, run the following command:
 
-    make TARGET=leonardo
+    make TARGET=mega2560
 
 If the command run was successful, output should look like the following:
 
 ```
-paradajz@localhost:~/dev/OpenDeck/src$ make TARGETNAME=leonardo
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/Device_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/EndpointStream_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/Endpoint_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/PipeStream_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/Pipe_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBController_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/AVR8/USBInterrupt_AVR8.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/ConfigDescriptors.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/DeviceStandardReq.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/Events.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Core/USBTask.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Class/Device/AudioClassDevice.c
-Building: ../modules/lufa/LUFA/Drivers/USB/Class/Device/MIDIClassDevice.c
+paradajz@localhost ~/dev/git/OpenDeck/src master
+> make TARGET=mega2560
+make[1]: Nothing to be done for 'pre-build'.
+Building: board/gen/mega2560/Pins.cpp
 Building: board/common/Common.cpp
-Building: board/avr/variants/avr8/atmega32u4/leonardo/Map.cpp
-Building: board/avr/variants/avr8/atmega32u4/leonardo/Setup.cpp
-Building: board/avr/common/Bootloader.cpp
-Building: board/avr/common/EEPROM.cpp
+Building: board/avr/variants/avr8/atmega2560/Common.cpp
 Building: board/avr/common/ISR.cpp
+Building: board/avr/common/Flash.cpp
+Building: board/avr/common/FlashPages.cpp
+Building: board/avr/common/ShiftRegistersWait.cpp
+Building: board/avr/common/Bootloader.cpp
 Building: board/avr/common/Init.cpp
+Building: board/avr/common/NVM.cpp
+Building: board/avr/common/Multiplexer.cpp
 Building: common/OpenDeckMIDIformat/OpenDeckMIDIformat.cpp
-Building: board/avr/usb/midi/USB.cpp
-Building: board/common/usb/descriptors/midi/Descriptors.c
 Building: board/avr/uart/UART.cpp
 Building: board/common/uart/UART.cpp
-Building: board/common/io/Input.cpp
-Building: board/common/io/Indicators.cpp
-Building: board/common/io/Analog.cpp
-Building: board/common/io/Output.cpp
 Building: application/main.cpp
+Building: application/database/CustomInit.cpp
 Building: application/database/Database.cpp
-Building: application/OpenDeck/sysconfig/Get.cpp
-Building: application/OpenDeck/sysconfig/Set.cpp
-Building: application/OpenDeck/sysconfig/SysConfig.cpp
-Building: application/OpenDeck/OpenDeck.cpp
-Building: application/io/analog/Analog.cpp
-Building: application/io/analog/FSR.cpp
-Building: application/io/analog/Potentiometer.cpp
-Building: application/io/buttons/Buttons.cpp
-Building: application/io/buttons/Hooks.cpp
+Building: application/system/Set.cpp
+Building: application/system/Get.cpp
 Building: application/io/common/Common.cpp
-Building: application/io/encoders/Encoders.cpp
-Building: application/io/leds/LEDs.cpp
-Building: application/io/touchscreen/Touchscreen.cpp
-Building: application/io/touchscreen/model/sdw/SDW.cpp
-Building: application/io/touchscreen/model/nextion/Nextion.cpp
+Building: application/system/System.cpp
 Building: ../modules/sysex/src/SysExConf.cpp
 Building: ../modules/midi/src/MIDI.cpp
 Building: ../modules/dbms/src/LESSDB.cpp
-Creating executable: build/application/leonardo/release/leonardo.elf
-srec_cat: warning: option "-Little_Endian_MAximum" is deprecated, please use
-    "-MAximum_Little_Endian" instead
-srec_cat: warning: option "-Little_Endian_Cyclic_Redundancy_Check_16" is
-    deprecated, please use "-Cyclic_Redundancy_Check_16_Little_Endian" instead
+Building: board/common/io/Stubs.cpp
+Building: application/io/analog/Analog.cpp
+Building: board/common/io/Analog.cpp
+Building: application/io/leds/LEDs.cpp
+Building: board/common/io/Output.cpp
+Building: application/io/buttons/Buttons.cpp
+Building: application/io/encoders/Encoders.cpp
+Building: board/common/io/Input.cpp
+Building: application/io/touchscreen/Touchscreen.cpp
+Building: application/io/touchscreen/model/viewtech/Viewtech.cpp
+Building: application/io/touchscreen/model/nextion/Nextion.cpp
+Building: application/io/display/U8X8/U8X8.cpp
+Building: application/io/display/Display.cpp
+Building: application/io/display/strings/Strings.cpp
+Building: board/avr/i2c/I2C.cpp
+Building: ../modules/u8g2/csrc/u8x8_string.c
+Building: ../modules/u8g2/csrc/u8x8_setup.c
+Building: ../modules/u8g2/csrc/u8x8_u8toa.c
+Building: ../modules/u8g2/csrc/u8x8_8x8.c
+Building: ../modules/u8g2/csrc/u8x8_u16toa.c
+Building: ../modules/u8g2/csrc/u8x8_display.c
+Building: ../modules/u8g2/csrc/u8x8_fonts.c
+Building: ../modules/u8g2/csrc/u8x8_byte.c
+Building: ../modules/u8g2/csrc/u8x8_cad.c
+Building: ../modules/u8g2/csrc/u8x8_gpio.c
+Building: ../modules/u8g2/csrc/u8x8_d_ssd1306_128x64_noname.c
+Building: ../modules/u8g2/csrc/u8x8_d_ssd1306_128x32.c
+Creating executable: build/app/mega2560/release/mega2560.elf
+/usr/lib64/gcc/avr/10/ld: warning: -z relro ignored
 AVR Memory Usage
 ----------------
-Device: atmega32u4
+Device: atmega2560
 
-Program:   30254 bytes (92.3% Full)
+Program:   49500 bytes (18.9% Full)
 (.text + .data + .bootloader)
 
-Data:       2180 bytes (85.2% Full)
+Data:       4968 bytes (60.6% Full)
 (.data + .bss + .noinit)
+```
 ```
