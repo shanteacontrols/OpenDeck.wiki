@@ -67,11 +67,11 @@ OpenDeck build process uses Makefile. Using that file, code can be compiled for 
 
 The following syntax must be used:
 
-    make TARGETNAME=<target>
+    make TARGET=<target>
 
 To compile the code for Arduino Leonardo as an example, first change directory to `OpenDeck/src`. Next, run the following command:
 
-    make TARGETNAME=leonardo
+    make TARGET=leonardo
 
 If the command run was successful, output should look like the following:
 
