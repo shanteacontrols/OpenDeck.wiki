@@ -26,9 +26,9 @@ Explains the usage of presets on OpenDeck.
 
 Explains the custom SysEx protocol used to configure the OpenDeck.
 
-8. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+8. [Firmware update via bootloader](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader)
 
-Explains firmware update process on OpenDeck boards.
+Explains firmware update process on OpenDeck boards using built-in bootloader.
 
 9. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 
