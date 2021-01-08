@@ -484,6 +484,6 @@ If the configuration is correctly specified, it can be built using the make buil
 
     make TARGET=my_custom_conf merged
 
-Specifying `merged` argument will build the firmware together with bootloader, CDC firmware (if touchscreen is used, STM32 only) and factory configuration flash page on STM32.
+Specifying `merged` argument will build the firmware together with bootloader, CDC firmware (if touchscreen is used, STM32 only) and factory configuration flash page on STM32. STM32 boards won't work correctly if `merged` argument isn't supplied.
 
 For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
