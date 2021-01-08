@@ -7,7 +7,7 @@ Contents
 5. [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
 6. [Presets](https://github.com/paradajz/OpenDeck/wiki/Presets)
 7. [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
-8. [Firmware update](https://github.com/paradajz/OpenDeck/wiki/Firmware-update)
+8. [Firmware update via bootloader](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader)
 9. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 10. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 11. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
