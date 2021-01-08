@@ -22,7 +22,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
 
 ## File location
 
-YAML descriptor file should be placed in [`targets`](https://github.com/paradajz/OpenDeck/tree/master/targets) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGETNAME=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
+YAML descriptor file should be placed in [`targets`](https://github.com/paradajz/OpenDeck/tree/master/targets) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGET=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
 
 ```
 ---
@@ -482,6 +482,6 @@ For examples of different configurations, check the [`targets`](https://github.c
 
 If the configuration is correctly specified, it can be built using the make build system. For example, if the configuration named `my_custom_conf.yml` exists in `targets` directory, in order to build it, go into `src` directory and execute the following command:
 
-    make TARGETNAME=my_custom_conf
+    make TARGET=my_custom_conf
 
 For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
