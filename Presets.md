@@ -3,7 +3,7 @@ Presets on OpenDeck can be used to toggle between multiple configurations. Singl
 In total, there are two options on OpenDeck related to presets functionality: the active preset and preset preservation.
 Active preset switches the active preset. Preset preservation controls whether or not the selected preset will be remebered once the board reboots. This is disabled by default, so the board will always start in preset 1.
 
-**Important: Presets aren't supported on official OpenDeck v1 board due to memory constrains (no more configuration copies can be stored in integrated EEPROM). All other OpenDeck-supported boards support the presets.**
+**Important: Presets aren't supported on official OpenDeck v1 board due to memory constrains (no more configuration copies can be stored in integrated EEPROM). All other OpenDeck-supported boards support the presets, including official OpenDeck board v2.**
 
 - [Switching the presets](#switching-the-presets)
   * [Buttons](#buttons)
