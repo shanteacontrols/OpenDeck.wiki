@@ -1,4 +1,4 @@
-Firmware on OpenDeck boards can be updated using built-in bootloader, which eliminates the need for an external tool.
+Firmware on boards already loaded with OpenDeck firmware can be updated using built-in bootloader, which eliminates the need for an external tool.
 
 - [Bootloader entry](#bootloader-entry)
   * [Software-based entry](#software-based-entry)
