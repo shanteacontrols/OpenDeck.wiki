@@ -6,10 +6,7 @@ Firmware on OpenDeck boards can be updated using built-in bootloader, which elim
     + [SysEx](#sysex)
   * [Hardware-based entry](#hardware-based-entry)
     + [Official OpenDeck boards](#official-opendeck-boards)
-    + [Arduino Uno](#arduino-uno)
     + [Arduino Mega](#arduino-mega)
-    + [Arduino Leonardo](#arduino-leonardo)
-    + [Arduino Pro Micro](#arduino-pro-micro)
     + [Teensy++ 2.0](#teensy---20)
 - [Updating firmware](#updating-firmware)
 
@@ -53,17 +50,11 @@ These board variants have two-pin header marked BTLDR underneath MIDI out connec
 4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on)
 5) After the board is in bootloader mode make sure pins on BTLDR header aren't connected anymore
 
-#### Arduino Uno
-
 #### Arduino Mega
 
 Connect GND and MISO pins located on the ATmega2560 programming header together while the board is powered down. After the board is powered on, both RX and TX LEDs should be on. If they're not, manually reset the board by pressing the reset button once. Once both LEDs are on, make sure GND and MISO pins aren't connected together anymore. Two pins needed to enter bootloader mode are in red square on the picture below.
 
 ![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduino_mega_dfu_hw.jpg)
-
-#### Arduino Leonardo
-
-#### Arduino Pro Micro
 
 #### Teensy++ 2.0
 
