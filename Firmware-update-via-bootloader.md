@@ -1,6 +1,5 @@
 Firmware on OpenDeck boards can be updated using built-in bootloader, which eliminates the need for an external tool.
 
-- [Getting new firmware](#getting-new-firmware)
 - [Bootloader entry](#bootloader-entry)
   * [Software-based entry](#software-based-entry)
     + [Web UI](#web-ui)
@@ -13,10 +12,6 @@ Firmware on OpenDeck boards can be updated using built-in bootloader, which elim
     + [Arduino Pro Micro](#arduino-pro-micro)
     + [Teensy++ 2.0](#teensy---20)
 - [Updating firmware](#updating-firmware)
-
-## Getting new firmware
-
-Latest OpenDeck firmware version can be always found in [releases](https://github.com/paradajz/OpenDeck/releases) GitHub section. Archive contains OpenDeck source code, compiled binaries and script used to update the firmware on any OpenDeck board.
 
 ## Bootloader entry
 
