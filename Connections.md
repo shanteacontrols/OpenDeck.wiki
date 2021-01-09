@@ -58,11 +58,11 @@ This section will explain how to connect various components to OpenDeck-compatib
 
 Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons [can be configured](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#type) to act as latching ones in software.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/tactile_switch.png)
+![](img/tactile_switch.png)
 
 Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides. Note that button pins are interchangeable and can be connected in any order.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_switch.jpg)
+![](img/slide_switch.jpg)
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
@@ -356,7 +356,7 @@ _Thanks to Jazzy Gerard for reporting this!_
 
 Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#enable-or-disable). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_encoder.jpg)
+![](img/rotary_encoder.jpg)
 
 ### Official OpenDeck board
 
@@ -449,9 +449,9 @@ Encoders are connected to same pin headers as buttons (IH1-IH8).
 
 Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rotary_potentiometer.jpg)
+![](img/rotary_potentiometer.jpg)
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/slide_potentiometer.jpg)
+![](img/slide_potentiometer.jpg)
 
 Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. Recommended resistance for potentiometers on OpenDeck boards is 10k.
 
@@ -584,7 +584,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 
 FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/fsr.jpg)
+![](img/fsr.jpg)
 
 While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to [FSR type](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#fsr). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
 FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
@@ -716,7 +716,7 @@ FSR requires 1k resistor connected between ground and signal pin. While not nece
 
 Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/led.jpg)
+![](img/led.jpg)
 
 Anode is usually longer of the two LED pins and cathode is shorter leg. All LED colors are supported.
 
@@ -849,7 +849,7 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/rgb_led.jpg)
+![](img/rgb_led.jpg)
 
 RGB LEDs have four pins.
 
@@ -918,11 +918,11 @@ OpenDeck firmware currently supports the following OLED displays via I2C interfa
 
 * SSD1306, 128x64px
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x64.jpg)
+![](img/display_ssd1306_128x64.jpg)
 
 * SSD1306, 128x32px
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/display_ssd1306_128x32.jpg)
+![](img/display_ssd1306_128x32.jpg)
 
 Note that only one display can be connected at the time.
 
@@ -972,7 +972,7 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -980,7 +980,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -988,7 +988,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F4DISCOVERY
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -998,7 +998,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens and all [Viewtech SDW](http://viewtech.cn/products/show.php?lang=cn&id=404) displays. [Stone HMI](http://stone-hmi.com/filedownload/172795) displays are supported as well, however they are just global variant of Viewtech displays - they both have the same instruction set and work the same way even though they use different model naming.
 
-![Nextion touchscreen display](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_touchscreen.jpg)
+![Nextion touchscreen display](img/nextion_touchscreen.jpg)
 
 *Nextion touchscreen display*
 

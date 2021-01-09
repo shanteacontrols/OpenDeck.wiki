@@ -21,47 +21,47 @@ To start creating the interface for these screens, first download the [Nextion e
 
 Once the editor is installed, create a new project from the File menu.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_01.png)
+![](img/nextion_01.png)
 
 On the next screen, choose your Nextion model and screen orientation.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_02.png)
+![](img/nextion_02.png)
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_03.png)
+![](img/nextion_03.png)
 
 After these steps are done, blank project is created. To add images to the project, click on "+" sign in the "Picture" section below the Toolbox. Make sure the added images have the same resolution as the touchscreen which is being used.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_04.png)
+![](img/nextion_04.png)
 
 After the images have been added, they will be shown in the same section.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_05.png)
+![](img/nextion_05.png)
 
 Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0". OpenDeck firmware actually ignores the first screen on touchscreen and jumps to second screen once the firmware is loaded. This way it's very easy to tell whether the communication with the display is working or not. First page can be just a static image, like a logo, or it can be left blank. In case image is used, configure the "sta" page attribute to "image" value. Once this is selected, a list of images added previously will appear. Only one can be selected.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_06.png)
+![](img/nextion_06.png)
 
 Next, click on "+" sign on the "Page" section to add new page.
 
 For all other pages, make sure to set "sta" atribute to "no background". Otherwise, screen will first load background and then user image which will slow down its response.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_13.png)
+![](img/nextion_13.png)
 
 To add a picture to a page, click on "Picture" element in the toolbox.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_07.png)
+![](img/nextion_07.png)
 
 Picture element called "pic0" will be selected by default. Click on "pic" attribute to select the picture this element will contain and select one of the previously added pictures. Once that is done, full-screen image will appear.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_08.png)
+![](img/nextion_08.png)
 
 To add a button to a page, click on "Hotspot" element in the toolbox.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_09.png)
+![](img/nextion_09.png)
 
 New element will appear on the page called "m0" which can be dragged around and resized. Place it in a location where your button is located and size it properly.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_10.png)
+![](img/nextion_10.png)
 
 Make sure that "Send component ID" option is turned off for both "Touch press event" and "Touch release event".
 
@@ -77,16 +77,16 @@ Make sure button index is unique for each added "Hotspot" element.
 
 To make indicator/LED simulation work, a new page should be added with picture element. The image must have exact same layout as the original image, just with elements in either on or off state, depending in which state they are in the first image.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_12.png)
+![](img/nextion_12.png)
 
 There is nothing else to configure in the editor for this feature to work.
 
 Once the layout is done, click on upload button in the toolbar.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_14.png)
+![](img/nextion_14.png)
 
 A new dialog will appear. COM port on which the screen is connected should be selected.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/nextion_15.png)
+![](img/nextion_15.png)
 
 Recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.

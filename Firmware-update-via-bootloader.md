@@ -22,11 +22,11 @@ To reset the board into bootloader mode using software trigger, Web interface ca
 
 To activate bootloader mode on OpenDeck board using Web UI first press info button on the bottom of sidebar:
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/webui_btldr_1.png)
+![](img/webui_btldr_1.png)
 
 After the info screen opens, press "Bootloader mode"
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/webui_btldr_2.png)
+![](img/webui_btldr_2.png)
 
 #### SysEx
 
@@ -54,7 +54,7 @@ These board variants have two-pin header marked BTLDR underneath MIDI out connec
 
 Connect GND and MISO pins located on the ATmega2560 programming header together while the board is powered down. After the board is powered on, both RX and TX LEDs should be on. If they're not, manually reset the board by pressing the reset button once. Once both LEDs are on, make sure GND and MISO pins aren't connected together anymore. Two pins needed to enter bootloader mode are in red square on the picture below.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduino_mega_dfu_hw.jpg)
+![](img/arduino_mega_dfu_hw.jpg)
 
 #### Teensy++ 2.0
 
@@ -94,10 +94,10 @@ Note: Mac OS X 10.13 or higher is required. On Linux, script should be run with 
 
 _The following screenshots are taken on Windows OS, but the output is the same on every OS_
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_1.png)
+![](img/dfu_hid_win_terminal_1.png)
 
 _Start of firmware update procedure_
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/dfu_hid_win_terminal_2.png)
+![](img/dfu_hid_win_terminal_2.png)
 
 _End of firmware update procedure_

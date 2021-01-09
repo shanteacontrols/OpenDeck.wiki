@@ -72,7 +72,7 @@ Normally, this board is powered via mini USB connector present on board, while m
 
 This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_mcu.png)
+![](img/sch_mcu.png)
 
 Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
 
@@ -94,7 +94,7 @@ This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontro
 
 All communication between the board and PC is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_usb.png)
+![](img/sch_usb.png)
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -160,11 +160,11 @@ Once the board has been turned on, MIDI traffic indicators indicate state of fir
 
 In total, board has 64 digital inputs which can be used to connect buttons or encoders. Those inputs use matrix circuit which utilities 8 rows and 8 columns.
 
-![Input matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix.png)
+![Input matrix schematic](img/sch_input_matrix.png)
 
 Only one column is active at the time, which means matrix uses row-scanning. It takes 500μs to scan entire matrix, so switching frequency is 2kHz. Fast scanning is used to read encoders connected to button matrix correctly and without skipping pulses. To avoid [ghosting problem](https://deskthority.net/wiki/Rollover,_blocking_and_ghosting#Ghosting), board has soldered diode across each input. All digital inputs on board use 2x8 pin headers labeled IH1-IH8. 
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_input_matrix_headers.png)
+![](img/sch_input_matrix_headers.png)
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -184,15 +184,15 @@ In total, board has 18 inputs which can be used to connect buttons or encoders.
 
 Digital output section on board has total of 48 outputs. Those outputs can be used to connect single color or RGB LEDs. Note that RGB LED actually acts as 3 single color LEDs, so only 16 RGB LEDs can be connected at once. These outputs, like inputs, use matrix which utilities 6 rows and 8 columns. Just like in input matrix, only one column is active at the time so row-scanning is used. Column is switched every 1ms, which translates to 125Hz switching frequency. Although only 6 LEDs can actually be on at the time, due to the phenomenon called [peristence of vision](https://en.wikipedia.org/wiki/Persistence_of_vision), human eye cannot detect such rapid switching. Each row has connected resistor, so external resistors aren't required.
 
-![Output matrix schematic](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix.png)
+![Output matrix schematic](img/sch_output_matrix.png)
 
 Additional voltage regulator is used to power the output matrix. Regulator has rated voltage output of 4.5V and 250mA maximum current.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_leds_vr.png)
+![](img/sch_leds_vr.png)
 
 All digital outputs on board use 2x6 pin headers labeled OH1-OH8.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_output_matrix_headers.png)
+![](img/sch_output_matrix_headers.png)
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -212,15 +212,15 @@ In total, board has 16 outputs which can be used to connect single color or RGB 
 
 In total, board supports maximum of 32 analog inputs. Most common use of those inputs is to connect potentiometers or faders, however, FSR sensors are also supported. Each analog input can also be converted to digital input, so that button can be connected, increasing total number of possible button connections. Analog inputs are handled by two 16-input multiplexors.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog.png)
+![](img/sch_analog.png)
 
 In order to stabilise analog values, voltage regulator is used to power multiplexors. Regulator has rated voltage output of 3.3V and 500mA current output.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_vr.png)
+![](img/sch_analog_vr.png)
 
 All analog inputs on board use 2x8 and 1x8 pin headers labeled AH1-AH8.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_analog_headers.png)
+![](img/sch_analog_headers.png)
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -240,25 +240,25 @@ In total, board supports maximum of 8 analog inputs.
 
 Board contains two DIN MIDI connectors (input and ouput). Input connection uses 6N137 optocoupler, as it's one of fastest available. Input and output labels are below the connectors on bottom side of the board.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png)
+![](img/sch_midi.png)
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
 
 ### STM32F4DISCOVERY
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](https://github.com/paradajz/OpenDeck/blob/master/bin/img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used. Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
 
 ## Schematic
 
 ### Official OpenDeck board
 
-Available on [this link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/OpenDeck-r1.2.2.pdf).
+Available on [this link](sch/opendeck/OpenDeck-r1.2.2.pdf).
 
 ### Arduino Mega2560 / Meduino Mega2560
 

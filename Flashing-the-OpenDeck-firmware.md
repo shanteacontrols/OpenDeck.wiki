@@ -27,7 +27,7 @@ Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR 
 
 If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once Arduino IDE is opened, under "Tools>Board" select "Arduino/Genuino Uno or Arduino Leonardo". Make sure to select the right port under "Tools>Port". Next, under "File>Examples" select "11.ArduinoISP>ArduinoISP". Upload the sketch to Arduino.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_01_sketch.jpg)
+![](img/arduinoisp_01_sketch.jpg)
 
 ## Wiring
 
@@ -57,11 +57,11 @@ _Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header._
 
 Each Arduino board contains ICSP header on which all the listed pins are located (except for the reset pin - for this use case use pin 10):
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/icsp.jpg "ICSP pinout")
+![](img/icsp.jpg "ICSP pinout")
 
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
+![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
 _Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
 
@@ -82,7 +82,7 @@ Table below shows pinout for various boards.
 
 Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 (unsupported) on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 (main MCU). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
 
-![](https://github.com/paradajz/OpenDeck/blob/master/bin/img/mega_headers.jpg "Programming headers on Arduino Mega")
+![](img/mega_headers.jpg "Programming headers on Arduino Mega")
 
 # Flashing
 
