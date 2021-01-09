@@ -448,7 +448,7 @@ Complete example of configuration in this mode with 2 4067 multiplexers:
 analog:
   extReference: true
   type: "4067"
-  multiplexers: 4
+  multiplexers: 2
   pins:
     s0:
       port: "B"
