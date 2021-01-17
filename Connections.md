@@ -500,40 +500,40 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 
 #### v2.0 and above
 
-| Potentiometer # | Pin 1 (GND)    | Pin 2 (signal)   | Pin 3 (Vcc)     | 
-|-----------------|----------------|------------------|-----------------| 
-| 0               | AH1-0 left pin | AH1-0 middle pin | AH1-0 right pin | 
-| 1               | AH1-1 left pin | AH1-1 middle pin | AH1-1 right pin | 
-| 2               | AH1-2 left pin | AH1-2 middle pin | AH1-2 right pin | 
-| 3               | AH1-3 left pin | AH1-3 middle pin | AH1-3 right pin |
-| 4               | AH1-4 left pin | AH1-4 middle pin | AH1-4 right pin |
-| 5               | AH1-5 left pin | AH1-5 middle pin | AH1-5 right pin |
-| 6               | AH1-6 left pin | AH1-6 middle pin | AH1-6 right pin |
-| 7               | AH1-7 left pin | AH1-7 middle pin | AH1-7 right pin |
-| 8               | AH2-0 left pin | AH2-0 middle pin | AH2-0 right pin |
-| 9               | AH2-1 left pin | AH2-1 middle pin | AH2-1 right pin |
-| 10              | AH2-2 left pin | AH2-2 middle pin | AH2-2 right pin |
-| 11              | AH2-3 left pin | AH2-3 middle pin | AH2-3 right pin |
-| 12              | AH2-4 left pin | AH2-4 middle pin | AH2-4 right pin |
-| 13              | AH2-5 left pin | AH2-5 middle pin | AH2-5 right pin |
-| 14              | AH2-6 left pin | AH2-6 middle pin | AH2-6 right pin |
-| 15              | AH2-7 left pin | AH2-7 middle pin | AH2-7 right pin |
-| 16              | AH3-0 left pin | AH3-0 middle pin | AH3-0 right pin |
-| 17              | AH3-1 left pin | AH3-1 middle pin | AH3-1 right pin |
-| 18              | AH3-2 left pin | AH3-2 middle pin | AH3-2 right pin |
-| 19              | AH3-3 left pin | AH3-3 middle pin | AH3-3 right pin |
-| 20              | AH3-4 left pin | AH3-4 middle pin | AH3-4 right pin |
-| 21              | AH3-5 left pin | AH3-5 middle pin | AH3-5 right pin |
-| 22              | AH3-6 left pin | AH3-6 middle pin | AH3-6 right pin |
-| 23              | AH3-7 left pin | AH3-7 middle pin | AH3-7 right pin |
-| 24              | AH4-0 left pin | AH4-0 middle pin | AH4-0 right pin |
-| 25              | AH4-1 left pin | AH4-1 middle pin | AH4-1 right pin |
-| 26              | AH4-2 left pin | AH4-2 middle pin | AH4-2 right pin |
-| 27              | AH4-3 left pin | AH4-3 middle pin | AH4-3 right pin |
-| 28              | AH4-4 left pin | AH4-4 middle pin | AH4-4 right pin |
-| 29              | AH4-5 left pin | AH4-5 middle pin | AH4-5 right pin |
-| 30              | AH4-6 left pin | AH4-6 middle pin | AH4-6 right pin |
-| 31              | AH4-7 left pin | AH4-7 middle pin | AH4-7 right pin |
+| Potentiometer # | Pin 1 (GND)     | Pin 2 (signal)   | Pin 3 (Vcc)      | 
+|-----------------|-----------------|------------------|------------------| 
+| 0               | Any AH left pin | AH1-0 middle pin | Any AH right pin | 
+| 1               | Any AH left pin | AH1-1 middle pin | Any AH right pin | 
+| 2               | Any AH left pin | AH1-2 middle pin | Any AH right pin | 
+| 3               | Any AH left pin | AH1-3 middle pin | Any AH right pin |
+| 4               | Any AH left pin | AH1-4 middle pin | Any AH right pin |
+| 5               | Any AH left pin | AH1-5 middle pin | Any AH right pin |
+| 6               | Any AH left pin | AH1-6 middle pin | Any AH right pin |
+| 7               | Any AH left pin | AH1-7 middle pin | Any AH right pin |
+| 8               | Any AH left pin | AH2-0 middle pin | Any AH right pin |
+| 9               | Any AH left pin | AH2-1 middle pin | Any AH right pin |
+| 10              | Any AH left pin | AH2-2 middle pin | Any AH right pin |
+| 11              | Any AH left pin | AH2-3 middle pin | Any AH right pin |
+| 12              | Any AH left pin | AH2-4 middle pin | Any AH right pin |
+| 13              | Any AH left pin | AH2-5 middle pin | Any AH right pin |
+| 14              | Any AH left pin | AH2-6 middle pin | Any AH right pin |
+| 15              | Any AH left pin | AH2-7 middle pin | Any AH right pin |
+| 16              | Any AH left pin | AH3-0 middle pin | Any AH right pin |
+| 17              | Any AH left pin | AH3-1 middle pin | Any AH right pin |
+| 18              | Any AH left pin | AH3-2 middle pin | Any AH right pin |
+| 19              | Any AH left pin | AH3-3 middle pin | Any AH right pin |
+| 20              | Any AH left pin | AH3-4 middle pin | Any AH right pin |
+| 21              | Any AH left pin | AH3-5 middle pin | Any AH right pin |
+| 22              | Any AH left pin | AH3-6 middle pin | Any AH right pin |
+| 23              | Any AH left pin | AH3-7 middle pin | Any AH right pin |
+| 24              | Any AH left pin | AH4-0 middle pin | Any AH right pin |
+| 25              | Any AH left pin | AH4-1 middle pin | Any AH right pin |
+| 26              | Any AH left pin | AH4-2 middle pin | Any AH right pin |
+| 27              | Any AH left pin | AH4-3 middle pin | Any AH right pin |
+| 28              | Any AH left pin | AH4-4 middle pin | Any AH right pin |
+| 29              | Any AH left pin | AH4-5 middle pin | Any AH right pin |
+| 30              | Any AH left pin | AH4-6 middle pin | Any AH right pin |
+| 31              | Any AH left pin | AH4-7 middle pin | Any AH right pin |
 
 ### Arduino Mega2560 / Meduino Mega2560
  
@@ -632,40 +632,40 @@ FSR requires 1k resistor connected between ground and signal pin. While not nece
 
 #### v2.0 and above
 
-| FSR # | Pin 1                           | Pin 1            | Pin 2           | 
-|-------|---------------------------------|------------------|-----------------| 
-| 0     | AH1-0 left pin with 1k resistor | AH1-0 middle pin | AH1-0 right pin | 
-| 1     | AH1-1 left pin with 1k resistor | AH1-1 middle pin | AH1-1 right pin | 
-| 2     | AH1-2 left pin with 1k resistor | AH1-2 middle pin | AH1-2 right pin | 
-| 3     | AH1-3 left pin with 1k resistor | AH1-3 middle pin | AH1-3 right pin |
-| 4     | AH1-4 left pin with 1k resistor | AH1-4 middle pin | AH1-4 right pin |
-| 5     | AH1-5 left pin with 1k resistor | AH1-5 middle pin | AH1-5 right pin |
-| 6     | AH1-6 left pin with 1k resistor | AH1-6 middle pin | AH1-6 right pin |
-| 7     | AH1-7 left pin with 1k resistor | AH1-7 middle pin | AH1-7 right pin |
-| 8     | AH2-0 left pin with 1k resistor | AH2-0 middle pin | AH2-0 right pin |
-| 9     | AH2-1 left pin with 1k resistor | AH2-1 middle pin | AH2-1 right pin |
-| 10    | AH2-2 left pin with 1k resistor | AH2-2 middle pin | AH2-2 right pin |
-| 11    | AH2-3 left pin with 1k resistor | AH2-3 middle pin | AH2-3 right pin |
-| 12    | AH2-4 left pin with 1k resistor | AH2-4 middle pin | AH2-4 right pin |
-| 13    | AH2-5 left pin with 1k resistor | AH2-5 middle pin | AH2-5 right pin |
-| 14    | AH2-6 left pin with 1k resistor | AH2-6 middle pin | AH2-6 right pin |
-| 15    | AH2-7 left pin with 1k resistor | AH2-7 middle pin | AH2-7 right pin |
-| 16    | AH3-0 left pin with 1k resistor | AH3-0 middle pin | AH3-0 right pin |
-| 17    | AH3-1 left pin with 1k resistor | AH3-1 middle pin | AH3-1 right pin |
-| 18    | AH3-2 left pin with 1k resistor | AH3-2 middle pin | AH3-2 right pin |
-| 19    | AH3-3 left pin with 1k resistor | AH3-3 middle pin | AH3-3 right pin |
-| 20    | AH3-4 left pin with 1k resistor | AH3-4 middle pin | AH3-4 right pin |
-| 21    | AH3-5 left pin with 1k resistor | AH3-5 middle pin | AH3-5 right pin |
-| 22    | AH3-6 left pin with 1k resistor | AH3-6 middle pin | AH3-6 right pin |
-| 23    | AH3-7 left pin with 1k resistor | AH3-7 middle pin | AH3-7 right pin |
-| 24    | AH4-0 left pin with 1k resistor | AH4-0 middle pin | AH4-0 right pin |
-| 25    | AH4-1 left pin with 1k resistor | AH4-1 middle pin | AH4-1 right pin |
-| 26    | AH4-2 left pin with 1k resistor | AH4-2 middle pin | AH4-2 right pin |
-| 27    | AH4-3 left pin with 1k resistor | AH4-3 middle pin | AH4-3 right pin |
-| 28    | AH4-4 left pin with 1k resistor | AH4-4 middle pin | AH4-4 right pin |
-| 29    | AH4-5 left pin with 1k resistor | AH4-5 middle pin | AH4-5 right pin |
-| 30    | AH4-6 left pin with 1k resistor | AH4-6 middle pin | AH4-6 right pin |
-| 31    | AH4-7 left pin with 1k resistor | AH4-7 middle pin | AH4-7 right pin |
+| FSR # | Pin 1                            | Pin 1            | Pin 2            | 
+|-------|----------------------------------|------------------|------------------| 
+| 0     | Any AH left pin with 1k resistor | AH1-0 middle pin | Any AH right pin | 
+| 1     | Any AH left pin with 1k resistor | AH1-1 middle pin | Any AH right pin | 
+| 2     | Any AH left pin with 1k resistor | AH1-2 middle pin | Any AH right pin | 
+| 3     | Any AH left pin with 1k resistor | AH1-3 middle pin | Any AH right pin |
+| 4     | Any AH left pin with 1k resistor | AH1-4 middle pin | Any AH right pin |
+| 5     | Any AH left pin with 1k resistor | AH1-5 middle pin | Any AH right pin |
+| 6     | Any AH left pin with 1k resistor | AH1-6 middle pin | Any AH right pin |
+| 7     | Any AH left pin with 1k resistor | AH1-7 middle pin | Any AH right pin |
+| 8     | Any AH left pin with 1k resistor | AH2-0 middle pin | Any AH right pin |
+| 9     | Any AH left pin with 1k resistor | AH2-1 middle pin | Any AH right pin |
+| 10    | Any AH left pin with 1k resistor | AH2-2 middle pin | Any AH right pin |
+| 11    | Any AH left pin with 1k resistor | AH2-3 middle pin | Any AH right pin |
+| 12    | Any AH left pin with 1k resistor | AH2-4 middle pin | Any AH right pin |
+| 13    | Any AH left pin with 1k resistor | AH2-5 middle pin | Any AH right pin |
+| 14    | Any AH left pin with 1k resistor | AH2-6 middle pin | Any AH right pin |
+| 15    | Any AH left pin with 1k resistor | AH2-7 middle pin | Any AH right pin |
+| 16    | Any AH left pin with 1k resistor | AH3-0 middle pin | Any AH right pin |
+| 17    | Any AH left pin with 1k resistor | AH3-1 middle pin | Any AH right pin |
+| 18    | Any AH left pin with 1k resistor | AH3-2 middle pin | Any AH right pin |
+| 19    | Any AH left pin with 1k resistor | AH3-3 middle pin | Any AH right pin |
+| 20    | Any AH left pin with 1k resistor | AH3-4 middle pin | Any AH right pin |
+| 21    | Any AH left pin with 1k resistor | AH3-5 middle pin | Any AH right pin |
+| 22    | Any AH left pin with 1k resistor | AH3-6 middle pin | Any AH right pin |
+| 23    | Any AH left pin with 1k resistor | AH3-7 middle pin | Any AH right pin |
+| 24    | Any AH left pin with 1k resistor | AH4-0 middle pin | Any AH right pin |
+| 25    | Any AH left pin with 1k resistor | AH4-1 middle pin | Any AH right pin |
+| 26    | Any AH left pin with 1k resistor | AH4-2 middle pin | Any AH right pin |
+| 27    | Any AH left pin with 1k resistor | AH4-3 middle pin | Any AH right pin |
+| 28    | Any AH left pin with 1k resistor | AH4-4 middle pin | Any AH right pin |
+| 29    | Any AH left pin with 1k resistor | AH4-5 middle pin | Any AH right pin |
+| 30    | Any AH left pin with 1k resistor | AH4-6 middle pin | Any AH right pin |
+| 31    | Any AH left pin with 1k resistor | AH4-7 middle pin | Any AH right pin |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
