@@ -1,6 +1,6 @@
 Contents
 
-[Home page](https://github.com/paradajz/OpenDeck/wiki)
+[Home page](https://github.com/paradajz/OpenDeck/wiki/Home)
 1. [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 2. [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards)
 3. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
