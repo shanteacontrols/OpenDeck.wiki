@@ -66,35 +66,45 @@ This board only uses mini USB connector for power.
 
 Normally, this board is powered via mini USB connector present on board, while micro USB connector is used only for USB communication. To use only single micro USB for both power and USB communication, PA9 pin should be connected to any 5V pin on board __only__ if OpenDeck firmware is loaded on the board first to avoid damaging the board.
 
+### STM32F401 Black Pill
+
+This board only uses USB C connector for power.
+
+### STM32F411 Black Pill
+
+This board only uses USB C connector for power.
+
 ## Microcontroller
 
 ### Official OpenDeck board
 
-This board is based on 8-bit Atmel [ATmega32u4](http://ww1.microchip.com/downloads/en/devicedoc/atmel-7766-8-bit-avr-atmega16u4-32u4_datasheet.pdf) AVR microcontroller. 
-
-![](img/sch_mcu.png)
-
-Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 1kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+This board is based on 32-bit ST [STM32F405RG](https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html) ARM microcontroller.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2549-8-bit-AVR-Microcontroller-ATmega640-1280-1281-2560-2561_datasheet.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged. Additionally, this board features ATmega16u2 or ATmega8u2 microcontroller responsible for USB communication since ATmega2560 doesn't have native USB capabilities.
+This board is based on 8-bit Atmel [ATmega2560](http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2549-8-bit-AVR-Microcontroller-ATmega640-1280-1281-2560-2561_datasheet.pdf) AVR microcontroller.
 
 ### Teensy++ 2.0
 
-This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf) AVR microcontroller. Microcontroller runs at 16MHz and it's responsible for communication and hardware control of entire board. It has 4kB of EEPROM memory where all configuration parameters are stored even after the power is unplugged.
+This board is based on 8-bit Atmel [AT90USB1286](http://ww1.microchip.com/downloads/en/DeviceDoc/doc7593.pdf) AVR microcontroller.
 
 ### STM32F4DISCOVERY
 
-This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) ARM microcontroller. Microcontroller is configured to run at 84MHz and it's responsible for communication and hardware control of entire board. OpenDeck firmware uses emulated EEPROM memory using flash with a total capacity of 16kB where all configuration parameters are stored even after the power is unplugged.
+This board is based on 32-bit ST [STM32F407VG](https://www.st.com/en/microcontrollers-microprocessors/stm32f407vg.html) ARM microcontroller.
+
+### STM32F401 Black Pill
+
+This board is based on 32-bit ST [STM32F401CE](https://www.st.com/en/microcontrollers-microprocessors/stm32f401ce.html) ARM microcontroller.
+
+### STM32F411 Black Pill
+
+This board is based on 32-bit ST [STM32F411CE](https://www.st.com/en/microcontrollers-microprocessors/stm32f411ce.html) ARM microcontroller.
 
 ## USB
 
 ### Official OpenDeck board
 
-All communication between the board and PC is done via USB-B connector on board. In order to reduce chances of electrostatic discharge, and to reduce high-frequency noise to board, a protection diode for data lines and power supply is placed near the USB connector, as well as ferrite bead.
-
-![](img/sch_usb.png)
+All communication between the board and PC is done via USB-B connector on board.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -107,6 +117,14 @@ All communication between the board and PC is done via mini USB connector on boa
 ### STM32F4DISCOVERY
 
 All communication between the board and PC is done via micro USB connector on board.
+
+### STM32F401 Black Pill
+
+All communication between the board and PC is done via USB C connector on board.
+
+### STM32F411 Black Pill
+
+All communication between the board and PC is done via USB C connector on board.
 
 ## LED indicators
 
@@ -121,8 +139,8 @@ In total, the board has three LED indicators: power, in and out.
 Once the board has been turned on, IN and OUT indicators indicate state of firmware:
 
 * Both LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
-* LED indicators switch on and off alternatively 3 times: OpenDeck firmware running, new firmware detected.
-* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
+* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader) for more information.
+* LED indicators switch on and off alternatively 3 times: OpenDeck firmware has been successfully updated.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
@@ -130,11 +148,7 @@ Same LED indicator setup as [official OpenDeck board](https://github.com/paradaj
 
 ### Teensy++ 2.0
 
-This board has only one integrated LED which is used only on startup as an indicator of firmware state:
-
-* LED indicator switches on and off at the same time 3 times with 500ms delay: OpenDeck firmware running, same firmware as last power on.
-* LED indicator switches on and off at the same time 3 times with 300ms delay: OpenDeck firmware running, new firmware detected.
-* LED indicator is constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
+This board doesn't use internal LEDs in firmware.
 
 ### STM32F4DISCOVERY
 
@@ -148,11 +162,11 @@ In total, the board has 7 LED indicators:
 * USB MIDI in indicator (LD5): triggered when USB MIDI traffic is received
 * USB MIDI out indicator (LD4): triggered when USB MIDI traffic is sent
 
-Once the board has been turned on, MIDI traffic indicators indicate state of firmware:
+Once the board has been turned on, IN and OUT indicators indicate state of firmware:
 
-* All MIDI traffic LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
-* MIDI traffic LED indicators switch on and off alternatively 3 times: OpenDeck firmware running, new firmware detected.
-* All MIDI traffic LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update) for more information.
+* Both LED indicators switch on and off at the same time 3 times: OpenDeck firmware running, same firmware as last power on.
+* Both LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader) for more information.
+* LED indicators switch on and off alternatively 3 times: OpenDeck firmware has been successfully updated.
 
 ## Digital inputs
 
