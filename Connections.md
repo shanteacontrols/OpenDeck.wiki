@@ -724,6 +724,8 @@ Anode is usually longer of the two LED pins and cathode is shorter leg. All LED 
 
 ### Official OpenDeck board
 
+LEDs are connected to pin headers marked OH1-OH8 on board.
+
 __Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
 | LED # | Anode | Cathode | 
