@@ -2,7 +2,7 @@ The table below contains basic information for all officially supported OpenDeck
 
 | Board                   | Power                       | MCU                   | DIN MIDI | LED indicators | Digital inputs | Digital outputs | Analog inputs | Schematic |
 |-------------------------|-----------------------------|-----------------------|----------|----------------|----------------|-----------------|---------------|-----------|
-| Official OpenDeck board | USB B                       | STM32F405RG        | Yes      | Yes            | Matrix         | Matrix          | Multiplexers  | Link      |
+| Official OpenDeck board | USB B                       | STM32F405RG        | Yes      | Yes            | Matrix         | Matrix          | Multiplexers  | [Link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/v2.0.1/OpenDeck-r2.0.1.pdf)      |
 | Arduino Mega2560        | USB B, Power jack 7-12V [[1]](#1) | ATmega2560  | Yes [[3]](#3)  | Yes            | Native         | Native          | Native        | [Link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf)      |
 | Teensy++ 2.0            | Mini USB                    | AT90USB1286 | Yes [[3]](#3)  | No             | Native         | Native          | Native        | [Link](https://www.pjrc.com/teensy/schematic2.gif)      |
 | STM32F4 Discovery       | Mini USB [[2]](#2)                | STM32F407VG        | Yes [[4]](#4)  | Yes            | Native         | Native          | Native        | [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf)      |
