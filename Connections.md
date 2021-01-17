@@ -972,7 +972,7 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -980,7 +980,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -988,7 +988,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F4DISCOVERY
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board. Same schematic as on [official OpenDeck board](img/sch_midi.png) should be used.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
 
 | MIDI In | MIDI out | 
 |---------|----------|
