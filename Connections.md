@@ -859,6 +859,8 @@ RGB LEDs have four pins.
 
 ### Official OpenDeck board
 
+RGB LEDs are connected to pin headers marked OH1-OH8 on board.
+
 __Note: OpenDeck board already contains resistors for LEDs, so external ones aren't required.__
 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
