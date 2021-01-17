@@ -2,12 +2,12 @@ The table below contains basic information for all officially supported OpenDeck
 
 | Board                   | Power                       | MCU                   | DIN MIDI | LED indicators | Digital inputs | Digital outputs | Analog inputs | Schematic |
 |-------------------------|-----------------------------|-----------------------|----------|----------------|----------------|-----------------|---------------|-----------|
-| Official OpenDeck board | USB B                       | ST STM32F405RG        | Yes      | Yes            | Matrix         | Matrix          | Multiplexers  | Link      |
-| Arduino Mega2560        | USB B, Power jack 7-12V [1] | Microchip ATmega2560  | Yes [3]  | Yes            | Native         | Native          | Native        | [Link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf)      |
-| Teensy++ 2.0            | Mini USB                    | Microchip AT90USB1286 | Yes [3]  | No             | Native         | Native          | Native        | [Link](https://www.pjrc.com/teensy/schematic2.gif)      |
-| STM32F4 Discovery       | Mini USB [2]                | ST STM32F407VG        | Yes [4]  | Yes            | Native         | Native          | Native        | [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf)      |
-| STM32F401 Black Pill    | USB C                       | ST STM32F401CE        | Yes [4]  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CCU6_WeAct_Black_Pill_V1.2.pdf)      |
-| STM32F401 Black Pill    | USB C                       | ST STM32F411CE        | Yes [4]  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)      |
+| Official OpenDeck board | USB B                       | STM32F405RG        | Yes      | Yes            | Matrix         | Matrix          | Multiplexers  | Link      |
+| Arduino Mega2560        | USB B, Power jack 7-12V [1] | ATmega2560  | Yes [3]  | Yes            | Native         | Native          | Native        | [Link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf)      |
+| Teensy++ 2.0            | Mini USB                    | AT90USB1286 | Yes [3]  | No             | Native         | Native          | Native        | [Link](https://www.pjrc.com/teensy/schematic2.gif)      |
+| STM32F4 Discovery       | Mini USB [2]                | STM32F407VG        | Yes [4]  | Yes            | Native         | Native          | Native        | [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf)      |
+| STM32F401 Black Pill    | USB C                       | STM32F401CE        | Yes [4]  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CCU6_WeAct_Black_Pill_V1.2.pdf)      |
+| STM32F401 Black Pill    | USB C                       | STM32F411CE        | Yes [4]  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)      |
 ## Notes
 
 ### General
