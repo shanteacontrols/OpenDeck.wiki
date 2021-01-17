@@ -144,7 +144,7 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 32-bit architecture
 * 512kB of Flash memory (EEPROM memory is simulated within flash space)
 * 96kB of RAM
-* 6 UART channels
+* 3 UART channels
 * 3 I2C channels
 
 ### UART pinout
@@ -153,25 +153,22 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 |---------|-----|-----|
 | 0       | A10 | A9  | 
 | 1       | A3  | A2  | 
-| 2       | B11 | B10 | 
-| 3       | A1  | A0  | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
+| 2       | B12 | B11 | 
 
 ### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | B9   | B6  | 
-| 1       | B11  | B10 | 
-| 2       | C9   | A8  | 
+| 0       | B7   | B6  | 
+| 1       | B3   | B10 | 
+| 2       | B4   | A8  | 
 
 ## STM32F411CE
 
 * 32-bit architecture
 * 512kB of Flash memory (EEPROM memory is simulated within flash space)
 * 128kB of RAM
-* 6 UART channels
+* 3 UART channels
 * 3 I2C channels
 
 ### UART pinout
@@ -180,15 +177,12 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 |---------|-----|-----|
 | 0       | A10 | A9  | 
 | 1       | A3  | A2  | 
-| 2       | B11 | B10 | 
-| 3       | A1  | A0  | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
+| 2       | B12 | B11 | 
 
 ### I2C pinout
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | B9   | B6  | 
-| 1       | B11  | B10 | 
-| 2       | C9   | A8  | 
+| 0       | B7   | B6  | 
+| 1       | B3   | B10 | 
+| 2       | B4   | A8  | 
