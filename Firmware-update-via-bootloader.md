@@ -20,13 +20,7 @@ To reset the board into bootloader mode using software trigger, Web interface ca
 
 #### Web UI
 
-To activate bootloader mode on OpenDeck board using Web UI first press info button on the bottom of sidebar:
 
-![](img/webui_btldr_1.png)
-
-After the info screen opens, press "Bootloader mode"
-
-![](img/webui_btldr_2.png)
 
 #### SysEx
 
