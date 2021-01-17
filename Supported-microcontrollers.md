@@ -82,9 +82,8 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 ## STM32F405RGT
 
 * 32-bit architecture
-* 1024kB of Flash memory (~128kB of EEPROM memory is simulated within flash space)
+* 1024kB of Flash memory (EEPROM memory is simulated within flash space)
 * 192kB of RAM
-* Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
 * 6 UART channels
 * 3 I2C channels
 
@@ -110,9 +109,8 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 ## STM32F407VGT
 
 * 32-bit architecture
-* 1024kB of Flash memory (~128kB of EEPROM memory is simulated within flash space)
+* 1024kB of Flash memory (EEPROM memory is simulated within flash space)
 * 192kB of RAM
-* Requires 8MHz crystal to run OpenDeck firmware (no other values have been tested)
 * 6 UART channels
 * 3 I2C channels
 
