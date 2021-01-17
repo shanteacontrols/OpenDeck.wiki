@@ -589,7 +589,7 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 ![](img/fsr.jpg)
 
 While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to FSR type in Web interface (or via raw SysEx). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
-FSR requires 1k resistor connected between ground and signal pin. While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
+FSR requires 1k resistor connected between ground and signal pin, the same way as [button connected to analog input](img/button_to_analog_input.png). While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
 
 ### Official OpenDeck board
 
