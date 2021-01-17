@@ -153,7 +153,7 @@ _Note: Even if multiple shift registers are used, only 3 pins are required on MC
 
 ### Matrix
 
-In matrix setup, single 74HC165 register is used to read all rows (therefore maximum amount of supported rows is currently 8) and 74HCC138 decoder is used to control columns in rows (therefore maximum amount of supported columns is currently 8). 8x8 matrix gives a total of 64 buttons.
+In matrix setup, row scanning is used. 74HC165 register is used to read all rows (therefore maximum amount of supported rows is currently 8) and 74HCC138 decoder is used to control columns in rows (therefore maximum amount of supported columns is currently 8). 8x8 matrix gives a total of 64 buttons. In firmware, it takes 500μs to scan entire matrix, so switching frequency is 2kHz.
 
 The following sub-keys are needed in this setup:
 
@@ -286,7 +286,7 @@ _Note: Even if multiple shift registers are used, only 4 pins are required on MC
 
 #### Matrix
 
-In matrix setup, 74HC238 decoder is used in combination with ULN2803A sink to control columns (therefore maximum amount of supported columns is currently 8) row pins are connected either directly to MCU or via MOSFETS (recommended to avoid sourcing current from MCU). In both cases, single resistor should be used between MCU pin and row. Small value is recommended (100 ohms or less).
+In matrix setup, row scanning is used. 74HC238 decoder is used in combination with ULN2803A sink to control columns (therefore maximum amount of supported columns is currently 8). Row pins are connected either directly to MCU or via MOSFETS (recommended to avoid sourcing current from MCU). In both cases, single resistor should be used between MCU pin and row. Small value is recommended (100 ohms or less). Column is switched every 1ms, which translates to 125Hz switching frequency.
 
 The following sub-keys are needed in this setup:
 
