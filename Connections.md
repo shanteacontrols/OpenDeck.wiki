@@ -191,40 +191,40 @@ _Thanks to Jazzy Gerard for reporting this!_
 
 ##### v2.0 and above
 
-| Button # | Pin 1                             | Pin 1            | Pin 2           | 
-|----------|-----------------------------------|------------------|-----------------| 
-| 64       | AH1-0 left pin with 1k resistor   | AH1-0 middle pin | AH1-0 right pin | 
-| 65       | AH1-1 left pin with 1k resistor   | AH1-1 middle pin | AH1-1 right pin | 
-| 66       | AH1-2 left pin with 1k resistor   | AH1-2 middle pin | AH1-2 right pin | 
-| 67       | AH1-3 left pin with 1k resistor   | AH1-3 middle pin | AH1-3 right pin | 
-| 68       | AH1-4 left pin with 1k resistor   | AH1-4 middle pin | AH1-4 right pin | 
-| 69       | AH1-5 left pin with 1k resistor   | AH1-5 middle pin | AH1-5 right pin | 
-| 70       | AH1-6 left pin with 1k resistor   | AH1-6 middle pin | AH1-6 right pin | 
-| 71       | AH1-7 left pin with 1k resistor   | AH1-7 middle pin | AH1-7 right pin | 
-| 72       | AH2-0 left pin with 1k resistor   | AH2-0 middle pin | AH2-0 right pin | 
-| 73       | AH2-1 left pin with 1k resistor   | AH2-1 middle pin | AH2-1 right pin | 
-| 74       | AH2-2 left pin with 1k resistor   | AH2-2 middle pin | AH2-2 right pin | 
-| 75       | AH2-3 left pin with 1k resistor   | AH2-3 middle pin | AH2-3 right pin | 
-| 76       | AH2-4 left pin with 1k resistor   | AH2-4 middle pin | AH2-4 right pin | 
-| 77       | AH2-5 left pin with 1k resistor   | AH2-5 middle pin | AH2-5 right pin | 
-| 78       | AH2-6 left pin with 1k resistor   | AH2-6 middle pin | AH2-6 right pin | 
-| 79       | AH2-7 left pin with 1k resistor   | AH2-7 middle pin | AH2-7 right pin | 
-| 80       | AH3-0 left pin with 1k resistor   | AH3-0 middle pin | AH3-0 right pin | 
-| 81       | AH3-1 left pin with 1k resistor   | AH3-1 middle pin | AH3-1 right pin | 
-| 82       | AH3-2 left pin with 1k resistor   | AH3-2 middle pin | AH3-2 right pin | 
-| 83       | AH3-3 left pin with 1k resistor   | AH3-3 middle pin | AH3-3 right pin | 
-| 84       | AH3-4 left pin with 1k resistor   | AH3-4 middle pin | AH3-4 right pin | 
-| 85       | AH3-5 left pin with 1k resistor   | AH3-5 middle pin | AH3-5 right pin | 
-| 86       | AH3-6 left pin with 1k resistor   | AH3-6 middle pin | AH3-6 right pin | 
-| 87       | AH3-7 left pin with 1k resistor   | AH3-7 middle pin | AH3-7 right pin | 
-| 88       | AH4-0 left pin with 1k resistor   | AH4-0 middle pin | AH4-0 right pin | 
-| 89       | AH4-1 left pin with 1k resistor   | AH4-1 middle pin | AH4-1 right pin | 
-| 90       | AH4-2 left pin with 1k resistor   | AH4-2 middle pin | AH4-2 right pin | 
-| 91       | AH4-3 left pin with 1k resistor   | AH4-3 middle pin | AH4-3 right pin | 
-| 92       | AH4-4 left pin with 1k resistor   | AH4-4 middle pin | AH4-4 right pin | 
-| 93       | AH4-5 left pin with 1k resistor   | AH4-5 middle pin | AH4-5 right pin | 
-| 94       | AH4-6 left pin with 1k resistor   | AH4-6 middle pin | AH4-6 right pin | 
-| 95       | AH4-7 left pin with 1k resistor   | AH4-7 middle pin | AH4-7 right pin | 
+| Button # | Pin 1                             | Pin 1            | Pin 2            | 
+|----------|-----------------------------------|------------------|------------------| 
+| 64       | Any AH left pin with 1k resistor  | AH1-0 middle pin | Any AH right pin | 
+| 65       | Any AH left pin with 1k resistor  | AH1-1 middle pin | Any AH right pin | 
+| 66       | Any AH left pin with 1k resistor  | AH1-2 middle pin | Any AH right pin | 
+| 67       | Any AH left pin with 1k resistor  | AH1-3 middle pin | Any AH right pin | 
+| 68       | Any AH left pin with 1k resistor  | AH1-4 middle pin | Any AH right pin | 
+| 69       | Any AH left pin with 1k resistor  | AH1-5 middle pin | Any AH right pin | 
+| 70       | Any AH left pin with 1k resistor  | AH1-6 middle pin | Any AH right pin | 
+| 71       | Any AH left pin with 1k resistor  | AH1-7 middle pin | Any AH right pin | 
+| 72       | Any AH left pin with 1k resistor  | AH2-0 middle pin | Any AH right pin | 
+| 73       | Any AH left pin with 1k resistor  | AH2-1 middle pin | Any AH right pin | 
+| 74       | Any AH left pin with 1k resistor  | AH2-2 middle pin | Any AH right pin | 
+| 75       | Any AH left pin with 1k resistor  | AH2-3 middle pin | Any AH right pin | 
+| 76       | Any AH left pin with 1k resistor  | AH2-4 middle pin | Any AH right pin | 
+| 77       | Any AH left pin with 1k resistor  | AH2-5 middle pin | Any AH right pin | 
+| 78       | Any AH left pin with 1k resistor  | AH2-6 middle pin | Any AH right pin | 
+| 79       | Any AH left pin with 1k resistor  | AH2-7 middle pin | Any AH right pin | 
+| 80       | Any AH left pin with 1k resistor  | AH3-0 middle pin | Any AH right pin | 
+| 81       | Any AH left pin with 1k resistor  | AH3-1 middle pin | Any AH right pin | 
+| 82       | Any AH left pin with 1k resistor  | AH3-2 middle pin | Any AH right pin | 
+| 83       | Any AH left pin with 1k resistor  | AH3-3 middle pin | Any AH right pin | 
+| 84       | Any AH left pin with 1k resistor  | AH3-4 middle pin | Any AH right pin | 
+| 85       | Any AH left pin with 1k resistor  | AH3-5 middle pin | Any AH right pin | 
+| 86       | Any AH left pin with 1k resistor  | AH3-6 middle pin | Any AH right pin | 
+| 87       | Any AH left pin with 1k resistor  | AH3-7 middle pin | Any AH right pin | 
+| 88       | Any AH left pin with 1k resistor  | AH4-0 middle pin | Any AH right pin | 
+| 89       | Any AH left pin with 1k resistor  | AH4-1 middle pin | Any AH right pin | 
+| 90       | Any AH left pin with 1k resistor  | AH4-2 middle pin | Any AH right pin | 
+| 91       | Any AH left pin with 1k resistor  | AH4-3 middle pin | Any AH right pin | 
+| 92       | Any AH left pin with 1k resistor  | AH4-4 middle pin | Any AH right pin | 
+| 93       | Any AH left pin with 1k resistor  | AH4-5 middle pin | Any AH right pin | 
+| 94       | Any AH left pin with 1k resistor  | AH4-6 middle pin | Any AH right pin | 
+| 95       | Any AH left pin with 1k resistor  | AH4-7 middle pin | Any AH right pin | 
 
 ### Arduino Mega2560 / Meduino Mega2560
 
