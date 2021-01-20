@@ -66,7 +66,9 @@ Momentary switches usually have two or four pins. In four-pin configuration, two
 
 Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
 
-Additional buttons on all OpenDeck boards can be connected to analog inputs. Note that analog input has to be configured as digital input in Web interface (or via raw SysEx) in order to connect button to it. Button pin connected to signal pin should be also connected to GND via 10k resistor to avoid jumping of values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
+## Using buttons on analog inputs
+
+Additional buttons on all boards with OpenDeck firmware can be connected to analog inputs. Note that analog input has to be configured as digital input in Web interface (or via raw SysEx) in order to connect button to it. Button pin connected to signal pin should be also connected to GND via 10k resistor to avoid jumping of values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
 
 ![](img/button_to_analog_input.png)
 
@@ -354,6 +356,60 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 24       | PC2   | GND with 10k resistor | 3V    | 
 | 25       | PC4   | GND with 10k resistor | 3V    | 
 
+### STM32F401 Black Pill
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | A0    | GND   | 
+| 1        | B2    | GND   | 
+| 2        | B10   | GND   | 
+| 3        | B12   | GND   | 
+| 4        | B13   | GND   | 
+| 5        | B14   | GND   | 
+| 6        | B15   | GND   | 
+| 7        | A8    | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 8        | A1    | GND with 10k resistor | 3V    | 
+| 9        | A2    | GND with 10k resistor | 3V    | 
+| 10       | A3    | GND with 10k resistor | 3V    | 
+| 11       | A4    | GND with 10k resistor | 3V    | 
+| 12       | A5    | GND with 10k resistor | 3V    | 
+| 13       | A6    | GND with 10k resistor | 3V    | 
+| 14       | A7    | GND with 10k resistor | 3V    | 
+| 15       | B0    | GND with 10k resistor | 3V    | 
+| 16       | B1    | GND with 10k resistor | 3V    | 
+
+### STM32F411 Black Pill
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | A0    | GND   | 
+| 1        | B2    | GND   | 
+| 2        | B10   | GND   | 
+| 3        | B12   | GND   | 
+| 4        | B13   | GND   | 
+| 5        | B14   | GND   | 
+| 6        | B15   | GND   | 
+| 7        | A8    | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 8        | A1    | GND with 10k resistor | 3V    | 
+| 9        | A2    | GND with 10k resistor | 3V    | 
+| 10       | A3    | GND with 10k resistor | 3V    | 
+| 11       | A4    | GND with 10k resistor | 3V    | 
+| 12       | A5    | GND with 10k resistor | 3V    | 
+| 13       | A6    | GND with 10k resistor | 3V    | 
+| 14       | A7    | GND with 10k resistor | 3V    | 
+| 15       | B0    | GND with 10k resistor | 3V    | 
+| 15       | B1    | GND with 10k resistor | 3V    | 
+
 ## Rotary encoders
 
 Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be enabled using Web interface (or via raw SysEx). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
@@ -446,6 +502,24 @@ Encoders are connected to same pin headers as buttons (IH1-IH8).
 | 6         | PE12  | GND   | PD10   | 
 | 7         | PC8   | GND   | PC6    | 
 | 8         | PC11  | GND   | PA15   | 
+
+### STM32F401 Black Pill
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | A0    | GND   | B2    | 
+| 1         | B10   | GND   | B12   | 
+| 2         | B13   | GND   | B14   | 
+| 3         | B15   | GND   | A8    | 
+
+### STM32F411 Black Pill
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | A0    | GND   | B2    | 
+| 1         | B10   | GND   | B12   | 
+| 2         | B13   | GND   | B14   | 
+| 3         | B15   | GND   | A8    | 
 
 ## Potentiometers
 
@@ -582,6 +656,34 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 6               | 3V    | PC2   | GND   | 
 | 7               | 3V    | PC4   | GND   | 
 
+### STM32F401 Black Pill
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A1    | GND   | 
+| 1               | 3V    | A2    | GND   | 
+| 2               | 3V    | A3    | GND   | 
+| 3               | 3V    | A4    | GND   | 
+| 4               | 3V    | A5    | GND   | 
+| 5               | 3V    | A6    | GND   | 
+| 6               | 3V    | A7    | GND   | 
+| 7               | 3V    | B0    | GND   | 
+| 8               | 3V    | B1    | GND   | 
+
+### STM32F411 Black Pill
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A1    | GND   | 
+| 1               | 3V    | A2    | GND   | 
+| 2               | 3V    | A3    | GND   | 
+| 3               | 3V    | A4    | GND   | 
+| 4               | 3V    | A5    | GND   | 
+| 5               | 3V    | A6    | GND   | 
+| 6               | 3V    | A7    | GND   | 
+| 7               | 3V    | B0    | GND   | 
+| 8               | 3V    | B1    | GND   | 
+
 ## FSRs
 
 FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
@@ -713,6 +815,34 @@ FSR requires 1k resistor connected between ground and signal pin, the same way a
 | 5     | 3V    | PC1  | GND with 1k resistor | 
 | 6     | 3V    | PC2  | GND with 1k resistor | 
 | 7     | 3V    | PC4  | GND with 1k resistor | 
+
+### STM32F401 Black Pill
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A1   | GND with 1k resistor | 
+| 1     | 3V    | A2   | GND with 1k resistor | 
+| 2     | 3V    | A3   | GND with 1k resistor | 
+| 3     | 3V    | A4   | GND with 1k resistor | 
+| 4     | 3V    | A5   | GND with 1k resistor | 
+| 5     | 3V    | A6   | GND with 1k resistor | 
+| 6     | 3V    | A7   | GND with 1k resistor | 
+| 7     | 3V    | B0   | GND with 1k resistor | 
+| 8     | 3V    | B1   | GND with 1k resistor | 
+
+### STM32F411 Black Pill
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A1   | GND with 1k resistor | 
+| 1     | 3V    | A2   | GND with 1k resistor | 
+| 2     | 3V    | A3   | GND with 1k resistor | 
+| 3     | 3V    | A4   | GND with 1k resistor | 
+| 4     | 3V    | A5   | GND with 1k resistor | 
+| 5     | 3V    | A6   | GND with 1k resistor | 
+| 6     | 3V    | A7   | GND with 1k resistor | 
+| 7     | 3V    | B0   | GND with 1k resistor | 
+| 8     | 3V    | B1   | GND with 1k resistor | 
 
 ## Single-color LEDs
 
@@ -849,6 +979,38 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 14    | PD2   | GND     | 
 | 15    | PD0   | GND     | 
 
+### STM32F401 Black Pill
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | A15   | GND     | 
+| 1     | B3    | GND     | 
+| 2     | B4    | GND     | 
+| 3     | B5    | GND     | 
+| 4     | B8    | GND     | 
+| 5     | B9    | GND     | 
+| 6     | C13   | GND     | 
+| 7     | C14   | GND     | 
+| 8     | C15   | GND     | 
+
+### STM32F411 Black Pill
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | A15   | GND     | 
+| 1     | B3    | GND     | 
+| 2     | B4    | GND     | 
+| 3     | B5    | GND     | 
+| 4     | B8    | GND     | 
+| 5     | B9    | GND     | 
+| 6     | C13   | GND     | 
+| 7     | C14   | GND     | 
+| 8     | C15   | GND     | 
+
 ## RGB LEDs
 
 RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
@@ -918,6 +1080,27 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 3          | PC13        | PE5           | PB7          | GND     | 
 | 4          | PB5         | PD6           | PD2          | GND     | 
 
+### STM32F401 Black Pill
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | A15         | B3            | B4           | GND     | 
+| 1          | B5          | B8            | B9           | GND     | 
+| 2          | C13         | C14           | C15          | GND     | 
+
+### STM32F411 Black Pill
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | A15         | B3            | B4           | GND     | 
+| 1          | B5          | B8            | B9           | GND     | 
+| 2          | C13         | C14           | C15          | GND     | 
+
+
 ## Displays
 
 OpenDeck firmware currently supports the following OLED displays via I2C interface (SPI isn't supported):
@@ -970,6 +1153,24 @@ _Note: Only boards v2.0 and above are supported._
 | SDA    | SDA     | PC9         |
 | SCL    | SCL     | PA8         |
 
+### STM32F401 Black Pill
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
+### STM32F411 Black Pill
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
 ## DIN MIDI
 
 ### Official OpenDeck board
@@ -999,6 +1200,22 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 | MIDI In | MIDI out | 
 |---------|----------|
 | PB11    | PD8      | 
+
+### STM32F401 Black Pill
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| A10     | A9       | 
+
+### STM32F411 Black Pill
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| A10     | A9       | 
 
 ## Touchscreen
 
