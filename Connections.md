@@ -1248,3 +1248,30 @@ _Note: Only boards v2.0 and above are supported._
 | GND     | GND  |
 | Rx      | 18   |
 | Tx      | 19   |
+
+### STM32F4DISCOVERY
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | B10  |
+| Tx      | B11  |
+
+### STM32F401 Black Pill
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | A9   |
+| Tx      | A10  |
+
+### STM32F411 Black Pill
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | A9   |
+| Tx      | A10  |
