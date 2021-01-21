@@ -335,11 +335,11 @@ This section is used to specify height of touchscreen icon on display. Touchscre
 
 ### Icon on screen section
 
-This section is used to specify screen on which icon in on state is located.
+This section is used to specify screen on which icon in on state is located. Values 0-15 are allowed.
 
 ### Icon off screen section
 
-This section is used to specify screen on which icon in off state is located.
+This section is used to specify screen on which icon in off state is located. Values 0-15 are allowed.
 
 ### Page switch enabled section
 
@@ -347,4 +347,4 @@ This section is used to specify whether the specific touchscreen icon/button can
 
 ### Page switch index section
 
-This section is used to specify page to which specific touchscreen icon/button should switch to if page switching functionality for this icon/button is enabled.
+This section is used to specify page to which specific touchscreen icon/button should switch to if page switching functionality for this icon/button is enabled. Values 0-15 are allowed.
