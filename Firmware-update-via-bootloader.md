@@ -24,11 +24,7 @@ To reset the board into bootloader mode using software trigger, Web interface ca
 
 #### SysEx
 
-To activate bootloader mode manually by sending SysEx message, send the following request to the board:
-
-* Command: `F0 00 53 43 00 00 55 F7`
-
-*Note: handshake message must be sent before sending any other SysEx commands. See [here](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#handshake-request).* 
+Check [bootloader mode section](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#bootloader-mode) in SysEx wiki page.
 
 ### Hardware-based entry
 
