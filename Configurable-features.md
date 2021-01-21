@@ -37,6 +37,18 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 - [Display block](#display-block)
   * [Settings section](#settings-section)
   * [Features section](#features-section)
+- [Touchscreen block](#touchscreen-block)
+  * [Settings section](#settings-section-1)
+  * [Icon X position section](#icon-x-position-section)
+  * [Icon Y position section](#icon-y-position-section)
+  * [Icon width section](#icon-width-section)
+  * [Icon height section](#icon-height-section)
+  * [Icon on screen section](#icon-on-screen-section)
+  * [Icon off screen section](#icon-off-screen-section)
+  * [Page switch enabled section](#page-switch-enabled-section)
+  * [Page switch index section](#page-switch-index-section)
+
+
 ## Global block
 
 This block contains parameters applied globally.
