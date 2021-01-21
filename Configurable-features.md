@@ -304,3 +304,35 @@ This section has the following settings:
   * 80%
   * 90%
   * 100%
+
+### Icon X position section
+
+This section is used to specify X position of touchscreen icon on display. Touchscreen resolution should be taken into account here.
+
+### Icon Y position section
+
+This section is used to specify Y position of touchscreen icon on display. Touchscreen resolution should be taken into account here.
+
+### Icon width section
+
+This section is used to specify width of touchscreen icon on display. Touchscreen resolution should be taken into account here.
+
+### Icon height section
+
+This section is used to specify height of touchscreen icon on display. Touchscreen resolution should be taken into account here.
+
+### Icon on screen section
+
+This section is used to specify screen on which icon in on state is located.
+
+### Icon off screen section
+
+This section is used to specify screen on which icon in off state is located.
+
+### Page switch enabled section
+
+This section is used to specify whether the specific touchscreen icon/button can be used to switch to another page on screen.
+
+### Page switch index section
+
+This section is used to specify page to which specific touchscreen icon/button should switch to if page switching functionality for this icon/button is enabled.
