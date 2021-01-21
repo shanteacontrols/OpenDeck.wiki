@@ -20,7 +20,17 @@ To reset the board into bootloader mode using software trigger, Web interface ca
 
 #### Web UI
 
+In the "Hardware settings" section of Web configurator, click on Firmware section.
 
+![](img/btldr_webui_1.png)
+
+Next, click on "Bootloader mode".
+
+![](img/btldr_webui_2.png)
+
+If the board has been successfully put into bootloader mode, the following interface should appear:
+
+![](img/btldr_webui_3.png)
 
 #### SysEx
 
