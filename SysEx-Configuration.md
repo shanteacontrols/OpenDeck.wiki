@@ -1360,6 +1360,7 @@ List of parameters (`INDEX` value):
 
 * `0` - Enable touchscreen
 * `1` - Touchscreen model
+* `2` - Touchscreen brightness
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1369,6 +1370,14 @@ Allowed values (`NEW_VALUE` value):
 * `1` - Touchscreen model:
   * `0` - Nextion
   * `1` - Viewtech/Stone HMI
+* `2` - Touchscreen brightness:
+  * `0` - 10%
+  * `1` - 25%
+  * `2` - 50%
+  * `3` - 75%
+  * `4` - 80%
+  * `5` - 90%
+  * `6` - 100%
 
 #### X position
 
