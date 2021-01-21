@@ -285,3 +285,22 @@ This section controls various display settings:
 * **Welcome message on startup** - If enabled, "Welcome!" text will be displayed one character at the time when the board is powered on.
 * **Version info on startup** - If enabled, firmware and board version will be displayed when the board is powered on. If welcome message is enabled as well, this info will be displayed after that message.
 * **Alternate note display** - When disabled, MIDI notes will be displayed as numbers (0-127). Otherwise, note/octave notation will be used instead (ie. C#4). Disabled by default.
+
+## Touchscreen block
+
+This block is used to configure touchscreen connected to OpenDeck boards.
+
+### Settings section
+
+This section has the following settings:
+
+* **Display enabled** - Specifies whether the usage of touchscreen is enabled or disabled.
+* **Touchscreen model** - Specifies touchscreen model/manufacturer. Nextion and Stone HMI/Viewtech are supported.
+* **Brightness** - Specifies touchscreen brightness. The following values are available:
+  * 10%
+  * 25%
+  * 50%
+  * 75%
+  * 80%
+  * 90%
+  * 100%
