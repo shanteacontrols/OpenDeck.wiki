@@ -485,7 +485,7 @@ This request will reboot the board into bootloader mode.
 * Request: `F0 00 53 43 00 00 55 F7`
 * Response: No response
 
-More info about bootloader mode and updating firmware on board can be found [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update).
+More info about bootloader mode and updating firmware on board can be found [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader).
 
 #### Factory reset
 
