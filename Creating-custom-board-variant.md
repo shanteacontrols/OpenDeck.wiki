@@ -471,8 +471,6 @@ For examples of different configurations, check the [`targets`](https://github.c
 
 If the configuration is correctly specified, it can be built using the make build system. For example, if the configuration named `my_custom_conf.yml` exists in `targets` directory, in order to build it, go into `src` directory and execute the following command:
 
-    make TARGET=my_custom_conf merged
-
-Specifying `merged` argument will build the firmware together with bootloader, CDC firmware (if touchscreen is used, STM32 only) and factory configuration flash page on STM32. STM32 boards won't work correctly if `merged` argument isn't supplied.
+    make TARGET=my_custom_conf
 
 For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
