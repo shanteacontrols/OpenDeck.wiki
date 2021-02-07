@@ -46,6 +46,8 @@ OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/O
     git clone --recursive https://github.com/paradajz/OpenDeck.git
     git lfs pull
 
+Several binaries are stored with [Git LFS](https://git-lfs.github.com/), hence the `git lfs pull` command.
+
 # Building the code
 
 OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. To see which targets are available, open `targets` directory in root directory of repository.
