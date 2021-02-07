@@ -473,4 +473,6 @@ If the configuration is correctly specified, it can be built using the make buil
 
     make TARGET=my_custom_conf
 
+__Important:__ Each time YAML file is changed, `make clean` should be re-issued so that everything is properly re-generated.
+
 For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
