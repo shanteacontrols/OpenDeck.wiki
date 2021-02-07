@@ -19,7 +19,7 @@ Run the following commands from terminal to download the necessary packages:
 
 ```
 cd
-sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr arm-none-eabi-gcc
+sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr gcc-arm-none-eabi
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_linux_amd64 > yq
 chmod +x yq
 sudo mv $(pwd)/yq /usr/local/bin/yq
