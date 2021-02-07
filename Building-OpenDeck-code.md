@@ -46,7 +46,7 @@ sudo mv $(pwd)/yq /usr/local/bin/yq
 OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     git clone --recursive https://github.com/paradajz/OpenDeck.git
-    git lfs pull
+    cd OpenDeck && git lfs pull
 
 Several binaries are stored with [Git LFS](https://git-lfs.github.com/), hence the `git lfs pull` command.
 
