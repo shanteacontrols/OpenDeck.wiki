@@ -89,4 +89,21 @@ A new dialog will appear. COM port on which the screen is connected should be se
 
 ![](img/nextion_15.png)
 
-Recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+
+Finally, set the correct baud rate on the touchscreen. In order to do so, click on Debug icon located on toolbar:
+
+![](img/nextion_16.png)
+
+After that, perform the following steps
+
+* Send command to: Nextion Device
+* Com Port: Auto search (or the COM port on which the touchscreen is connected)
+* Click connect (status bar will display connection info on successful connection)
+* Type the following into Instruction Input Area:
+  * bauds=115200
+  * baud=115200
+* Click on Run all commands
+* Click on disconnect
+
+![](img/nextion_17.png)
