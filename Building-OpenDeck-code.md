@@ -20,16 +20,10 @@ Run the following commands from terminal to download the necessary packages:
 
 ```
 cd
-sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr
+sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr arm-none-eabi-gcc
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_linux_amd64 > yq
 chmod +x yq
 sudo mv $(pwd)/yq /usr/bin/yq
-wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/RC2.1/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2 -O armtoolchain.tar.bz2
-tar xjf armtoolchain.tar.bz2
-rm armtoolchain.tar.bz2
-sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
-echo 'export PATH="/usr/local/avr/bin:/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
 ```
 
 ## macOS
@@ -43,12 +37,6 @@ brew install git wget avr-gcc coreutils findutils srecord avrdude grep
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_darwin_amd64 > yq
 chmod +x yq
 sudo mv $(pwd)/yq /usr/bin/yq
-wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/gcc-arm-none-eabi-9-2019-q4-major-mac.tar.bz2 -O armtoolchain.tar.bz2
-tar xjf armtoolchain.tar.bz2
-rm armtoolchain.tar.bz2
-sudo ln -s $(pwd)/gcc-arm-none-eabi-9-2019-q4-major/ /usr/local/arm-none-eabi
-echo 'export PATH="/usr/local/arm-none-eabi/bin:$PATH"' >> ~/.bash_profile
-source ~/.bash_profile
 ```
 
 # Cloning OpenDeck repository
