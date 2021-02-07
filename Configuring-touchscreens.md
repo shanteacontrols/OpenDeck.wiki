@@ -85,7 +85,7 @@ Once the layout is done, click on upload button in the toolbar.
 
 ![](img/nextion_14.png)
 
-A new dialog will appear. COM port on which the screen is connected should be selected.
+A new dialog will appear. COM port on which the screen is connected should be selected. Ignore the baud rate setting here - Nextion GUI will set it to the value configured on the display automatically.
 
 ![](img/nextion_15.png)
 
