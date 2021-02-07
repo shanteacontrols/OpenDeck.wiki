@@ -24,8 +24,6 @@ sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_linux_amd64 > yq
 chmod +x yq
 sudo mv $(pwd)/yq /usr/bin/yq
-rm avrtoolchain.tar.gz
-sudo ln -s $(pwd)/avr8-gnu-toolchain-linux_x86_64/ /usr/local/avr
 wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/9-2019q4/RC2.1/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2 -O armtoolchain.tar.bz2
 tar xjf armtoolchain.tar.bz2
 rm armtoolchain.tar.bz2
