@@ -7,7 +7,6 @@ This document will explain how to build OpenDeck code.
 - [Building the code](#building-the-code)
 - [Uploading the compiled code](#uploading-the-compiled-code)
 
-
 # Getting the packages
 
 The commands listed below are used to install necessary packages in order for the OpenDeck project to be buildable (but also required for flashing).
@@ -23,7 +22,7 @@ cd
 sudo apt-get install -y wget make srecord git avrdude avr-libc gcc-avr arm-none-eabi-gcc
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_linux_amd64 > yq
 chmod +x yq
-sudo mv $(pwd)/yq /usr/bin/yq
+sudo mv $(pwd)/yq /usr/local/bin/yq
 ```
 
 ## macOS
@@ -36,7 +35,7 @@ brew tap osx-cross/avr
 brew install git wget avr-gcc coreutils findutils srecord avrdude grep
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_darwin_amd64 > yq
 chmod +x yq
-sudo mv $(pwd)/yq /usr/bin/yq
+sudo mv $(pwd)/yq /usr/local/bin/yq
 ```
 
 # Cloning OpenDeck repository
