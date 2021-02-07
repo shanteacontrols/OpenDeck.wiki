@@ -31,7 +31,8 @@ Run the following commands from terminal to download the necessary packages (ass
 
 ```
 cd
-brew tap osx-cross/avr ArmMbed/homebrew-formulae
+brew tap osx-cross/avr
+brew tap ArmMbed/homebrew-formulae
 brew install git wget avr-gcc coreutils findutils srecord avrdude grep arm-none-eabi-gcc
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_darwin_amd64 > yq
 chmod +x yq
