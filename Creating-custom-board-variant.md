@@ -79,10 +79,8 @@ In the example below, USB is enabled, DIN MIDI is used on channel 2, display con
 ```
   usb: true
   dinMIDI:
-    use: true
     uartChannel: 2
   display:
-    use: true
     i2cChannel: 0
 ```
 
