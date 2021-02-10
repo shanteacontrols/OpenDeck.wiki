@@ -34,6 +34,7 @@ cd
 brew tap osx-cross/avr
 brew tap ArmMbed/homebrew-formulae
 brew install make srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc curl jq gcc gdb imagemagick coreutils findutils grep
+git lfs install
 echo 'export PATH="/usr/local/opt/bintuils/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 curl -L https://github.com/mikefarah/yq/releases/download/3.4.1/yq_darwin_amd64 > yq
