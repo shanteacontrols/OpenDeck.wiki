@@ -68,34 +68,33 @@ If the command run was successful, output should look like the following:
 ```
 paradajz@localhost ~/dev/git/OpenDeck/src master
 > make TARGET=mega2560
-Building application...
-Generating pins...
-Building: board/gen/mega2560/Pins.cpp
-Building: board/common/Common.cpp
-Building: board/avr/variants/avr8/atmega2560/Common.cpp
-Building: board/avr/common/ISR.cpp
-Building: board/avr/common/Flash.cpp
-Building: board/avr/common/FlashPages.cpp
-Building: board/avr/common/ShiftRegistersWait.cpp
-Building: board/avr/common/Bootloader.cpp
-Building: board/avr/common/Init.cpp
-Building: board/avr/common/NVM.cpp
-Building: board/avr/common/Multiplexer.cpp
-Building: common/OpenDeckMIDIformat/OpenDeckMIDIformat.cpp
-Building: board/avr/uart/UART.cpp
-Building: board/common/uart/UART.cpp
-Building: application/main.cpp
-Building: application/database/CustomInit.cpp
-Building: application/database/Database.cpp
-Building: application/system/Set.cpp
-Building: application/system/System.cpp
-Building: application/system/Get.cpp
-Building: application/sysex/SysEx.cpp
-Building: application/io/common/Common.cpp
+Building application...                                                         
+Generating pins...                                                              
+Building: board/gen/mega2560/Pins.cpp                                           
+Building: board/common/Common.cpp                                               
+Building: board/avr/variants/avr8/atmega2560/Common.cpp                         
+Building: board/common/io/Stubs.cpp                                             
+Building: board/avr/common/ISR.cpp                                              
+Building: board/avr/common/Flash.cpp                                            
+Building: board/avr/common/FlashPages.cpp                                       
+Building: board/avr/common/ShiftRegistersWait.cpp                               
+Building: board/avr/common/Bootloader.cpp                                       
+Building: board/avr/common/Init.cpp                                             
+Building: board/avr/common/NVM.cpp                                              
+Building: board/avr/common/Multiplexer.cpp                                      
+Building: board/common/USBMIDIOverSerial/USBMIDIOverSerial.cpp                  
+Building: board/avr/uart/UART.cpp                                               
+Building: board/common/uart/UART.cpp                                            
+Building: application/main.cpp                                                  
+Building: application/database/CustomInit.cpp                                   
+Building: application/database/Database.cpp                                     
+Building: application/system/Set.cpp                                            
+Building: application/system/System.cpp                                         
+Building: application/system/Get.cpp                                            
+Building: application/io/common/Common.cpp                                      
 Building: ../modules/sysex/src/SysExConf.cpp
 Building: ../modules/midi/src/MIDI.cpp
-Building: ../modules/dbms/src/LESSDB.cpp
-Building: board/common/io/Stubs.cpp
+Building: ../modules/dbms/src/LESSDB.cpp 
 Building: application/io/analog/Analog.cpp
 Building: board/common/io/Analog.cpp
 Building: application/io/leds/LEDs.cpp
@@ -112,8 +111,8 @@ Building: application/io/display/strings/Strings.cpp
 Building: board/avr/i2c/I2C.cpp
 Building: ../modules/u8g2/csrc/u8x8_string.c
 Building: ../modules/u8g2/csrc/u8x8_setup.c
-Building: ../modules/u8g2/csrc/u8x8_u8toa.c
 Building: ../modules/u8g2/csrc/u8x8_8x8.c
+Building: ../modules/u8g2/csrc/u8x8_u8toa.c
 Building: ../modules/u8g2/csrc/u8x8_u16toa.c
 Building: ../modules/u8g2/csrc/u8x8_display.c
 Building: ../modules/u8g2/csrc/u8x8_fonts.c
@@ -123,14 +122,15 @@ Building: ../modules/u8g2/csrc/u8x8_gpio.c
 Building: ../modules/u8g2/csrc/u8x8_d_ssd1306_128x64_noname.c
 Building: ../modules/u8g2/csrc/u8x8_d_ssd1306_128x32.c
 Creating executable: build/app/mega2560/release/mega2560.elf
+/usr/lib64/gcc/avr/10/ld: warning: -z relro ignored
 AVR Memory Usage
 ----------------
 Device: atmega2560
 
-Program:   50454 bytes (19.2% Full)
+Program:   49752 bytes (19.0% Full)
 (.text + .data + .bootloader)
 
-Data:       5024 bytes (61.3% Full)
+Data:       4883 bytes (59.6% Full)
 (.data + .bss + .noinit)
 
 
@@ -138,6 +138,7 @@ Building bootloader...
 Building: board/gen/mega2560/Pins.cpp
 Building: board/common/Common.cpp
 Building: board/avr/variants/avr8/atmega2560/Common.cpp
+Building: board/common/io/Stubs.cpp
 Building: board/common/bootloader/Bootloader.cpp
 Building: board/common/io/Indicators.cpp
 Building: board/avr/common/Bootloader.cpp
@@ -145,25 +146,27 @@ Building: board/avr/common/Init.cpp
 Building: board/avr/common/ShiftRegistersWait.cpp
 Building: board/avr/common/Flash.cpp
 Building: board/avr/common/FlashPages.cpp
+Building: bootloader/FwSelector/FwSelector.cpp
 Building: bootloader/updater/Updater.cpp
 Building: bootloader/main.cpp
 Building: bootloader/SysExParser/SysExParser.cpp
 Building: board/avr/uart/UART.cpp
 Building: board/common/uart/UART.cpp
-Building: common/OpenDeckMIDIformat/OpenDeckMIDIformat.cpp
+Building: board/common/USBMIDIOverSerial/USBMIDIOverSerial.cpp
 Creating executable: build/boot/mega2560/release/mega2560.elf
+/usr/lib64/gcc/avr/10/ld: warning: -z relro ignored
 AVR Memory Usage
 ----------------
 Device: atmega2560
 
-Program:    3936 bytes (1.5% Full)
+Program:    4558 bytes (1.7% Full)
 (.text + .data + .bootloader)
 
-Data:        788 bytes (9.6% Full)
+Data:        809 bytes (9.9% Full)
 (.data + .bss + .noinit)
 
 
-Merged binary created: ./build/merged/mega2560.hex
+Merged binary created: ./build/merged/mega2560/release/mega2560.hex
 
 ```
 ```
