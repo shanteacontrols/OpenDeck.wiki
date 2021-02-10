@@ -33,7 +33,7 @@ It is assumed here macOS Catalina or higher is used. Earlier versions are not su
 cd
 brew tap osx-cross/avr
 brew tap ArmMbed/homebrew-formulae
-brew install make srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc curl jq gcc gdb imagemagick coreutils findutils grep
+brew install make srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc jq gcc gdb imagemagick coreutils findutils grep
 git lfs install
 echo 'export PATH="/usr/local/opt/bintuils/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
