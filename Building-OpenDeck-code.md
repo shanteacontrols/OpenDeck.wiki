@@ -33,7 +33,7 @@ It is assumed here macOS High Sierra or higher is used. Earlier versions are not
 cd
 brew tap osx-cross/avr
 brew tap ArmMbed/homebrew-formulae
-brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc jq gdb imagemagick binutils findutils
+brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc jq gdb imagemagick binutils findutils coreutils
 git lfs install
 echo 'export PATH="/usr/local/opt/binutils/bin:$PATH"' >> ~/.profile
 source ~/.profile
