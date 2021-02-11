@@ -18,10 +18,10 @@ It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versio
 Run the following commands from terminal to download the necessary packages:
 
 ```
-cd
-sudo apt-get install -y make srecord git git-lfs avrdude avr-libc gcc-avr gcc-arm-none-eabi curl gcc g++ gdb imagemagick
-curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi -
-chmod +x dasel_linux_amd64
+cd && \
+sudo apt-get install -y make srecord git git-lfs avrdude avr-libc gcc-avr gcc-arm-none-eabi curl gcc g++ gdb imagemagick && \
+curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
+chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel
 ```
 
