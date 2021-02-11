@@ -105,10 +105,10 @@ Running the same command with sudo:
 
     sudo ./scripts/flash.sh
 
-Note that in order for upload to work on Windows with WSL, Windows 10 April 2018 update or later is required. Below are example of typical port names which ArduinoISP uses to enumerate itself:
+Note that in order for upload to work on Windows with WSL, Windows 10 April 2018 update or later is required. One the ArduinoISP is connected to the computer, it will enumerate as serial device/port. Below are example of typical port names which ArduinoISP uses to enumerate itself, where X can vary:
 
-* Linux: `ttyACMx`
-* WSL: `ttySx`
+* Linux: `ttyACMX`
+* WSL: `ttySX`
 * macOS: `cu.usbmodemXXX`
 
 Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
