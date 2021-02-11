@@ -15,7 +15,7 @@ The commands listed below are used to install necessary packages in order for th
 
 It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
 
-Run the following commands from terminal to download the necessary packages:
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
 ```
 cd && \
@@ -27,15 +27,17 @@ sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel
 
 ## macOS
 
-It is assumed here macOS High Sierra or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed):
+It is assumed here macOS High Sierra or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
+
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
 ```
-cd
-brew tap osx-cross/avr
-brew tap ArmMbed/homebrew-formulae
-brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils
-git lfs install
-echo 'export PATH="/usr/local/opt/binutils/bin:$PATH"' >> ~/.profile
+cd && \
+brew tap osx-cross/avr && \
+brew tap ArmMbed/homebrew-formulae && \
+brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils && \
+git lfs install && \
+echo 'export PATH="/usr/local/opt/binutils/bin:$PATH"' >> ~/.profile && \
 source ~/.profile
 ```
 
