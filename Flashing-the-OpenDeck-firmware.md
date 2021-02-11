@@ -86,7 +86,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 # Flashing
 
-There are two ways using which supported boards can be flashed. Requirement for each is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages). Flashing using the flashing script is recommended way since the script uses already pre-built binaries found in bin directory. Those binaries also contain bootloader merged with OpenDeck firmware. Use the makefile only if you know what are you doing!
+There are two ways using which supported boards can be flashed. Requirement for each is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
 
 **Important: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case.**
 
@@ -101,15 +101,13 @@ This error is misleading and can be safely ignored.
 
 ## flash.sh
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. Note that the script must be marked as "executable". On Linux/WSL, the script should also be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
-    chmod +x scripts/flash.sh && ./scripts/flash.sh
+    ./scripts/flash.sh
 
 Running the same command with sudo:
 
-    chmod +x scripts/flash.sh && sudo ./scripts/flash.sh
-
-This script uses binaries located in `bin/compiled` directory.
+    sudo ./scripts/flash.sh
 
 Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
 
