@@ -47,22 +47,22 @@ __Note: Brightness is still work in progress - it is not available yet on any bo
 |13        |Off    |None               |None                    |None      |
 |14        |Off    |None               |None                    |None      |
 |15        |Off    |None               |None                    |None      |
-|31        |Red    |1000ms             |Whole note (48 pulses)  |25.00%    |
-|28        |Red    |1000ms             |Whole note (48 pulses)  |50.00%    |
-|29        |Red    |1000ms             |Whole note (48 pulses)  |75.00%    |
-|30        |Red    |1000ms             |Whole note (48 pulses)  |100.00%   |
-|24        |Red    |500ms              |½ note (24 pulses)      |25.00%    |
-|25        |Red    |500ms              |½ note (24 pulses)      |50.00%    |
-|26        |Red    |500ms              |½ note (24 pulses)      |75.00%    |
-|27        |Red    |500ms              |½ note (24 pulses)      |100.00%   |
-|20        |Red    |250ms              |¼ note (12 pulses)      |25.00%    |
-|21        |Red    |250ms              |¼ note (12 pulses)      |50.00%    |
-|22        |Red    |250ms              |¼ note (12 pulses)      |75.00%    |
-|23        |Red    |250ms              |¼ note (12 pulses)      |100.00%   |
-|16        |Red    |None               |None                    |25.00%    |
-|17        |Red    |None               |None                    |50.00%    |
-|18        |Red    |None               |None                    |75.00%    |
-|19        |Red    |None               |None                    |100.00%   |
+|16        |Red    |1000ms             |Whole note (48 pulses)  |25.00%    |
+|17        |Red    |1000ms             |Whole note (48 pulses)  |50.00%    |
+|18        |Red    |1000ms             |Whole note (48 pulses)  |75.00%    |
+|19        |Red    |1000ms             |Whole note (48 pulses)  |100.00%   |
+|20        |Red    |500ms              |½ note (24 pulses)      |25.00%    |
+|21        |Red    |500ms              |½ note (24 pulses)      |50.00%    |
+|22        |Red    |500ms              |½ note (24 pulses)      |75.00%    |
+|23        |Red    |500ms              |½ note (24 pulses)      |100.00%   |
+|24        |Red    |250ms              |¼ note (12 pulses)      |25.00%    |
+|25        |Red    |250ms              |¼ note (12 pulses)      |50.00%    |
+|26        |Red    |250ms              |¼ note (12 pulses)      |75.00%    |
+|27        |Red    |250ms              |¼ note (12 pulses)      |100.00%   |
+|28        |Red    |None               |None                    |25.00%    |
+|29        |Red    |None               |None                    |50.00%    |
+|30        |Red    |None               |None                    |75.00%    |
+|31        |Red    |None               |None                    |100.00%   |
 |32        |Green  |1000ms             |Whole note (48 pulses)  |25.00%    |
 |33        |Green  |1000ms             |Whole note (48 pulses)  |50.00%    |
 |34        |Green  |1000ms             |Whole note (48 pulses)  |75.00%    |
