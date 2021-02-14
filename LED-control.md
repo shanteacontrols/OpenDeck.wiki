@@ -47,10 +47,10 @@ __Note: Brightness is still work in progress - it is not available yet on any bo
 |13        |Off    |None               |None                    |None      |
 |14        |Off    |None               |None                    |None      |
 |15        |Off    |None               |None                    |None      |
-|31        |Red    |1000ms             |Whole note (48 pulses)  |100.00%   |
-|28        |Red    |1000ms             |Whole note (48 pulses)  |25.00%    |
-|29        |Red    |1000ms             |Whole note (48 pulses)  |50.00%    |
-|30        |Red    |1000ms             |Whole note (48 pulses)  |75.00%    |
+|31        |Red    |1000ms             |Whole note (48 pulses)  |25.00%    |
+|28        |Red    |1000ms             |Whole note (48 pulses)  |50.00%    |
+|29        |Red    |1000ms             |Whole note (48 pulses)  |75.00%    |
+|30        |Red    |1000ms             |Whole note (48 pulses)  |100.00%   |
 |24        |Red    |500ms              |½ note (24 pulses)      |25.00%    |
 |25        |Red    |500ms              |½ note (24 pulses)      |50.00%    |
 |26        |Red    |500ms              |½ note (24 pulses)      |75.00%    |
