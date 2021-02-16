@@ -32,7 +32,7 @@ source ~/.bashrc
 
 ## macOS
 
-It is assumed here macOS High Sierra or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
+It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
