@@ -19,10 +19,15 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-sudo apt-get install -y make srecord git git-lfs avrdude avr-libc gcc-avr gcc-arm-none-eabi curl wget gcc g++ gdb imagemagick && \
+sudo apt-get install -y make srecord git git-lfs avrdude avr-libc gcc-arm-none-eabi curl wget gcc g++ gdb imagemagick && \
 curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
 chmod +x dasel_linux_amd64 && \
-sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel
+sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
+wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
+tar -xf arduino.tar.xz && \
+rm arduino.tar.xz && \
+echo 'export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}' >> ~/.bashrc && \
+source ~/.bashrc
 ```
 
 ## macOS
