@@ -40,9 +40,12 @@ Run the following commands from terminal to download the necessary packages (sel
 cd && \
 brew tap osx-cross/avr && \
 brew tap ArmMbed/homebrew-formulae && \
-brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils && \
+brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils unzip && \
 git lfs install && \
-echo 'export PATH="/usr/local/opt/binutils/bin:$PATH"' >> ~/.profile && \
+wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
+unzip arduino.zip && \
+rm arduino.zip && \
+echo 'export PATH=$(pwd)/Arduino.app/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
 source ~/.profile
 ```
 
