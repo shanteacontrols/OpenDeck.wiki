@@ -39,7 +39,7 @@ Run the following commands from terminal to download the necessary packages (sel
 ```
 cd && \
 brew tap ArmMbed/homebrew-formulae && \
-brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils unzip || \
+brew install srecord git git-lfs avrdude avr-gcc arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils unzip wget || \
 git lfs install && \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
