@@ -45,7 +45,8 @@ git lfs install && \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
-echo 'export PATH=$(pwd)/Arduino.app/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+mv Arduino.app arduino-1.8.13 && \
+echo 'export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
 source ~/.profile
 ```
 
