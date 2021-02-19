@@ -76,6 +76,8 @@ Table below shows pinout for various boards.
 | 5V     | 5V                   | 5V                   | 5V           |
 | Reset  | Reset                | Reset                | Reset        |
 
+Note: don't connect target board to USB to avoid confusion with ports.
+
 ### Arduino Mega
 
 Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 (unsupported) on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 (main MCU). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
