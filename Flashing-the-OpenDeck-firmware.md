@@ -115,105 +115,114 @@ Note that in order for upload to work on Windows with WSL, Windows 10 April 2018
 
 Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
 
-    paradajz-MacBook-Pro:scripts igor$ ./flash.sh 
-    Please type in correct tty port on which ArduinoISP is connected (ie. ttyUSB0):
-    cu.usbmodem411
-    Please select MCU you want to flash and then press enter:
-    1 - ATmega8u2 on Arduino Uno or Arduino Mega
-    2 - ATmega16u2 on Arduino Uno
-    3 - ATmega16u2 on Arduino Mega
-    4 - ATmega328P on Uno
-    5 - ATmega2560 on Mega
-    6 - ATmega32u4 on Leonardo
-    7 - ATmega32u4 on Pro Micro
-    8 - AT90USB1286 on Teensy++ 2.0
-    5
-    Connect programmer to ATmega2560 programming header on the Arduino Mega2560 board and then press enter.
+```
+paradajz@localhost ~/dev/git/OpenDeck master                                                              [15/3701]
+> ./scripts/flash.sh                                                                                               
+Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
+Port name usually has the following pattern, where X is number representing the port:                              
+    * Linux: ttyACMX (or ttyUSBX)                                                                                  
+    * macOS: cu.usbmodemXXX                                                                                        
+    * WSL: ttySX (where X corresponds with COMX port name from Windows)                                            
+If unsure, open Arduino IDE and check where your Arduino as an programmer is connected to under Tools/Port.        
+Port: ttyACM2                                                                                                      
+Please select AVR MCU you want to flash and then press enter:                                                      
+     1  at90usb1286                                                                                                
+     2  atmega2560                                                                                                 
+     3  atmega16u2                                                                                                 
+Board number: 3                                                                                                    
+                                                                                                                   
+Please wait...                                                                                                     
+
+Type the path (location) of the binary you want to flash. 
+If you want to flash official binary from OpenDeck repository, go to the following link and
+download appropriate .hex file: https://github.com/paradajz/OpenDeck/releases
+.hex file can be found in release assets.
+
+Tip: you can also drag .hex file to the terminal - path to the binary will be printed.
+Path: '/home/paradajz/Downloads/mega16u2.hex' 
+Connect programmer to programming header on the board and then press enter.
 
 
-    avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: Device signature = 0x1e9801 (probably m2560)
-    avrdude: erasing chip
-    avrdude: reading input file "0xff"
-    avrdude: writing lock (1 bytes):
+avrdude: Device signature = 0x1e9489 (probably m16u2)
+avrdude: erasing chip
+avrdude: reading input file "0xff"
+avrdude: writing lock (1 bytes):
 
-    Writing |                                                    | 0% 0.00s ***failed;  
-    Writing | ################################################## | 100% 0.07s
+Writing |                                                    | 0% 0.00s ***failed;  
+Writing | ################################################## | 100% 0.06s
 
-    avrdude: 1 bytes of lock written
-    avrdude: reading input file "0xfc"
-    avrdude: writing efuse (1 bytes):
+avrdude: 1 bytes of lock written
+avrdude: reading input file "0xf8"
+avrdude: writing efuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.00s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of efuse written
-    avrdude: reading input file "0xd2"
-    avrdude: writing hfuse (1 bytes):
+avrdude: 1 bytes of efuse written
+avrdude: reading input file "0xd0"
+avrdude: writing hfuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.00s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of hfuse written
-    avrdude: reading input file "0xff"
-    avrdude: writing lfuse (1 bytes):
+avrdude: 1 bytes of hfuse written
+avrdude: reading input file "0xff"
+avrdude: writing lfuse (1 bytes):
 
-    Writing | ################################################## | 100% 0.00s
+Writing | ################################################## | 100% 0.00s
 
-    avrdude: 1 bytes of lfuse written
+avrdude: 1 bytes of lfuse written
 
-    avrdude: safemode: Fuses OK (E:FC, H:D2, L:FF)
-
-    avrdude done.  Thank you.
+avrdude done.  Thank you.
 
 
-    avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: Device signature = 0x1e9801 (probably m2560)
-    avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
-            To disable this feature, specify the -D option.
-    avrdude: erasing chip
-    avrdude: reading input file "../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex"
-    avrdude: input file ../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex auto detected as Intel Hex
-    avrdude: writing flash (260278 bytes):
+avrdude: Device signature = 0x1e9489 (probably m16u2)
+avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
+         To disable this feature, specify the -D option.
+avrdude: erasing chip
+avrdude: reading input file "/home/paradajz/Downloads/mega16u2.hex"
+avrdude: input file /home/paradajz/Downloads/mega16u2.hex auto detected as Intel Hex
+avrdude: writing flash (16226 bytes):
 
-    Writing | ################################################## | 100% 14.74s
+Writing | ################################################## | 100% 2.14s
 
-    avrdude: 260278 bytes of flash written
-    avrdude: verifying flash memory against ../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex:
-    avrdude: load data flash data from input file ../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex:
-    avrdude: input file ../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex auto detected as Intel Hex
-    avrdude: input file ../bin/compiled/arduino+teensy/fw+boot/fw_boot_mega.hex contains 260278 bytes
-    avrdude: reading on-chip flash data:
+avrdude: 16226 bytes of flash written
+avrdude: verifying flash memory against /home/paradajz/Downloads/mega16u2.hex:
+avrdude: load data flash data from input file /home/paradajz/Downloads/mega16u2.hex:
+avrdude: input file /home/paradajz/Downloads/mega16u2.hex auto detected as Intel Hex
+avrdude: input file /home/paradajz/Downloads/mega16u2.hex contains 16226 bytes
+avrdude: reading on-chip flash data:
 
-    Reading | ################################################## | 100% 10.82s
+Reading | ################################################## | 100% 1.18s
 
-    avrdude: verifying ...
-    avrdude: 260278 bytes of flash verified
+avrdude: verifying ...
+avrdude: 16226 bytes of flash verified
 
-    avrdude: safemode: Fuses OK (E:FC, H:D2, L:FF)
+avrdude: safemode: Fuses OK (E:F8, H:D0, L:FF)
 
-    avrdude done.  Thank you.
+avrdude done.  Thank you.
 
 
-    avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions
 
-    Reading | ################################################## | 100% 0.01s
+Reading | ################################################## | 100% 0.00s
 
-    avrdude: Device signature = 0x1e9801 (probably m2560)
-    avrdude: reading input file "0xef"
-    avrdude: writing lock (1 bytes):
+avrdude: Device signature = 0x1e9489 (probably m16u2)
+avrdude: reading input file "0xef"
+avrdude: writing lock (1 bytes):
 
-    Writing |                                                    | 0% 0.00s ***failed;  
-    Writing | ################################################## | 100% 0.07s
+Writing |                                                    | 0% 0.00s ***failed;  
+Writing | ################################################## | 100% 0.06s
 
-    avrdude: 1 bytes of lock written
+avrdude: 1 bytes of lock written
 
-    avrdude: safemode: Fuses OK (E:FC, H:D2, L:FF)
-
-    avrdude done.  Thank you.
+avrdude done.  Thank you.
+```
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
