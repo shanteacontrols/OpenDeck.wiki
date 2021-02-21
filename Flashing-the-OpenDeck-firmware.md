@@ -116,7 +116,7 @@ Note that in order for upload to work on Windows with WSL, Windows 10 April 2018
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
 ```
-paradajz@localhost ~/dev/git/OpenDeck master                                                              [15/3701]
+paradajz@localhost ~/dev/git/OpenDeck master
 > ./scripts/flash.sh                                                                                               
 Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
 Port name usually has the following pattern, where X is number representing the port:                              
