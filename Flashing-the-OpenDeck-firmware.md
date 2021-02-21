@@ -113,7 +113,7 @@ Note that in order for upload to work on Windows with WSL, Windows 10 April 2018
 * WSL: `ttySX`
 * macOS: `cu.usbmodemXXX`
 
-Flashing of ATmega2560 MCU on Arduino Mega board is shown below.
+Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
 ```
 paradajz@localhost ~/dev/git/OpenDeck master                                                              [15/3701]
