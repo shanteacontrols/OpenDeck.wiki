@@ -18,7 +18,7 @@ Before proceeding, make sure all the necessary [packages are installed](https://
 
 # Arduino as an programmer
 
-Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. Any version of Arduino Uno works, although Arduino Leonardo is recommended option since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability).
+Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
 
 ## Arduino IDE
 
