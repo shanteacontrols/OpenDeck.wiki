@@ -29,29 +29,20 @@ If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once A
 
 ## Wiring
 
-Before flashing, Arduino as an programmer must be connected to the target board. A total of 6 pins are required to flash the target board:
-
-* MOSI
-* MISO
-* SCK
-* GND
-* 5V
-* Reset
-
-The tables below list correct way of connecting the pins between the programmer and target board.
+Before flashing, Arduino as an programmer must be connected to the target board. A total of 6 pins are required to flash the target board. The tables below list correct way of connecting the pins between the programmer and target board.
 
 ### Programmer board pinout
 
-| Signal | Uno   | Leonardo | Pro Micro | Mega  |
-|--------|-------|----------|-----------|-------|
-| MOSI   | 11    | 10       | 16        | 51    |
-| MISO   | 12    | 11       | 14        | 50    |
-| SCK    | 13    | 9        | 15        | 52    |
-| GND    | GND   | GND      | GND       | GND   |
-| 5V     | 5V    | 5V       | 5V        | 5V    |
-| Reset  | 10    | 10       | 10        | 10    |
+| Signal | Pin/Uno | Pin/Leonardo | Pin/Pro Micro | Pin/Mega |
+|--------|---------|--------------|---------------|----------|
+| MOSI   | 11      | 10           | 16            | 51       |
+| MISO   | 12      | 11           | 14            | 50       |
+| SCK    | 13      | 9            | 15            | 52       |
+| GND    | GND     | GND          | GND           | GND      |
+| 5V     | 5V      | 5V           | 5V            | 5V       |
+| Reset  | 10      | 10           | 10            | 10       |
 
-_Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header._
+_Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header. Also, don't confuse Reset *signal* with Reset *pin*! Pin 10 is used on all programmer boards as reset *signal* which is connected to Reset *pin* on target board, as mentioned in the table below._
 
 Each Arduino board contains ICSP header on which all the listed pins are located (except for the reset pin - for this use case use pin 10):
 
