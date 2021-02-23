@@ -22,7 +22,7 @@ Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR 
 
 ## Arduino IDE
 
-If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once Arduino IDE is opened, under "Tools>Board" select "Arduino/Genuino Uno or Arduino Leonardo". Make sure to select the right port under "Tools>Port". Next, under "File>Examples" select "11.ArduinoISP>ArduinoISP". Upload the sketch to Arduino.
+If Arduino IDE isn't installed, it can be downloaded from www.arduino.cc. Once Arduino IDE is opened, under "Tools>Board" select the board you've connected and are intending to use as an programmer. Make sure to select the right port under "Tools>Port". Next, under "File>Examples" select "11.ArduinoISP>ArduinoISP". Upload the sketch to Arduino.
 
 ![](img/arduinoisp_01_sketch.jpg)
 
