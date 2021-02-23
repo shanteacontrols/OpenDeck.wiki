@@ -67,7 +67,7 @@ Table below shows pinout for various boards.
 | 5V     | 5V                      | 5V                      | 5V               |
 | Reset  | Reset                   | Reset                   | Reset            |
 
-Note: don't connect target board to USB to avoid confusion with ports later in the flashing process.
+_Note: don't connect target board to USB to avoid confusion with ports later in the flashing process._
 
 ### Arduino Mega
 
