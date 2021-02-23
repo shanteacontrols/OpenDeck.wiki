@@ -44,7 +44,7 @@ Before flashing, Arduino as an programmer must be connected to the target board.
 
 _Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header_
 
-Each Arduino board contains ICSP header on which all the listed signals are located, except for the reset signal - for this use case use pin 10. Don't confuse Reset __signal__ with Reset __pin__! Pin 10 is used on all programmer boards as reset __signal__ which is connected to Reset __pin__ on target board, as mentioned in the table below._
+Each Arduino board contains ICSP header on which all the listed signals are located, except for the reset signal - for this use case use pin 10. Don't confuse Reset __signal__ with Reset __pin__! Pin 10 is used on all programmer boards as reset __signal__ which is connected to Reset __pin__ on target board, as mentioned in the table below.
 
 ![](img/icsp.jpg "ICSP pinout")
 
