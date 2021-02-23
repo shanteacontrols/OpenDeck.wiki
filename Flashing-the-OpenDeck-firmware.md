@@ -15,7 +15,6 @@ Before proceeding, make sure all the necessary [packages are installed](https://
     + [Target board pinout](#target-board-pinout)
     + [Arduino Mega](#arduino-mega)
 - [Flashing](#flashing)
-  * [flash.sh](#flashsh)
 
 # Arduino as an programmer
 
@@ -77,18 +76,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 # Flashing
 
-There are two ways using which supported boards can be flashed. Requirement for each is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
-
-**Important: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case.**
-
-During the flashing, avrdude can display error like this:
-
-    Writing |                                                    | 0% 0.00s ***failed;  
-    Writing | ################################################## | 100% 0.07s
-
-This error is misleading and can be safely ignored.
-
-## flash.sh
+Requirement for flashing is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
 
 `flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
@@ -215,5 +203,14 @@ avrdude: 1 bytes of lock written
 
 avrdude done.  Thank you.
 ```
+
+**Important: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case.**
+
+During the flashing, avrdude can display error like this (it's also present in the example flashing above):
+
+    Writing |                                                    | 0% 0.00s ***failed;  
+    Writing | ################################################## | 100% 0.07s
+
+This error is misleading and can be safely ignored.
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
