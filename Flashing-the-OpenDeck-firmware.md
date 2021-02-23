@@ -58,16 +58,16 @@ _Important: If you're using electrolytic capacitor like the one in the picture, 
 
 Table below shows pinout for various boards.
 
-| Signal | Mega2560/ATmega2560  | Mega2560/ATmega16u2  | Teensy++ 2.0 |
-|--------|----------------------|----------------------|--------------|
-| MOSI   | 51                   | MOSI                 | PB2          |
-| MISO   | 50                   | MISO                 | PB3          |
-| SCK    | 52                   | SCK                  | PB1          |
-| GND    | GND                  | GND                  | GND          |
-| 5V     | 5V                   | 5V                   | 5V           |
-| Reset  | Reset                | Reset                | Reset        |
+| Signal | Pin/Mega2560/ATmega2560 | Pin/Mega2560/ATmega16u2 | Pin/Teensy++ 2.0 |
+|--------|-------------------------|-------------------------|------------------|
+| MOSI   | 51                      | MOSI                    | PB2              |
+| MISO   | 50                      | MISO                    | PB3              |
+| SCK    | 52                      | SCK                     | PB1              |
+| GND    | GND                     | GND                     | GND              |
+| 5V     | 5V                      | 5V                      | 5V               |
+| Reset  | Reset                   | Reset                   | Reset            |
 
-Note: don't connect target board to USB to avoid confusion with ports.
+Note: don't connect target board to USB to avoid confusion with ports later in the flashing process.
 
 ### Arduino Mega
 
