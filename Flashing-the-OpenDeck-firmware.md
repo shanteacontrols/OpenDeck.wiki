@@ -4,7 +4,7 @@ Supported operating systems for flashing are:
 
 * Windows 10 with WSL (Ubuntu 20.04+)
 * Ubuntu 20.04+
-* macOS 10.13+
+* macOS 10.15+
 
 Before proceeding, make sure all the necessary [packages are installed](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
 
