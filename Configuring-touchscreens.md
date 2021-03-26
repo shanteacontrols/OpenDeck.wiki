@@ -37,6 +37,22 @@ After the images have been added, they will be shown in the same section.
 
 ![](img/nextion_05.png)
 
+Click on Program.s tab right next to the Display tab.
+
+![](img/nextion_18.png)
+
+Paste the following code in this section:
+
+```
+//The following code is only run once when power on, and is generally used for global variable definition and power on initialization data
+int sys0=0,sys1=0,sys2=0     //At present, the definition of global variable only supports 4-byte signed integer (int), and other types of global quantity declaration are not supported. If you want to use string type, you can use variable control in the page to implement
+bauds=115200
+baud=115200
+page 0                       //Power on start page 0
+```
+
+This will ensure that the correct baud rate is set once the display is turned on.
+
 Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0".
 
 ![](img/nextion_06.png)
@@ -79,29 +95,22 @@ To make indicator/LED simulation work, a new page should be added with picture e
 
 There is nothing else to configure in the editor for this feature to work.
 
-Once the layout is done, click on upload button in the toolbar.
+## Upload to display
+
+Uploading can be done either via USB to serial converter or via microSD card.
+
+### USB to serial
+
+Click on upload button in the toolbar.
 
 ![](img/nextion_14.png)
 
-A new dialog will appear. COM port on which the screen is connected should be selected. Ignore the baud rate setting here - Nextion GUI will set it to the value configured on the display automatically.
+A new dialog will appear. COM port on which the screen is connected should be selected. Ignore the baud rate setting here.
 
 ![](img/nextion_15.png)
 
-A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
 
-Finally, set the correct baud rate on the touchscreen. In order to do so, click on Debug icon located on toolbar:
+### microSD
 
-![](img/nextion_16.png)
-
-After that, perform the following steps
-
-* Send command to: Nextion Device
-* Com Port: Auto search (or the COM port on which the touchscreen is connected)
-* Click connect (status bar will display connection info on successful connection)
-* Type the following into Instruction Input Area:
-  * bauds=115200
-  * baud=115200
-* Click on Run all commands
-* Click on disconnect
-
-![](img/nextion_17.png)
+Use any microSD card with the maximum capacity of 32GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
