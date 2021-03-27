@@ -87,10 +87,17 @@ For touch press event, the following command shall be used:
 For touch release event, the following command shall be used:
 `printh 65 00 button_index ff ff ff`
 
-`button_index` string should be replaced with actual button index, ie. for button 0 press/release messages should be:
+`button_index` string should be replaced with actual button index in hex format, ie. for button 0 press/release messages should be:
 
 * press: `printh 65 01 00 ff ff ff`
 * release: `printh 65 00 00 ff ff ff`
+
+For button 10:
+
+* press: `printh 65 01 0A ff ff ff`
+* release: `printh 65 00 0A ff ff ff`
+
+etc.
 
 Make sure button index is unique for each added "Hotspot" element.
 
