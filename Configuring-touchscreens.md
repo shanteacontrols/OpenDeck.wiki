@@ -87,6 +87,8 @@ For touch press event, the following command shall be used:
 For touch release event, the following command shall be used:
 `printh 65 00 <button_index> ff ff ff`
 
+`<button_index>` string should be replaced with actual button index, so for button 0 it is `00`, for button 1 it is `01` etc.
+
 Make sure button index is unique for each added "Hotspot" element.
 
 To make indicator/LED simulation work, a new page should be added with picture element. The image must have exact same layout as the original image, just with elements in either on or off state, depending in which state they are in the first image.
