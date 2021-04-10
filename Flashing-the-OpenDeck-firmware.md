@@ -82,7 +82,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ## Required packages
 
-If you have already followed the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) feel free to skip this section.
+If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped.
 
 ### Ubuntu/WSL
 
@@ -108,7 +108,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-brew install findutils coreutils dfu-util || \
+brew install findutils coreutils || \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
@@ -267,6 +267,40 @@ Both boards look identical with the only difference being slightly different MCU
 
 These boards have built-in bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
 
+## Required packages
+
+### Ubuntu/WSL
+
+It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
+
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+
+```
+sudo apt install dfu-util
+```
+
+### macOS
+
+It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
+
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+
+```
+brew install dfu-util
+```
+
+### Windows 
+
+Download [Particle CLI tools](https://binaries.particle.io/cli/installer/windows/ParticleCLISetup.exe) which includes `dfu-util` for Windows and install it. More information on Particle CLI tools can be found on [this link](https://docs.particle.io/tutorials/developer-tools/cli/).
+
+Note: While installing this tool, it will look like it stopped responding for a while. Just leave it until it finishes - it takes a few minutes. At one point it will ask you to install some drivers. Click on yes.
+
+Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
+
+Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
+
+![](img/zadig.png)
+
 ## Bootloader mode
 
 To enter bootloader mode on these boards, follow this procedure:
@@ -283,7 +317,7 @@ To flash these boards with built-in bootloader, `dfu-util` tool is used. The pro
 
 ### macOS and Linux
 
-Make sure that `dfu-util` is installed first. Next, run the following command in your terminal:
+Run the following command in your terminal:
 
  * macOS: `dfu-util -l`
  * Linux: `sudo dfu-util -l`
@@ -367,23 +401,7 @@ Transitioning to dfuMANIFEST state
 
 ### Windows
 
-Download [Particle CLI tools](https://binaries.particle.io/cli/installer/windows/ParticleCLISetup.exe) which includes `dfu-util` for Windows and install it. More information on Particle CLI tools can be found on [this link](https://docs.particle.io/tutorials/developer-tools/cli/).
-
-Note: While installing this tool, it will look like it stopped responding for a while. Just leave it until it finishes - it takes a few minutes. At one point it will ask you to install some drivers. Click on yes.
-
-Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
-
-Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
-
-![](img/zadig.png)
-
-Next, open Windows Powershell and verify that:
-
-1) dfu-util is installed
-2) Driver for STM32 bootloader mode is installed
-3) Your board is in bootloader mode
-
-This is done by entering the following command in Powershell:
+Open Windows Powershell and enter the following command in Powershell:
 
     dfu-util -l
 
