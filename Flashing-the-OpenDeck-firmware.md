@@ -226,7 +226,7 @@ Both boards look identical with the only difference being slightly different MCU
 
 ![](https://stm32-base.org/assets/img/boards/STM32F411CEU6_WeAct_Black_Pill_V2.0-2.jpg)
 
-These boards have built-in bootloader which can be used to program them without the need for external tool.
+These boards have built-in bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
 
 ## Bootloader mode
 
@@ -240,7 +240,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 ## dfu-util
 
-To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system.
+To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system. This tool uses `.bin` files to flash the firmware.
 
 ### macOS and Linux
 
