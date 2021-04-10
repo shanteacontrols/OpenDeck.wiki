@@ -17,11 +17,11 @@ Supported operating systems for flashing are:
     - [macOS](#macos)
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
+  - [Bootloader mode](#bootloader-mode)
   - [Required packages](#required-packages)
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
-  - [Bootloader mode](#bootloader-mode)
   - [dfu-util](#dfu-util)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
@@ -273,6 +273,16 @@ Both boards look identical with the only difference being slightly different MCU
 
 These boards have built-in bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
 
+## Bootloader mode
+
+To enter bootloader mode on these boards, follow this procedure:
+
+1) Connect the board to computer with USB C cable
+2) Hold down BOOT0 button
+3) While holding down BOOT0 button, press and hold NRST button for 1 second
+4) Release NRST button while still holding BOOT0 button for another 1 second
+5) Release BOOT0 button
+
 ## Required packages
 
 ### Ubuntu
@@ -307,19 +317,9 @@ Note: While installing this tool, it will look like it stopped responding for a 
 
 Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
 
-Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
+Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If STM32 BOOTLOADER isn't available, repeat the [bootloader mode](#bootloader-mode) procedure. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
 
 ![](img/zadig.png)
-
-## Bootloader mode
-
-To enter bootloader mode on these boards, follow this procedure:
-
-1) Connect the board to computer with USB C cable
-2) Hold down BOOT0 button
-3) While holding down BOOT0 button, press and hold NRST button for 1 second
-4) Release NRST button while still holding BOOT0 button for another 1 second
-5) Release BOOT0 button
 
 ## dfu-util
 
