@@ -74,7 +74,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ![](img/mega_headers.jpg "Programming headers on Arduino Mega")
 
-# Flashing
+## Flashing
 
 Requirement for flashing is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
 
