@@ -180,4 +180,5 @@ Merged binary created: ./build/merged/mega2560/release/mega2560.hex
 ```
 ```
 
+
 Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate.
