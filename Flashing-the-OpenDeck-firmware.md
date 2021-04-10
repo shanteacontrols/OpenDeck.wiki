@@ -11,8 +11,10 @@ Before proceeding, make sure all the necessary [packages are installed](https://
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
   - [Wiring](#wiring)
+    - [Programmer board pinout](#programmer-board-pinout)
+    - [Target board pinout](#target-board-pinout)
+    - [Arduino Mega](#arduino-mega)
   - [Flashing](#flashing)
-
 # Flashing AVR boards
 
 In order to program the supported AVR boards, Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
