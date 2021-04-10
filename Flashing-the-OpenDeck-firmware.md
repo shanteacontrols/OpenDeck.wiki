@@ -221,3 +221,23 @@ OpenDeck currently supports [STM32F401 Black Pill](https://stm32-base.org/boards
 Both boards look identical with the only difference being slightly different MCU - even the pinout is the same.
 
 ![](https://stm32-base.org/assets/img/boards/STM32F411CEU6_WeAct_Black_Pill_V2.0-2.jpg)
+
+These boards have built-in bootloader which can be used to program them without the need for external tool.
+
+## Bootloader mode
+
+To enter bootloader mode on these boards, follow this procedure:
+
+1) Connect the board to computer with USB C cable
+2) Hold down BOOT0 button
+3) While holding down BOOT0 button, press and hold NRST for 1 second
+4) Release NRST button while still holding BOOT0 button for another 1 second
+5) Release BOOT0 button
+
+## dfu-util
+
+To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system.
+
+### macOS
+
+Make sure that `dfu-util` is installed by running `dfu-util -l` command in your terminal. When the board is in bootloader mode, output will look like following:
