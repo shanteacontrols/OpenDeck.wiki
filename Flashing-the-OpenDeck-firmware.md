@@ -22,7 +22,7 @@ Supported operating systems for flashing are:
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
-  - [Flashing(#flashing)
+  - [Flashing](#flashing-1)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
 
