@@ -277,6 +277,8 @@ These boards have built-in bootloader which can be used to program them without 
 
 ### Ubuntu/WSL
 
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
+
 It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
@@ -286,6 +288,8 @@ sudo apt install dfu-util
 ```
 
 ### macOS
+
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
