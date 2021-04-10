@@ -6,7 +6,7 @@ Supported operating systems for flashing are:
 * Ubuntu 20.04+
 * macOS 10.15+
 
-* _WSL on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
+_*WSL on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
 
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
