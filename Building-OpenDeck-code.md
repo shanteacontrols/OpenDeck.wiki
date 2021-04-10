@@ -19,7 +19,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-sudo apt-get install -y make srecord git git-lfs avr-libc gcc-arm-none-eabi curl wget gcc g++ gdb imagemagick dfu-util && \
+sudo apt-get install -y make srecord git git-lfs avr-libc gcc-arm-none-eabi curl wget gcc g++ gdb imagemagick && \
 curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
 chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
@@ -40,7 +40,7 @@ Run the following commands from terminal to download the necessary packages (sel
 ```
 cd && \
 brew tap ArmMbed/homebrew-formulae && \
-brew install srecord git git-lfs arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils unzip wget dfu-util || \
+brew install srecord git git-lfs arm-none-eabi-gcc dasel gdb imagemagick binutils findutils coreutils unzip wget || \
 git lfs install && \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
@@ -179,4 +179,4 @@ Merged binary created: ./build/merged/mega2560/release/mega2560.hex
 
 ```
 
-Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate.
+Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
