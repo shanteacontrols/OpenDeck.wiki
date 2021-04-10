@@ -6,8 +6,6 @@ Supported operating systems for flashing are:
 * Ubuntu 20.04+
 * macOS 10.15+
 
-Before proceeding, make sure all the necessary [packages are installed](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
-
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
   - [Wiring](#wiring)
@@ -20,6 +18,8 @@ Before proceeding, make sure all the necessary [packages are installed](https://
   - [dfu-util](#dfu-util)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
+
+# Flashing AVR boards
 
 In order to program the supported AVR boards, Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
 
@@ -77,9 +77,45 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ![](img/mega_headers.jpg "Programming headers on Arduino Mega")
 
-## Flashing
+## Required packages
 
-Requirement for flashing is that `avrdude` package is installed. Guide for installing required packages can be found [here](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
+If you have already followed the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) feel free to skip this section.
+
+### Ubuntu/WSL
+
+It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
+
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+
+```
+cd && \
+wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
+tar -xf arduino.tar.xz && \
+rm arduino.tar.xz && \
+echo 'export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}' >> ~/.bashrc && \
+sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
+source ~/.bashrc
+```
+
+### macOS
+
+It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
+
+Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+
+```
+cd && \
+brew install findutils coreutils dfu-util || \
+wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
+unzip arduino.zip && \
+rm arduino.zip && \
+mv Arduino.app arduino-1.8.13 && \
+echo 'export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
+source ~/.profile
+```
+
+## Flashing
 
 `flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
