@@ -276,3 +276,9 @@ paradajzs-MacBook-Pro:~ paradajz$
 ```
 
 repeat the bootloader entry procedure until you get the output as in first block.
+
+Once your output is correct, execute the following command:
+
+    sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin
+
+`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `~/Downloads/blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
