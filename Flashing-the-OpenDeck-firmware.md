@@ -284,7 +284,7 @@ Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=
 paradajzs-MacBook-Pro:~ paradajz$ 
 ```
 
-repeat the bootloader entry procedure until you get the output as in first block.
+repeat the [bootloader entry procedure](#bootloader-mode) until you get the output as in first block.
 
 Once your output is correct, execute the following command:
 
@@ -380,7 +380,7 @@ Please report bugs to dfu-util@lists.gnumonks.org
 PS C:\Users\paradajz>
 ```
 
-repeat the bootloader entry procedure until you get the output as in first block.
+repeat the [bootloader entry procedure](#bootloader-mode) until you get the output as in first block.
 
 Next, run the following command:
 
