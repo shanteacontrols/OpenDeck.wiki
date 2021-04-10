@@ -238,9 +238,14 @@ To enter bootloader mode on these boards, follow this procedure:
 
 To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system.
 
-### macOS
+### macOS and Linux
 
-Make sure that `dfu-util` is installed by running `dfu-util -l` command in your terminal. When the board is in bootloader mode, output will look like following:
+Make sure that `dfu-util` is installed first. Next, run the following command in your terminal:
+
+ * macOS: `dfu-util -l`
+ * Linux: `sudo dfu-util -l`
+
+When the board is in bootloader mode, output will look like following:
 
 ```
 paradajzs-MacBook-Pro:~ paradajz$ dfu-util -l
@@ -279,11 +284,12 @@ repeat the bootloader entry procedure until you get the output as in first block
 
 Once your output is correct, execute the following command:
 
-    sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin
+ * macOS: `dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`
+ * Linux: `sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`   
 
 `blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `~/Downloads/blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
 
-Sucessful output will look like this:
+Successful output will look like this:
 
 ```
 dfu-util 0.10
