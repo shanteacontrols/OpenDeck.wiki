@@ -321,3 +321,72 @@ Download done.
 File downloaded successfully
 Transitioning to dfuMANIFEST state
 ```
+
+### Windows
+
+Download [Particle CLI tools](https://binaries.particle.io/cli/installer/windows/ParticleCLISetup.exe) which includes `dfu-util` for Windows and install it. More information on Particle CLI tools can be found on [this link](https://docs.particle.io/tutorials/developer-tools/cli/).
+
+Note: While installing this tool, it will look like it stopped responding for a while. Just leave it until it finishes - it takes a few minutes. At one point it will ask you to install some drivers. Click on yes.
+
+Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
+
+Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
+
+![](img/zadig.png)
+
+Next, open Windows Powershell and verify that:
+
+1) dfu-util is installed
+2) Driver for STM32 bootloader mode is installed
+3) Your board is in bootloader mode
+
+This is done by entering the following command in Powershell:
+
+    dfu-util -l
+
+If everything is correct, your output will look like following:
+
+![](img/powershell_dfu_util_list.png)
+
+Next, run the following command:
+
+    dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin  
+
+`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `Downloads\blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
+
+Successful output will look like this:
+
+```
+dfu-util 0.10
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2020 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Warning: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading element to address = 0x08000000, size = 198400
+Erase           [=========================] 100%       198400 bytes
+Erase    done.
+Download        [=========================] 100%       198400 bytes
+Download done.
+File downloaded successfully
+Transitioning to dfuMANIFEST state
+```
+
+You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful.
+
+![](img/dev_mgr_opendeck.png)
