@@ -22,7 +22,7 @@ Supported operating systems for flashing are:
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
-  - [dfu-util](#dfu-util)
+  - [Flashing(#flashing)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
 
@@ -321,7 +321,7 @@ Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. I
 
 ![](img/zadig.png)
 
-## dfu-util
+## Flashing
 
 To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system. This tool uses `.bin` files to flash the firmware.
 
