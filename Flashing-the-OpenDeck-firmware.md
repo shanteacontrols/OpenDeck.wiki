@@ -2,7 +2,7 @@ This document explains how to flash OpenDeck firmware on supported boards.
 
 Supported operating systems for flashing are:
 
-* Windows 10 with WSL (Ubuntu 20.04+)*
+* Windows 10 with [WSL](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Ubuntu 20.04+)*
 * Ubuntu 20.04+
 * macOS 10.15+
 
