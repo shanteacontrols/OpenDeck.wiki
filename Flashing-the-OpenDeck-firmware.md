@@ -347,36 +347,43 @@ This is done by entering the following command in Powershell:
 When the board is in bootloader mode, output will look like following:
 
 ```
-paradajzs-MacBook-Pro:~ paradajz$ dfu-util -l
-dfu-util 0.10
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+PS C:\Users\paradajz> dfu-util -l
+dfu-util 0.8
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2020 Tormod Volden and Stefan Schmidt
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
 This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+Please report bugs to dfu-util@lists.gnumonks.org
 
-Deducing device DFU version from functional descriptor length
-Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=0, name="UNKNOWN", serial="C8BCC8B0C70E"
-Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,03*128Kg", serial="319534513030"
+Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="319534513030"
+Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="319534513030"
+Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="319534513030"
+Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,03*128Kg", serial="319534513030"
+PS C:\Users\paradajz>
 ```
 
 In case your output looks like this:
 
 ```
-paradajzs-MacBook-Pro:~ paradajz$ dfu-util -l
-dfu-util 0.10
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+PS C:\Users\paradajz> dfu-util -l
+dfu-util 0.8
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2020 Tormod Volden and Stefan Schmidt
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
 This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+Please report bugs to dfu-util@lists.gnumonks.org
 
-Deducing device DFU version from functional descriptor length
-Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=0, name="UNKNOWN", serial="C8BCC8B0C70E"
-paradajzs-MacBook-Pro:~ paradajz$ 
+PS C:\Users\paradajz>
 ```
 
 repeat the bootloader entry procedure until you get the output as in first block.
@@ -385,20 +392,20 @@ Next, run the following command:
 
     dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin  
 
-`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `Downloads\blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
+`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. ` C:\Users\paradajz\Downloads\blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
 
 Successful output will look like this:
 
 ```
-dfu-util 0.10
+dfu-util 0.8
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2020 Tormod Volden and Stefan Schmidt
+Copyright 2010-2014 Tormod Volden and Stefan Schmidt
 This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+Please report bugs to dfu-util@lists.gnumonks.org
 
-dfu-util: Warning: Invalid DFU suffix signature
-dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Invalid DFU suffix signature
+A valid DFU suffix will be required in a future dfu-util release!!!
 Opening DFU capable USB device...
 ID 0483:df11
 Run-time device DFU version 011a
@@ -411,9 +418,7 @@ dfuIDLE, continuing
 DFU mode device DFU version 011a
 Device returned transfer size 2048
 DfuSe interface name: "Internal Flash  "
-Downloading element to address = 0x08000000, size = 198400
-Erase           [=========================] 100%       198400 bytes
-Erase    done.
+Downloading to address = 0x08000000, size = 198400
 Download        [=========================] 100%       198400 bytes
 Download done.
 File downloaded successfully
