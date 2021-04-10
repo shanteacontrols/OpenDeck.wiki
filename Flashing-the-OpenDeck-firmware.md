@@ -282,3 +282,36 @@ Once your output is correct, execute the following command:
     sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin
 
 `blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `~/Downloads/blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
+
+Sucessful output will look like this:
+
+```
+dfu-util 0.10
+
+Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
+Copyright 2010-2020 Tormod Volden and Stefan Schmidt
+This program is Free Software and has ABSOLUTELY NO WARRANTY
+Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+
+dfu-util: Warning: Invalid DFU suffix signature
+dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
+Opening DFU capable USB device...
+ID 0483:df11
+Run-time device DFU version 011a
+Claiming USB DFU Interface...
+Setting Alternate Setting #0 ...
+Determining device status: state = dfuERROR, status = 10
+dfuERROR, clearing status
+Determining device status: state = dfuIDLE, status = 0
+dfuIDLE, continuing
+DFU mode device DFU version 011a
+Device returned transfer size 2048
+DfuSe interface name: "Internal Flash  "
+Downloading element to address = 0x08000000, size = 198400
+Erase           [=========================] 100%       198400 bytes
+Erase    done.
+Download        [=========================] 100%       198400 bytes
+Download done.
+File downloaded successfully
+Transitioning to dfuMANIFEST state
+```
