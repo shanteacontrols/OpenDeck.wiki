@@ -8,13 +8,10 @@ Supported operating systems for flashing are:
 
 Before proceeding, make sure all the necessary [packages are installed](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages).
 
-- [Arduino as an programmer](#arduino-as-an-programmer)
-  * [Arduino IDE](#arduino-ide)
-  * [Wiring](#wiring)
-    + [Programmer board pinout](#programmer-board-pinout)
-    + [Target board pinout](#target-board-pinout)
-    + [Arduino Mega](#arduino-mega)
-- [Flashing](#flashing)
+- [Flashing AVR boards](#flashing-avr-boards)
+  - [Arduino IDE](#arduino-ide)
+  - [Wiring](#wiring)
+  - [Flashing](#flashing)
 
 # Flashing AVR boards
 
