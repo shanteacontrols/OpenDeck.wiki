@@ -18,7 +18,7 @@ Supported operating systems for flashing are:
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
   - [Required packages](#required-packages)
-    - [Ubuntu/WSL](#ubuntuwsl)
+    - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
   - [Bootloader mode](#bootloader-mode)
@@ -275,7 +275,7 @@ These boards have built-in bootloader which can be used to program them without 
 
 ## Required packages
 
-### Ubuntu/WSL
+### Ubuntu
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
