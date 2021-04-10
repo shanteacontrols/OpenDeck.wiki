@@ -1,4 +1,4 @@
-This document will explain how to build OpenDeck code.
+This document will explain how to build OpenDeck code. Building the code is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/paradajz/OpenDeck/releases).
 
 - [Getting the packages](#getting-the-packages)
   * [Ubuntu/WSL](#ubuntu-wsl)
