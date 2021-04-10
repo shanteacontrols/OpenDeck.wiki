@@ -287,7 +287,7 @@ Once your output is correct, execute the following command:
  * macOS: `dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`
  * Linux: `sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`   
 
-`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. `~/Downloads/blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
+`blackpill411.bin` should be replaced by the correct location and name of compiled binary (eg. `~/Downloads/blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
 
 Successful output will look like this:
 
@@ -347,11 +347,6 @@ This is done by entering the following command in Powershell:
 When the board is in bootloader mode, output will look like following:
 
 ```
-Windows PowerShell
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-Try the new cross-platform PowerShell https://aka.ms/pscore6
-
 PS C:\Users\paradajz> dfu-util -l
 dfu-util 0.8
 
@@ -370,11 +365,6 @@ PS C:\Users\paradajz>
 In case your output looks like this:
 
 ```
-Windows PowerShell
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-Try the new cross-platform PowerShell https://aka.ms/pscore6
-
 PS C:\Users\paradajz> dfu-util -l
 dfu-util 0.8
 
@@ -392,7 +382,7 @@ Next, run the following command:
 
     dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin  
 
-`blackpill411.bin` should be replaced by the correct location of compiled binary (eg. ` C:\Users\paradajz\Downloads\blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
+`blackpill411.bin` should be replaced by the correct location and name of compiled binary (eg. ` C:\Users\paradajz\Downloads\blackpill411.bin`). If you are running this command in the same directory where this binary is located, then the command above will work as-is.
 
 Successful output will look like this:
 
