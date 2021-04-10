@@ -2,9 +2,11 @@ This document explains how to flash OpenDeck firmware on supported boards.
 
 Supported operating systems for flashing are:
 
-* Windows 10 with WSL (Ubuntu 20.04+) (WSL is needed for flashing of AVR boards only)
+* Windows 10 with WSL (Ubuntu 20.04+)*
 * Ubuntu 20.04+
 * macOS 10.15+
+
+* _WSL on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
 
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
