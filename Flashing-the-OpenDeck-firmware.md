@@ -230,7 +230,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 1) Connect the board to computer with USB C cable
 2) Hold down BOOT0 button
-3) While holding down BOOT0 button, press and hold NRST for 1 second
+3) While holding down BOOT0 button, press and hold NRST button for 1 second
 4) Release NRST button while still holding BOOT0 button for another 1 second
 5) Release BOOT0 button
 
