@@ -5,7 +5,6 @@ This document will explain how to build OpenDeck code. Building the code is need
   * [macOS](#macos)
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
 - [Building the code](#building-the-code)
-- [Uploading the compiled code](#uploading-the-compiled-code)
 
 # Getting the packages
 
