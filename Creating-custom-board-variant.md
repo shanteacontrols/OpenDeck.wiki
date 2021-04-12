@@ -479,4 +479,4 @@ If you wish to create .sysex firmware update file for your board, run the follow
 
     make TARGET=my_custom_conf sysexfw
 
-For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page.
+Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate. For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) wiki page. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
