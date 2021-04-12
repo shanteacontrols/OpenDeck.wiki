@@ -47,8 +47,10 @@ The following keys describe the MCU used on custom board:
     * `"atmega2560"`
     * `"at90usb1286"`
   * For `"stm32"/"f4"`:
-    * `"stm32f405"`
-    * `"stm32f407"`
+    * `"stm32f405rg"`
+    * `"stm32f407vg"`
+    * `"stm32f401ce"`
+    * `"stm32f411ce"`
 
 Also read more detailed page listing all supported microcontrollers and their peripherals on [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers) wiki page.
 
