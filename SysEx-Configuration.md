@@ -1770,14 +1770,14 @@ Once this message has been received, the stream of messages is finished.
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [LED color testing](#led-color-testing) (`5`)
+* `SECTION`: [LED color testing](#led-color-testing) (`0`)
 * `INDEX MSB`: `0` (LED 1)
 * `INDEX LSB`: `0` (LED 1)
 * `NEW_VALUE MSB`: `0`
 * `NEW_VALUE LSB`: `1`
 
-* Request: `F0 00 53 43 00 00 01 00 04 05 00 00 00 01 F7`
-* Response: `F0 00 53 43 01 00 01 00 04 05 00 00 00 01 F7`
+* Request: `F0 00 53 43 00 00 01 00 04 00 00 00 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 00 04 00 00 00 00 01 F7`
 
 #### Example #2: Send program change on button 36
 
