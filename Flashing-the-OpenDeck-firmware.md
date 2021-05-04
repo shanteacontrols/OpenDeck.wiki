@@ -116,7 +116,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-brew install findutils coreutils || \
+brew install bash findutils coreutils || \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
