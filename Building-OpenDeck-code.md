@@ -18,7 +18,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-sudo apt-get install -y make srecord git git-lfs avr-libc curl wget gcc g++ gdb imagemagick dfu-util && \
+sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagick dfu-util && \
 curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
 chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
