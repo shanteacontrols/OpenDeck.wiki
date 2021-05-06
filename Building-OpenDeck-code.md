@@ -48,7 +48,10 @@ wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
 mv Arduino.app arduino-1.8.13 && \
-echo 'export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/10-2020q4/gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
+tar -xf gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
+rm gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
+echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:$(pwd)/gcc-arm-none-eabi-10-2020-q4-major/bin:/usr/local/opt/binutils/bin:${PATH}" >> ~/.profile && \
 sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
