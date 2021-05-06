@@ -25,7 +25,7 @@ sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
 wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
 tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
-echo 'export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}' >> ~/.bashrc && \
+echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.bashrc
 ```
