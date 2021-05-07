@@ -6,7 +6,7 @@ Supported operating systems for flashing are:
 * Ubuntu 20.04+
 * macOS 10.15+
 
-_*WSL on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
+_*WSL 1 on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
 
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
@@ -15,7 +15,7 @@ _*WSL on Windows is needed for flashing of AVR boards only, for STM32 boards it 
     - [Target board pinout](#target-board-pinout)
     - [Arduino Mega](#arduino-mega)
   - [Required packages](#required-packages)
-    - [Ubuntu/WSL](#ubuntuwsl)
+    - [Ubuntu/WSL 1](#ubuntuwsl1)
     - [macOS](#macos)
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
@@ -92,7 +92,7 @@ Pinout for the entire Mega2560 board can be found [here](https://osoyoo.com/wp-c
 
 ## Required packages
 
-### Ubuntu/WSL
+### Ubuntu/WSL 1
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
@@ -132,7 +132,7 @@ source ~/.profile
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL 1, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
     ./scripts/flash.sh
 
@@ -140,10 +140,10 @@ Running the same command with sudo:
 
     sudo ./scripts/flash.sh
 
-Note that in order for upload to work on Windows with WSL, Windows 10 April 2018 update or later is required. Once the ArduinoISP is connected to the computer, it will enumerate as serial device/port. Below are example of typical port names which ArduinoISP uses to enumerate itself, where X can vary:
+Note that in order for upload to work on Windows with WSL 1, Windows 10 April 2018 update or later is required. Once the ArduinoISP is connected to the computer, it will enumerate as serial device/port. Below are example of typical port names which ArduinoISP uses to enumerate itself, where X can vary:
 
 * Linux: `ttyACMX`
-* WSL: `ttySX`
+* WSL 1: `ttySX`
 * macOS: `cu.usbmodemXXX`
 
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
