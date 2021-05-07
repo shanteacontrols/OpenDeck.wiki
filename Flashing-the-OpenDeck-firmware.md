@@ -44,7 +44,7 @@ Before flashing, Arduino as an programmer must be connected to the target board.
 
 ### Programmer board pinout
 
-The table below lists the location of required signals on programmer board.
+The table below lists the location of required signals on programmer boards.
 
 | Signal | Pin/Uno | Pin/Leonardo | Pin/Pro Micro | Pin/Mega |
 |--------|---------|--------------|---------------|----------|
