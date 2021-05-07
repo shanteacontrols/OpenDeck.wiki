@@ -105,7 +105,7 @@ cd && \
 wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
 tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
-echo 'export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}' >> ~/.bashrc && \
+echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.bashrc
 ```
@@ -127,7 +127,7 @@ wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
 mv Arduino.app arduino-1.8.13 && \
-echo 'export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}" >> ~/.profile && \
 sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
