@@ -88,6 +88,8 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ![](img/mega_headers.jpg "Programming headers on Arduino Mega")
 
+Pinout for the entire Mega2560 board can be found [here](https://osoyoo.com/wp-content/uploads/2017/08/arduino_mega_2560_pinout.png).
+
 ## Required packages
 
 ### Ubuntu/WSL
