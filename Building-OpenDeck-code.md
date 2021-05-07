@@ -8,7 +8,7 @@ This document will explain how to build OpenDeck code. Building the code is need
 
 # Getting the packages
 
-The commands listed below are used to install necessary packages in order for the OpenDeck project to be buildable (but also required for flashing).
+The commands listed below are used to install necessary packages for the build process of OpenDeck firmware.
 
 ## Ubuntu/WSL
 
