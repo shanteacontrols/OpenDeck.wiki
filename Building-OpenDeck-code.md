@@ -192,4 +192,4 @@ SysEx file created: ./build/merged/mega2560/release/mega2560.sysex
 
 ```
 
-Build process creates binaries in `src/build` directory. Binaries in `merged/TARGET/release>` directory are the ones which are flashed on boards, all other directories are intermediate. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
+Build process creates binaries in `src/build` directory. Binaries in `merged/TARGET/release` (where `TARGET` is the target for which the firmware is compiled) directory are the ones which are flashed on boards, all other directories are intermediate. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
