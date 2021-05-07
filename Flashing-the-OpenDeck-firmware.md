@@ -112,6 +112,8 @@ source ~/.bashrc
 
 ### macOS
 
+_Note: M1 macs aren't tested._
+
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
@@ -305,6 +307,8 @@ sudo apt install dfu-util
 
 ### macOS
 
+_Note: M1 macs aren't tested._
+
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
@@ -332,6 +336,8 @@ Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. I
 To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system. This tool uses `.bin` files to flash the firmware.
 
 ### macOS and Linux
+
+_Note: M1 macs aren't tested._
 
 Run the following command in your terminal:
 
