@@ -82,7 +82,7 @@ To compile the code for Arduino Mega2560 as an example, first change directory t
 If the command run was successful, output should look like the following:
 
 ```
-paradajz@localhost ~/dev/git/OpenDeck/src master
+paradajz@localhost ~/dev/git/OpenDeck/src
 > make TARGET=mega2560
 Building application...                                                         
 Generating pins...                                                              
