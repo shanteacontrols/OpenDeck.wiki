@@ -145,7 +145,7 @@ Running the same command with sudo:
 Note that in order for upload to work on Windows with WSL 1, Windows 10 April 2018 update or later is required. Once the ArduinoISP is connected to the computer, it will enumerate as serial device/port. Below are examples of typical port names which ArduinoISP uses to enumerate itself, where X can vary:
 
 * Linux: `ttyACMX`
-* WSL 1: `ttySX`
+* WSL 1: `ttySX` (X corresponds with COMX port name from Windows)   
 * macOS: `cu.usbmodemXXX`
 
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
