@@ -96,7 +96,7 @@ Pinout for the entire Mega2560 board can be found [here](https://osoyoo.com/wp-c
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
-It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
+It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux 1 on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
@@ -295,7 +295,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
-It is assumed here Ubuntu 20.04 or higher is used, or alternatively, same versions using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported.
+It is assumed here Ubuntu 20.04 or higher is used. Earlier versions are not supported.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
