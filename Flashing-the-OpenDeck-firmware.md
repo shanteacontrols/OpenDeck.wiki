@@ -15,7 +15,7 @@ _*WSL 1 on Windows is needed for flashing of AVR boards only, for STM32 boards i
     - [Target board pinout](#target-board-pinout)
     - [Arduino Mega](#arduino-mega)
   - [Required packages](#required-packages)
-    - [Ubuntu/WSL 1](#ubuntuwsl1)
+    - [Ubuntu/WSL 1](#ubuntuwsl-1)
     - [macOS](#macos)
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
