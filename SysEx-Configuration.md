@@ -1501,91 +1501,91 @@ Each request sent to board receives response (except for factory reset and reboo
 
 ### Request
 
-Code: `0`
+Code: `00`
 
 Each request to the board *must* contain `REQUEST` (`0`) value in `MESSAGE_STATUS` byte.
 
 ### Response (ACK)
 
-Code: `1`
+Code: `01`
 
 Request was valid if response sets `MESSAGE_STATUS` to ACK (`1`).
 
 ### Status error
 
-Code: `2`
+Code: `02`
 
 This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 ### Handshake error
 
-Code: `3`
+Code: `03`
 
 This error is returned when request is correct, but handshake request hasn't been sent to board (or SysEx connection has been closed).
 
 ### Wish error
 
-Code: `4`
+Code: `04`
 
 This error is returned when `WISH` is anything other than `GET`, `SET` or `BACKUP`.
 
 ### Amount error
 
-Error code: `5`
+Error code: `05`
 
 This error is returned when `AMOUNT` is anything other than `SINGLE` or `ALL`.
 
 ### Block error
 
-Error code: `6`
+Error code: `06`
 
 This error is returned when `BLOCK` byte is incorrect.
 
 ### Section error
 
-Error code: `7`
+Error code: `07`
 
 This error is returned when `SECTION` byte is incorrect.
 
 ### Part error
 
-Code: `8`
+Code: `08`
 
 This error is returned when message part is incorrect.
 
 ### Index error
 
-Error code: `9`
+Error code: `09`
 
 This error is returned when wanted parameter is incorrect.
 
 ### New value error
 
-Error code: `A`
+Error code: `0A`
 
 This error is returned when `NEW_VALUE` is incorrect.
 
 ### Message length error
 
-Error code: `B`
+Error code: `0B`
 
 This error is returned when request is too short.
 
 ### Write error
 
-* Response: `C`
+* Response: `0C`
 
 This error is returned when writing new value to board has failed. This can happen if EEPROM on board is damaged.
 
 ### Not supported error
 
-* Response: `D`
+* Response: `0D`
 
 This error is returned when the requested parameter isn't supported on the board.
 
 ### Read error
 
-* Response: `E`
+* Response: `0E`
 
 This error is returned when the reading of requested index fails.
 
