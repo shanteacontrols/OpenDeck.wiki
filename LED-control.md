@@ -52,8 +52,6 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
 
 Table below is valid for all Multi value control modes. When single color LEDs are used, color is ignored (when not off) so any value which doesn't turn the LED off will turn the LED on.
 
-__Note: Brightness is still work in progress - it is not available yet on any board other than the official v1 board.__
-
 |MIDI value|Color  |Blink speed / timer|Blink speed / MIDI clock|Brightness|
 |----------|-------|-------------------|------------------------|----------|
 |0         |Off    |None               |None                    |None      |
