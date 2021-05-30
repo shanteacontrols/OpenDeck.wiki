@@ -37,8 +37,6 @@ Table of Contents
       - [Reboot](#reboot)
       - [Bootloader mode](#bootloader-mode)
       - [Factory reset](#factory-reset)
-      - [Enable processing](#enable-processing)
-      - [Disable processing](#disable-processing)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
       - [Backup](#backup)
@@ -380,8 +378,6 @@ Custom requests on OpenDeck board are:
 * Reboot
 * Bootloader mode
 * Factory reset
-* Enable processing
-* Disable processing
 * Number of supported presets
 
 #### Firmware version
@@ -495,26 +491,6 @@ When this message is sent to board, the board will restore all configurable para
 
 * Request: `F0 00 53 43 00 00 44 F7`
 * Response: No response
-
-#### Enable processing
-
-`SPECIAL_REQUEST_ID` value : `65`
-
-When this message is sent to board, the data processing of digital inputs and outputs is enabled.
-
-* Request: `F0 00 53 43 00 00 65 F7`
-* Response: `F0 00 53 43 01 00 65 F7`
-
-#### Disable processing
-
-`SPECIAL_REQUEST_ID` value : `64`
-
-When this message is sent to board, the data processing of digital inputs and outputs is disabled.
-
-* Request: `F0 00 53 43 00 00 64 F7`
-* Response: `F0 00 53 43 01 00 64 F7`
-
-*Note: this is not permanent setting - processing is enabled again on next board boot or if enabled via SysEx command.*
 
 #### Number of supported presets
 
