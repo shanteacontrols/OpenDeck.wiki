@@ -13,6 +13,11 @@ Currently supported features on these touchscreens are:
 
 * Indicators - Images on touchscreen can be designed in a way so that there's an "off" screen and "on" screen. Off screen contains elements in "off" state and "on" screen contains elements in "on" state. This scheme can be used to simulate LED behavior. It's important that the elements on both screens are in equal X/Y coordinates in order for this feature to work correctly. See [images for Cardamom controller](https://github.com/paradajz/OpenDeck/tree/master/src/application/io/touchscreen/images/cardamom) as an example of this. As with buttons, firmware makes no distinction between physical LEDs and indicators on touchscreen, so [all available LED options](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) (except for fading and RGB) are also available for touchscreen indicators. As with buttons, Web interface will simply append total number of supported touchscreen indicators to the total number of available LEDs, so configuration is exactly the same as for physical LEDs.
 
+- [Nextion](#nextion)
+- [Upload to display](#upload-to-display)
+  - [USB to serial](#usb-to-serial)
+  - [microSD](#microsd)
+
 ## Nextion
 
 Each Nextion display has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
