@@ -22,6 +22,8 @@ Currently supported features on these touchscreens are:
 
 Each Nextion display has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
 
+### Nextion editor
+
 To start creating the interface for these screens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through [WINE](https://www.winehq.org/) have failed, so Windows is a hard requirement for this.
 
 Once the editor is installed, create a new project from the File menu.
@@ -112,11 +114,11 @@ To make indicator/LED simulation work, a new page should be added with picture e
 
 There is nothing else to configure in the editor for this feature to work.
 
-## Upload to display
+### Upload to display
 
 Uploading can be done either via USB to serial converter or via microSD card.
 
-### USB to serial
+#### USB to serial
 
 Click on upload button in the toolbar.
 
@@ -128,6 +130,6 @@ A new dialog will appear. COM port on which the screen is connected should be se
 
 A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
 
-### microSD
+#### microSD
 
 Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
