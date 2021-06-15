@@ -131,6 +131,9 @@ A new dialog will appear. COM port on which the screen is connected should be se
 
 A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards (official OpenDeck board v2+, Black Pill boards, STM32F4Discovery) support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
 
+* If using USB to serial converter: Connect RX signal from display to TX pin on UART converter. Connect TX signal from display to RX pin on UART converter. Connect display to external power supply. Make sure display and converter share the same GND.
+* If using OpenDeck board with supported CDC mode: follow the connection for your board [on this page](https://github.com/paradajz/OpenDeck/wiki/Connections#touchscreen).
+
 ##### microSD
 
 Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
