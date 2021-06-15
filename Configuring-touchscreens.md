@@ -3,35 +3,35 @@ OpenDeck firmware currently supports touchscreens from the following manufacture
 * Nextion
 * Stone HMI / Viewtech
 
-Both these manufacturers offer similar solutions. They have in common the fact that their displays already come with graphics MCU so there is no need to perform heavy graphical processing in the firmware. The way these displays are controlled is via simple serial commands. They also come with easy to use graphical user interface used to create touchscreen layout.
+Both these manufacturers offer similar solutions. They have in common the fact that their touchscreens already come with graphics MCU so there is no need to perform heavy graphical processing in the firmware. The way these touchscreens are controlled is via simple serial commands. They also come with easy to use graphical user interface used to create touchscreen layout.
 
-_Note: My own experience has shown that for at least DJ purposes, resistive screens are better than capacitive ones. For this kind of need, quite often fast-paced movements towards screen are required to quickly toggle something on or off. Normally when this action is performed, finger is also quickly lifted from the screen. Sadly, capactive screens have issues registering that - often this kind of movement is done without finger being fully on the screen so that it can be registered on capacitive screen, however, on resistive screen the only thing that matters is the pressing force, therefore, they have no issues with registering those kinds of movements._
+_Note: My own experience has shown that for at least DJ purposes, resistive touchscreens are better than capacitive ones. For this kind of need, quite often fast-paced movements towards touchscreen are required to quickly toggle something on or off. Normally when this action is performed, finger is also quickly lifted from the touchscreen. Sadly, capactive touchscreens have issues registering that - often this kind of movement is done without finger being fully on the touchscreen so that it can be registered on capacitive touchscreen, however, on resistive screen the only thing that matters is the pressing force, therefore, they have no issues with registering those kinds of movements._
 
 Currently supported features on these touchscreens are:
 
 * Buttons - touch areas can be defined on touchscreen which then represent buttons in OpenDeck firmware. The firmware makes no distinction between regular, physical buttons and touchscreen buttons - [every single feature](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#button-block) which is available for normal buttons is also available for touchscreen buttons. For official OpenDeck board, total supported amount of touchscreen buttons is [hardcoded to 64](https://github.com/paradajz/OpenDeck/blob/master/targets/opendeck2.yml#L15). Web interface will simply append total number of supported touchscreen buttons to the total number of supported physical buttons, so configuration is exactly the same as for physical buttons.
 
-* Indicators - Images on touchscreen can be designed in a way so that there's an "off" screen and "on" screen. Off screen contains elements in "off" state and "on" screen contains elements in "on" state. This scheme can be used to simulate LED behavior. It's important that the elements on both screens are in equal X/Y coordinates in order for this feature to work correctly. See [images for Cardamom controller](https://github.com/paradajz/OpenDeck/tree/master/bin/touchscreen/img/cardamom) as an example of this. As with buttons, firmware makes no distinction between physical LEDs and indicators on touchscreen, so [all available LED options](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) (except for fading and RGB) are also available for touchscreen indicators. As with buttons, Web interface will simply append total number of supported touchscreen indicators to the total number of available LEDs, so configuration is exactly the same as for physical LEDs.
+* Indicators - Images on touchscreen can be designed in a way so that there's an "off" page and "on" page. Off page contains elements in "off" state and "on" page contains elements in "on" state. This scheme can be used to simulate LED behavior. It's important that the elements on both pages are in equal X/Y coordinates in order for this feature to work correctly. See [images for Cardamom controller](https://github.com/paradajz/OpenDeck/tree/master/bin/touchscreen/img/cardamom) as an example of this. As with buttons, firmware makes no distinction between physical LEDs and indicators on touchscreen, so [all available LED options](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) (except for fading and RGB) are also available for touchscreen indicators. As with buttons, Web interface will simply append total number of supported touchscreen indicators to the total number of available LEDs, so configuration is exactly the same as for physical LEDs.
 
 - [Nextion](#nextion)
   - [Nextion editor](#nextion-editor)
-    - [Upload to display](#upload-to-display)
+    - [Upload to touchscreen](#upload-to-touchscreen)
       - [USB to serial](#usb-to-serial)
       - [microSD](#microsd)
 
 ## Nextion
 
-Each Nextion display has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
+Each Nextion touchscreen has the same instruction set and as far the way they are controlled is concerned, they are all the same. For this reason OpenDeck firmware supports the [entire Nextion line](https://nextion.tech/datasheets/). They come in various sizes and most of them are available as both resistive and capacitive models.
 
 ### Nextion editor
 
-To start creating the interface for these screens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through [WINE](https://www.winehq.org/) have failed, so Windows is a hard requirement for this.
+To start creating the interface for these touchscreens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through [WINE](https://www.winehq.org/) have failed, so Windows is a hard requirement for this.
 
 Once the editor is installed, create a new project from the File menu.
 
 ![](img/nextion_01.png)
 
-On the next screen, choose your Nextion model and screen orientation.
+On the next screen, choose your Nextion model and touchscreen orientation.
 
 ![](img/nextion_02.png)
 
@@ -59,13 +59,13 @@ baud=115200
 page 0                       //Power on start page 0
 ```
 
-This will ensure that the correct baud rate is set once the display is turned on.
+This will ensure that the correct baud rate is set once the touchscreen is turned on.
 
 Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0".
 
 ![](img/nextion_06.png)
 
-Click on "+" sign on the "Page" section to add new page or just edit the first one. Make sure to set "sta" atribute to "no background". Otherwise, screen will first load background and then user image which will slow down its response.
+Click on "+" sign on the "Page" section to add new page or just edit the first one. Make sure to set "sta" atribute to "no background". Otherwise, touchscreen will first load background and then user image which will slow down its response.
 
 ![](img/nextion_13.png)
 
@@ -115,7 +115,7 @@ To make indicator/LED simulation work, a new page should be added with picture e
 
 There is nothing else to configure in the editor for this feature to work.
 
-#### Upload to display
+#### Upload to touchscreen
 
 Uploading can be done either via USB to serial converter or via microSD card.
 
@@ -125,15 +125,15 @@ Click on upload button in the toolbar.
 
 ![](img/nextion_14.png)
 
-A new dialog will appear. COM port on which the screen is connected should be selected. Set the baud rate to 115200.
+A new dialog will appear. COM port on which the touchscreen is connected should be selected. Set the baud rate to 115200.
 
 ![](img/nextion_15.png)
 
-A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards (official OpenDeck board v2+, Black Pill boards, STM32F4Discovery) support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+A USB to serial device is needed in order to connect the touchscreen to the PC. STM32-based OpenDeck boards (official OpenDeck board v2+, Black Pill boards, STM32F4Discovery) support CDC mode in which the board acts as serial bridge. AVR boards (Arduino Mega, Teensy++ 2.0) don't support CDC mode so you have to use USB to serial converter or microSD to flash the touchscreen. Note that the touchscreens work normally with AVR boards after they are flashed. CDC mode can be used to achieve communication with Nextion GUI and touchscreen and can be enabled via the Web interface. For other boards, recommended way of connecting the touchscreen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
 
-* If using USB to serial converter: Connect RX signal from display to TX pin on UART converter. Connect TX signal from display to RX pin on UART converter. Connect display to external power supply. Make sure display and converter share the same GND.
+* If using USB to serial converter: Connect RX signal from display to TX pin on UART converter. Connect TX signal from touchscreen to RX pin on UART converter. Connect touchscreen to external power supply. Make sure touchscreen and converter share the same GND.
 * If using OpenDeck board with supported CDC mode: follow the connection for your board [on this page](https://github.com/paradajz/OpenDeck/wiki/Connections#touchscreen).
 
 ##### microSD
 
-Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
+Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your touchscreen, insert the card to the touchscreen, turn it on and wait until upload is finished. Once finished, turn off the touchscreen, remove the card and turn the touchscreen on again.
