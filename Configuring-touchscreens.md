@@ -129,7 +129,7 @@ A new dialog will appear. COM port on which the screen is connected should be se
 
 ![](img/nextion_15.png)
 
-A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
+A USB to serial device is needed in order to connect the screen to the PC. STM32-based OpenDeck boards (official OpenDeck board v2+, Black Pill boards, STM32F4Discovery) support CDC mode in which the board acts as serial bridge. This mode can be used to achieve communication with Nextion GUI and screen and can be enabled via the Web interface. For other boards, recommended way of connecting the screen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
 
 ##### microSD
 
