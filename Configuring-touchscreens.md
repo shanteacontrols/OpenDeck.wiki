@@ -125,7 +125,7 @@ Click on upload button in the toolbar.
 
 ![](img/nextion_14.png)
 
-A new dialog will appear. COM port on which the screen is connected should be selected. Ignore the baud rate setting here.
+A new dialog will appear. COM port on which the screen is connected should be selected. Set the baud rate to 115200.
 
 ![](img/nextion_15.png)
 
