@@ -125,4 +125,4 @@ A USB to serial device is needed in order to connect the screen to the PC. STM32
 
 ### microSD
 
-Use any microSD card with the maximum capacity of 32GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
+Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the tft file to microSD. Turn off your display, insert the card to the display, turn it on and wait until upload is finished. Once finished, turn off the display, remove the card and turn the display on again.
