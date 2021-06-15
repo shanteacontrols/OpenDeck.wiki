@@ -48,14 +48,14 @@ The table below lists the location of required signals on programmer boards.
 
 | Signal | Pin/Uno | Pin/Leonardo | Pin/Pro Micro | Pin/Mega |
 |--------|---------|--------------|---------------|----------|
-| MOSI   | 11      | 10           | 16            | 51       |
-| MISO   | 12      | 11           | 14            | 50       |
-| SCK    | 13      | 9            | 15            | 52       |
+| MOSI   | 11      | 10*          | 16            | 51       |
+| MISO   | 12      | 11*          | 14            | 50       |
+| SCK    | 13      | 9*           | 15            | 52       |
 | GND    | GND     | GND          | GND           | GND      |
 | 5V     | 5V      | 5V           | 5V            | 5V       |
 | Reset  | 10      | 10           | 10            | 10       |
 
-_Note: Pins 10, 11 and 9 on Arduino Leonardo are located on ICSP header_
+_Note*: Pins 10*, 11* and 9* on Arduino Leonardo are located on ICSP header. Not to be confused with normal pins 10, 11 and 9 on the right header._
 
 Each Arduino board contains ICSP header on which all the listed signals are located, except for the reset signal - for this use case use pin 10. Don't confuse Reset __signal__ with Reset __pin__! Pin 10 is used on all programmer boards as reset __signal__ which is connected to Reset __pin__ on target board, as mentioned in the table below.
 
