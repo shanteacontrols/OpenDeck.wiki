@@ -259,6 +259,8 @@ In this mode, 74HC595 shift registers are used to set LED states. The following 
   * `latch`
   * `enable`
 
+_Note: Pin 10 on all connected shift registers (Reset) must be connected to Vcc._
+
 Complete configuration example of board which uses 2 shift registers for a total of 16 LEDs:
 
 ```
