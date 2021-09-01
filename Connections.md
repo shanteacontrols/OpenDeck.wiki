@@ -937,22 +937,20 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
-| 0     | 17    | GND     | 
-| 1     | 16    | GND     | 
-| 2     | 15    | GND     | 
-| 3     | 14    | GND     | 
-| 4     | 2     | GND     | 
-| 5     | 3     | GND     | 
-| 6     | 4     | GND     | 
-| 7     | 5     | GND     | 
-| 8     | 6     | GND     | 
-| 9     | 7     | GND     | 
-| 10    | 8     | GND     | 
-| 11    | 9     | GND     | 
-| 12    | 10    | GND     | 
-| 13    | 11    | GND     | 
-| 14    | 12    | GND     | 
-| 15    | 13    | GND     | 
+| 0     | 15    | GND     | 
+| 1     | 14    | GND     | 
+| 2     | 2     | GND     | 
+| 3     | 3     | GND     | 
+| 4     | 4     | GND     | 
+| 5     | 5     | GND     | 
+| 6     | 6     | GND     | 
+| 7     | 7     | GND     | 
+| 8     | 8     | GND     | 
+| 9     | 9     | GND     | 
+| 10    | 10    | GND     | 
+| 11    | 11    | GND     | 
+| 12    | 12    | GND     | 
+| 13    | 13    | GND     | 
 
 ### Teensy++ 2.0
 
