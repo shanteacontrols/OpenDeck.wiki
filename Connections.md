@@ -669,14 +669,13 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
  
 | Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------------|-------|-------|-------| 
-| 0               | 3V    | PA1   | GND   | 
-| 1               | 3V    | PA2   | GND   | 
-| 2               | 3V    | PA3   | GND   | 
-| 3               | 3V    | PB0   | GND   | 
-| 4               | 3V    | PB1   | GND   | 
-| 5               | 3V    | PC1   | GND   | 
-| 6               | 3V    | PC2   | GND   | 
-| 7               | 3V    | PC4   | GND   | 
+| 0               | 3V    | PA2   | GND   | 
+| 1               | 3V    | PA3   | GND   | 
+| 2               | 3V    | PB0   | GND   | 
+| 3               | 3V    | PB1   | GND   | 
+| 4               | 3V    | PC1   | GND   | 
+| 5               | 3V    | PC2   | GND   | 
+| 6               | 3V    | PC4   | GND   | 
 
 ### STM32F401 Black Pill
  
