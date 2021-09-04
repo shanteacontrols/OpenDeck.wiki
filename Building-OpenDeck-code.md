@@ -69,7 +69,7 @@ Several binaries are stored with [Git LFS](https://git-lfs.github.com/), but are
 
 # Building the code
 
-OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. To see which targets are available, open `targets` directory in root directory of repository.
+OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. To see which targets are available, open `config/target` directory in root directory of repository.
 
 The following syntax must be used:
 
