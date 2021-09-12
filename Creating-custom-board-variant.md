@@ -33,32 +33,23 @@ In OpenDeck descriptor files, value can be string, in which case double quotatio
 
 ## MCU
 
-The following keys describe the MCU used on custom board:
+For MCU definition, only `mcu` key is used. Allowed values are:
 
-* `arch` - MCU architecture. String. Non-optional. Allowed values are:
-  * `"avr"`
-  * `"stm32"`
-* `mcuFamily` - Line of microcontrollers used. String. Non-optional. Allowed values are:
-  * For `"avr"` arch only `"avr8"` is allowed
-  * For `"stm32"` arch only `"f4"` is allowed
-* `mcu` - MCU model used. String. Non-optional. Allowed values are:
-  * For `"avr"/"avr8"`:
-    * `"atmega16u2"`
-    * `"atmega2560"`
-    * `"at90usb1286"`
-  * For `"stm32"/"f4"`:
-    * `"stm32f405rg"`
-    * `"stm32f407vg"`
-    * `"stm32f401ce"`
-    * `"stm32f411ce"`
+* For `"avr"/"avr8"`:
+  * `"atmega16u2"`
+  * `"atmega2560"`
+  * `"at90usb1286"`
+* For `"stm32"/"f4"`:
+  * `"stm32f405rg"`
+  * `"stm32f407vg"`
+  * `"stm32f401ce"`
+  * `"stm32f411ce"`
 
 Also read more detailed page listing all supported microcontrollers and their peripherals on [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers) wiki page.
 
-Complete example to configure ATmega2560 MCU:
+Example to configure ATmega2560 MCU:
 
 ```
-  arch: "avr"
-  mcuFamily: "avr8"
   mcu: "atmega2560"
 ```
 
