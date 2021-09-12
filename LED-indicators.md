@@ -1,11 +1,18 @@
 OpenDeck firmware supports usage of LED indicators integrated on board. There are several types of indicators:
 
-* USB MIDI input traffic indicator
-* USB MIDI output traffic indicator
-* DIN MIDI input traffic indicator
-* DIN MIDI output traffic indicator
-
-Input indicators are lighted when MIDI traffic is received via USB or DIN MIDI, and output indicators when MIDI traffic is sent from board to either USB or DIN MIDI out.
+* USB input traffic indicator
+  * Incoming MIDI data
+  * Incoming CDC data
+* USB output traffic indicator
+  * Outgoing MIDI data
+  * Outgoing CDC data
+* UART input traffic indicator
+  * Incoming DIN MIDI data
+  * Incoming data from touchscreen
+* UART output traffic indicator
+  * Outgoing DIN MIDI data
+  * Outgoing data for touchscreen
+  * Change in DMX data
 
 If the indicators are present on board and defined via [YAML descriptor](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant), they have the following behavior once the board has been powered on:
 
