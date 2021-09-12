@@ -27,7 +27,7 @@ Each Nextion touchscreen has the same instruction set and as far the way they ar
 
 To start creating the interface for these touchscreens, first download the [Nextion editor](https://nextion.tech/nextion-editor/#section1). Sadly the editor is available for Windows only. All my attempts to make it run through [WINE](https://www.winehq.org/) have failed, so Windows is a hard requirement for this.
 
-Once the editor is installed, create a new project from the File menu.
+Once the editor is installed, create a new project from the `File` menu.
 
 ![](img/nextion_01.png)
 
@@ -37,7 +37,7 @@ On the next screen, choose your Nextion model and touchscreen orientation.
 
 ![](img/nextion_03.png)
 
-After these steps are done, blank project is created. To add images to the project, click on "+" sign in the "Picture" section below the Toolbox. Make sure the added images have the same resolution as the touchscreen which is being used.
+After these steps are done, blank project is created. To add images to the project, click on `+` sign in the `Picture` section below the Toolbox. Make sure the added images have the same resolution as the touchscreen which is being used.
 
 ![](img/nextion_04.png)
 
@@ -45,7 +45,7 @@ After the images have been added, they will be shown in the same section.
 
 ![](img/nextion_05.png)
 
-Click on Program.s tab right next to the Display tab.
+Click on `Program.s` tab right next to the Display tab.
 
 ![](img/nextion_18.png)
 
@@ -61,11 +61,11 @@ page 0                       //Power on start page 0
 
 This will ensure that the correct baud rate is set once the touchscreen is turned on.
 
-Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called "page0".
+Nextion editor has the concept of "pages". Each page is actually a screen on the touchscreen. By default, a single, blank page is created automatically for each new project called `page0`.
 
 ![](img/nextion_06.png)
 
-Click on "+" sign on the "Page" section to add new page or just edit the first one. Make sure to set "sta" atribute to "no background". Otherwise, touchscreen will first load background and then user image which will slow down its response.
+Click on `+` sign on the "Page" section to add new page or just edit the first one. Make sure to set `sta` atribute to `no background`. Otherwise, touchscreen will first load background and then user image which will slow down its response.
 
 ![](img/nextion_13.png)
 
@@ -73,21 +73,21 @@ To add a picture to a page, click on "Picture" element in the toolbox.
 
 ![](img/nextion_07.png)
 
-Picture element called "pic0" will be selected by default. Click on "pic" attribute to select the picture this element will contain and select one of the previously added pictures. Once that is done, full-screen image will appear.
+Picture element called `pic0` will be selected by default. Click on `pic` attribute to select the picture this element will contain and select one of the previously added pictures. Once that is done, full-screen image will appear.
 
 ![](img/nextion_08.png)
 
-To add a button to a page, click on "Hotspot" element in the toolbox.
+To add a button to a page, click on `Hotspot` element in the toolbox.
 
 ![](img/nextion_09.png)
 
-New element will appear on the page called "m0" which can be dragged around and resized. Place it in a location where your button is located and size it properly.
+New element will appear on the page called `m0` which can be dragged around and resized. Place it in a location where your button is located and size it properly.
 
 ![](img/nextion_10.png)
 
-Make sure that "Send component ID" option is turned off for both "Touch press event" and "Touch release event".
+Make sure that `Send component ID` option is turned off for both `Touch press event` and `Touch release event`.
 
-In order to make this element act like a button in OpenDeck firmware, a custom command is used which must be typed in both "Touch press event" and "Touch release event" text boxes.
+In order to make this element act like a button in OpenDeck firmware, a custom command is used which must be typed in both `Touch press event` and `Touch release event` text boxes.
 
 For touch press event, the following command shall be used:
 `printh 65 01 button_index ff ff ff`
@@ -107,7 +107,7 @@ For button 10:
 
 etc.
 
-Make sure button index is unique for each added "Hotspot" element.
+Make sure button index is unique for each added `Hotspot` element.
 
 To make indicator/LED simulation work, a new page should be added with picture element. The image must have exact same layout as the original image, just with elements in either on or off state, depending in which state they are in the first image.
 
@@ -139,7 +139,7 @@ A USB to serial device is needed in order to connect the touchscreen to the PC. 
 
 ##### microSD
 
-Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on File in toolbar, and then select "TFT file output." Save the TFT file to microSD. Turn off your touchscreen, insert the card to the touchscreen, turn it on and wait until upload is finished. Once finished, turn off the touchscreen, remove the card and turn the touchscreen on again.
+Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on `File` in toolbar, and then select `TFT file output`. Save the TFT file to microSD. Turn off your touchscreen, insert the card to the touchscreen, turn it on and wait until upload is finished. Once finished, turn off the touchscreen, remove the card and turn the touchscreen on again.
 
 ### Enable Nextion in web interface
 
