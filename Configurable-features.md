@@ -308,6 +308,8 @@ This section has the following settings:
   * 80%
   * 90%
   * 100%
+* **Initial screen** - Specifies the screen index which will be shown once the board is powered on.
+* **Flashing mode** - Used to bypass communication with the screen to the virtual OpenDeck serial port (CDC). Useful when flashing the screen via Nextion GUI. When enabled, screen is unavailable to MIDI part of the firmware.
 
 ### Icon X position section
 
