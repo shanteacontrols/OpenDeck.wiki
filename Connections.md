@@ -1271,8 +1271,8 @@ _Note: Only boards v2.0 and above are supported._
 |---------|------|
 | Vcc     | +5V* |
 | GND     | GND  |
-| Rx      | 18   |
-| Tx      | 19   |
+| Rx      | 17   |
+| Tx      | 16   |
 
 ### STM32F4DISCOVERY
 
@@ -1315,43 +1315,38 @@ _Note: Only boards v2.0 and above are supported._
 
 | DMX     | Pin                       |
 |---------|---------------------------|
-| Vcc     | +3V                       |
+| +3V     | +3V from analog headers   |
 | GND     | CONN7 pin 3 (bottom)      |
-| Rx      | CONN7 pin 2 (middle)      |
 | Tx      | CONN7 pin 1 (top)         |
 
 ### Arduino Mega2560 / Meduino Mega2560
 
 | DMX     | Pin  |
 |---------|------|
-| Vcc     | +5V* |
+| +3V     | +3V  |
 | GND     | GND  |
-| Rx      | 18   |
-| Tx      | 19   |
+| Tx      | 16   |
 
 ### STM32F4DISCOVERY
 
 | DMX     | Pin  |
 |---------|------|
-| Vcc     | +5V* |
+| +3V     | +3V  |
 | GND     | GND  |
-| Rx      | B10  |
 | Tx      | B11  |
 
 ### STM32F401 Black Pill
 
 | DMX     | Pin  |
 |---------|------|
-| Vcc     | +5V* |
+| +3V     | +3V  |
 | GND     | GND  |
-| Rx      | A9   |
 | Tx      | A10  |
 
 ### STM32F411 Black Pill
 
 | DMX     | Pin  |
 |---------|------|
-| Vcc     | +5V* |
+| +3V     | +3V  |
 | GND     | GND  |
-| Rx      | A9   |
 | Tx      | A10  |
