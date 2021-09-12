@@ -1337,6 +1337,8 @@ List of parameters (`INDEX` value):
 * `0` - Enable touchscreen
 * `1` - Touchscreen model
 * `2` - Touchscreen brightness
+* `3` - Initial screen
+* `4` - Flashing mode
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1354,6 +1356,10 @@ Allowed values (`NEW_VALUE` value):
   * `4` - 80%
   * `5` - 90%
   * `6` - 100%
+* `3` - Initial screen: `0`- `F`
+* `4` - Flashing mode:
+  * `0` - Disabled
+  * `1` - Enabled
 
 #### X position
 
