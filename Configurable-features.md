@@ -84,7 +84,7 @@ This section contains the following parameters related to presets:
 
 This section currently has only one option for DMX:
 
-* **Enable** - Used to enable or disable DMX transmitter. Receiving isn't currently supported. DMX signals are constantly being transmitted through UART. Timing is done in firmware so it does not rely on PC. Open Lighting Architecture (OLA) plugin `usbserial` can be used to interface with OpenDeck since the firmware implements Enttec DMX USB Pro Widget API.
+* **Enable** - Used to enable or disable DMX transmitter. Receiving isn't currently supported. DMX signals are constantly being transmitted through UART. Timing is done in firmware so it does not rely on PC. [Open Lighting Architecture (OLA)](https://www.openlighting.org/) plugin `usbserial` can be used to interface with OpenDeck since the firmware implements Enttec DMX USB Pro Widget API.
 
 ## Button block
 
