@@ -1365,28 +1365,28 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `1`
 * `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `1024` (set depending on screen resolution)
+* `NEW_VALUE` range: `0` - `400` (set depending on screen resolution)
 * Default: `0`
 
 #### Y position
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `600` (set depending on screen resolution)
+* `NEW_VALUE` range: `0` - `258` (set depending on screen resolution)
 * Default: `0`
 
 #### Width position
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `1024` (set depending on screen resolution)
+* `NEW_VALUE` range: `0` - `400` (set depending on screen resolution)
 * Default: `0`
 
 #### Height position
 
 * `SECTION` value: `4`
 * `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `600` (set depending on screen resolution)
+* `NEW_VALUE` range: `0` - `258` (set depending on screen resolution)
 * Default: `0`
 
 #### Screen index of button/icon in on state
