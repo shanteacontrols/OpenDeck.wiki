@@ -85,7 +85,7 @@ Table of Contents
       - [Features](#features)
       - [Settings](#settings)
     + [Touchscreen configuration block](#touchscreen-configuration-block)
-      - [Settings](#global-settings-1)
+      - [Settings](#settings-1)
       - [X position](#x-position)
       - [Y position](#y-position)
       - [Width position](#width-position)
