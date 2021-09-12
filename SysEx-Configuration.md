@@ -1329,7 +1329,7 @@ List of sections (`SECTION` value):
 #### Settings
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `1`
+* `INDEX` range: `0` - `4`
 * `NEW_VALUE` range: Custom for each parameter
 
 List of parameters (`INDEX` value):
