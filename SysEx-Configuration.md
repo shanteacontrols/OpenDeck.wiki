@@ -1316,7 +1316,7 @@ Allowed values (`NEW_VALUE` value):
 
 List of sections (`SECTION` value):
 
-* `0` - Global settings
+* `0` - Settings
 * `1` - X position
 * `2` - Y position
 * `3` - Width
@@ -1326,7 +1326,7 @@ List of sections (`SECTION` value):
 * `7` - Button changes screen
 * `8` - Screen to switch to
 
-#### Global settings
+#### Settings
 
 * `SECTION` value: `0`
 * `INDEX` range: `0` - `1`
