@@ -1301,7 +1301,7 @@ _Note: Only boards v2.0 and above are supported._
 | Rx      | A9   |
 | Tx      | A10  |
 
-## Touchscreen
+## DMX
 
 Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. See the schematic below.
 
