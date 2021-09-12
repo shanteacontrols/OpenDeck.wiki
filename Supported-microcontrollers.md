@@ -28,8 +28,9 @@ This section describes supported microcontrollers which are used for supported O
 * 256kB of Flash memory
 * 8kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
-* 4 UART channels
-* 1 I2C channel
+* Supported interfaces:
+  * 3 UART channels
+  * 1 I2C channel
 
 ### UART pinout
 
@@ -38,7 +39,6 @@ This section describes supported microcontrollers which are used for supported O
 | 0       | E0  | E1 |
 | 1       | D2  | D3 |
 | 2       | H0  | H1 |
-| 3       | J0  | J1 |
 
 ### I2C pinout
 
@@ -53,7 +53,8 @@ This section describes supported microcontrollers which are used for supported O
 * 16kB of Flash memory
 * 0.5kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
-* 1 UART channel
+* Supported interfaces:
+  * 1 UART channel
 
 _Note: recommended to use only as USB link between the MCUs which don't support USB such as ATmega2560 since regular OpenDeck firmware doesn't fit in this MCU._
 
@@ -70,8 +71,9 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 128kB of Flash memory
 * 8kB of RAM
 * Requires 16MHz crystal to run OpenDeck firmware (no other values have been tested)
-* 1 UART channel
-* 1 I2C channel
+* Supported interfaces:
+  * 1 UART channel
+  * 1 I2C channel
 
 ### UART pinout
 
@@ -90,8 +92,9 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 32-bit architecture
 * 1024kB of Flash memory (EEPROM memory is simulated within flash space)
 * 192kB of RAM
-* 6 UART channels
-* 3 I2C channels
+* Supported interfaces:
+  * 6 UART channels
+  * 3 I2C channels
 
 ### UART pinout
 
@@ -117,8 +120,9 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 32-bit architecture
 * 1024kB of Flash memory (EEPROM memory is simulated within flash space)
 * 192kB of RAM
-* 6 UART channels
-* 3 I2C channels
+* Supported interfaces:
+  * 6 UART channels
+  * 3 I2C channels
 
 ### UART pinout
 
@@ -144,8 +148,9 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 32-bit architecture
 * 512kB of Flash memory (EEPROM memory is simulated within flash space)
 * 96kB of RAM
-* 3 UART channels
-* 3 I2C channels
+* Supported interfaces:
+  * 3 UART channels
+  * 3 I2C channels
 
 ### UART pinout
 
@@ -168,8 +173,9 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 * 32-bit architecture
 * 512kB of Flash memory (EEPROM memory is simulated within flash space)
 * 128kB of RAM
-* 3 UART channels
-* 3 I2C channels
+* Supported interfaces:
+  * 3 UART channels
+  * 3 I2C channels
 
 ### UART pinout
 
