@@ -78,10 +78,11 @@ This section will explain how to connect various components to OpenDeck-compatib
 - [DMX](#dmx)
   * [Official OpenDeck board](#official-opendeck-board-9)
   * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-9)
+  * [Teensy++ 2.0](#teensy--20-8)
   * [STM32F4DISCOVERY](#stm32f4discovery-9)
   * [STM32F401 Black Pill](#stm32f401-black-pill-9)
   * [STM32F411 Black Pill](#stm32f411-black-pill-9)
-
+  
 ## Buttons
 
 Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons can be configured to act as latching ones using Web interface (or raw SysEx).
@@ -1326,6 +1327,14 @@ _Note: Only boards v2.0 and above are supported._
 | +3V     | +3V  |
 | GND     | GND  |
 | Tx      | 16   |
+
+### Teensy++ 2.0
+
+| DMX     | Pin  |
+|---------|------|
+| +5V     | +5V  |
+| GND     | GND  |
+| Tx      | PD3  |
 
 ### STM32F4DISCOVERY
 
