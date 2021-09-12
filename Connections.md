@@ -75,6 +75,12 @@ This section will explain how to connect various components to OpenDeck-compatib
   * [STM32F4DISCOVERY](#stm32f4discovery-8)
   * [STM32F401 Black Pill](#stm32f401-black-pill-8)
   * [STM32F411 Black Pill](#stm32f411-black-pill-8)
+- [DMX](#dmx)
+  * [Official OpenDeck board](#official-opendeck-board-9)
+  * [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-9)
+  * [STM32F4DISCOVERY](#stm32f4discovery-9)
+  * [STM32F401 Black Pill](#stm32f401-black-pill-9)
+  * [STM32F411 Black Pill](#stm32f411-black-pill-9)
 
 ## Buttons
 
@@ -1289,6 +1295,61 @@ _Note: Only boards v2.0 and above are supported._
 ### STM32F411 Black Pill
 
 | Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | A9   |
+| Tx      | A10  |
+
+## Touchscreen
+
+Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. See the schematic below.
+
+![DMX schematic](img/dmx.png)
+
+If the schematic above is used, DMX circuitry is fully isolated from the rest of the board.
+
+### Official OpenDeck board
+
+_Note: Only boards v2.0 and above are supported._
+
+| DMX     | Pin                       |
+|---------|---------------------------|
+| Vcc     | +3V                       |
+| GND     | CONN7 pin 3 (bottom)      |
+| Rx      | CONN7 pin 2 (middle)      |
+| Tx      | CONN7 pin 1 (top)         |
+
+### Arduino Mega2560 / Meduino Mega2560
+
+| DMX     | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | 18   |
+| Tx      | 19   |
+
+### STM32F4DISCOVERY
+
+| DMX     | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | B10  |
+| Tx      | B11  |
+
+### STM32F401 Black Pill
+
+| DMX     | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | A9   |
+| Tx      | A10  |
+
+### STM32F411 Black Pill
+
+| DMX     | Pin  |
 |---------|------|
 | Vcc     | +5V* |
 | GND     | GND  |
