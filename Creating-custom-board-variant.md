@@ -68,13 +68,16 @@ Keys listed below can be used to define all MCU peripherals used on custom board
   * `true`
   * `false`
 * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. If unused, don't specify at all. This key has the following sub-keys:
-  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Integer. Must be set if `use` sub-key is set to `true`.
+  * `uartChannel` - Specifies UART channel on MCU on which DIN MIDI is connected to. Integer.
 * `display` - Used to define whether or not the board supports I2C display connection. If unused, don't specify at all. This key has the following sub-keys:
   * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Integer.
 * `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. If unused, don't specify at all. This key has the following sub-keys:
   * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Integer.
+  * `components` - Total number of supported touchscreen component. Touchscreen component can be button, analog input and indicator, all at the same time.
+* `dmx` - Used to define whether or not the board supports DMX transmitter. If unused, don't specify at all. This key has a single key:
+  * `uartChannel` - Specifies UART channel used for DMX transmitter. Integer.
 
-In the example below, USB is enabled, DIN MIDI is used on channel 2, display connection is enabled on I2C channel 0 and touchscreen is disabled:
+In the example below, USB is enabled, DIN MIDI is used on channel 2, display connection is enabled on I2C channel 0 and touchscreen and DMX are disabled:
 
 ```
   usb: true
