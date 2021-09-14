@@ -45,10 +45,19 @@ For MCU definition, only `mcu` key is used. Allowed values are:
 
 Also read more detailed page listing all supported microcontrollers and their peripherals on [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers) wiki page.
 
+Additional important key for MCU is `extClockMhz`. This key defines the value of crystal in Mhz. The value is integer. For AVR MCUs, the only allowed value is 16. For STM32 MCUs, the following values are supported:
+
+* 8
+* 16
+* 25
+
+Make sure to enter the actual value of crystal connected to the MCU. All STM32 boards, regardless of the value of external crystal run on system clock of 84M Hz.
+
 Example to configure ATmega2560 MCU:
 
 ```
   mcu: "atmega2560"
+  extClockMhz: 16
 ```
 
 ## Peripherals
