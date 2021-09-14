@@ -45,6 +45,7 @@ Table of Contents
       - [MIDI features](#midi-features)
       - [MIDI merge](#midi-merge)
       - [Presets](#presets)
+      - [DMX](#dmx)
     + [Button configuration block](#button-configuration-block)
       - [Type](#type)
       - [MIDI message](#midi-message)
@@ -565,13 +566,14 @@ Each block has its own sections for precise determination of parameter user want
 ### Global block
 
 * `BLOCK` value: `0`
-* `SECTION` range: `0` - `2`
+* `SECTION` range: `0` - `3`
 
 List of sections (`SECTION` value):
 
 * `0` - MIDI features
 * `1` - MIDI merge
 * `2` - Presets
+* `3` - DMX
 
 #### MIDI features
 
@@ -625,6 +627,21 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
+
+#### DMX
+
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `0`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Enable
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Enable: `0`- `1`
 
 ### Button configuration block
 
