@@ -112,6 +112,7 @@ Table of Contents
     + [Write error](#write-error)
     + [Not supported error](#not-supported-error)
     + [Read error](#read-error)
+    + [UART allocation error](#uart-allocation-error)
 - [Configuration examples](#configuration-examples)
   * [Single byte protocol variant](#single-byte-protocol-variant)
     + [GET command](#get-command)
@@ -1497,6 +1498,7 @@ Each request sent to board receives response (except for factory reset and reboo
 * `C` - Write error
 * `D` - Not supported error
 * `E` - Read error
+* `80` - UART allocation error
 
 ### Request
 
@@ -1587,6 +1589,12 @@ This error is returned when the requested parameter isn't supported on the board
 * Response: `0E`
 
 This error is returned when the reading of requested index fails.
+
+### UART allocation error
+
+* Response: `80`
+
+This error is returned when UART peripheral sharing the channel with other UART peripheral cannot be enabled because the other peripheral is already initialized.
 
 # Configuration examples
 
