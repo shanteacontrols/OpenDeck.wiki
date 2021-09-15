@@ -73,7 +73,7 @@ Keys listed below can be used to define all MCU peripherals used on custom board
   * `i2cChannel` - Specifies I2C channel on MCU on which display is connected to. Integer.
 * `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. If unused, don't specify at all. This key has the following sub-keys:
   * `uartChannel` - Specifies UART channel on MCU on which touchscreen is connected to. Integer.
-  * `components` - Total number of supported touchscreen component. Touchscreen component can be button, analog input and indicator, all at the same time.
+  * `components` - Total number of supported touchscreen component. Touchscreen component can be button, analog input and indicator, all at the same time. Integer.
 * `dmx` - Used to define whether or not the board supports DMX transmitter. If unused, don't specify at all. This key has a single key:
   * `uartChannel` - Specifies UART channel used for DMX transmitter. Integer.
 
