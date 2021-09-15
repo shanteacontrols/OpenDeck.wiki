@@ -1304,11 +1304,7 @@ _Note: Only boards v2.0 and above are supported._
 
 ## DMX
 
-Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. See the schematic below.
-
-![DMX schematic](img/dmx_sch.png)
-
-If the schematic above is used, DMX circuitry is fully isolated from the rest of the board.
+Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. Currently, none of the supported OpenDeck boards feature DMX connector and the required additional components. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic to be used.
 
 ### Official OpenDeck board
 
