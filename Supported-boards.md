@@ -1,13 +1,13 @@
 The table below contains basic information for all officially supported OpenDeck boards:
 
-| Board                   | Power                       | MCU                   | DIN MIDI | LED indicators | Digital inputs | Digital outputs | Analog inputs | Schematic |
-|-------------------------|-----------------------------|-----------------------|----------|----------------|----------------|-----------------|---------------|-----------|
-| Official OpenDeck board | USB B                       | STM32F405RG        | Yes      | Yes            | Matrix         | Matrix          | Multiplexers  | [Link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/v2.0.1/OpenDeck-r2.0.1.pdf)      |
-| Arduino Mega2560        | USB B, Power jack 7-12V [[1]](#1) | ATmega2560  | Yes [[3]](#3)  | Yes            | Native         | Native          | Native        | [Link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf)      |
-| Teensy++ 2.0            | Mini USB                    | AT90USB1286 | Yes [[3]](#3)  | No             | Native         | Native          | Native        | [Link](https://www.pjrc.com/teensy/schematic2.gif)      |
-| STM32F4 Discovery       | Mini USB [[2]](#2)                | STM32F407VG        | Yes [[4]](#4)  | Yes            | Native         | Native          | Native        | [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf)      |
-| STM32F401 Black Pill    | USB C                       | STM32F401CE        | Yes [[4]](#4)  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CCU6_WeAct_Black_Pill_V1.2.pdf)      |
-| STM32F401 Black Pill    | USB C                       | STM32F411CE        | Yes [[4]](#4)  | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)      |
+| Board                   | Power                             | MCU         | DIN MIDI      | DMX            | LED indicators | Digital inputs | Digital outputs | Analog inputs | Schematic                                                                                                                                                                             |
+|-------------------------|-----------------------------------|-------------|---------------|----------------|----------------|----------------|-----------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Official OpenDeck board | USB B                             | STM32F405RG | Yes           | Yes  [[5]](#5) | Yes            | Matrix         | Matrix          | Multiplexers  | [Link](https://github.com/paradajz/OpenDeck/blob/master/bin/sch/opendeck/v2.0.1/OpenDeck-r2.0.1.pdf)                                                                                  |
+| Arduino Mega2560        | USB B, Power jack 7-12V [[1]](#1) | ATmega2560  | Yes [[3]](#3) | Yes  [[5]](#5) | Yes            | Native         | Native          | Native        | [Link](https://www.arduino.cc/en/uploads/Main/arduino-mega2560_R3-sch.pdf)                                                                                                            |
+| Teensy++ 2.0            | Mini USB                          | AT90USB1286 | Yes [[3]](#3) | Yes  [[5]](#5) | No             | Native         | Native          | Native        | [Link](https://www.pjrc.com/teensy/schematic2.gif)                                                                                                                                    |
+| STM32F4 Discovery       | Mini USB [[2]](#2)                | STM32F407VG | Yes [[4]](#4) | Yes  [[5]](#5) | Yes            | Native         | Native          | Native        | [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf) |
+| STM32F401 Black Pill    | USB C                             | STM32F401CE | Yes [[4]](#4) | Yes  [[5]](#5) | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CCU6_WeAct_Black_Pill_V1.2.pdf)                                                                           |
+| STM32F401 Black Pill    | USB C                             | STM32F411CE | Yes [[4]](#4) | Yes  [[5]](#5) | No             | Native         | Native          | Native        | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)                                                                           |
 ## Notes
 
 ### General
@@ -24,7 +24,7 @@ Normally, this board is powered via mini USB connector present on board, while m
 
 ### 3
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board to use DIN MIDI. The following schematic should be used:
+This board doesn't have DIN MIDI connectors and required additional components so those have to be added to board in order to be used. The following schematic should be used:
 
 ![](img/sch_midi_atmega.png)
 
@@ -32,8 +32,16 @@ Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#di
 
 ### 4
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board to use DIN MIDI. The following schematic should be used:
+This board doesn't have DIN MIDI connectors and required additional components so those have to be added to board in order to be used. The following schematic should be used:
 
 ![](img/sch_midi_stm32.png)
 
 Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) wiki page for correct pinout.
+
+### 5
+
+This board doesn't have DMX connector and required additional components so those have to be added to board in order to be used. The following schematic should be used:
+
+![](img/dmx_sch.png)
+
+Check the [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections#dmx) wiki page for correct pinout.
