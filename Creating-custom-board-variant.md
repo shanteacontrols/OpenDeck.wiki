@@ -17,6 +17,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
   * [Native](#native-2)
   * [4067](#4067)
   * [4051](#4051)
+- [Unused / fixed state pins](#unused-fixed-state-pins)
 - [Examples](#examples)
 - [Building custom configuration](#building-custom-configuration)
 
@@ -465,6 +466,32 @@ analog:
 ### 4051
 
 Exactly the same as [4067](#4067), but without `s3` pin being defined.
+
+## Unused / fixed state pins
+
+Unused or fixed state pins are pins which are initialized on board power on, but aren't used in firmware for any specific function. To define unused pin, `unused-io` key is used. If this key is specified, a list of unused pins and its states is required. Each list entry requires pin port, pin index and mode in which the specified pin should be configured. These modes are the following:
+
+* `out-low` (Output / low)
+* `out-high` (Output / high)
+* `in-pull` (Input / pull-up)
+
+Example configuration:
+
+```
+unused-io:
+  -
+    port: "H"
+    index: 5
+    mode: "out-low"
+  -
+    port: "H"
+    index: 6
+    mode: "out-high"
+  -
+    port: "H"
+    index: 7
+    mode: "in-pull"
+```
 
 ## Examples
 
