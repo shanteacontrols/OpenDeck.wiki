@@ -201,7 +201,7 @@ Complete configuration example of board which uses 6 rows / 8 columns button mat
 
 ## LEDs
 
-There are two groups of LEDs which can be configured on OpenDeck boards: internal and external. Internal LEDs are used to configure integrated LEDs on board which are used to indicate MIDI traffic. External LEDs are LEDs which are connected to the MCU by user. In both modes, the following key can be used:
+There are two groups of LEDs which can be configured on OpenDeck boards: internal and external. Internal LEDs are used to configure integrated LEDs on board which are used to indicate data traffic. For more details about types of traffic and the behavior of indicators, see [LED Indicators page](https://github.com/shanteacontrols/OpenDeck/wiki/LED-indicators). External LEDs are LEDs which are connected to the MCU by user. In both modes, the following key can be used:
 
 * `invert` - Specifies whether to use inverted logic to control LEDs. Boolean. Optional. If set to `true`, high logic signal is used to turn the LED off. If set to `false` or omitted, high logic signal is used to turn the LED on.
 
@@ -350,12 +350,12 @@ If no internal LEDs are used on board, this section can be omitted. Otherwise, t
 
 * `present` - Specifies whether internal LEDs are used or nor. Boolean. If set to `true`, internal LEDs are used.
 * `pins` - Specifies pins on internal LEDs are connected. Pins are split into two groups:
-  * `din` - Specifies LEDs used to indicate DIN MIDI traffic
-  * `usb` - Specifies LEDs used to indicate USB MIDI traffic
+  * `din` - Specifies LEDs used to indicate UART traffic
+  * `usb` - Specifies LEDs used to indicate USB traffic
 
 `din` and `usb` groups are futher split into following groups:
-  * `rx` - Defines LED used to indicate incoming MIDI traffic.
-  * `tx` - Defines LED used to indicate outgoing MIDI traffic.
+  * `rx` - Defines LED used to indicate incoming traffic.
+  * `tx` - Defines LED used to indicate outgoing traffic.
 
 `rx` and `tx` groups require `port` and `index` keys to define pin.
 
