@@ -54,8 +54,8 @@ Paste the following code in this section:
 ```
 //The following code is only run once when power on, and is generally used for global variable definition and power on initialization data
 int sys0=0,sys1=0,sys2=0     //At present, the definition of global variable only supports 4-byte signed integer (int), and other types of global quantity declaration are not supported. If you want to use string type, you can use variable control in the page to implement
-bauds=115200
-baud=115200
+bauds=38400
+baud=38400
 page 0                       //Power on start page 0
 ```
 
@@ -125,7 +125,7 @@ Click on upload button in the toolbar.
 
 ![](img/nextion_14.png)
 
-A new dialog will appear. COM port on which the touchscreen is connected should be selected. Set the baud rate to 115200.
+A new dialog will appear. COM port on which the touchscreen is connected should be selected. Set the baud rate to 38400.
 
 ![](img/nextion_15.png)
 
