@@ -17,7 +17,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
   * [Native](#native-2)
   * [4067](#4067)
   * [4051](#4051)
-- [Unused / fixed state pins](#unused-fixed-state-pins)
+- [Unused / fixed state pins](#unused--fixed-state-pins)
 - [Examples](#examples)
 - [Building custom configuration](#building-custom-configuration)
 
