@@ -63,7 +63,7 @@ source ~/.profile
 OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
-    cd OpenDeck
+    cd OpenDeck/src
 
 Several binaries are stored with [Git LFS](https://git-lfs.github.com/), but are not needed for the build, hence the `GIT_LFS_SKIP_SMUDGE` part.
 
@@ -75,7 +75,7 @@ The following syntax must be used:
 
     make TARGET=<target>
 
-To compile the code for Arduino Mega2560 as an example, first change directory to `OpenDeck/src`. Next, run the following command:
+To compile the code for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck/src`. Next, run the following command:
 
     make TARGET=mega2560
 
