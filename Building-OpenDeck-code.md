@@ -12,7 +12,7 @@ The commands listed below are used to install necessary packages for the build p
 
 ## Ubuntu/WSL
 
-It is assumed here Ubuntu 20.04 is used, or alternatively, same version using [Windows subsystem for Linux on Windows 10](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported, and newer versions aren't tested.
+It is assumed here Ubuntu 20.04 is used, or alternatively, same version using [Windows subsystem for Linux on Windows 10 (version 1)](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported, and newer versions aren't tested.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
