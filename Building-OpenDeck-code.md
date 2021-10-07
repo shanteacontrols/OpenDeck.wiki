@@ -82,35 +82,51 @@ To compile the code for Arduino Mega2560 as an example, make sure the current di
 If the command run was successful, output should look like the following:
 
 ```
-paradajz@localhost ~/dev/git/OpenDeck/src
+paradajz@desktop ~/dev/git/OpenDeck/src
 > make TARGET=mega2560
 Building application...
-Generating board definitions...
-Building: board/gen/mega2560/Pins.cpp
+Generating target definitions...
+Generating HW test config...
+Generating MCU definitions...
+Building: board/gen/target/mega2560/mega2560.cpp
 Building: board/common/Common.cpp
-Building: board/avr/variants/avr8/atmega2560/Common.cpp
+Building: board/arch/avr/variants/avr8/atmega2560/Common.cpp
 Building: board/common/io/Stubs.cpp
-Building: board/avr/common/ISR.cpp
-Building: board/avr/common/Flash.cpp
-Building: board/avr/common/FlashPages.cpp
-Building: board/avr/common/Bootloader.cpp
-Building: board/avr/common/ShiftRegistersWait.cpp
-Building: board/avr/common/Init.cpp
-Building: board/avr/common/NVM.cpp
-Building: board/avr/common/Multiplexer.cpp
-Building: board/common/USBMIDIOverSerial/USBMIDIOverSerial.cpp
-Building: board/avr/uart/UART.cpp
-Building: board/common/uart/UART.cpp
+Building: board/arch/avr/common/ISR.cpp
+Building: board/arch/avr/common/Flash.cpp
+Building: board/arch/avr/common/ShiftRegistersWait.cpp
+Building: board/arch/avr/common/Bootloader.cpp
+Building: board/arch/avr/common/Init.cpp
+Building: board/arch/avr/common/NVM.cpp
+Building: board/arch/avr/common/Multiplexer.cpp
+Building: board/common/comm/USBOverSerial/USBOverSerial.cpp
+Building: board/arch/avr/comm/uart/UART.cpp
+Building: board/common/comm/uart/UART.cpp
 Building: application/main.cpp
 Building: application/database/CustomInit.cpp
 Building: application/database/Database.cpp
 Building: application/system/Set.cpp
 Building: application/system/System.cpp
+Building: application/system/hwa/io/Buttons.cpp
+Building: application/system/hwa/io/Display.cpp
+Building: application/system/hwa/io/CDCPassthrough.cpp
+Building: application/system/hwa/io/Encoders.cpp
+Building: application/system/hwa/io/Touchscreen.cpp
+Building: application/system/hwa/io/Analog.cpp
+Building: application/system/hwa/io/LEDs.cpp
+Building: application/system/hwa/protocol/DMX.cpp
+Building: application/system/hwa/protocol/MIDI.cpp
+Building: application/system/Helpers.cpp
 Building: application/system/Get.cpp
+Building: application/midi/MIDI.cpp
+Building: application/util/messaging/Messaging.cpp
+Building: application/util/scheduler/Scheduler.cpp
+Building: application/util/cinfo/CInfo.cpp
 Building: application/io/common/Common.cpp
 Building: ../modules/sysex/src/SysExConf.cpp
 Building: ../modules/midi/src/MIDI.cpp
 Building: ../modules/dbms/src/LESSDB.cpp
+Building: ../modules/dmxusb/src/DMXUSBWidget.cpp
 Building: application/io/analog/Analog.cpp
 Building: board/common/io/Analog.cpp
 Building: application/io/leds/LEDs.cpp
@@ -124,7 +140,7 @@ Building: application/io/touchscreen/model/nextion/Nextion.cpp
 Building: application/io/display/U8X8/U8X8.cpp
 Building: application/io/display/Display.cpp
 Building: application/io/display/strings/Strings.cpp
-Building: board/avr/i2c/I2C.cpp
+Building: board/arch/avr/comm/i2c/I2C.cpp
 Building: ../modules/u8g2/csrc/u8x8_string.c
 Building: ../modules/u8g2/csrc/u8x8_setup.c
 Building: ../modules/u8g2/csrc/u8x8_u8toa.c
@@ -142,41 +158,41 @@ AVR Memory Usage
 ----------------
 Device: atmega2560
 
-Program:   51338 bytes (19.6% Full)
+Program:   75600 bytes (28.8% Full)
 (.text + .data + .bootloader)
 
-Data:       5668 bytes (69.2% Full)
+Data:       6515 bytes (79.5% Full)
 (.data + .bss + .noinit)
 
 
 Building bootloader...
-Building: board/avr/variants/avr8/atmega2560/Common.cpp
+Building: board/gen/target/mega2560/mega2560.cpp
 Building: board/common/Common.cpp
-Building: board/gen/mega2560/Pins.cpp
+Building: board/arch/avr/variants/avr8/atmega2560/Common.cpp
 Building: board/common/io/Stubs.cpp
 Building: board/common/bootloader/Bootloader.cpp
 Building: board/common/io/Indicators.cpp
-Building: board/avr/common/Bootloader.cpp
-Building: board/avr/common/Init.cpp
-Building: board/avr/common/ShiftRegistersWait.cpp
-Building: board/avr/common/Flash.cpp
-Building: board/avr/common/FlashPages.cpp
+Building: board/arch/avr/common/Bootloader.cpp
+Building: board/arch/avr/common/Init.cpp
+Building: board/arch/avr/common/ShiftRegistersWait.cpp
+Building: board/arch/avr/common/ISR.cpp
+Building: board/arch/avr/common/Flash.cpp
 Building: bootloader/FwSelector/FwSelector.cpp
 Building: bootloader/updater/Updater.cpp
 Building: bootloader/main.cpp
 Building: bootloader/SysExParser/SysExParser.cpp
-Building: board/avr/uart/UART.cpp
-Building: board/common/uart/UART.cpp
-Building: board/common/USBMIDIOverSerial/USBMIDIOverSerial.cpp
+Building: board/arch/avr/comm/uart/UART.cpp
+Building: board/common/comm/uart/UART.cpp
+Building: board/common/comm/USBOverSerial/USBOverSerial.cpp
 Creating executable: build/boot/mega2560/release/mega2560.elf
 AVR Memory Usage
 ----------------
 Device: atmega2560
 
-Program:    4574 bytes (1.7% Full)
+Program:    7818 bytes (3.0% Full)
 (.text + .data + .bootloader)
 
-Data:        807 bytes (9.9% Full)
+Data:       1771 bytes (21.6% Full)
 (.data + .bss + .noinit)
 
 
@@ -184,11 +200,14 @@ Building sysexgen...
 Building: sysexgen/main.cpp
 Creating executable: build/sysexgen/mega2560/release/mega2560.elf
    text	   data	    bss	    dec	    hex	filename
-   8740	    816	    280	   9836	   266c	./build/sysexgen/mega2560/release/mega2560.elf
+   8542	    824	    280	   9646	   25ae	./build/sysexgen/mega2560/release/mega2560.elf
+Building flashgen...
+make[1]: Nothing to be done for 'binary'.
 Merged binary created: ./build/merged/mega2560/release/mega2560.hex
 Creating SysEx file...
-Firmware size is 51340 bytes. Generating SysEx file, please wait...
+Firmware size is 75602 bytes. Generating SysEx file, please wait...
 SysEx file created: ./build/merged/mega2560/release/mega2560.sysex
+
 
 ```
 
