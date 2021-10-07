@@ -27,6 +27,7 @@ _*WSL 1 on Windows is needed for flashing of AVR boards only, for STM32 boards i
   - [Flashing](#flashing-1)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
+- [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
 
 # Flashing AVR boards
 
