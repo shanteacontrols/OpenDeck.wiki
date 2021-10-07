@@ -3,7 +3,7 @@ This document explains how to flash OpenDeck firmware on supported boards.
 Supported operating systems for flashing are:
 
 * Windows 10 (STM32 boards only)
-* Ubuntu 20.04+
+* Ubuntu 20.04
 * macOS 10.15+
 
 - [Flashing AVR boards](#flashing-avr-boards)
