@@ -2,11 +2,9 @@ This document explains how to flash OpenDeck firmware on supported boards.
 
 Supported operating systems for flashing are:
 
-* Windows 10 with [WSL 1 - WSL2 won't work!](https://docs.microsoft.com/en-us/windows/wsl/install-win10) (Ubuntu 20.04)*
+* Windows 10 (STM32 boards only)
 * Ubuntu 20.04+
 * macOS 10.15+
-
-_*WSL 1 on Windows is needed for flashing of AVR boards only, for STM32 boards it is not needed_
 
 - [Flashing AVR boards](#flashing-avr-boards)
   - [Arduino IDE](#arduino-ide)
@@ -32,6 +30,8 @@ _*WSL 1 on Windows is needed for flashing of AVR boards only, for STM32 boards i
 # Flashing AVR boards
 
 In order to program the supported AVR boards, Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
+
+_Note: Flashing AVR boards on Windows isn't supported._
 
 ## Arduino IDE
 
@@ -93,11 +93,11 @@ Pinout for the entire Mega2560 board can be found [here](https://osoyoo.com/wp-c
 
 ## Required packages
 
-### Ubuntu/WSL 1
+### Ubuntu
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
-It is assumed here Ubuntu 20.04 is used, or alternatively, same version using [Windows subsystem for Linux on Windows 10 (version 1)](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Earlier versions are not supported, and newer versions aren't tested.
+It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
@@ -135,19 +135,13 @@ source ~/.profile
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux/WSL 1, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
+`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
     ./scripts/flash.sh
 
 Running the same command with sudo:
 
     sudo ./scripts/flash.sh
-
-Note that in order for upload to work on Windows with WSL 1, Windows 10 April 2018 update or later is required. Once the ArduinoISP is connected to the computer, it will enumerate as serial device/port. Below are examples of typical port names which ArduinoISP uses to enumerate itself, where X can vary:
-
-* Linux: `ttyACMX`
-* WSL 1: `ttySX` (X corresponds with COMX port name from Windows)   
-* macOS: `cu.usbmodemXXX`
 
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
