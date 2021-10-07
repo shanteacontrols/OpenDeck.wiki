@@ -292,7 +292,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
 
-It is assumed here Ubuntu 20.04 or higher is used. Earlier versions are not supported.
+It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
