@@ -502,3 +502,7 @@ Transitioning to dfuMANIFEST state
 You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful.
 
 ![](img/dev_mgr_opendeck.png)
+
+# Flashing STM32F4 Discovery board
+
+This board ships with mass-storage bootloader, which means that once it's plugged into PC via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply copy `discovery.bin` file available from the [Releases](https://github.com/shanteacontrols/OpenDeck/releases) page to the drive. After few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. Note: Both mini and micro USB cables need to be connected from the PC to the board in order to use the board for USB MIDI.
