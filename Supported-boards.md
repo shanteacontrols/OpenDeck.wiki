@@ -10,6 +10,8 @@ The table below contains basic information for all officially supported OpenDeck
 | STM32F401 Black Pill    | USB C                             | STM32F411CE | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 8              | 9               | 9             | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)                                                                           |                                                                       |
 ## Notes
 
+Amount of IO is fixed in hardware only for official OpenDeck board - all the other boards can be modified by editing [YAML configuration](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant) and adding input or output shift registers or multiplexers.
+
 ### General
 
 All OpenDeck-supported boards can run in standalone mode without PC. The boards work normally with external power supply via DC jacks (if present on board) or with standard USB chargers.
