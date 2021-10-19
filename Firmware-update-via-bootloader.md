@@ -33,6 +33,8 @@ If the board has been successfully put into bootloader mode, the following inter
 
 ![](img/btldr_webui_3.png)
 
+Clicking on "Update firmware" will show file-picker using which a .sysex file containing the firmware can be selected. Once selected, this file will be loaded on the board. Depending on the board, firmware update can take up to 2 minutes.
+
 #### SysEx
 
 Check [bootloader mode section](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#bootloader-mode) in SysEx wiki page.
