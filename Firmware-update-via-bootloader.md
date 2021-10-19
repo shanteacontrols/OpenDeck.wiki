@@ -25,7 +25,7 @@ In the "Hardware settings" section of Web configurator, click on Firmware sectio
 
 ![](img/btldr_webui_1.png)
 
-Next, click on "Bootloader mode".
+Next, click on "Bootloader mode". Clicking on "Check for updates" will check if there is a new firmware available. If there is, you can download .sysex file from that screen which contains the latest firmware.
 
 ![](img/btldr_webui_2.png)
 
