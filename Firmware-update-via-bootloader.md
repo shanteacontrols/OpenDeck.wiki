@@ -17,7 +17,7 @@ Most OpenDeck boards have two ways of activating firmware update (bootloader) mo
 
 ### Software-based entry
 
-To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending [special SysEx command](https://github.com/shanteacontrols/OpenDeck/wiki/SysEx-Configuration#bootloader-mode) directly to the board without Web interface.
+To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending special SysEx command directly to the board without Web interface.
 
 #### Web UI
 
