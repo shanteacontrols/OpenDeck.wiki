@@ -1,4 +1,7 @@
-Firmware on boards already loaded with OpenDeck firmware can be updated using built-in bootloader, which eliminates the need for an external tool.
+Firmware on boards already loaded with OpenDeck firmware can be updated using built-in bootloader, which eliminates the need for an external tool. Bootloader is the very first thing running on OpenDeck board which has two functions:
+
+* Bootloader verifies the integrity of the firmware once the board is powered on. If the firmware is corrupted in any way, firmware update mode will become active, but otherwise, normal firmware will run.
+* While the board is in bootloader mode, firmware on the board can be updated.
 
 - [Bootloader entry](#bootloader-entry)
   * [Software-based entry](#software-based-entry)
@@ -9,11 +12,6 @@ Firmware on boards already loaded with OpenDeck firmware can be updated using bu
     + [Arduino Mega](#arduino-mega)
 
 ## Bootloader entry
-
-Bootloader is the very first thing running on OpenDeck board which has two functions:
-
-* Bootloader verifies the integrity of the firmware once the board is powered on. If the firmware is corrupted in any way, firmware update mode will become active, but otherwise, normal firmware will run.
-* While the board is in bootloader mode, firmware on the board can be updated.
 
 Most OpenDeck boards have two ways of activating firmware update (bootloader) mode. First one is through software and is always available if OpenDeck firmware is already loaded on board, and second through hardware. Hardware triggering differs depending on the board - some boards don't have dedicated pin for this. Once the board is in bootloader mode all integrated LEDs on board will be turned on, if those are supported.
 
