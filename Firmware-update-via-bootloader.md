@@ -10,7 +10,7 @@ Firmware on boards already loaded with OpenDeck firmware can be updated using bu
 
 ## Bootloader entry
 
-Most OpenDeck boards have two ways of activating firmware update (bootloader) mode. First one is through software and is always available if OpenDeck firmware is already loaded on board, and second through hardware. Hardware triggering differs depending on the board version and some boards don't have dedicated pin for this. Once the board is in bootloader mode all integrated LEDs on board will be turned on.
+Most OpenDeck boards have two ways of activating firmware update (bootloader) mode. First one is through software and is always available if OpenDeck firmware is already loaded on board, and second through hardware. Hardware triggering differs depending on the board - some boards don't have dedicated pin for this. Once the board is in bootloader mode all integrated LEDs on board will be turned on.
 
 ### Software-based entry
 
