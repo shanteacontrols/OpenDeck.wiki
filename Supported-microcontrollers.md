@@ -186,7 +186,7 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 |---------|-----|-----|
 | 0       | A10 | A9  | 
 | 1       | A3  | A2  | 
-| 2       | B12 | B11 | 
+| 2       | A12 | A11 | 
 
 ### I2C pinout
 
