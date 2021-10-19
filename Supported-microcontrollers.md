@@ -142,7 +142,7 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | B9   | B6  | 
+| 0       | B7   | B6  | 
 | 1       | B11  | B10 | 
 | 2       | C9   | A8  | 
 
