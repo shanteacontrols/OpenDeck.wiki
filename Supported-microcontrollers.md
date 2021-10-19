@@ -20,6 +20,9 @@ This section describes supported microcontrollers which are used for supported O
 - [STM32F411CE](#stm32f411ce)
   * [UART pinout](#uart-pinout-6)
   * [I2C pinout](#i2c-pinout-5)
+- [STM32F407IG](#stm32f407vg)
+  * [UART pinout](#uart-pinout-7)
+  * [I2C pinout](#i2c-pinout-6)
 
 ## ATmega2560
 
@@ -192,3 +195,31 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 | 0       | B7   | B6  | 
 | 1       | B3   | B10 | 
 | 2       | B4   | A8  | 
+
+## STM32F407IG
+
+* 32-bit architecture
+* 1024kB of Flash memory (EEPROM memory is simulated within flash space)
+* 192kB of RAM
+* Supported interfaces:
+  * 6 UART channels
+  * 3 I2C channels
+
+### UART pinout
+
+| Channel | Rx  | Tx  | 
+|---------|-----|-----|
+| 0       | A10 | A9  | 
+| 1       | D6  | D5  | 
+| 2       | B11 | B10 | 
+| 3       | C11 | C10 | 
+| 4       | D2  | C12 | 
+| 5       | C7  | C6  | 
+
+### I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | B7   | B6  | 
+| 1       | F0   | F1 | 
+| 2       | H8   | H7  | 
