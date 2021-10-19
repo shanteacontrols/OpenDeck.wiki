@@ -8,7 +8,7 @@ Lists officially supported OpenDeck boards.
 
 3. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 
-Lists pin-outs and correct way of connecting all supported components.
+Lists pin-outs and correct way of connecting supported components to supported boards.
 
 4. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 
