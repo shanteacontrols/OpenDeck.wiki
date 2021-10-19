@@ -123,7 +123,7 @@ This board doesn't have DIN MIDI connectors and required additional components s
 
 ![](img/sch_midi_atmega.png)
 
-Check the [DIN MIDI connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) section for correct pinout.
+Check the [DIN MIDI connections](Connections#din-midi) section for correct pinout.
 
 ### 4
 
@@ -131,7 +131,7 @@ This board doesn't have DIN MIDI connectors and required additional components s
 
 ![](img/sch_midi_stm32.png)
 
-Check the [DIN MIDI connections](https://github.com/paradajz/OpenDeck/wiki/Connections#din-midi) section for correct pinout.
+Check the [DIN MIDI connections](Connections#din-midi) section for correct pinout.
 
 ### 5
 
@@ -139,7 +139,7 @@ This board doesn't have DMX connector and required additional components so thos
 
 ![](img/dmx_sch.png)
 
-Check the [DMX connections](https://github.com/paradajz/OpenDeck/wiki/Connections#dmx) section for correct pinout.
+Check the [DMX connections](Connections#dmx) section for correct pinout.
 
 # Connections
   
