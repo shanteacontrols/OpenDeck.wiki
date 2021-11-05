@@ -23,7 +23,7 @@ Presets can be changed with encoders if the "Encoding mode" option is set to "Ch
 
 ## Preset indication
 
-Current preset can be indicated with the LEDs connected to the board. LED control type should be set to "Local – Program change" (when using buttons or encoders on board to change the preset) or "MIDI In – Program change" (if using USB MIDI to change the preset). Activation ID should be set to preset which is being indicated (numbering starts from 0).
+Current preset can be indicated with the LEDs connected to the board. LED control type should be set to "Preset change" (when using buttons or encoders on board to change the preset). Activation ID should be set to preset which is being indicated (numbering starts from 0).
 
 ## Caveats
 
