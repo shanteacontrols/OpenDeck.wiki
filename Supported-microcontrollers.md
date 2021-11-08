@@ -59,7 +59,7 @@ This section describes supported microcontrollers which are used for supported O
 * Supported interfaces:
   * 1 UART channel
 
-_Note: recommended to use only as USB link between the MCUs which don't support USB such as ATmega2560 since regular OpenDeck firmware doesn't fit in this MCU._
+_Note: This MCU can only be used as USB link between the MCUs which don't support USB such as ATmega2560 since regular OpenDeck firmware doesn't fit in this MCU._
 
 ### UART pinout
 
@@ -223,3 +223,31 @@ _Note: recommended to use only as USB link between the MCUs which don't support 
 | 0       | B7   | B6  | 
 | 1       | F0   | F1 | 
 | 2       | H8   | H7  | 
+
+## STM32F407VE
+
+* 32-bit architecture
+* 512kB of Flash memory (EEPROM memory is simulated within flash space)
+* 192kB of RAM
+* Supported interfaces:
+  * 6 UART channels
+  * 3 I2C channels
+
+### UART pinout
+
+| Channel | Rx  | Tx  | 
+|---------|-----|-----|
+| 0       | A10 | A9  | 
+| 1       | D6  | D5  | 
+| 2       | D9  | D8  | 
+| 3       | C11 | C10 | 
+| 4       | D2  | C12 | 
+| 5       | C7  | C6  | 
+
+### I2C pinout
+
+| Channel | SDA  | SCL | 
+|---------|------|-----|
+| 0       | B7   | B6  | 
+| 1       | B11  | B10 | 
+| 2       | C9   | A8  | 
