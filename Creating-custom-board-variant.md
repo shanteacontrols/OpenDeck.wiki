@@ -49,6 +49,7 @@ Also read more detailed page listing all supported microcontrollers and their pe
 Additional important key for MCU is `extClockMhz`. This key defines the value of crystal in Mhz. The value is integer. For AVR MCUs, the only allowed value is `16`. For STM32 MCUs, the following values are supported:
 
 * `8`
+* `12`
 * `16`
 * `25`
 
