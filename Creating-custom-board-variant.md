@@ -34,15 +34,7 @@ In OpenDeck descriptor files, value can be string, in which case double quotatio
 
 ## MCU
 
-For MCU definition, only `mcu` key is used. Allowed values are:
-
-* `"atmega16u2"`
-* `"atmega2560"`
-* `"at90usb1286"`
-* `"stm32f405rg"`
-* `"stm32f407vg"`
-* `"stm32f401ce"`
-* `"stm32f411ce"`
+For MCU definition, only `mcu` key is used. Check `[config/mcu](https://github.com/shanteacontrols/OpenDeck/tree/master/config/mcu)` directory for supported microcontrollers. The value of the key can be any filename present in mentioned directory without extension, eg. `stm32f405rg`, `atmega2560` etc.
 
 Also read more detailed page listing all supported microcontrollers and their peripherals on [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers) wiki page.
 
