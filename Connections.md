@@ -3,90 +3,146 @@ This section will explain how to connect various components to OpenDeck-compatib
 # Table of contents
 
 - [Supported boards](#supported-boards)
-  - [Notes](#notes)
+  * [Notes](#notes)
+    + [General](#general)
 - [Connections](#connections)
-  - [Buttons](#buttons)
-    - [Using buttons on analog inputs](#using-buttons-on-analog-inputs)
-    - [Official OpenDeck board](#official-opendeck-board)
+  * [Buttons](#buttons)
+    + [Using buttons on analog inputs](#using-buttons-on-analog-inputs)
+    + [Official OpenDeck board](#official-opendeck-board)
       - [Analog inputs](#analog-inputs)
-        - [Before v2.0](#before-v20)
-        - [v2.0 and above](#v20-and-above)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-      - [Analog inputs](#analog-inputs)
-    - [Teensy++ 2.0](#teensy-20)
-      - [Analog inputs](#analog-inputs)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-      - [Analog inputs](#analog-inputs)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-      - [Analog inputs](#analog-inputs)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-      - [Analog inputs](#analog-inputs)
-  - [Rotary encoders](#rotary-encoders)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [Potentiometers](#potentiometers)
-    - [Official OpenDeck board](#official-opendeck-board)
-      - [Before v2.0](#before-v20)
-      - [v2.0 and above](#v20-and-above)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [FSRs](#fsrs)
-    - [Official OpenDeck board](#official-opendeck-board)
-      - [Before v2.0](#before-v20)
-      - [v2.0 and above](#v20-and-above)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [Single-color LEDs](#single-color-leds)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [RGB LEDs](#rgb-leds)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [Displays](#displays)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [DIN MIDI](#din-midi)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [Touchscreen](#touchscreen)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
-  - [DMX](#dmx)
-    - [Official OpenDeck board](#official-opendeck-board)
-    - [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560)
-    - [Teensy++ 2.0](#teensy-20)
-    - [STM32F4DISCOVERY](#stm32f4discovery)
-    - [STM32F401 Black Pill](#stm32f401-black-pill)
-    - [STM32F411 Black Pill](#stm32f411-black-pill)
+        * [Before v2.0](#before-v20)
+        * [v2.0 and above](#v20-and-above)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560)
+      - [Analog inputs](#analog-inputs-1)
+    + [Teensy++ 2.0](#teensy---20)
+      - [Analog inputs](#analog-inputs-2)
+    + [STM32F4DISCOVERY](#stm32f4discovery)
+      - [Analog inputs](#analog-inputs-3)
+    + [STM32F401 Black Pill](#stm32f401-black-pill)
+      - [Analog inputs](#analog-inputs-4)
+    + [STM32F411 Black Pill](#stm32f411-black-pill)
+      - [Analog inputs](#analog-inputs-5)
+    + [Waveshare Core405R](#waveshare-core405r)
+      - [Analog inputs](#analog-inputs-6)
+    + [Waveshare Core407I](#waveshare-core407i)
+      - [Analog inputs](#analog-inputs-7)
+    + [Waveshare Core407V](#waveshare-core407v)
+      - [Analog inputs](#analog-inputs-8)
+    + [STM32F4VE](#stm32f4ve)
+      - [Analog inputs](#analog-inputs-9)
+    + [TPyBoard](#tpyboard)
+      - [Analog inputs](#analog-inputs-10)
+  * [Rotary encoders](#rotary-encoders)
+    + [Official OpenDeck board](#official-opendeck-board-1)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-1)
+    + [Teensy++ 2.0](#teensy---20-1)
+    + [STM32F4DISCOVERY](#stm32f4discovery-1)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-1)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-1)
+    + [Waveshare Core405R](#waveshare-core405r-1)
+    + [Waveshare Core407I](#waveshare-core407i-1)
+    + [Waveshare Core407V](#waveshare-core407v-1)
+    + [STM32F4VE](#stm32f4ve-1)
+    + [TPyBoard](#tpyboard-1)
+  * [Potentiometers](#potentiometers)
+    + [Official OpenDeck board](#official-opendeck-board-2)
+      - [Before v2.0](#before-v20-1)
+      - [v2.0 and above](#v20-and-above-1)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-2)
+    + [Teensy++ 2.0](#teensy---20-2)
+    + [STM32F4DISCOVERY](#stm32f4discovery-2)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-2)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-2)
+    + [Waveshare Core405R](#waveshare-core405r-2)
+    + [Waveshare Core407I](#waveshare-core407i-2)
+    + [Waveshare Core407V](#waveshare-core407v-2)
+    + [STM32F4VE](#stm32f4ve-2)
+    + [TPyBoard](#tpyboard-2)
+  * [FSRs](#fsrs)
+    + [Official OpenDeck board](#official-opendeck-board-3)
+      - [Before v2.0](#before-v20-2)
+      - [v2.0 and above](#v20-and-above-2)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-3)
+    + [Teensy++ 2.0](#teensy---20-3)
+    + [STM32F4DISCOVERY](#stm32f4discovery-3)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-3)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-3)
+    + [Waveshare Core405R](#waveshare-core405r-3)
+    + [Waveshare Core407I](#waveshare-core407i-3)
+    + [Waveshare Core407V](#waveshare-core407v-3)
+    + [STM32F4VE](#stm32f4ve-3)
+    + [TPyBoard](#tpyboard-3)
+  * [Single-color LEDs](#single-color-leds)
+    + [Official OpenDeck board](#official-opendeck-board-4)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-4)
+    + [Teensy++ 2.0](#teensy---20-4)
+    + [STM32F4DISCOVERY](#stm32f4discovery-4)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-4)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-4)
+    + [Waveshare Core405R](#waveshare-core405r-4)
+    + [Waveshare Core407I](#waveshare-core407i-4)
+    + [Waveshare Core407V](#waveshare-core407v-4)
+    + [STM32F4VE](#stm32f4ve-4)
+    + [TPyBoard](#tpyboard-4)
+  * [RGB LEDs](#rgb-leds)
+    + [Official OpenDeck board](#official-opendeck-board-5)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-5)
+    + [Teensy++ 2.0](#teensy---20-5)
+    + [STM32F4DISCOVERY](#stm32f4discovery-5)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-5)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-5)
+    + [Waveshare Core405R](#waveshare-core405r-5)
+    + [Waveshare Core407I](#waveshare-core407i-5)
+    + [Waveshare Core407V](#waveshare-core407v-5)
+    + [STM32F4VE](#stm32f4ve-5)
+    + [TpyBoard](#tpyboard)
+  * [Displays](#displays)
+    + [Official OpenDeck board](#official-opendeck-board-6)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-6)
+    + [Teensy++ 2.0](#teensy---20-6)
+    + [STM32F4DISCOVERY](#stm32f4discovery-6)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-6)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-6)
+    + [Waveshare Core405R](#waveshare-core405r-6)
+    + [Waveshare Core407I](#waveshare-core407i-6)
+    + [Waveshare Core407V](#waveshare-core407v-6)
+    + [STM32F4VE](#stm32f4ve-6)
+    + [TPyBoard](#tpyboard-5)
+  * [DIN MIDI](#din-midi)
+    + [Official OpenDeck board](#official-opendeck-board-7)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-7)
+    + [Teensy++ 2.0](#teensy---20-7)
+    + [STM32F4DISCOVERY](#stm32f4discovery-7)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-7)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-7)
+    + [Waveshare Core405R](#waveshare-core405r-7)
+    + [Waveshare Core407I](#waveshare-core407i-7)
+    + [Waveshare Core407V](#waveshare-core407v-7)
+    + [STM32F4VE](#stm32f4ve-7)
+    + [TPyBoard](#tpyboard-6)
+  * [Touchscreen](#touchscreen)
+    + [Official OpenDeck board](#official-opendeck-board-8)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-8)
+    + [STM32F4DISCOVERY](#stm32f4discovery-8)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-8)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-8)
+    + [Waveshare Core405R](#waveshare-core405r-8)
+    + [Waveshare Core407I](#waveshare-core407i-8)
+    + [Waveshare Core407V](#waveshare-core407v-8)
+    + [STM32F4VE](#stm32f4ve-8)
+    + [TPyBoard](#tpyboard-7)
+  * [DMX](#dmx)
+    + [Official OpenDeck board](#official-opendeck-board-9)
+    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560---meduino-mega2560-9)
+    + [Teensy++ 2.0](#teensy---20-8)
+    + [STM32F4DISCOVERY](#stm32f4discovery-9)
+    + [STM32F401 Black Pill](#stm32f401-black-pill-9)
+    + [STM32F411 Black Pill](#stm32f411-black-pill-9)
+    + [Waveshare Core405R](#waveshare-core405r-9)
+    + [Waveshare Core407I](#waveshare-core407i-9)
+    + [Waveshare Core407V](#waveshare-core407v-9)
+    + [STM32F4VE](#stm32f4ve-9)
+    + [TPyBoard](#tpyboard-8)
 
 # Supported boards
 
@@ -103,8 +159,8 @@ The table below contains basic information for all officially supported OpenDeck
 | [STM32F401 Black Pill](https://stm32-base.org/boards/STM32F401CCU6-WeAct-Black-Pill-V1.2.html)    | USB C                             | STM32F401CE             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 8              | 9               | 9             | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F401CCU6_WeAct_Black_Pill_V1.2.pdf)                                                                           |   |
 | [STM32F401 Black Pill](https://stm32-base.org/boards/STM32F411CEU6-WeAct-Black-Pill-V2.0)         | USB C                             | STM32F411CE             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 8              | 9               | 9             | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F411CEU6_WeAct_Black_Pill_V2.0.pdf)                                                                           |   |
 | [Waveshare Core405R](https://www.waveshare.com/core405r.htm)                                      | Mini USB                          | STM32F405RG             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 16             | 9               | 16            | [Link](https://www.waveshare.com/w/upload/0/05/CorexxxR-Schematic.pdf)                                                                                                                |   |
-| [Waveshare Core407V](https://www.waveshare.com/core407v.htm)                                      | Mini USB                          | STM32F407VE             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 32             | 24              | 16            | [Link](https://www.waveshare.com/w/upload/5/58/CorexxxV-Schematic.pdf)                                                                                                                |   |
 | [Waveshare Core407I](https://www.waveshare.com/core407i.htm)                                      | Mini USB                          | STM32F407IG             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 64             | 48              | 16            | [Link](https://www.waveshare.com/w/upload/9/9f/CorexxxI-Schematic.pdf)                                                                                                                |   |
+| [Waveshare Core407V](https://www.waveshare.com/core407v.htm)                                      | Mini USB                          | STM32F407VE             | Yes [[4]](#4) | Yes  [[5]](#5) | No             | 32             | 24              | 16            | [Link](https://www.waveshare.com/w/upload/5/58/CorexxxV-Schematic.pdf)                                                                                                                |   |
 | [STM32 F4VE](https://stm32-base.org/boards/STM32F407VET6-STM32-F4VE-V2.0)                         | Mini USB                          | STM32F407VE             | Yes [[4]](#4) | Yes  [[5]](#5) | Yes            | 28             | 18              | 12            | [Link](https://stm32-base.org/assets/pdf/boards/original-schematic-STM32F407VET6-STM32_F4VE_V2.0.pdf)                                                                                 |   |
 | [TPyBoard (PyBoard Clone)](http://www.chinalctech.com/m/view.php?aid=338)                         | Micro USB                         | STM32F405RG             | Yes [[4]](#4) | Yes  [[5]](#5) | Yes            | 8              | 2               | 16            | [Link](http://www.mediafire.com/file/c3uhc337lrucmg6/LC-STM32-python_EN.zip/file)                                                                                                     |   |
 
@@ -506,6 +562,276 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 15       | B0    | GND with 10k resistor | 3V    | 
 | 15       | B1    | GND with 10k resistor | 3V    | 
 
+### Waveshare Core405R
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | B12   | GND   | 
+| 1        | B14   | GND   | 
+| 2        | C8    | GND   | 
+| 3        | A8    | GND   | 
+| 4        | A14   | GND   | 
+| 5        | C10   | GND   | 
+| 6        | C12   | GND   | 
+| 7        | B3    | GND   | 
+| 8        | B13   | GND   | 
+| 9        | B15   | GND   | 
+| 10       | C9    | GND   | 
+| 11       | A13   | GND   | 
+| 12       | A15   | GND   | 
+| 13       | C11   | GND   | 
+| 14       | D2    | GND   | 
+| 15       | B4    | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 16       | A0    | GND with 10k resistor | 3V    | 
+| 17       | A1    | GND with 10k resistor | 3V    | 
+| 18       | A2    | GND with 10k resistor | 3V    | 
+| 19       | A3    | GND with 10k resistor | 3V    | 
+| 20       | A4    | GND with 10k resistor | 3V    | 
+| 21       | A5    | GND with 10k resistor | 3V    | 
+| 22       | A6    | GND with 10k resistor | 3V    | 
+| 23       | A7    | GND with 10k resistor | 3V    | 
+| 24       | B0    | GND with 10k resistor | 3V    | 
+| 25       | B1    | GND with 10k resistor | 3V    | 
+| 26       | C0    | GND with 10k resistor | 3V    | 
+| 27       | C1    | GND with 10k resistor | 3V    | 
+| 28       | C2    | GND with 10k resistor | 3V    | 
+| 29       | C3    | GND with 10k resistor | 3V    | 
+| 30       | C4    | GND with 10k resistor | 3V    | 
+| 31       | C5    | GND with 10k resistor | 3V    | 
+
+### Waveshare Core407I
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | E2    | GND   | 
+| 1        | E3    | GND   | 
+| 2        | E4    | GND   | 
+| 3        | E5    | GND   | 
+| 4        | E6    | GND   | 
+| 5        | I8    | GND   | 
+| 6        | C13   | GND   | 
+| 7        | C14   | GND   | 
+| 8        | C15   | GND   | 
+| 9        | I9    | GND   | 
+| 10       | I10   | GND   | 
+| 11       | I11   | GND   | 
+| 12       | F0    | GND   | 
+| 13       | F1    | GND   | 
+| 14       | F2    | GND   | 
+| 15       | F3    | GND   | 
+| 16       | F4    | GND   | 
+| 17       | F5    | GND   | 
+| 18       | F6    | GND   | 
+| 19       | F7    | GND   | 
+| 20       | F8    | GND   | 
+| 21       | F9    | GND   | 
+| 22       | F10   | GND   | 
+| 23       | H2    | GND   | 
+| 24       | H3    | GND   | 
+| 25       | H4    | GND   | 
+| 26       | H5    | GND   | 
+| 27       | F11   | GND   | 
+| 28       | B2    | GND   | 
+| 29       | F13   | GND   | 
+| 30       | F12   | GND   | 
+| 31       | F15   | GND   | 
+| 32       | F14   | GND   | 
+| 33       | G1    | GND   | 
+| 34       | G0    | GND   | 
+| 35       | E8    | GND   | 
+| 36       | E7    | GND   | 
+| 37       | E10   | GND   | 
+| 38       | E9    | GND   | 
+| 39       | E12   | GND   | 
+| 40       | E11   | GND   | 
+| 41       | E14   | GND   | 
+| 42       | E13   | GND   | 
+| 43       | B10   | GND   | 
+| 44       | E15   | GND   | 
+| 45       | H6    | GND   | 
+| 46       | B11   | GND   | 
+| 47       | H8    | GND   | 
+| 48       | H7    | GND   | 
+| 49       | H10   | GND   | 
+| 50       | H9    | GND   | 
+| 51       | H11   | GND   | 
+| 52       | I7    | GND   | 
+| 53       | I6    | GND   | 
+| 54       | I5    | GND   | 
+| 55       | I4    | GND   | 
+| 56       | E1    | GND   | 
+| 57       | E0    | GND   | 
+| 58       | B9    | GND   | 
+| 59       | B8    | GND   | 
+| 60       | B5    | GND   | 
+| 61       | B4    | GND   | 
+| 62       | B3    | GND   | 
+| 63       | G15   | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 64       | A0    | GND with 10k resistor | 3V    | 
+| 65       | A1    | GND with 10k resistor | 3V    | 
+| 66       | A2    | GND with 10k resistor | 3V    | 
+| 67       | A3    | GND with 10k resistor | 3V    | 
+| 68       | A4    | GND with 10k resistor | 3V    | 
+| 69       | A5    | GND with 10k resistor | 3V    | 
+| 70       | A6    | GND with 10k resistor | 3V    | 
+| 71       | A7    | GND with 10k resistor | 3V    | 
+| 72       | B0    | GND with 10k resistor | 3V    | 
+| 73       | B1    | GND with 10k resistor | 3V    | 
+| 74       | C0    | GND with 10k resistor | 3V    | 
+| 75       | C1    | GND with 10k resistor | 3V    | 
+| 76       | C2    | GND with 10k resistor | 3V    | 
+| 77       | C3    | GND with 10k resistor | 3V    | 
+| 78       | C4    | GND with 10k resistor | 3V    | 
+| 79       | C5    | GND with 10k resistor | 3V    | 
+
+### Waveshare Core407V
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | B12   | GND   | 
+| 1        | B14   | GND   | 
+| 2        | D8    | GND   | 
+| 3        | D10   | GND   | 
+| 4        | D12   | GND   | 
+| 5        | D14   | GND   | 
+| 6        | C8    | GND   | 
+| 7        | A8    | GND   | 
+| 8        | A15   | GND   | 
+| 9        | C11   | GND   | 
+| 10       | D0    | GND   | 
+| 11       | D2    | GND   | 
+| 12       | D4    | GND   | 
+| 13       | D6    | GND   | 
+| 14       | B3    | GND   | 
+| 15       | B5    | GND   | 
+| 16       | B13   | GND   | 
+| 17       | B15   | GND   | 
+| 18       | D9    | GND   | 
+| 19       | D11   | GND   | 
+| 20       | D13   | GND   | 
+| 21       | D15   | GND   | 
+| 22       | C9    | GND   | 
+| 23       | A13   | GND   | 
+| 24       | A14   | GND   | 
+| 25       | C10   | GND   | 
+| 26       | C12   | GND   | 
+| 27       | D1    | GND   | 
+| 28       | D3    | GND   | 
+| 29       | D5    | GND   | 
+| 30       | D7    | GND   | 
+| 31       | B4    | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 32       | A0    | GND with 10k resistor | 3V    | 
+| 33       | A1    | GND with 10k resistor | 3V    | 
+| 34       | A2    | GND with 10k resistor | 3V    | 
+| 35       | A3    | GND with 10k resistor | 3V    | 
+| 36       | A4    | GND with 10k resistor | 3V    | 
+| 37       | A5    | GND with 10k resistor | 3V    | 
+| 38       | A6    | GND with 10k resistor | 3V    | 
+| 39       | A7    | GND with 10k resistor | 3V    | 
+| 40       | B0    | GND with 10k resistor | 3V    | 
+| 41       | B1    | GND with 10k resistor | 3V    | 
+| 42       | C0    | GND with 10k resistor | 3V    | 
+| 43       | C1    | GND with 10k resistor | 3V    | 
+| 44       | C2    | GND with 10k resistor | 3V    | 
+| 45       | C3    | GND with 10k resistor | 3V    | 
+| 46       | C4    | GND with 10k resistor | 3V    | 
+| 47       | C5    | GND with 10k resistor | 3V    | 
+
+### STM32F4VE
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | E2    | GND   | 
+| 1        | E4    | GND   | 
+| 2        | E6    | GND   | 
+| 3        | E3    | GND   | 
+| 4        | E5    | GND   | 
+| 5        | C13   | GND   | 
+| 6        | D7    | GND   | 
+| 7        | D3    | GND   | 
+| 8        | D1    | GND   | 
+| 9        | C12   | GND   | 
+| 10       | C10   | GND   | 
+| 11       | C8    | GND   | 
+| 12       | C6    | GND   | 
+| 13       | D14   | GND   | 
+| 14       | D12   | GND   | 
+| 15       | D10   | GND   | 
+| 16       | D8    | GND   | 
+| 17       | D4    | GND   | 
+| 18       | D2    | GND   | 
+| 19       | D0    | GND   | 
+| 20       | C11   | GND   | 
+| 21       | A15   | GND   | 
+| 22       | C7    | GND   | 
+| 23       | D15   | GND   | 
+| 24       | D13   | GND   | 
+| 25       | D11   | GND   | 
+| 26       | D9    | GND   | 
+| 27       | B15   | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 28       | A0    | GND with 10k resistor | 3V    | 
+| 29       | A1    | GND with 10k resistor | 3V    | 
+| 30       | A2    | GND with 10k resistor | 3V    | 
+| 31       | A3    | GND with 10k resistor | 3V    | 
+| 32       | A4    | GND with 10k resistor | 3V    | 
+| 33       | A5    | GND with 10k resistor | 3V    | 
+| 34       | C0    | GND with 10k resistor | 3V    | 
+| 35       | C1    | GND with 10k resistor | 3V    | 
+| 36       | C2    | GND with 10k resistor | 3V    | 
+| 37       | C3    | GND with 10k resistor | 3V    | 
+| 38       | C4    | GND with 10k resistor | 3V    | 
+| 39       | C5    | GND with 10k resistor | 3V    | 
+
+### TPyBoard
+
+| Button # | Pin 1 | Pin 2 | 
+|----------|-------|-------| 
+| 0        | B8    | GND   | 
+| 1        | B9    | GND   | 
+| 2        | B12   | GND   | 
+| 3        | B13   | GND   | 
+| 4        | B11   | GND   | 
+| 5        | B10   | GND   | 
+| 6        | C13   | GND   | 
+| 7        | B3    | GND   | 
+
+#### Analog inputs
+
+| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+|----------|-------|-----------------------|-------|
+| 8        | A0    | GND with 10k resistor | 3V    | 
+| 9        | A1    | GND with 10k resistor | 3V    | 
+| 10       | A2    | GND with 10k resistor | 3V    | 
+| 11       | A3    | GND with 10k resistor | 3V    | 
+| 12       | A4    | GND with 10k resistor | 3V    | 
+| 13       | A5    | GND with 10k resistor | 3V    | 
+| 14       | C0    | GND with 10k resistor | 3V    | 
+| 15       | C1    | GND with 10k resistor | 3V    | 
+| 16       | C2    | GND with 10k resistor | 3V    | 
+| 17       | C3    | GND with 10k resistor | 3V    | 
+| 18       | C4    | GND with 10k resistor | 3V    | 
+| 19       | C5    | GND with 10k resistor | 3V    | 
+
 ## Rotary encoders
 
 Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be enabled using Web interface (or via raw SysEx). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
@@ -616,6 +942,105 @@ Encoders are connected to same pin headers as buttons (IH1-IH8).
 | 1         | B10   | GND   | B12   | 
 | 2         | B13   | GND   | B14   | 
 | 3         | B15   | GND   | A8    | 
+
+### Waveshare Core405R
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | B12   | GND   | B14   | 
+| 1         | C8    | GND   | A8    | 
+| 2         | A14   | GND   | C10   | 
+| 3         | C12   | GND   | B3    | 
+| 4         | B13   | GND   | B15   | 
+| 5         | C9    | GND   | A13   | 
+| 6         | A15   | GND   | C11   | 
+| 7         | D2    | GND   | B4    | 
+
+### Waveshare Core407I
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | E2    | GND   | E3    | 
+| 1         | E4    | GND   | E5    | 
+| 2         | E6    | GND   | I8    | 
+| 3         | C13   | GND   | C14   | 
+| 4         | C15   | GND   | I9    | 
+| 5         | I10   | GND   | I11   | 
+| 6         | F0    | GND   | F1    | 
+| 7         | F2    | GND   | F3    | 
+| 8         | F4    | GND   | F5    | 
+| 9         | F6    | GND   | F7    | 
+| 10        | F8    | GND   | F9    | 
+| 11        | F10   | GND   | H2    | 
+| 12        | H3    | GND   | H4    | 
+| 13        | H5    | GND   | F11   | 
+| 14        | B2    | GND   | F13   | 
+| 15        | F12   | GND   | F15   | 
+| 16        | F14   | GND   | G1    | 
+| 17        | G0    | GND   | E8    | 
+| 18        | E7    | GND   | E10   | 
+| 19        | E9    | GND   | E12   | 
+| 20        | E11   | GND   | E14   | 
+| 21        | E13   | GND   | B10   | 
+| 22        | E15   | GND   | H6    | 
+| 23        | B11   | GND   | H8    | 
+| 24        | H7    | GND   | H10   | 
+| 25        | H9    | GND   | H11   | 
+| 26        | I7    | GND   | I6    | 
+| 27        | I5    | GND   | I4    | 
+| 28        | E1    | GND   | E0    | 
+| 29        | B9    | GND   | B8    | 
+| 30        | B5    | GND   | B4    | 
+| 31        | B3    | GND   | G15   | 
+
+### Waveshare Core407V
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | B12   | GND   | B14   | 
+| 1         | D8    | GND   | D10   | 
+| 2         | D12   | GND   | D14   | 
+| 3         | C8    | GND   | A8    | 
+| 4         | A15   | GND   | C11   | 
+| 5         | D0    | GND   | D2    | 
+| 6         | D4    | GND   | D6    | 
+| 7         | B3    | GND   | B5    | 
+| 8         | B13   | GND   | B15   | 
+| 9         | D9    | GND   | D11   | 
+| 10        | D13   | GND   | D15   | 
+| 11        | C9    | GND   | A13   | 
+| 12        | A14   | GND   | C10   | 
+| 13        | C12   | GND   | D1    | 
+| 14        | D3    | GND   | D5    | 
+| 15        | D7    | GND   | B4    | 
+
+### STM32F4VE
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | E2   | GND   | E4     | 
+| 1         | E6   | GND   | E3     | 
+| 2         | E5   | GND   | C13    | 
+| 3         | D7   | GND   | D3     | 
+| 4         | D1   | GND   | C12    | 
+| 5         | C10  | GND   | C8     | 
+| 6         | C6   | GND   | D14    | 
+| 7         | D12  | GND   | D10    | 
+| 8         | D8   | GND   | D4     | 
+| 9         | D2   | GND   | D0     | 
+| 10        | C11  | GND   | A15    | 
+| 11        | C7   | GND   | D15    | 
+| 12        | D13  | GND   | D11    | 
+| 13        | D9   | GND   | B15    | 
+
+### TPyBoard
+
+| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------|-------|-------|-------| 
+| 0         | B8    | GND   | B9     | 
+| 0         | B12   | GND   | B13    | 
+| 0         | B11   | GND   | B10    | 
+| 0         | C13   | GND   | B3     | 
 
 ## Potentiometers
 
@@ -779,6 +1204,107 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 7               | 3V    | B0    | GND   | 
 | 8               | 3V    | B1    | GND   | 
 
+### Waveshare Core405R
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A0    | GND   | 
+| 1               | 3V    | A1    | GND   | 
+| 2               | 3V    | A2    | GND   | 
+| 3               | 3V    | A3    | GND   | 
+| 4               | 3V    | A4    | GND   | 
+| 5               | 3V    | A5    | GND   | 
+| 6               | 3V    | A6    | GND   | 
+| 7               | 3V    | A7    | GND   | 
+| 8               | 3V    | B0    | GND   | 
+| 9               | 3V    | B1    | GND   | 
+| 10              | 3V    | C0    | GND   | 
+| 11              | 3V    | C1    | GND   | 
+| 12              | 3V    | C2    | GND   | 
+| 13              | 3V    | C3    | GND   | 
+| 14              | 3V    | C4    | GND   | 
+| 15              | 3V    | C5    | GND   | 
+
+### Waveshare Core407I
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A0    | GND   | 
+| 1               | 3V    | A1    | GND   | 
+| 2               | 3V    | A2    | GND   | 
+| 3               | 3V    | A3    | GND   | 
+| 4               | 3V    | A4    | GND   | 
+| 5               | 3V    | A5    | GND   | 
+| 6               | 3V    | A6    | GND   | 
+| 7               | 3V    | A7    | GND   | 
+| 8               | 3V    | B0    | GND   | 
+| 9               | 3V    | B1    | GND   | 
+| 10              | 3V    | C0    | GND   | 
+| 11              | 3V    | C1    | GND   | 
+| 12              | 3V    | C2    | GND   | 
+| 13              | 3V    | C3    | GND   | 
+| 14              | 3V    | C4    | GND   | 
+| 15              | 3V    | C5    | GND   | 
+
+### Waveshare Core407V
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A0    | GND   | 
+| 1               | 3V    | A1    | GND   | 
+| 2               | 3V    | A2    | GND   | 
+| 3               | 3V    | A3    | GND   | 
+| 4               | 3V    | A4    | GND   | 
+| 5               | 3V    | A5    | GND   | 
+| 6               | 3V    | A6    | GND   | 
+| 7               | 3V    | A7    | GND   | 
+| 8               | 3V    | B0    | GND   | 
+| 9               | 3V    | B1    | GND   | 
+| 10              | 3V    | C0    | GND   | 
+| 11              | 3V    | C1    | GND   | 
+| 12              | 3V    | C2    | GND   | 
+| 13              | 3V    | C3    | GND   | 
+| 14              | 3V    | C4    | GND   | 
+| 15              | 3V    | C5    | GND   | 
+
+### STM32F4VE
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A0    | GND   | 
+| 1               | 3V    | A1    | GND   | 
+| 2               | 3V    | A2    | GND   | 
+| 3               | 3V    | A3    | GND   | 
+| 4               | 3V    | A4    | GND   | 
+| 5               | 3V    | A5    | GND   | 
+| 6               | 3V    | C0    | GND   | 
+| 7               | 3V    | C1    | GND   | 
+| 8               | 3V    | C2    | GND   | 
+| 9               | 3V    | C3    | GND   | 
+| 10              | 3V    | C4    | GND   | 
+| 11              | 3V    | C5    | GND   | 
+
+### TPyBoard
+ 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
+|-----------------|-------|-------|-------| 
+| 0               | 3V    | A0    | GND   | 
+| 1               | 3V    | A1    | GND   | 
+| 2               | 3V    | A2    | GND   | 
+| 3               | 3V    | A3    | GND   | 
+| 4               | 3V    | A4    | GND   | 
+| 5               | 3V    | A5    | GND   | 
+| 6               | 3V    | A6    | GND   | 
+| 7               | 3V    | A7    | GND   | 
+| 8               | 3V    | B0    | GND   | 
+| 9               | 3V    | B1    | GND   | 
+| 10              | 3V    | C0    | GND   | 
+| 11              | 3V    | C1    | GND   | 
+| 12              | 3V    | C2    | GND   | 
+| 13              | 3V    | C3    | GND   | 
+| 14              | 3V    | C4    | GND   | 
+| 15              | 3V    | C5    | GND   | 
+
 ## FSRs
 
 FSR stands for Force Sensitive Resistor. It is a special kind of resistor which changes resistance when force or pressure is applied to it.
@@ -938,6 +1464,107 @@ FSR requires 1k resistor connected between ground and signal pin, the same way a
 | 6     | 3V    | A7   | GND with 1k resistor | 
 | 7     | 3V    | B0   | GND with 1k resistor | 
 | 8     | 3V    | B1   | GND with 1k resistor | 
+
+### Waveshare Core405R
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A0   | GND with 1k resistor | 
+| 1     | 3V    | A1   | GND with 1k resistor | 
+| 2     | 3V    | A2   | GND with 1k resistor | 
+| 3     | 3V    | A3   | GND with 1k resistor | 
+| 4     | 3V    | A4   | GND with 1k resistor | 
+| 5     | 3V    | A5   | GND with 1k resistor | 
+| 6     | 3V    | A6   | GND with 1k resistor | 
+| 7     | 3V    | A7   | GND with 1k resistor | 
+| 8     | 3V    | B0   | GND with 1k resistor | 
+| 9     | 3V    | B1   | GND with 1k resistor | 
+| 10    | 3V    | C0   | GND with 1k resistor | 
+| 11    | 3V    | C1   | GND with 1k resistor | 
+| 12    | 3V    | C2   | GND with 1k resistor | 
+| 13    | 3V    | C3   | GND with 1k resistor | 
+| 14    | 3V    | C4   | GND with 1k resistor | 
+| 15    | 3V    | C5   | GND with 1k resistor | 
+
+### Waveshare Core407I
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A0   | GND with 1k resistor | 
+| 1     | 3V    | A1   | GND with 1k resistor | 
+| 2     | 3V    | A2   | GND with 1k resistor | 
+| 3     | 3V    | A3   | GND with 1k resistor | 
+| 4     | 3V    | A4   | GND with 1k resistor | 
+| 5     | 3V    | A5   | GND with 1k resistor | 
+| 6     | 3V    | A6   | GND with 1k resistor | 
+| 7     | 3V    | A7   | GND with 1k resistor | 
+| 8     | 3V    | B0   | GND with 1k resistor | 
+| 9     | 3V    | B1   | GND with 1k resistor | 
+| 10    | 3V    | C0   | GND with 1k resistor | 
+| 11    | 3V    | C1   | GND with 1k resistor | 
+| 12    | 3V    | C2   | GND with 1k resistor | 
+| 13    | 3V    | C3   | GND with 1k resistor | 
+| 14    | 3V    | C4   | GND with 1k resistor | 
+| 15    | 3V    | C5   | GND with 1k resistor | 
+
+### Waveshare Core407V
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A0   | GND with 1k resistor | 
+| 1     | 3V    | A1   | GND with 1k resistor | 
+| 2     | 3V    | A2   | GND with 1k resistor | 
+| 3     | 3V    | A3   | GND with 1k resistor | 
+| 4     | 3V    | A4   | GND with 1k resistor | 
+| 5     | 3V    | A5   | GND with 1k resistor | 
+| 6     | 3V    | A6   | GND with 1k resistor | 
+| 7     | 3V    | A7   | GND with 1k resistor | 
+| 8     | 3V    | B0   | GND with 1k resistor | 
+| 9     | 3V    | B1   | GND with 1k resistor | 
+| 10    | 3V    | C0   | GND with 1k resistor | 
+| 11    | 3V    | C1   | GND with 1k resistor | 
+| 12    | 3V    | C2   | GND with 1k resistor | 
+| 13    | 3V    | C3   | GND with 1k resistor | 
+| 14    | 3V    | C4   | GND with 1k resistor | 
+| 15    | 3V    | C5   | GND with 1k resistor | 
+
+### STM32F4VE
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A0   | GND with 1k resistor | 
+| 1     | 3V    | A1   | GND with 1k resistor | 
+| 2     | 3V    | A2   | GND with 1k resistor | 
+| 3     | 3V    | A3   | GND with 1k resistor | 
+| 4     | 3V    | A4   | GND with 1k resistor | 
+| 5     | 3V    | A5   | GND with 1k resistor | 
+| 6     | 3V    | C0   | GND with 1k resistor | 
+| 7     | 3V    | C1   | GND with 1k resistor | 
+| 8     | 3V    | C2   | GND with 1k resistor | 
+| 9     | 3V    | C3   | GND with 1k resistor | 
+| 10    | 3V    | C4   | GND with 1k resistor | 
+| 11    | 3V    | C5   | GND with 1k resistor | 
+
+### TPyBoard
+
+| FSR # | Pin 1 | Pin 2 | Pin 2               | 
+|-------|-------|------|----------------------| 
+| 0     | 3V    | A0   | GND with 1k resistor | 
+| 1     | 3V    | A1   | GND with 1k resistor | 
+| 2     | 3V    | A2   | GND with 1k resistor | 
+| 3     | 3V    | A3   | GND with 1k resistor | 
+| 4     | 3V    | A4   | GND with 1k resistor | 
+| 5     | 3V    | A5   | GND with 1k resistor | 
+| 6     | 3V    | A6   | GND with 1k resistor | 
+| 7     | 3V    | A7   | GND with 1k resistor | 
+| 8     | 3V    | B0   | GND with 1k resistor | 
+| 9     | 3V    | B1   | GND with 1k resistor | 
+| 10    | 3V    | C0   | GND with 1k resistor | 
+| 11    | 3V    | C1   | GND with 1k resistor | 
+| 12    | 3V    | C2   | GND with 1k resistor | 
+| 13    | 3V    | C3   | GND with 1k resistor | 
+| 14    | 3V    | C4   | GND with 1k resistor | 
+| 15    | 3V    | C5   | GND with 1k resistor | 
 
 ## Single-color LEDs
 
@@ -1104,6 +1731,142 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 7     | C14   | GND     | 
 | 8     | C15   | GND     | 
 
+### Waveshare Core405R
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | B5    | GND     | 
+| 1     | B8    | GND     | 
+| 2     | B9    | GND     | 
+| 3     | B11   | GND     | 
+| 4     | B2    | GND     | 
+| 5     | C15   | GND     | 
+| 6     | C13   | GND     | 
+| 7     | C10   | GND     | 
+| 8     | C14   | GND     | 
+
+### Waveshare Core407I
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | G14   | GND     | 
+| 1     | G13   | GND     | 
+| 2     | G12   | GND     | 
+| 3     | G11   | GND     | 
+| 4     | G10   | GND     | 
+| 5     | G9    | GND     | 
+| 6     | D7    | GND     | 
+| 7     | D6    | GND     | 
+| 8     | D5    | GND     | 
+| 9     | D4    | GND     | 
+| 10    | D3    | GND     | 
+| 11    | D1    | GND     | 
+| 12    | D0    | GND     | 
+| 13    | A15   | GND     | 
+| 14    | I3    | GND     | 
+| 15    | I2    | GND     | 
+| 16    | I1    | GND     | 
+| 17    | H15   | GND     | 
+| 18    | I0    | GND     | 
+| 19    | H13   | GND     | 
+| 20    | H14   | GND     | 
+| 21    | A10   | GND     | 
+| 22    | A9    | GND     | 
+| 23    | A8    | GND     | 
+| 24    | C9    | GND     | 
+| 25    | C8    | GND     | 
+| 26    | C7    | GND     | 
+| 27    | C6    | GND     | 
+| 28    | G8    | GND     | 
+| 29    | G7    | GND     | 
+| 30    | G6    | GND     | 
+| 31    | G5    | GND     | 
+| 32    | G4    | GND     | 
+| 33    | G3    | GND     | 
+| 34    | G2    | GND     | 
+| 35    | D15   | GND     | 
+| 36    | D14   | GND     | 
+| 37    | D13   | GND     | 
+| 38    | D12   | GND     | 
+| 39    | D11   | GND     | 
+| 40    | D10   | GND     | 
+| 41    | D9    | GND     | 
+| 42    | D8    | GND     | 
+| 43    | B15   | GND     | 
+| 44    | B14   | GND     | 
+| 45    | B13   | GND     | 
+| 46    | B12   | GND     | 
+| 47    | H12   | GND     | 
+
+### Waveshare Core407V
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | B8    | GND     | 
+| 1     | E0    | GND     | 
+| 2     | B9    | GND     | 
+| 3     | B1    | GND     | 
+| 4     | B11   | GND     | 
+| 5     | E15   | GND     | 
+| 6     | E13   | GND     | 
+| 7     | E11   | GND     | 
+| 8     | E9    | GND     | 
+| 9     | E7    | GND     | 
+| 10    | C14   | GND     | 
+| 11    | E5    | GND     | 
+| 12    | E3    | GND     | 
+| 13    | B10   | GND     | 
+| 14    | E14   | GND     | 
+| 15    | E12   | GND     | 
+| 16    | E10   | GND     | 
+| 17    | E8    | GND     | 
+| 18    | B2    | GND     | 
+| 19    | C15   | GND     | 
+| 20    | C13   | GND     | 
+| 21    | E6    | GND     | 
+| 22    | E4    | GND     | 
+| 23    | E2    | GND     | 
+
+### STM32F4VE
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | E7    | GND     | 
+| 1     | E9    | GND     | 
+| 2     | E11   | GND     | 
+| 3     | E13   | GND     | 
+| 4     | E15   | GND     | 
+| 5     | B11   | GND     | 
+| 6     | B13   | GND     | 
+| 7     | B1    | GND     | 
+| 8     | E8    | GND     | 
+| 9     | E10   | GND     | 
+| 10    | E12   | GND     | 
+| 11    | E14   | GND     | 
+| 12    | B10   | GND     | 
+| 13    | B12   | GND     | 
+| 14    | B14   | GND     | 
+| 15    | E1    | GND     | 
+| 16    | B9    | GND     | 
+| 17    | E0    | GND     | 
+
+### TPyBoard
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| LED # | Anode | Cathode | 
+|-------|------ |---------| 
+| 0     | B14    | GND     | 
+| 0     | B15    | GND     | 
+
 ## RGB LEDs
 
 RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
@@ -1193,6 +1956,71 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 1          | B5          | B8            | B9           | GND     | 
 | 2          | C13         | C14           | C15          | GND     | 
 
+### Waveshare Core405R
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | B5          | B8            | B9           | GND     | 
+| 1          | B11         | B2            | C15          | GND     | 
+| 2          | C13         | C10           | C14          | GND     | 
+
+### Waveshare Core407I
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | G14         | G13           | G12          | GND     | 
+| 1          | G11         | G10           | G9           | GND     | 
+| 2          | D7          | D6            | D5           | GND     | 
+| 3          | D4          | D3            | D1           | GND     | 
+| 4          | D0          | A15           | I3           | GND     | 
+| 5          | I2          | I1            | H15          | GND     | 
+| 6          | I0          | H13           | H14          | GND     | 
+| 7          | A10         | A9            | A8           | GND     | 
+| 8          | C9          | C8            | C7           | GND     | 
+| 9          | C6          | G8            | G7           | GND     | 
+| 10         | G6          | G5            | G4           | GND     | 
+| 11         | G3          | G2            | D15          | GND     | 
+| 12         | D14         | D13           | D12          | GND     | 
+| 13         | D11         | D10           | D9           | GND     | 
+| 14         | D8          | B15           | B14          | GND     | 
+| 15         | B13         | B12           | H12          | GND     | 
+
+### Waveshare Core407V
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | B8          | E0            | B9           | GND     | 
+| 0          | E1          | B11           | E15          | GND     | 
+| 0          | E13         | E11           | E9           | GND     | 
+| 0          | E7          | C14           | E5           | GND     | 
+| 0          | E3          | B10           | E14          | GND     | 
+| 0          | E12         | E10           | E8           | GND     | 
+| 0          | B2          | C15           | C13          | GND     | 
+| 0          | E6          | E4            | E2           | GND     | 
+
+### STM32F4VE
+
+__Note: current-limiting resistors are required in order to avoid damage to the board.__
+
+| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
+|------------|-------------|---------------|--------------|---------| 
+| 0          | E7          | E9            | E11          | GND     | 
+| 0          | E13         | E15           | B11          | GND     | 
+| 0          | B13         | B1            | E8           | GND     | 
+| 0          | E10         | E12           | E14          | GND     | 
+| 0          | B10         | B12           | B14          | GND     | 
+| 0          | E1          | B9            | E0           | GND     | 
+
+### TpyBoard
+
+This board doesn't support RGB LEDs in its default configuration.
+
 
 ## Displays
 
@@ -1264,6 +2092,51 @@ _Note: Only boards v2.0 and above are supported._
 | SDA    | SDA     | B7          |
 | SCL    | SCL     | B6          |
 
+### Waveshare Core405R
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
+### Waveshare Core407I
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
+### Waveshare Core407V
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
+### STM32F4VE
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | C9          |
+| SCL    | SCL     | A8          |
+
+### TPyBoard
+
+| Signal | Display | Pin         |
+|--------|---------|-------------|
+| Vcc    | Vcc     | +3V         |
+| GND    | GND     | GND         |
+| SDA    | SDA     | B7          |
+| SCL    | SCL     | B6          |
+
 ## DIN MIDI
 
 ### Official OpenDeck board
@@ -1309,6 +2182,46 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 | MIDI In | MIDI out | 
 |---------|----------|
 | A10     | A9       | 
+
+### Waveshare Core405R
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| B11     | B10      | 
+
+### Waveshare Core407I
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| C11     | C10      | 
+
+### Waveshare Core407V
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| C11     | C10      | 
+
+### STM32F4VE
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| A10     | A9       | 
+
+### TPyBoard
+
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+
+| MIDI In | MIDI out | 
+|---------|----------|
+| C7      | C6       | 
 
 ## Touchscreen
 
@@ -1369,6 +2282,51 @@ _Note: Only boards v2.0 and above are supported._
 | Rx      | A9   |
 | Tx      | A10  |
 
+### Waveshare Core405R
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | C6   |
+| Tx      | C7   |
+
+### Waveshare Core407I
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | C12  |
+| Tx      | D2   |
+
+### Waveshare Core407V
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | C6   |
+| Tx      | C7   |
+
+### STM32F4VE
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | D5   |
+| Tx      | D6   |
+
+### TPyBoard
+
+| Screen  | Pin  |
+|---------|------|
+| Vcc     | +5V* |
+| GND     | GND  |
+| Rx      | C6   |
+| Tx      | C7   |
+
 ## DMX
 
 Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. Currently, none of the supported OpenDeck boards feature DMX connector and the required additional components. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic to be used.
@@ -1422,3 +2380,43 @@ _Note: Only boards v2.0 and above are supported._
 | +3V     | +3V  |
 | GND     | GND  |
 | Tx      | A10  |
+
+### Waveshare Core405R
+
+| DMX     | Pin  |
+|---------|------|
+| +3V     | +3V  |
+| GND     | GND  |
+| Tx      | B10  |
+
+### Waveshare Core407I
+
+| DMX     | Pin  |
+|---------|------|
+| +3V     | +3V  |
+| GND     | GND  |
+| Tx      | C10  |
+
+### Waveshare Core407V
+
+| DMX     | Pin  |
+|---------|------|
+| +3V     | +3V  |
+| GND     | GND  |
+| Tx      | C10  |
+
+### STM32F4VE
+
+| DMX     | Pin  |
+|---------|------|
+| +3V     | +3V  |
+| GND     | GND  |
+| Tx      | A9   |
+
+### TPyBoard
+
+| DMX     | Pin  |
+|---------|------|
+| +3V     | +3V  |
+| GND     | GND  |
+| Tx      | C6   |
