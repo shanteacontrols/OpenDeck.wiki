@@ -50,10 +50,10 @@ Currently supported AVR boards are the following:
 
 In order to program the supported AVR boards, another Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an *programmer* used to flash supported *target* board (this distinction will be used through the steps). Currently supported programmer Arduino boards are the following:
 
-* Arduino Mega2560
 * Arduino Uno
-* Arduino Pro Micro
 * Arduino Leonardo
+* Arduino Pro Micro
+* Arduino Mega2560
 
 Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM). Of all the supported programmer boards, Arduino Leonardo or Pro Micro are recommended. Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well.
 
