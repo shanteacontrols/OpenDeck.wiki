@@ -65,57 +65,57 @@ To start with, make sure Arduino IDE is installed first. Arduino IDE can be down
 
 ![](img/arduinoisp_01_sketch.jpg)
 
-## Wiring
+## Programmer board pins
 
-Before flashing, Arduino programmer board must be connected to the target board. Flashing uses a total of 6 signals (MOSI, MISO, SCK, GND, 5V and Reset). The tables below list the correct way of connecting the pins between the programmer and target board.
+Before flashing, Arduino programmer board must be connected to the target board. Flashing uses a total of 6 signals:
 
-### Programmer board pinout
+* MOSI
+* MISO
+* SCK
+* GND
+* 5V
+* Reset
 
-The table below lists the location of required signals on programmer boards.
+Pictures below have marked required signals on each supported programmer board.
 
-| Signal | Pin/Uno* | Pin/Leonardo | Pin/Pro Micro | Pin/Mega* |
-|--------|----------|--------------|---------------|-----------|
-| MOSI   | 11       | 10*          | 16            | 51        |
-| MISO   | 12       | 11*          | 14            | 50        |
-| SCK    | 13       | 9*           | 15            | 52        |
-| GND    | GND      | GND          | GND           | GND       |
-| 5V     | 5V       | 5V           | 5V            | 5V        |
-| Reset  | 10       | 10           | 10            | 10        |
+_Note 1: There is a difference in Reset signal on programmer board with Reset signal on target board! On all programmer boards pin 10 is used as Reset signal which then connects to actual Reset pin on target board._
 
-_Note 1*: Pins 10*, 11* and 9* on Arduino Leonardo are located on ICSP header. Not to be confused with normal pins 10, 11 and 9 on the right header._
-
-_Note 2* Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well._
+_Note 2: Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well. __Important: If you're using electrolytic capacitor like the one in the picture below, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND.___
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
-_Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
+_Note 3: All pinouts below are modified to show only the required signals from their official documentation. For Arduino boards that's store.arduino.cc and sparkfun.com and for Teensy that's pjrc.com_
 
-Each Arduino board contains ICSP header on which all the listed signals are located, except for the reset signal - for this use case use pin 10. Don't confuse Reset __signal__ with Reset __pin__! Pin 10 is used on all programmer boards as reset __signal__ which is connected to Reset __pin__ on target board, as mentioned in the table below.
+### Arduino Uno
 
-![](img/icsp.jpg "ICSP pinout")
+![](img/avr-programmer-uno.jpg)
 
-### Target board pinout
+### Arduino Leonardo
 
-The table below lists the location of required signals on target boards which will be flashed with OpenDeck firmware.
+![](img/avr-programmer-leonardo.jpg)
 
-| Signal | Pin/Mega2560/ATmega2560 | Pin/Mega2560/ATmega16u2 | Pin/Teensy++ 2.0 |
-|--------|-------------------------|-------------------------|------------------|
-| MOSI   | 51                      | MOSI                    | PB2              |
-| MISO   | 50                      | MISO                    | PB3              |
-| SCK    | 52                      | SCK                     | PB1              |
-| GND    | GND                     | GND                     | GND              |
-| 5V     | 5V                      | 5V                      | 5V               |
-| Reset  | Reset                   | Reset                   | Reset            |
+### Arduino Pro Micro
 
-_Note: don't connect target board to USB to avoid confusion with ports later in the flashing process._
+![](img/avr-programmer-promicro.jpg)
 
-### Arduino Mega
+### Arduino Mega2560
 
-Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. First header is for ATmega16u2, or ATmega8u2 (unsupported) on older Arduino revisions. This MCU is responsible for USB communication between PC and main MCU. Second header is for ATmega2560 (main MCU). **Both MCUs need to be flashed in order for OpenDeck firmware to work.**
+![](img/avr-programmer-mega2560.jpg)
 
-![](img/mega_headers.jpg "Programming headers on Arduino Mega")
 
-Pinout for the entire Mega2560 board can be found [here](https://osoyoo.com/wp-content/uploads/2017/08/arduino_mega_2560_pinout.png).
+### Target board pins
+
+Pictures below have marked required signals on each supported target board.
+
+### Arduino Mega2560
+
+Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between PC and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
+
+![](img/avr-target-mega2560.jpg)
+
+### Teensy++ 2.0
+
+![](img/avr-target-teensy2pp.jpg)
 
 ## Required packages
 
