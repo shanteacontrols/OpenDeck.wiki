@@ -141,7 +141,7 @@ source ~/.profile
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory is designed to guide the user through flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
+`flash.sh` script in `scripts` directory is designed to guide the user through AVR flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
     ./scripts/flash.sh
 
@@ -261,8 +261,6 @@ avrdude: 1 bytes of lock written
 avrdude done.  Thank you.
 ```
 
-**Important: After the flashing, board will initialize the internal EEPROM memory which can take some time. On Arduino Mega the process takes about 10 seconds. It is very important not to turn the board off during this process as the EEPROM memory can get corrupted in this case.**
-
 During the flashing, avrdude can display error like this (it's also present in the example flashing above):
 
     Writing |                                                    | 0% 0.00s ***failed;  
@@ -271,6 +269,13 @@ During the flashing, avrdude can display error like this (it's also present in t
 This error is misleading and can be safely ignored.
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
+
+Default binaries for AVR boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
+
+* ATmega16u2: `mega16u2.hex`
+* ATmega2560: `mega2560.hex`
+* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.hex`
+* Teensy++ 2.0: `teensy2pp.hex`
 
 # Flashing STM32 Black Pill boards
 
