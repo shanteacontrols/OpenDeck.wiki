@@ -42,6 +42,12 @@ Supported operating systems for flashing are:
 
 _Note: Flashing AVR boards on Windows isn't supported._
 
+Currently supported AVR boards are the following:
+
+* Arduino Mega2560 (and the small Meduino variant, exactly the same pinout)
+  * Mux Shield v2 firmware variant which runs on the same board
+* Teensy++ 2.0
+
 In order to program the supported AVR boards, Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
 
 ## Arduino IDE
