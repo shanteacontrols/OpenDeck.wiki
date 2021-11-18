@@ -15,7 +15,7 @@ Supported operating systems for flashing are:
     + [Arduino Mega2560](#arduino-mega2560)
   * [Target board pins](#target-board-pins)
     + [Arduino Mega2560](#arduino-mega2560-1)
-    + [Teensy++ 2.0](#teensy--20)
+    + [Teensy++ 2.0](#teensy-20)
   * [Required packages](#required-packages)
     + [Ubuntu](#ubuntu)
     + [macOS](#macos)
