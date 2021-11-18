@@ -83,7 +83,7 @@ To start with, make sure Arduino IDE is installed first. Arduino IDE can be down
 
 ## Wiring
 
-AVR flashing uses SPI protocol which requires a total of 6 pins which need to be connected between two devices:
+AVR flashing uses a total of 6 pins which need to be connected between two devices:
 
 * MOSI
 * MISO
