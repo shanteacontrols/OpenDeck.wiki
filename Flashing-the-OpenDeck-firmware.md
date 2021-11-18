@@ -59,6 +59,8 @@ Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
+_Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
+
 ## Loading the ArduinoISP sketch to programmer board
 
 **Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the PC.**
@@ -69,7 +71,7 @@ To start with, make sure Arduino IDE is installed first. Arduino IDE can be down
 
 ## Wiring
 
-Before flashing, Arduino as an programmer must be connected to the target board. Flashing uses a total of 6 signals (MOSI, MISO, SCK, GND, 5V and Reset). The tables below list the correct way of connecting the pins between the programmer and target board.
+Before flashing, Arduino programmer board must be connected to the target board. Flashing uses a total of 6 signals (MOSI, MISO, SCK, GND, 5V and Reset). The tables below list the correct way of connecting the pins between the programmer and target board.
 
 ### Programmer board pinout
 
@@ -89,10 +91,6 @@ _Note*: Pins 10*, 11* and 9* on Arduino Leonardo are located on ICSP header. Not
 Each Arduino board contains ICSP header on which all the listed signals are located, except for the reset signal - for this use case use pin 10. Don't confuse Reset __signal__ with Reset __pin__! Pin 10 is used on all programmer boards as reset __signal__ which is connected to Reset __pin__ on target board, as mentioned in the table below.
 
 ![](img/icsp.jpg "ICSP pinout")
-
-If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
-
-_Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
 
 ### Target board pinout
 
