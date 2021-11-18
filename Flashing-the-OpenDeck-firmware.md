@@ -48,7 +48,16 @@ Currently supported AVR boards are the following:
   * Mux Shield v2 firmware variant which runs on the same board
 * Teensy++ 2.0
 
-In order to program the supported AVR boards, another Arduino board "must" (you can also program them with other programmers but that's beyond the scope of this document) be used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
+In order to program the supported AVR boards, another Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an *programmer* used to flash supported *target* board (this distinction will be used through the steps). Currently supported programmer Arduino boards are the following:
+
+* Arduino Mega2560
+* Arduino Uno
+* Arduino Pro Micro
+* Arduino Leonardo
+
+Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM). Of all the supported programmer boards, Arduino Leonardo or Pro Micro are recommended. Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
+
+![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
 ## Arduino IDE
 
@@ -80,8 +89,6 @@ Each Arduino board contains ICSP header on which all the listed signals are loca
 ![](img/icsp.jpg "ICSP pinout")
 
 If Arduino Uno is being used as programmer, 10uF capacitor connected between "Reset pin" and "GND" is needed.
-
-![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
 _Important: If you're using electrolytic capacitor like the one in the picture, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND._
 
