@@ -558,7 +558,7 @@ Before plugging the Core boards to PC, make sure the jumpers on the board match 
 
 ## Flashing
 
-These boards follow the same method of flashing like Black Pill boards (just unlike Black Pill boards, these boards have DFU jumpers instead of buttons). Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
+These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
 
 # Flashing STM32F4 Discovery board
 
