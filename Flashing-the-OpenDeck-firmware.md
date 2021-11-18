@@ -75,7 +75,7 @@ Even though you can use Arduino Uno/Pro Micro/Leonardo as an programmer which wi
 
 ## Loading the ArduinoISP sketch to programmer board
 
-**Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the PC.**
+**Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the computer.**
 
 To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from [official Arduino website](https://www.arduino.cc/en/software). Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
 
@@ -128,7 +128,7 @@ Pictures below have marked required signals on each supported target board.
 
 #### Arduino Mega2560
 
-Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between PC and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
+Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between computer and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
 
 ![](img/avr-target-mega2560.jpg)
 
@@ -181,7 +181,7 @@ source ~/.profile
 
 ## Cloning OpenDeck repository
 
-_If the OpenDeck repository is already cloned to your machine, skip this section._
+_If the OpenDeck repository is already cloned to your computer, skip this section._
 
 Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository:
 
@@ -397,7 +397,7 @@ Download [Particle CLI tools](https://binaries.particle.io/cli/installer/windows
 
 Note: While installing this tool, it will look like it stopped responding for a while. Just leave it until it finishes - it takes a few minutes. At one point it will ask you to install some drivers. Click on yes.
 
-Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
+Connect the Black Pill board to your computer and enter [bootloader mode](#bootloader-mode). 
 
 Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If STM32 BOOTLOADER isn't available, repeat the bootloader mode procedure. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
 
@@ -590,7 +590,7 @@ Make sure to download the required binary (or binaries) before performing the ne
 
 ## Preparation and bootloader mode
 
-Before plugging the Core boards to PC, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. **Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position**.
+Before plugging the Core boards to computer, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. **Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position**.
 
 ### Waveshare Core405R
 
@@ -618,7 +618,7 @@ Default binary for STM32F4 Discovery board provided on [releases page](https://g
 
 ## Bootloader mode and flashing
 
-This board ships with mass-storage bootloader, which means that once it's plugged into PC via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply downloaded binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards#2).
+This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply downloaded binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards#2).
 
 # Flashing STM32F4VE board
 
@@ -636,7 +636,7 @@ To enter bootloader mode on this board, make sure to connect BT0 pin together wi
 
 ![](img/stm32f4ve_btldr_jumper.jpg)
 
-Once those pins are connected, connect the board to the PC and then remove the jumper.
+Once those pins are connected, connect the board to the computer and then remove the jumper.
 
 ## Flashing
 
@@ -658,7 +658,7 @@ To enter bootloader mode on this board, make sure to connect B0 pin together wit
 
 ![](img/tpyboard_btldr_jumper.jpg)
 
-Once those pins are connected, connect the board to the PC and then remove the jumper.
+Once those pins are connected, connect the board to the computer and then remove the jumper.
 
 ## Flashing
 
