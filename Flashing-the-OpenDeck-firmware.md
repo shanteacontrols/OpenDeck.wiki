@@ -542,7 +542,7 @@ Make sure to download the required binary (or binaries) before performing the ne
 
 ## Preparation and bootloader mode
 
-Before plugging the Core boards to PC, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position.
+Before plugging the Core boards to PC, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. **Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position**.
 
 ### Waveshare Core405R
 
