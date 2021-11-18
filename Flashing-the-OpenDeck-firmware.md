@@ -42,6 +42,14 @@ Supported operating systems for flashing are:
 - [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
   * [Getting the binary](#getting-the-binary)
   * [Bootloader mode and flashing](#bootloader-mode-and-flashing)
+- [Flashing STM32F4VE board](#flashing-stm32f4ve-board)
+  * [Getting the binary](#getting-the-binary-1)
+  * [Bootloader mode](#bootloader-mode-1)
+  * [Flashing](#flashing-3)
+- [Flashing TPyBoard board](#flashing-tpyboard-board)
+  * [Getting the binary](#getting-the-binary-2)
+  * [Bootloader mode](#bootloader-mode-2)
+  * [Flashing](#flashing-4)
 
 # Flashing AVR boards
 
