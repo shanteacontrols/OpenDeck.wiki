@@ -61,7 +61,7 @@ Currently supported AVR boards are the following:
   * Mux Shield v2 firmware variant which runs on the same board
 * Teensy++ 2.0
 
-**Important: Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them unless original firmwares and fuse settings are restored. This is beyond the scope of this document.**
+**Important: Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them after the OpenDeck is loaded unless original firmwares and fuse settings are restored. This is beyond the scope of this document.**
 
 In order to program the supported AVR boards, another Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an *programmer* used to flash supported *target* board (this distinction will be used through the steps). Currently supported programmer Arduino boards are the following:
 
