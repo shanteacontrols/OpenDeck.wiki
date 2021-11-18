@@ -522,7 +522,7 @@ File downloaded successfully
 Transitioning to dfuMANIFEST state
 ```
 
-You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful.
+You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful (the name of the device will differ depending on the board you have flashed).
 
 ![](img/dev_mgr_opendeck.png)
 
