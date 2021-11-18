@@ -22,6 +22,7 @@ Supported operating systems for flashing are:
   * [Required packages](#required-packages)
     + [Ubuntu](#ubuntu)
     + [macOS](#macos)
+  * [Cloning OpenDeck repository](#cloning-opendeck-repository)
   * [Getting the binaries](#getting-the-binaries)
   * [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
