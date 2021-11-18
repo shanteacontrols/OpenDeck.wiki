@@ -84,7 +84,7 @@ The table below lists the location of required signals on programmer boards.
 
 _Note 1*: Pins 10*, 11* and 9* on Arduino Leonardo are located on ICSP header. Not to be confused with normal pins 10, 11 and 9 on the right header._
 
-__Note 2* Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well.__
+_Note 2* Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well._
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
