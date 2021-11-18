@@ -48,7 +48,7 @@ Currently supported AVR boards are the following:
   * Mux Shield v2 firmware variant which runs on the same board
 * Teensy++ 2.0
 
-In order to program the supported AVR boards, Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
+In order to program the supported AVR boards, another Arduino board "must" (you can also program them with other programmers but that's beyond the scope of this document) be used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an programmer used to flash AVR microcontrollers. See [Programmer board pinout](#programmer-board-pinout) for a list of supported Arduinos which can be used as programmers. Arduino Leonardo is recommended board since it doesn't require extra 10uF capacitor between Reset pin and GND (it is also much faster due to native USB capability), although any other mentioned board will work as well.
 
 ## Arduino IDE
 
