@@ -81,7 +81,7 @@ Flashing AVR boards uses a total of 6 pins:
 * 5V
 * Reset
 
-MOSI from programmer board goes to MOSI on target board, MISO from programmer board goes to MISO on target board etc.
+MOSI from programmer board goes to MOSI on target board, MISO from programmer board goes to MISO on target board etc. Next sections will show where the required pins are located on each supported programmer and target board.
 
 ### Programmer board pins
 
