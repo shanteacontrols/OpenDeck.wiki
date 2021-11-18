@@ -594,3 +594,47 @@ Default binary for STM32F4 Discovery board provided on [releases page](https://g
 ## Bootloader mode and flashing
 
 This board ships with mass-storage bootloader, which means that once it's plugged into PC via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply downloaded binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards#2).
+
+# Flashing STM32F4VE board
+
+This board has built-in bootloader which can be used to program it without the need for external tool.
+
+![](img/stm32f4ve.jpg)
+
+## Getting the binary
+
+Default binary for STM32F4VE board provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) is named `stm32f4ve.bin`. Make sure to download the required binary before performing the next step.
+
+## Bootloader mode
+
+To enter bootloader mode on this board, make sure to connect BT0 pin together with 3V pin, as shown in the picture below **before turning the board on**.
+
+![](img/stm32f4ve_btldr_jumper.jpg)
+
+Once those pins are connected, connect the board to the PC and then remove the jumper.
+
+## Flashing
+
+This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages-1).
+
+# Flashing TPyBoard board
+
+This board has built-in bootloader which can be used to program it without the need for external tool.
+
+![](img/tpyboard.jpg)
+
+## Getting the binary
+
+Default binary for TPyBoard board provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) is named `tpyboard.bin`. Make sure to download the required binary before performing the next step.
+
+## Bootloader mode
+
+To enter bootloader mode on this board, make sure to connect B0 pin together with 3V pin, as shown in the picture below **before turning the board on**.
+
+![](img/tpyboard_btldr_jumper.jpg)
+
+Once those pins are connected, connect the board to the PC and then remove the jumper.
+
+## Flashing
+
+This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages-1).
