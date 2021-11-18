@@ -8,14 +8,15 @@ Supported operating systems for flashing are:
 
 - [Flashing AVR boards](#flashing-avr-boards)
   * [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
-  * [Programmer board pins](#programmer-board-pins)
-    + [Arduino Uno](#arduino-uno)
-    + [Arduino Leonardo](#arduino-leonardo)
-    + [Arduino Pro Micro](#arduino-pro-micro)
+  * [Wiring](#wiring)
+    + [Programmer board pins](#programmer-board-pins)
+      - [Arduino Uno](#arduino-uno)
+      - [Arduino Leonardo](#arduino-leonardo)
+      - [Arduino Pro Micro](#arduino-pro-micro)
     + [Arduino Mega2560](#arduino-mega2560)
-  * [Target board pins](#target-board-pins)
-    + [Arduino Mega2560](#arduino-mega2560-1)
-    + [Teensy++ 2.0](#teensy-20)
+    + [Target board pins](#target-board-pins)
+      - [Arduino Mega2560](#arduino-mega2560-1)
+      - [Teensy++ 2.0](#teensy-20)
   * [Required packages](#required-packages)
     + [Ubuntu](#ubuntu)
     + [macOS](#macos)
@@ -69,9 +70,9 @@ To start with, make sure Arduino IDE is installed first. Arduino IDE can be down
 
 ![](img/arduinoisp_01_sketch.jpg)
 
-## Programmer board pins
+## Wiring
 
-Before flashing, Arduino programmer board must be connected to the target board. Flashing uses a total of 6 signals:
+Flashing AVR boards uses a total of 6 pins:
 
 * MOSI
 * MISO
@@ -79,6 +80,10 @@ Before flashing, Arduino programmer board must be connected to the target board.
 * GND
 * 5V
 * Reset
+
+MOSI from programmer board goes to MOSI on target board, MISO from programmer board goes to MISO on target board etc.
+
+### Programmer board pins
 
 Pictures below have marked required signals on each supported programmer board.
 
@@ -90,15 +95,15 @@ _Note 2: Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between R
 
 _Note 3: All pinouts below are modified to show only the required signals from their official documentation. For Arduino boards that's [store.arduino.cc](https://store.arduino.cc/) and [sparkfun.com](https://www.sparkfun.com/) and for Teensy that's [pjrc.com](https://www.pjrc.com/)_
 
-### Arduino Uno
+#### Arduino Uno
 
 ![](img/avr-programmer-uno.jpg)
 
-### Arduino Leonardo
+#### Arduino Leonardo
 
 ![](img/avr-programmer-leonardo.jpg)
 
-### Arduino Pro Micro
+#### Arduino Pro Micro
 
 ![](img/avr-programmer-promicro.jpg)
 
@@ -106,18 +111,17 @@ _Note 3: All pinouts below are modified to show only the required signals from t
 
 ![](img/avr-programmer-mega2560.jpg)
 
-
-## Target board pins
+### Target board pins
 
 Pictures below have marked required signals on each supported target board.
 
-### Arduino Mega2560
+#### Arduino Mega2560
 
 Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between PC and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
 
 ![](img/avr-target-mega2560.jpg)
 
-### Teensy++ 2.0
+#### Teensy++ 2.0
 
 ![](img/avr-target-teensy2pp.jpg)
 
