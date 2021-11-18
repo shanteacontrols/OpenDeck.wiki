@@ -61,7 +61,9 @@ Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which
 
 ## Loading the ArduinoISP sketch to programmer board
 
-Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the PC. To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from www.arduino.cc. Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
+**Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the PC.**
+
+To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from www.arduino.cc. Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
 
 ![](img/arduinoisp_01_sketch.jpg)
 
