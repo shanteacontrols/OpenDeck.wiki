@@ -92,7 +92,7 @@ AVR flashing uses a total of 6 pins which need to be connected between two devic
 * 5V
 * Reset
 
-MOSI from programmer board goes to MOSI on target board, MISO from programmer board goes to MISO on target board etc. To connect the signals between programmer and target board standard breadboard cables can be used.
+MOSI from programmer board goes to MOSI on target board, MISO from programmer board goes to MISO on target board etc. All listed pins need to be connected between programmer and target board. For connecting the signals standard breadboard cables can be used (shown on the picture below).
 
 ![](img/breadboard_cables.jpg)
 
