@@ -200,7 +200,7 @@ Running the same command with sudo:
 
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
-```bash
+```
 paradajz@localhost ~/dev/git/OpenDeck master
 > ./scripts/flash.sh                                                                                               
 Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
