@@ -528,7 +528,7 @@ You can verify that the procedure was successful by checking device manager unde
 
 # Flashing Waveshare Core STM32 boards
 
-Just like Black Pill boards, all supported Waveshare Core boards have built-it bootloader which can be used to program them without the need for external tool.
+Just like Black Pill boards, all supported Waveshare Core boards have built-in bootloader which can be used to program them without the need for external tool.
 
 ## Getting the binaries
 
