@@ -137,14 +137,6 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ## Required packages
 
-Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (the command is valid both for Ubuntu and macOS) if you don't already have OpenDeck repository:
-
-```
-cd && \
-GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
-cd OpenDeck
-```
-
 ### Ubuntu
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
@@ -160,7 +152,8 @@ tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
 echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
-source ~/.bashrc
+source ~/.bashrc && \
+sudo apt install git
 ```
 
 ### macOS
@@ -175,7 +168,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-brew install bash findutils coreutils || \
+brew install bash findutils coreutils git || \
 wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
@@ -184,6 +177,18 @@ echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/us
 sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
+
+## Cloning OpenDeck repository
+
+Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository if you don't already have it:
+
+```
+cd && \
+GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
+cd OpenDeck
+```
+
+The command can be used on both Ubuntu and macOS.
 
 ## Getting the binaries
 
