@@ -89,7 +89,7 @@ Pictures below have marked required signals on each supported programmer board.
 
 _Note 1: There is a difference in Reset signal on programmer board with Reset signal on target board! On all programmer boards pin 10 is used as Reset signal which then connects to actual Reset pin on target board._
 
-_Note 2: Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between Reset pin and GND (as shown on the picture below), although any other supported programmer board will work as well. __Important: If you're using electrolytic capacitor like the one in the picture below, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND.___
+_Note 2: Arduino Mega2560 and Arduino Uno require extra 10µF capacitor between Reset pin and GND (as shown on the picture below) when used as programmer board. __Important: If you're using electrolytic capacitor like the one in the picture below, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND.___
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
