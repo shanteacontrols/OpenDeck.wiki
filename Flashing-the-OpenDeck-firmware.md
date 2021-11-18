@@ -61,7 +61,7 @@ Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which
 
 **Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the PC.**
 
-To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from www.arduino.cc. Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
+To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from [official Arduino website](https://www.arduino.cc/en/software). Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
 
 ![](img/arduinoisp_01_sketch.jpg)
 
@@ -84,7 +84,7 @@ _Note 2: Arduino Mega2560 and Arduino Uno require extra 10uF capacitor between R
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
-_Note 3: All pinouts below are modified to show only the required signals from their official documentation. For Arduino boards that's store.arduino.cc and sparkfun.com and for Teensy that's pjrc.com_
+_Note 3: All pinouts below are modified to show only the required signals from their official documentation. For Arduino boards that's [store.arduino.cc](https://store.arduino.cc/) and [sparkfun.com](https://www.sparkfun.com/) and for Teensy that's [pjrc.com](https://www.pjrc.com/)_
 
 ### Arduino Uno
 
