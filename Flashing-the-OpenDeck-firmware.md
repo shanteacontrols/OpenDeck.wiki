@@ -192,7 +192,10 @@ Make sure to download the required binary (or binaries) before performing the ne
 
 `flash.sh` script in `scripts` directory is designed to guide the user through AVR flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
 
-    ./scripts/flash.sh
+```bash
+paradajz@localhost ~/dev/git/OpenDeck master
+> ./scripts/flash.sh 
+```
 
 Running the same command with sudo:
 
@@ -200,7 +203,7 @@ Running the same command with sudo:
 
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
-```
+```bash
 paradajz@localhost ~/dev/git/OpenDeck master
 > ./scripts/flash.sh                                                                                               
 Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
