@@ -204,7 +204,7 @@ Make sure to download the required binary (or binaries) before performing the ne
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory is designed to guide the user through AVR flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck directory):
+`flash.sh` script in `scripts` directory is designed to guide the user through AVR flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck repository directory):
 
     ./scripts/flash.sh
 
