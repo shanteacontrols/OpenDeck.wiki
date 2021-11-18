@@ -307,7 +307,7 @@ During the flashing, avrdude can display error like this (it's also present in t
 
 This error is misleading and can be safely ignored.
 
-If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
+If you get errors that target isn't responding, double check the wiring between the target board and programmer board.
 
 # Flashing STM32 Black Pill boards
 
