@@ -198,7 +198,7 @@ Running the same command with sudo:
 
     sudo ./scripts/flash.sh
 
-Flashing of ATmega16u2 MCU on Arduino Mega board is shown below. Parts in **bold** are things you need to input when asked.
+Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
 ```
 paradajz@localhost ~/dev/git/OpenDeck master
@@ -213,7 +213,7 @@ Please select AVR MCU you want to flash and then press enter:
      1  at90usb1286                                                                                                
      2  atmega2560                                                                                                 
      3  atmega16u2                                                                                                 
-Board number: **3**                                                                                                    
+Board number: 3                                                                                                  
                                                                                                                    
 Please wait...                                                                                                     
 
@@ -223,7 +223,7 @@ download appropriate .hex file: https://github.com/paradajz/OpenDeck/releases
 .hex file can be found in release assets.
 
 Tip: you can also drag .hex file to the terminal - path to the binary will be printed.
-Path: **'/home/paradajz/Downloads/mega16u2.hex'**
+Path: '/home/paradajz/Downloads/mega16u2.hex'
 Connect programmer to programming header on the board and then press enter.
 
 
