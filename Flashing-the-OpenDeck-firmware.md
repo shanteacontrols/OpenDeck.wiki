@@ -13,7 +13,7 @@ Supported operating systems for flashing are:
     - [Target board pinout](#target-board-pinout)
     - [Arduino Mega](#arduino-mega)
   - [Required packages](#required-packages)
-    - [Ubuntu/WSL 1](#ubuntuwsl-1)
+    - [Ubuntu](#ubuntu)
     - [macOS](#macos)
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
@@ -22,9 +22,15 @@ Supported operating systems for flashing are:
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
-  - [Flashing](#flashing-1)
+  - [Flashing](#flashing)
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
+- [Flashing Waveshare Core STM32 boards](#flashing-waveshare-core-stm32-boards)
+  - [Preparation and bootloader entry](#preparation-and-bootloader-entry)
+    - [Waveshare Core405R](#waveshare-core405r)
+    - [Waveshare Core407I](#waveshare-core407i)
+    - [Waveshare Core407V](#waveshare-core407v)
+  - [Flashing](#flashing)
 - [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
 
 # Flashing AVR boards
@@ -496,6 +502,34 @@ Transitioning to dfuMANIFEST state
 You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful.
 
 ![](img/dev_mgr_opendeck.png)
+
+# Flashing Waveshare Core STM32 boards
+
+Just like Black Pill boards, all supported Waveshare Core boards have built-it bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
+
+## Preparation and bootloader entry
+
+Before plugging the Core boards to PC, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position.
+
+### Waveshare Core405R
+
+![](img/ws_core_405r_jumpers.jpg)
+
+### Waveshare Core407I
+
+![](img/ws_core_407i_jumpers.jpg)
+
+### Waveshare Core407V
+
+![](img/ws_core_407v_jumpers.jpg)
+
+## Flashing
+
+These boards follow the same method of flashing like Black Pill boards (just unlike Black Pill boards, these boards have DFU jumpers instead of buttons). Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages). Also, make sure to download and flash correct binary for each board. Default binaries provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
+
+* Waveshare Core405R: `ws_core405r.bin`
+* Waveshare Core407I: `ws_core407i.bin`
+* Waveshare Core407V: `ws_core407v.bin`
 
 # Flashing STM32F4 Discovery board
 
