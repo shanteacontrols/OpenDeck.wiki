@@ -20,7 +20,7 @@ Supported operating systems for flashing are:
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
   - [Getting the binaries](#getting-the-binaries)
   - [Bootloader mode](#bootloader-mode)
-  - [Required packages](#required-packages)
+  - [Required packages](#required-packages-1)
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
     - [Windows](#windows)
@@ -558,7 +558,7 @@ Before plugging the Core boards to PC, make sure the jumpers on the board match 
 
 ## Flashing
 
-These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
+These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages-1).
 
 # Flashing STM32F4 Discovery board
 
