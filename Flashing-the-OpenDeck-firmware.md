@@ -351,7 +351,7 @@ Note: While installing this tool, it will look like it stopped responding for a 
 
 Connect the Black Pill board to your PC and enter [bootloader mode](#bootloader-mode). 
 
-Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If STM32 BOOTLOADER isn't available, repeat the [bootloader mode](#bootloader-mode) procedure. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
+Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If STM32 BOOTLOADER isn't available, repeat the bootloader mode procedure. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
 
 ![](img/zadig.png)
 
@@ -403,7 +403,7 @@ Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=
 paradajzs-MacBook-Pro:~ paradajz$ 
 ```
 
-repeat the [bootloader mode procedure](#bootloader-mode) until you get the output as in first block.
+repeat the bootloader mode procedure until you get the output as in first block.
 
 Once your output is correct, execute the following command:
 
@@ -483,7 +483,7 @@ Please report bugs to dfu-util@lists.gnumonks.org
 PS C:\Users\paradajz>
 ```
 
-repeat the [bootloader mode procedure](#bootloader-mode) until you get the output as in first block.
+repeat the bootloader mode procedure until you get the output as in first block.
 
 Next, run the following command:
 
