@@ -181,7 +181,9 @@ source ~/.profile
 
 ## Cloning OpenDeck repository
 
-Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository if you don't already have it:
+_If the OpenDeck repository is already cloned to your machine, skip this section._
+
+Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository:
 
 ```
 cd && \
