@@ -6,7 +6,7 @@ Supported operating systems for flashing are:
 * Ubuntu 20.04
 * macOS 10.15+
 
-**DISCLAIMER: I take no responsibility if you manage to destroy any board or equipment while following the steps laid out in this document. Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them after the OpenDeck is loaded unless original firmwares and fuse settings are restored. This is beyond the scope of this document. Proceed at your own risk.**
+**DISCLAIMER: I take no responsibility if you manage to destroy any board or equipment while following the steps laid out in this document. Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them after the OpenDeck is loaded unless original firmwares and fuse settings are restored. This is beyond the scope of this document. For Teensy++ 2.0 restoration of the ability of uploading sketches with Teensy loader is NOT possible after the OpenDeck firmware is loaded. Proceed at your own risk.**
 
 - [Flashing AVR boards](#flashing-avr-boards)
   * [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
