@@ -72,7 +72,7 @@ To start with, make sure Arduino IDE is installed first. Arduino IDE can be down
 
 ## Wiring
 
-Flashing AVR boards uses a total of 6 pins:
+A total of 6 pins are used when flashing AVR boards:
 
 * MOSI
 * MISO
