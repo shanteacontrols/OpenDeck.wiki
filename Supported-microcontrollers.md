@@ -49,7 +49,7 @@ This section describes supported microcontrollers which are used for supported O
 
 | Channel | SDA  | SCL | 
 |---------|------|-----|
-| 0       | D21  | D20 | 
+| 0       | D1   | D0  | 
 
 ## ATmega16u2
 
