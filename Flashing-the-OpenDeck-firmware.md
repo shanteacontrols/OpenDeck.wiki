@@ -6,6 +6,8 @@ Supported operating systems for flashing are:
 * Ubuntu 20.04
 * macOS 10.15+
 
+**DISCLAIMER: I take no responsibility if you manage to destroy any board or equipment while following the steps laid out in this document. Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them after the OpenDeck is loaded unless original firmwares and fuse settings are restored. This is beyond the scope of this document. Proceed at your own risk.**
+
 - [Flashing AVR boards](#flashing-avr-boards)
   * [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
   * [Wiring](#wiring)
@@ -60,8 +62,6 @@ Currently supported AVR boards are the following:
 * Arduino Mega2560 (and the small Meduino variant, exactly the same pinout)
   * Mux Shield v2 firmware variant which runs on the same board
 * Teensy++ 2.0
-
-**Important: Flashing OpenDeck firmware to any supported AVR board means that they will not be usable from Arduino IDE anymore, that is, you will not be able to upload sketches to them after the OpenDeck is loaded unless original firmwares and fuse settings are restored. This is beyond the scope of this document. I will take no responsibility if you manage to brick the board beyond repair. Proceed at your own risk.**
 
 In order to program the supported AVR boards, another Arduino board is used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an *programmer* used to flash supported *target* board (this distinction will be used through the steps). Currently supported programmer Arduino boards are the following:
 
