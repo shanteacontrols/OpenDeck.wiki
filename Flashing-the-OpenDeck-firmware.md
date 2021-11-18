@@ -15,8 +15,10 @@ Supported operating systems for flashing are:
   - [Required packages](#required-packages)
     - [Ubuntu](#ubuntu)
     - [macOS](#macos)
+  - [Getting the binaries](#getting-the-binaries)
   - [Flashing](#flashing)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
+  - [Getting the binaries](#getting-the-binaries)
   - [Bootloader mode](#bootloader-mode)
   - [Required packages](#required-packages)
     - [Ubuntu](#ubuntu)
@@ -26,12 +28,15 @@ Supported operating systems for flashing are:
     - [macOS and Linux](#macos-and-linux)
     - [Windows](#windows)
 - [Flashing Waveshare Core STM32 boards](#flashing-waveshare-core-stm32-boards)
-  - [Preparation and bootloader entry](#preparation-and-bootloader-entry)
+  - [Getting the binaries](#getting-the-binaries)
+  - [Preparation and bootloader mode](#preparation-and-bootloader-mode)
     - [Waveshare Core405R](#waveshare-core405r)
     - [Waveshare Core407I](#waveshare-core407i)
     - [Waveshare Core407V](#waveshare-core407v)
   - [Flashing](#flashing)
 - [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
+  - [Getting the binary](#getting-the-binary)
+  - [Bootloader mode and flashing](#bootloader-mode-and-flashing)
 
 # Flashing AVR boards
 
@@ -138,6 +143,17 @@ echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/us
 sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
+
+## Getting the binaries
+
+Default binaries for AVR boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
+
+* ATmega16u2: `mega16u2.hex`
+* ATmega2560: `mega2560.hex`
+* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.hex`
+* Teensy++ 2.0: `teensy2pp.hex`
+
+Make sure to download the required binary (or binaries) before performing the next step.
 
 ## Flashing
 
@@ -270,13 +286,6 @@ This error is misleading and can be safely ignored.
 
 If you get errors that target isn't responding, double check the wiring between the target board and programmer (ArduinoISP).
 
-Default binaries for AVR boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
-
-* ATmega16u2: `mega16u2.hex`
-* ATmega2560: `mega2560.hex`
-* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.hex`
-* Teensy++ 2.0: `teensy2pp.hex`
-
 # Flashing STM32 Black Pill boards
 
 OpenDeck currently supports [STM32F401 Black Pill](https://stm32-base.org/boards/STM32F401CCU6-WeAct-Black-Pill-V1.2.html) and [STM32F411 Black Pill](https://stm32-base.org/boards/STM32F411CEU6-WeAct-Black-Pill-V2.0.html) development boards.
@@ -285,7 +294,16 @@ Both boards look identical with the only difference being slightly different MCU
 
 ![](https://stm32-base.org/assets/img/boards/STM32F411CEU6_WeAct_Black_Pill_V2.0-2.jpg)
 
-These boards have built-in bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
+These boards have built-in bootloader which can be used to program them without the need for external tool.
+
+## Getting the binaries
+
+Default binaries for Black Pill boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
+
+* STM32F401 Black Pill: `blackpill401.hex`
+* STM32F411 Black Pill: `blackpill411.hex`
+
+Make sure to download the required binary (or binaries) before performing the next step.
 
 ## Bootloader mode
 
@@ -385,7 +403,7 @@ Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=
 paradajzs-MacBook-Pro:~ paradajz$ 
 ```
 
-repeat the [bootloader entry procedure](#bootloader-mode) until you get the output as in first block.
+repeat the [bootloader mode procedure](#bootloader-mode) until you get the output as in first block.
 
 Once your output is correct, execute the following command:
 
@@ -465,7 +483,7 @@ Please report bugs to dfu-util@lists.gnumonks.org
 PS C:\Users\paradajz>
 ```
 
-repeat the [bootloader entry procedure](#bootloader-mode) until you get the output as in first block.
+repeat the [bootloader mode procedure](#bootloader-mode) until you get the output as in first block.
 
 Next, run the following command:
 
@@ -510,9 +528,19 @@ You can verify that the procedure was successful by checking device manager unde
 
 # Flashing Waveshare Core STM32 boards
 
-Just like Black Pill boards, all supported Waveshare Core boards have built-it bootloader which can be used to program them without the need for external tool. Binaries for these boards can be downloaded from [OpenDeck releases page](https://github.com/paradajz/OpenDeck/releases/tag/v5.4.4) (`.bin` files are used) or alternatively, [compiled binaries](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code) can be used in case you are using your own [custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant).
+Just like Black Pill boards, all supported Waveshare Core boards have built-it bootloader which can be used to program them without the need for external tool.
 
-## Preparation and bootloader entry
+## Getting the binaries
+
+Default binaries for Waveshare Core boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
+
+* Waveshare Core405R: `ws_core405r.bin`
+* Waveshare Core407I: `ws_core407i.bin`
+* Waveshare Core407V: `ws_core407v.bin`
+
+Make sure to download the required binary (or binaries) before performing the next step.
+
+## Preparation and bootloader mode
 
 Before plugging the Core boards to PC, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position.
 
@@ -530,14 +558,16 @@ Before plugging the Core boards to PC, make sure the jumpers on the board match 
 
 ## Flashing
 
-These boards follow the same method of flashing like Black Pill boards (just unlike Black Pill boards, these boards have DFU jumpers instead of buttons). Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages). Also, make sure to download and flash correct binary for each board. Default binaries provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
-
-* Waveshare Core405R: `ws_core405r.bin`
-* Waveshare Core407I: `ws_core407i.bin`
-* Waveshare Core407V: `ws_core407v.bin`
+These boards follow the same method of flashing like Black Pill boards (just unlike Black Pill boards, these boards have DFU jumpers instead of buttons). Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
 
 # Flashing STM32F4 Discovery board
 
 ![](img/stm32f4discovery.jpg "STM32F4 Discovery")
 
-This board ships with mass-storage bootloader, which means that once it's plugged into PC via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply copy `discovery.bin` file available from the [Releases](https://github.com/shanteacontrols/OpenDeck/releases) page to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards#2).
+## Getting the binary
+
+Default binary for STM32F4 Discovery board provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) is named `discovery.bin`. Make sure to download the required binary before performing the next step.
+
+## Bootloader mode and flashing
+
+This board ships with mass-storage bootloader, which means that once it's plugged into PC via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply downloaded binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 3 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-boards#2).
