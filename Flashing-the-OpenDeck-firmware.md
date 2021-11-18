@@ -60,7 +60,7 @@ In order to program the supported AVR boards, another Arduino board is used with
 * Arduino Pro Micro
 * Arduino Mega2560
 
-Even though you can use Arduino Uno/Pro Micro/Leonardo as an an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
+Even though you can use Arduino Uno/Pro Micro/Leonardo as an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
 
 ## Loading the ArduinoISP sketch to programmer board
 
