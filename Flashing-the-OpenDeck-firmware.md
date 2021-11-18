@@ -137,6 +137,14 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ## Required packages
 
+Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (the command is valid both for Ubuntu and macOS) if you don't already have OpenDeck repository:
+
+```
+cd && \
+GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
+cd OpenDeck
+```
+
 ### Ubuntu
 
 _If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code#getting-the-packages) have already been followed and executed, this section should be skipped._
