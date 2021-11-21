@@ -352,8 +352,8 @@ These boards have built-in bootloader which can be used to program them without 
 
 Default binaries for Black Pill boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
 
-* STM32F401 Black Pill: `blackpill401.hex`
-* STM32F411 Black Pill: `blackpill411.hex`
+* STM32F401 Black Pill: `blackpill401.bin`
+* STM32F411 Black Pill: `blackpill411.bin`
 
 Make sure to download the required binary (or binaries) before performing the next step.
 
