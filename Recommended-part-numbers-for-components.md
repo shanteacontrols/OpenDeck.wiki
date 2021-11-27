@@ -4,7 +4,7 @@ All components below have been tested in various controllers and work well.
 
 * Omron B3W-9002-R1R
   * Notes:
-    * These have integrated LED - many colors are available.
+    * These have integrated LED - many colors are available
     * Tactile
     * Very light press required
     * PCB mount
