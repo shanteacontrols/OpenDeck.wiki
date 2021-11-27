@@ -4,6 +4,7 @@
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Connecting components to OpenDeck](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
+* [Recommended part numbers for components](https://github.com/paradajz/OpenDeck/wiki/Recommended-part-numbers-for-components)
 
 **Configuration and usage**
 * [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
