@@ -1,4 +1,4 @@
-** Hardware **
+**Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
