@@ -4,7 +4,7 @@ All components below have been tested in various controllers and work well.
 
 * Omron B3W-9002-R1R
   * Notes:
-    * These have integrated LED. Tactile feel, very light press required.
+    * These have integrated LED - many colors are available. Tactile feel, very light press required.
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/653-B3W-9002-R1R)
 
