@@ -1,4 +1,4 @@
-[Home](https://github.com/paradajz/OpenDeck/wiki)
+[**Home**](https://github.com/paradajz/OpenDeck/wiki)
 
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
