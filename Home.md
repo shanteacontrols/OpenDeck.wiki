@@ -4,6 +4,4 @@ OpenDeck firmware is compatible with [official OpenDeck board](https://www.tindi
 
 ![](img/boards.jpg)
 
-OpenDeck firmware features custom build system which allows anyone to create own board variant easily using YAML descriptors.
-
 To get started with OpenDeck, check the sidebar on the right containing a list of available pages in this wiki.
