@@ -1,0 +1,1 @@
+This page will list part numbers for components which are often connected to OpenDeck boards, as well as the sources on which those components can be obtained.
