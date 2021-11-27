@@ -2,7 +2,7 @@
 
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
-* [Connecting components to OpenDeck](https://github.com/paradajz/OpenDeck/wiki/Connections)
+* [Connecting components to OpenDeck](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
 
 **Configuration and usage**
