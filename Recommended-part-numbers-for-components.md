@@ -28,6 +28,7 @@ All components below have been tested in various controllers and work well.
     * No center detent
     * PCB mount
     * Plastic
+    * D shaft 
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C2P)
 * Alps RK09D1130C3C
@@ -35,6 +36,7 @@ All components below have been tested in various controllers and work well.
     * With center detent
     * PCB mount
     * Plastic
+    * D shaft 
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C3C)
 * Alps RK09L1140A2U
@@ -42,8 +44,17 @@ All components below have been tested in various controllers and work well.
     * No center detent
     * Panel mount
     * Metal
+    * D shaft 
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09L1140A2U)
+
+### Knobs
+
+* Multicomp CR-R4-7
+  * Notes:
+    * Rubber
+  * Sources:
+    * [Farnell](https://uk.farnell.com/multicomp/cr-r4-7/knob-soft-touch-d-shaft-black/dp/1440012?CMP=i-ddd7-00001003)
 
 ## Faders
 
