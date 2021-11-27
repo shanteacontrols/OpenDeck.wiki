@@ -20,14 +20,19 @@ All components below have been tested in various controllers and work well.
 
 * Alps RK09D1130C2P
   * Notes:
-    * No center detent. PCB mount.
+    * No center detent. PCB mount. Plastic.
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C2P)
 * Alps RK09D1130C3C
   * Notes:
-    * With center detent. PCB mount.
+    * With center detent. PCB mount. Plastic.
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C3C)
+* Alps RK09L1140A2U
+  * Notes:
+    * No center detent. Panel mount. Metal.
+  * Sources:
+    * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09L1140A2U)
 
 ## Faders
 
