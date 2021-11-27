@@ -1,10 +1,10 @@
-This document will explain how to build OpenDeck code. Building the code is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/paradajz/OpenDeck/releases).
+This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/paradajz/OpenDeck/releases).
 
 - [Getting the packages](#getting-the-packages)
   * [Ubuntu/WSL](#ubuntu-wsl)
   * [macOS](#macos)
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
-- [Building the code](#building-the-code)
+- [Building the firmware](#building-the-firmware)
 
 # Getting the packages
 
@@ -68,15 +68,15 @@ OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/O
 
 Several binaries are stored with [Git LFS](https://git-lfs.github.com/), but are not needed for the build, hence the `GIT_LFS_SKIP_SMUDGE` part.
 
-# Building the code
+# Building the firmware
 
-OpenDeck build process uses Makefile. Using that file, code can be compiled for several targets. To see which targets are available, open `config/target` directory in root directory of repository.
+OpenDeck build process uses Makefile. Using that file, firmware can be compiled for several targets. To see which targets are available, open `config/target` directory in root directory of repository.
 
 The following syntax must be used:
 
     make TARGET=<target>
 
-To compile the code for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck/src`. Next, run the following command:
+To compile the firmare for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck/src`. Next, run the following command:
 
     make TARGET=mega2560
 
