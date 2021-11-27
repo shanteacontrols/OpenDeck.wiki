@@ -3,13 +3,13 @@
 * [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
 
-** Configuration **
+**Configuration**
 * [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
 * [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
 * [Presets](https://github.com/paradajz/OpenDeck/wiki/Presets)
 * [Configuring touchscreens](https://github.com/paradajz/OpenDeck/wiki/Configuring-touchscreens)
 
-** Advanced **
+**Advanced**
 * [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
 * [Building OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
 * [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
