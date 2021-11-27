@@ -21,6 +21,12 @@ All components below have been tested in various controllers and work well.
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-EC12E24404A8)
 
+### Knobs
+
+* 13-164E
+  * Sources:
+    * [Reichelt](https://www.reichelt.de/hr/en/knob-for-6mm-shaft-flattened-knopf-13-164e-p73962.html?&trstct=pos_0&nbc=1)
+
 ## Potentiometers
 
 * Alps RK09D1130C2P
@@ -64,3 +70,9 @@ All components below have been tested in various controllers and work well.
     * Panel mount
   * Sources:
      * [Mouser](https://hr.mouser.com/ProductDetail/688-RS6011SP6003)
+
+### Knobs
+
+* 4X1,2SW
+  * Sources:
+    * [Reichelt](https://www.reichelt.de/hr/en/fader-knob-for-rs60112-bl-knopf-4x1-2sw-p73945.html?&trstct=pos_0&nbc=1)
