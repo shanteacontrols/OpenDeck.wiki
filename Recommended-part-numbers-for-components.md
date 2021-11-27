@@ -4,7 +4,10 @@ All components below have been tested in various controllers and work well.
 
 * Omron B3W-9002-R1R
   * Notes:
-    * These have integrated LED - many colors are available. Tactile feel, very light press required. PCB mount.
+    * These have integrated LED - many colors are available.
+    * Tactile
+    * Very light press required
+    * PCB mount
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/653-B3W-9002-R1R)
 
@@ -12,7 +15,9 @@ All components below have been tested in various controllers and work well.
 
 * Alps EC12E24404A8
   * Notes:
-    * Very light rotation force required. No push button. PCB mount.
+    * Very light rotation force required
+    * No push button
+    * PCB mount
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-EC12E24404A8)
 
@@ -20,17 +25,23 @@ All components below have been tested in various controllers and work well.
 
 * Alps RK09D1130C2P
   * Notes:
-    * No center detent. PCB mount. Plastic.
+    * No center detent
+    * PCB mount
+    * Plastic
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C2P)
 * Alps RK09D1130C3C
   * Notes:
-    * With center detent. PCB mount. Plastic.
+    * With center detent
+    * PCB mount
+    * Plastic
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C3C)
 * Alps RK09L1140A2U
   * Notes:
-    * No center detent. Panel mount. Metal.
+    * No center detent
+    * Panel mount
+    * Metal
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09L1140A2U)
 
@@ -38,6 +49,7 @@ All components below have been tested in various controllers and work well.
 
 * Alps RS6011SP6003
   * Notes:
-    * Very smooth movement. PCB or panel mount.
+    * Very smooth movement
+    * Panel mount
   * Sources:
      * [Mouser](https://hr.mouser.com/ProductDetail/688-RS6011SP6003)
