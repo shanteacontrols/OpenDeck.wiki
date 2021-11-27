@@ -1,47 +1,11 @@
-1. [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
+# OpenDeck Wiki
 
-Lists supported microcontrollers on which OpenDeck firmware can be loaded.
+OpenDeck is a platform suited both for prototyping and developing custom MIDI controllers with easy to use web configurator. Platform uses class-compliant USB MIDI which makes it compatible with any MIDI software on any OS. Main part of the platform is board on which various components used to build a MIDI controller can be connected. The platform also supports DMX output so it can be used as DMX interface through `usbserial` plugin in [Open Lighting Architecture](https://www.openlighting.org/).
 
-2. [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
+OpenDeck firmware is compatible with [official OpenDeck board](https://www.tindie.com/products/paradajz/opendeck-diy-midi-platform/), as well as various other boards, some of them shown on the picture below.
 
-Lists pin-outs and correct way of connecting supported components to supported boards.
+![](img/boards.jpg)
 
-3. [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features)
+OpenDeck firmware features custom build system which allows anyone to create own board variant easily using YAML descriptors.
 
-Lists all possible configurable features on OpenDeck.
-
-4. [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
-
-Explains how to control LEDs connected to OpenDeck boards.
-
-5. [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
-
-Explains the behavior of LED indicators present on some supported boards.
-
-6. [Presets](https://github.com/paradajz/OpenDeck/wiki/Presets)
-
-Explains the usage of presets on OpenDeck.
-
-7. [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
-
-Explains the custom SysEx protocol used to configure the OpenDeck.
-
-8. [Firmware update via bootloader](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader)
-
-Explains firmware update process on OpenDeck boards using built-in bootloader.
-
-9. [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-code)
-
-Explains how to setup development environment necessary in order to compile OpenDeck code.
-
-10. [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
-
-Explains how to load OpenDeck firmware to supported boards.
-
-11. [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
-
-Explains how to create custom board variant which runs OpenDeck firmware.
-
-12. [Configuring touchscreens](https://github.com/paradajz/OpenDeck/wiki/Configuring-touchscreens)
-
-Explains how to create interface compatible with OpenDeck firmware on supported touchscreen displays.
+To get started with OpenDeck, check the sidebar on the right containing a list of available pages in this wiki.
