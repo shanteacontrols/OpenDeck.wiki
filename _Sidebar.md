@@ -1,3 +1,5 @@
+[Home](https://github.com/paradajz/OpenDeck/wiki)
+
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Connections](https://github.com/paradajz/OpenDeck/wiki/Connections)
