@@ -1,7 +1,5 @@
 This section will explain how to connect various components to OpenDeck-compatible boards.
 
-# Table of contents
-
 - [Supported boards](#supported-boards)
   * [Notes](#notes)
     + [General](#general)
