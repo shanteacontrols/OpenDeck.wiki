@@ -198,7 +198,7 @@ Check the [DIN MIDI connections](Connections#din-midi) section for correct pinou
 
 ### 5
 
-This board doesn't have DMX connector and required additional components so those have to be added to board in order to be used. The following schematic should be used:
+The following schematic should be used to add DMX output to any supported OpenDeck board:
 
 ![](img/dmx_sch.png)
 
@@ -2145,7 +2145,7 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Arduino Mega2560 / Meduino Mega2560
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#3).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2153,7 +2153,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Teensy++ 2.0
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#3).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2161,7 +2161,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F4DISCOVERY
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2169,7 +2169,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F401 Black Pill
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2177,7 +2177,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F411 Black Pill
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2185,7 +2185,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Waveshare Core405R
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2193,7 +2193,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Waveshare Core407I
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2201,7 +2201,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Waveshare Core407V
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2209,7 +2209,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### STM32F4VE
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2217,7 +2217,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### TPyBoard
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic.
+This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#4).
 
 | MIDI In | MIDI out | 
 |---------|----------|
@@ -2329,7 +2329,7 @@ _Note: Only boards v2.0 and above are supported._
 
 ## DMX
 
-Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. Currently, none of the supported OpenDeck boards feature DMX connector and the required additional components. See the [Supported boards](https://github.com/paradajz/OpenDeck/wiki/Supported-boards) page for schematic to be used.
+Most OpenDeck boards support DMX transmitter (receiving isn't supported yet) with few additional components. Currently, none of the supported OpenDeck boards feature DMX connector and the required additional components. Schematic is available [here](#5).
 
 ### Official OpenDeck board
 
