@@ -144,7 +144,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
@@ -165,7 +165,7 @@ sudo apt install git
 
 _Note: M1 macs aren't tested._
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
@@ -371,7 +371,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
@@ -385,7 +385,7 @@ sudo apt install dfu-util
 
 _Note: M1 macs aren't tested._
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
