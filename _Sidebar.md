@@ -15,6 +15,6 @@
 
 **Advanced**
 * [SysEx Configuration](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration)
-* [Building the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Building-OpenDeck-firmware)
+* [Building the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware)
 * [Flashing the OpenDeck firmware](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
 * [Creating custom board variant](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant)
