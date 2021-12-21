@@ -131,7 +131,6 @@ This section will explain how to connect various components to OpenDeck-compatib
     + [TPyBoard](#tpyboard-7)
   * [DMX](#dmx)
     + [Official OpenDeck board](#official-opendeck-board-9)
-    + [Arduino Mega2560 / Meduino Mega2560](#arduino-mega2560--meduino-mega2560-9)
     + [Teensy++ 2.0](#teensy-20-8)
     + [STM32F4DISCOVERY](#stm32f4discovery-9)
     + [STM32F401 Black Pill](#stm32f401-black-pill-9)
@@ -2338,14 +2337,6 @@ _Note: Only boards v2.0 and above are supported._
 | +3V     | +3V from analog headers   |
 | GND     | CONN7 pin 3 (bottom)      |
 | Tx      | CONN7 pin 1 (top)         |
-
-### Arduino Mega2560 / Meduino Mega2560
-
-| DMX     | Pin  |
-|---------|------|
-| +3V     | +3V  |
-| GND     | GND  |
-| Tx      | 16   |
 
 ### Teensy++ 2.0
 
