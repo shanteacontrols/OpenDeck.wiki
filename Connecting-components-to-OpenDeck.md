@@ -510,13 +510,13 @@ _Thanks to Jazzy Gerard for reporting this!_
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
 | 0        | A0    | GND   | 
-| 1        | B2    | GND   | 
+| 1        | B0    | GND   | 
 | 2        | B10   | GND   | 
-| 3        | B12   | GND   | 
-| 4        | B13   | GND   | 
+| 3        | A8    | GND   | 
+| 4        | B15   | GND   | 
 | 5        | B14   | GND   | 
-| 6        | B15   | GND   | 
-| 7        | A8    | GND   | 
+| 6        | B13   | GND   | 
+| 7        | B12   | GND   | 
 
 #### Analog inputs
 
@@ -529,21 +529,20 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 12       | A5    | GND with 10k resistor | 3V    | 
 | 13       | A6    | GND with 10k resistor | 3V    | 
 | 14       | A7    | GND with 10k resistor | 3V    | 
-| 15       | B0    | GND with 10k resistor | 3V    | 
-| 16       | B1    | GND with 10k resistor | 3V    | 
+| 15       | B1    | GND with 10k resistor | 3V    | 
 
 ### STM32F411 Black Pill
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
 | 0        | A0    | GND   | 
-| 1        | B2    | GND   | 
+| 1        | B0    | GND   | 
 | 2        | B10   | GND   | 
-| 3        | B12   | GND   | 
-| 4        | B13   | GND   | 
+| 3        | A8    | GND   | 
+| 4        | B15   | GND   | 
 | 5        | B14   | GND   | 
-| 6        | B15   | GND   | 
-| 7        | A8    | GND   | 
+| 6        | B13   | GND   | 
+| 7        | B12   | GND   | 
 
 #### Analog inputs
 
@@ -556,7 +555,6 @@ _Thanks to Jazzy Gerard for reporting this!_
 | 12       | A5    | GND with 10k resistor | 3V    | 
 | 13       | A6    | GND with 10k resistor | 3V    | 
 | 14       | A7    | GND with 10k resistor | 3V    | 
-| 15       | B0    | GND with 10k resistor | 3V    | 
 | 15       | B1    | GND with 10k resistor | 3V    | 
 
 ### Waveshare Core405R
@@ -926,19 +924,19 @@ Encoders are connected to same pin headers as buttons (IH1-IH8).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 0         | A0    | GND   | B2    | 
-| 1         | B10   | GND   | B12   | 
-| 2         | B13   | GND   | B14   | 
-| 3         | B15   | GND   | A8    | 
+| 0         | A0    | GND   | B0    | 
+| 1         | B10   | GND   | A8    | 
+| 2         | B15   | GND   | B14   | 
+| 3         | B13   | GND   | B12   | 
 
 ### STM32F411 Black Pill
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
-| 0         | A0    | GND   | B2    | 
-| 1         | B10   | GND   | B12   | 
-| 2         | B13   | GND   | B14   | 
-| 3         | B15   | GND   | A8    | 
+| 0         | A0    | GND   | B0    | 
+| 1         | B10   | GND   | A8    | 
+| 2         | B15   | GND   | B14   | 
+| 3         | B13   | GND   | B12   | 
 
 ### Waveshare Core405R
 
@@ -1184,8 +1182,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 4               | 3V    | A5    | GND   | 
 | 5               | 3V    | A6    | GND   | 
 | 6               | 3V    | A7    | GND   | 
-| 7               | 3V    | B0    | GND   | 
-| 8               | 3V    | B1    | GND   | 
+| 7               | 3V    | B1    | GND   | 
 
 ### STM32F411 Black Pill
  
@@ -1198,8 +1195,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 4               | 3V    | A5    | GND   | 
 | 5               | 3V    | A6    | GND   | 
 | 6               | 3V    | A7    | GND   | 
-| 7               | 3V    | B0    | GND   | 
-| 8               | 3V    | B1    | GND   | 
+| 7               | 3V    | B1    | GND   | 
 
 ### Waveshare Core405R
  
