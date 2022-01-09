@@ -340,9 +340,13 @@ If you get errors that target isn't responding, double check the wiring between 
 
 # Flashing STM32 Black Pill boards
 
-OpenDeck currently supports [STM32F401 Black Pill](https://stm32-base.org/boards/STM32F401CCU6-WeAct-Black-Pill-V1.2.html) and [STM32F411 Black Pill](https://stm32-base.org/boards/STM32F411CEU6-WeAct-Black-Pill-V2.0.html) development boards.
+OpenDeck currently supports the following Black Pill boards:
 
-Both boards look identical with the only difference being slightly different MCU - even the pinout is the same.
+* [STM32F401CC Black Pill](https://stm32-base.org/boards/STM32F401CCU6-WeAct-Black-Pill-V1.2.html)
+* [STM32F401CE Black Pill](https://stm32-base.org/boards/STM32F401CEU6-WeAct-Black-Pill-V3.0)
+* [STM32F411 Black Pill](https://stm32-base.org/boards/STM32F411CEU6-WeAct-Black-Pill-V2.0.html) development boards.
+
+All boards look identical with the only difference being slightly different MCU - even the pinout is the same.
 
 ![](https://stm32-base.org/assets/img/boards/STM32F411CEU6_WeAct_Black_Pill_V2.0-2.jpg)
 
@@ -352,7 +356,8 @@ These boards have built-in bootloader which can be used to program them without 
 
 Default binaries for Black Pill boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
 
-* STM32F401 Black Pill: `blackpill401.bin`
+* STM32F401CC Black Pill: `blackpill401ce.bin`
+* STM32F401CE Black Pill: `blackpill401cu.bin`
 * STM32F411 Black Pill: `blackpill411.bin`
 
 Make sure to download the required binary (or binaries) before performing the next step.
