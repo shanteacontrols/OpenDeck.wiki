@@ -405,6 +405,9 @@ Complete example of configuration in this mode with 2 analog components:
  analog:
    type: "native"
    extReference: true
+   filter:
+     median: true
+     ema: true
    pins:
    -
      port: "F"
@@ -434,6 +437,9 @@ Complete example of configuration in this mode with 2 4067 multiplexers:
 ```
 analog:
   extReference: true
+  filter:
+    median: true
+    ema: true
   type: "4067"
   multiplexers: 2
   pins:
