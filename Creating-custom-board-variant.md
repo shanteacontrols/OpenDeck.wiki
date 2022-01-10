@@ -386,9 +386,12 @@ There are several supported ways using which analog components can be connected 
     * `"4067"` - Analog components are connected to 4067 analog multiplexer(s).
     * `"4051"` - Analog components are connected to 4051 analog multiplexer(s).
 
-The following key can be used regardless of analog component type:
+The following keys can be used regardless of analog component type:
 
   * `extReference` - Specifies whether the MCU uses built-in analog reference voltage or external one. Boolean. If set to `true`, external voltage reference will be used. If set to `false` or if omitted, internal reference voltage will be used.
+  * `filter` sub-key:
+    * `median` - Specifies whether median filter is used for analog values. If set to `false`, median filter isn't used. If set to `true` or omitted, filter is used. Median filter works by sampling 3 analog values and picking the middle one. This is, however, used only when analog component is still for a while. On AVR boards this filter can introduce lag when larger amount of analog inputs is used, so it can be disabled (which will also save some RAM as an consequence).
+    * `ema` - Specifies whether exponential moving average filter is used for analog values. If set to `false`, EMA filter isn't used. If set to `true` or omitted, filter is used. EMA filter works by making the current (new) value depend on old one. This smooths the response coming out of ADC.
 
 ### Native
 
