@@ -25,10 +25,10 @@ sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
 wget https://downloads.arduino.cc/arduino-1.8.19-linux64.tar.xz -O arduino.tar.xz && \
 tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
-wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/10-2020q4/gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
-tar -xf gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
-rm gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
-echo 'export PATH=~/arduino-1.8.19/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10-2020-q4-major/bin:${PATH}' >> ~/.bashrc && \
+wget https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu-rm/10.3-2021.10/gcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.bz2 && \
+tar -xf gcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.bz2 && \
+rm gcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.bz2 && \
+echo 'export PATH=~/arduino-1.8.19/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10.3-2021.10/bin:${PATH}' >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.19/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.bashrc
 ```
