@@ -22,14 +22,14 @@ sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagi
 curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
 chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
-wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
+wget https://downloads.arduino.cc/arduino-1.8.19-linux64.tar.xz -O arduino.tar.xz && \
 tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
 wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/10-2020q4/gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
 tar -xf gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
 rm gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux.tar.bz2 && \
-echo 'export PATH=~/arduino-1.8.13/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10-2020-q4-major/bin:${PATH}' >> ~/.bashrc && \
-sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
+echo 'export PATH=~/arduino-1.8.19/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10-2020-q4-major/bin:${PATH}' >> ~/.bashrc && \
+sudo cp $(pwd)/arduino-1.8.19/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.bashrc
 ```
 
@@ -45,15 +45,15 @@ Run the following commands from terminal to download the necessary packages (sel
 cd && \
 brew install bash srecord git git-lfs dasel gdb imagemagick binutils findutils coreutils unzip wget dfu-util || \
 git lfs install && \
-wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
+wget https://downloads.arduino.cc/arduino-1.8.19-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
-mv Arduino.app arduino-1.8.13 && \
+mv Arduino.app arduino-1.8.19 && \
 wget https://developer.arm.com/-/media/Files/downloads/gnu-rm/10-2020q4/gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
 tar -xf gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
 rm gcc-arm-none-eabi-10-2020-q4-major-mac.tar.bz2 && \
-echo 'export PATH=~/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10-2020-q4-major/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
-sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
+echo 'export PATH=~/arduino-1.8.19/Contents/Java/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10-2020-q4-major/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+sudo cp $(pwd)/arduino-1.8.19/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
 
