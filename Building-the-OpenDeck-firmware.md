@@ -36,7 +36,7 @@ source ~/.bashrc
 
 ## macOS
 
-_Note: M1 macs aren't tested._
+_Note: Instructions are valid both for Intel and Apple Silicon macs._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
@@ -53,7 +53,7 @@ mv Arduino.app arduino-1.8.19 && \
 wget https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu-rm/10.3-2021.10/gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
 tar -xf gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
 rm gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
-echo 'export PATH=~/arduino-1.8.19/Contents/Java/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10.3-2021.10/bin:/usr/local/opt/binutils/bin:${PATH}' >> ~/.profile && \
+echo 'export PATH=~/arduino-1.8.19/Contents/Java/hardware/tools/avr/bin:~/gcc-arm-none-eabi-10.3-2021.10/bin:/usr/local/opt/binutils/bin:/opt/homebrew/opt/binutils/bin:${PATH}' >> ~/.profile && \
 sudo cp $(pwd)/arduino-1.8.19/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
