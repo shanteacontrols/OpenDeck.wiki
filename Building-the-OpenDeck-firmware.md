@@ -36,7 +36,7 @@ source ~/.bashrc
 
 ## macOS
 
-_Note: Instructions are valid both for Intel and Apple Silicon macs._
+_Note: Instructions are valid both for Intel and Apple Silicon_
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
