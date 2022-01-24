@@ -19,7 +19,7 @@ Run the following commands from terminal to download the necessary packages (sel
 ```
 cd && \
 sudo apt-get update && \
-sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagick dfu-util && \
+sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagick dfu-util ccache && \
 curl -s https://api.github.com/repos/tomwright/dasel/releases/latest | grep browser_download_url | grep linux_amd64 | cut -d '"' -f 4 | wget -qi - && \
 chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \
@@ -44,7 +44,7 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-brew install bash srecord git git-lfs dasel gdb imagemagick binutils findutils coreutils unzip wget dfu-util || \
+brew install bash srecord git git-lfs dasel gdb imagemagick binutils findutils coreutils unzip wget dfu-util ccache || \
 git lfs install && \
 wget https://downloads.arduino.cc/arduino-1.8.19-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
