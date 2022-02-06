@@ -16,7 +16,5 @@ OpenDeck firmware supports usage of LED indicators integrated on board. There ar
 
 If the indicators are present on board and defined via [YAML descriptor](https://github.com/paradajz/OpenDeck/wiki/Creating-custom-board-variant), they have the following behavior once the board has been powered on:
 
-* All LED indicators switch on and off at the same time 3 times: OpenDeck firmware about to be loaded
+* All LED indicators switch on and off at the same time 4 times: OpenDeck firmware about to be loaded
 * All LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader) for more information.
-
-If the board is in bootloader mode, and the firmware update process was successful, all LED indicators switch on and off alternatively 3 times.
