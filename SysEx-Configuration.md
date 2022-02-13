@@ -73,6 +73,8 @@ Table of Contents
       - [Upper CC limit / LSB](#upper-cc-limit--lsb)
       - [Upper CC limit / MSB](#upper-cc-limit--msb)
       - [MIDI channel](#midi-channel-2)
+      - [Lower ADC offset](#lower-adc-offset)
+      - [Upper ADC offset](#upper-adc-offset)
     + [LED configuration block](#led-configuration-block)
       - [LED color testing](#led-color-testing)
       - [LED blink testing](#led-blink-testing)
@@ -939,6 +941,8 @@ List of sections (`SECTION` value):
 * `7` - Upper CC limit / LSB
 * `8` - Upper CC limit / MSB
 * `9` - MIDI channel
+* `A` - Lower ADC offset
+* `B` - Upper ADC offset
 
 #### Enable or disable
 
@@ -1104,6 +1108,36 @@ List of parameters (`INDEX` value):
 Allowed values (`NEW_VALUE` value):
 
 * `1` - `10`
+
+#### Lower ADC offset
+
+* `SECTION` value: `A`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `64`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the analog component
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `64`
+
+#### Upper ADC offset
+
+* `SECTION` value: `B`
+* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `NEW_VALUE` range: `0` - `64`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the analog component
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `64`
 
 ### LED configuration block
 
