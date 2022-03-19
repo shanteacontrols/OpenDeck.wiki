@@ -1,7 +1,7 @@
 This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/Sysex-Configuration) or using [Web configuration tool](https://config.shanteacontrols.com). 
 
 - [Global block](#global-block)
-  * [MIDI features](#midi-features)
+  * [MIDI settings](#midi-settings)
   * [Presets](#presets)
   * [DMX](#dmx)
 - [Button block](#button-block)
@@ -55,9 +55,9 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 
 This block contains parameters applied globally.
 
-### MIDI features
+### MIDI settings
 
-This section allows configuration of several features related to sending and receiving of MIDI messages. All features are disabled by default.
+This section allows configuration of several settings related to sending and receiving of MIDI messages. All settings are disabled by default.
 
 * **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
@@ -66,6 +66,8 @@ This section allows configuration of several features related to sending and rec
 * **DIN to USB thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to USB MIDI out.
 * **USB to DIN thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to DIN MIDI out.
 * **USB to USB thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to USB MIDI out.
+* **Use global MIDI channel** - When enabled, specified global MIDI channel will be used for all components. Individual channel settings for components will be ignored.
+* **Global MIDI channel** - Specifies global MIDI channel which will be used for all components if global channel usage is enabled.
 
 ### Presets
 
