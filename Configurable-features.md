@@ -2,7 +2,6 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 
 - [Global block](#global-block)
   * [MIDI features](#midi-features)
-  * [MIDI merge](#midi-merge)
   * [Presets](#presets)
   * [DMX](#dmx)
 - [Button block](#button-block)
@@ -62,18 +61,11 @@ This section allows configuration of several features related to sending and rec
 
 * **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
-* **MIDI merge** - When enabled, all traffic coming through input MIDI DIN port can be forwarded to USB MIDI, DIN MIDI out or both interfaces. DIN MIDI must be enabled to use this feature.
 * **DIN MIDI** - Used to enable or disable traffic on DIN MIDI ports.
-* **Pass USB messages to DIN** - If enabled, all incoming USB messages will be passed to DIN MIDI out. If DIN to USB MIDI merge is enabled with this option, OpenDeck board can be used as full DIN to USB MIDI converter or SysEx programmer for devices without USB MIDI support.
-
-### MIDI merge
-
-MIDI merge section currently has only one parameter: Merge type. Merge type can be any of the following:
-
-* **DIN to USB** - When configured, all input from DIN MIDI in will be forwarded to USB interface.
-* **DIN to DIN** - When configured, all input from DIN MIDI in will be forwarded to DIN MIDI out interface. No processing is done in this scenario to avoid latency - every received packet is immediately forwarded to DIN MIDI out.
-
-DIN MIDI must be enabled to use this feature.
+* **DIN to DIN thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to DIN MIDI out.
+* **DIN to USB thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to USB MIDI out.
+* **USB to DIN thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to DIN MIDI out.
+* **USB to USB thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to USB MIDI out.
 
 ### Presets
 
