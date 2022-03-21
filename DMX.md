@@ -23,7 +23,7 @@ In order to use DMX, it must be enabled in the OpenDeck interface first:
 
 ![](img/dmx_enable.png)
 
-If the toggle isn't available, DMX isn't supported. Enabling the DMX toggle will start sending DMX data on serial port immediately. Intially, all sent values will be zero.
+If the toggle isn't available, DMX isn't supported. Enabling the DMX toggle will start sending DMX data on serial port immediately. Initially, all sent values will be zero.
 
 
 ### On-board components
@@ -71,7 +71,7 @@ OLA (Open Lighting Architecture) is a framework used to control various lightnin
 
 #### Ubuntu
 
-In order to compile OLA on Ubuntu 20.04 (the only tested version), several pacakges are required. Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+In order to compile OLA on Ubuntu 20.04 (the only tested version), several packages are required. Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
 ```
 sudo apt install -y \
