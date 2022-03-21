@@ -42,22 +42,22 @@ Table of Contents
       - [Backup](#backup)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
-      - [MIDI features](#midi-features)
-      - [MIDI merge](#midi-merge)
+      - [MIDI settings](#midi-settings)
       - [Presets](#presets)
-      - [DMX](#dmx)
+      - [DMX settings](#dmx-settings)
+      - [DMX channels](#dmx-channels)
     + [Button configuration block](#button-configuration-block)
       - [Type](#type)
-      - [MIDI message](#midi-message)
+      - [Message type](#message-type)
       - [MIDI ID](#midi-id)
-      - [On velocity](#on-velocity)
-      - [MIDI channel](#midi-channel)
+      - [Value](#value)
+      - [Channel](#channel)
     + [Encoder configuration block](#encoder-configuration-block)
       - [Enable or disable](#enable-or-disable)
       - [Invert state](#invert-state)
-      - [Encoding mode](#encoding-mode)
+      - [Message type](#message-type-1)
       - [MIDI ID / LSB](#midi-id--lsb)
-      - [MIDI channel](#midi-channel-1)
+      - [Channel](#channel-1)
       - [Pulses per step](#pulses-per-step)
       - [Acceleration](#acceleration)
       - [MIDI ID / MSB](#midi-id--msb)
@@ -65,14 +65,14 @@ Table of Contents
     + [Analog configuration block](#analog-configuration-block)
       - [Enable or disable](#enable-or-disable-1)
       - [Invert](#invert)
-      - [Type](#type-1)
+      - [Message type](#message-type-2)
       - [MIDI ID / LSB](#midi-id--lsb-1)
       - [MIDI ID / MSB](#midi-id--msb-1)
       - [Lower CC limit / LSB](#lower-cc-limit--lsb)
       - [Lower CC limit / MSB](#lower-cc-limit--msb)
       - [Upper CC limit / LSB](#upper-cc-limit--lsb)
       - [Upper CC limit / MSB](#upper-cc-limit--msb)
-      - [MIDI channel](#midi-channel-2)
+      - [Channel](#channel-2)
       - [Lower ADC offset](#lower-adc-offset)
       - [Upper ADC offset](#upper-adc-offset)
     + [LED configuration block](#led-configuration-block)
@@ -83,7 +83,7 @@ Table of Contents
       - [RGB enable or disable](#rgb-enable-or-disable)
       - [Control type](#control-type)
       - [Activation velocity](#activation-velocity)
-      - [MIDI channel](#midi-channel-3)
+      - [Channel](#channel-3)
     + [Display configuration block](#display-configuration-block)
       - [Features](#features)
       - [Settings](#settings)
@@ -119,7 +119,7 @@ Table of Contents
   * [Single byte protocol variant](#single-byte-protocol-variant)
     + [GET command](#get-command)
       - [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5)
-      - [Example #2: Encoding mode for all encoders](#example-2-encoding-mode-for-all-encoders)
+      - [Example #2: Message type for all encoders](#example-2-encoding-mode-for-all-encoders)
       - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons)
     + [SET command](#set-command)
       - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on)
@@ -127,7 +127,7 @@ Table of Contents
   * [Two byte protocol variant](#two-byte-protocol-variant)
     + [GET command](#get-command-1)
       - [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5-1)
-      - [Example #2: Encoding mode for all encoders](#example-2-encoding-mode-for-all-encoders-1)
+      - [Example #2: Message type for all encoders](#example-2-encoding-mode-for-all-encoders-1)
       - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons-1)
     + [SET command](#set-command-1)
       - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on-1)
@@ -573,46 +573,38 @@ Each block has its own sections for precise determination of parameter user want
 
 List of sections (`SECTION` value):
 
-* `0` - MIDI features
-* `1` - MIDI merge
+* `0` - MIDI settings
+* `1` - Unused/reserved
 * `2` - Presets
-* `3` - DMX
+* `3` - DMX settings
+* `4` - DMX channels
 
-#### MIDI features
+#### MIDI settings
 
 * `SECTION` value: `0`
 * `INDEX` range: `0` - `4`
-* `NEW_VALUE` range: `0` - `1`
+* `NEW_VALUE` range: `0` - `1` with single exception for parameter `E`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
 * `0` - Standard note off
 * `1` - Running status
-* `2` - MIDI merge state
+* `2` - DIN to USB thru
 * `3` - DIN MIDI state
-* `4` - Pass USB messages to DIN MIDI
+* `4` - USB to DIN thru
+* `5` - USB to USB thru
+* `6` - Unused/reserved
+* `7` - DIN to DIN thru
+* `8` - Unused/reserved
+* `9` - Unused/reserved
+* `A` - Unused/reserved
+* `B` - Unused/reserved
+* `C` - Unused/reserved
+* `D` - Use global MIDI channel
+* `E` - Global MIDI channel
 
-Allowed values (`NEW_VALUE` value):
-
-* `0` - Disabled
-* `1` - Enabled
-
-#### MIDI merge
-
-* `SECTION` value: `1`
-* `INDEX` range: `0` (only one parameter)
-* `NEW_VALUE` range: `0` - `3`
-* Default: `0`
-
-List of parameters (`INDEX` value):
-
-* `0` - Merge type
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - DIN to USB
-* `1` - DIN to DIN
+For parameter `E` (Global MIDI channel) `NEW_VALUE` range is `1` - `11`.
 
 #### Presets
 
@@ -631,7 +623,7 @@ Allowed values (`NEW_VALUE` value):
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
 
-#### DMX
+#### DMX settings
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `0`
@@ -646,6 +638,17 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - Enable: `0`- `1`
 
+#### DMX channels
+
+* `SECTION` value: `4`
+* `INDEX` range: `1` - `200`
+* `NEW_VALUE` range: `0` - `FF`
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents a single DMX channel.
+
 ### Button configuration block
 
 * `BLOCK` value: `1`
@@ -654,10 +657,10 @@ Allowed values (`NEW_VALUE` value):
 List of sections (`SECTION` value):
 
 * `0` - Type
-* `1` - MIDI message
+* `1` - Message type
 * `2` - MIDI ID
-* `3` - On velocity
-* `4` - MIDI channel
+* `3` - Value
+* `4` - Channel
 
 #### Type
 
@@ -675,11 +678,11 @@ Allowed values (`NEW_VALUE` value):
 * `0` - Momentary
 * `1` - Latching
 
-#### MIDI message
+#### Message type
 
 * `SECTION` value: `1`
 * `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `0` - `11`
+* `NEW_VALUE` range: `0` - `18`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -704,12 +707,15 @@ Allowed values (`NEW_VALUE` value):
 * `D` - Realtime System Reset
 * `E` - Program Change, increment
 * `F` - Program Change, decrement
-* `10` - No MIDI message
+* `10` - No message
 * `11` - OpenDeck preset change
 * `12` - Multi Value IncReset Note
 * `13` - Multi Value IncDec Note
 * `14` - Multi Value IncReset CC
-* `15` - Multi Value IncReset CC
+* `15` - Multi Value IncDec CC
+* `16` - Note off only
+* `17` - Control change with value 0 only
+* `18` - DMX
 
 #### MIDI ID
 
@@ -726,11 +732,11 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - `7F`
 
-#### On velocity
+#### Value
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `1` - `7F`
+* `NEW_VALUE` range: `1` - `FF`
 * Default: `7F`
 
 List of parameters (`INDEX` value):
@@ -741,11 +747,11 @@ Allowed values (`NEW_VALUE` value):
 
 `NEW_VALUE` value range: `1` - `7F`
 
-#### MIDI channel
+#### Channel
 
 * `SECTION` value: `4`
 * `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `1` - `10`
+* `NEW_VALUE` range: `1` - `200`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -765,9 +771,9 @@ List of sections (`SECTION` value):
 
 * `0` - Enabled/disabled
 * `1` - Invert state
-* `2` - Encoding mode
+* `2` - Message type
 * `3` - MIDI ID / LSB
-* `4` - MIDI channel
+* `4` - Channel
 * `5` - Pulses per step
 * `6` - Acceleration
 * `7` - MIDI ID / MSB
@@ -805,11 +811,11 @@ Allowed values (`NEW_VALUE` value):
 * `0` - Disabled
 * `1` - Enabled
 
-#### Encoding mode
+#### Message type
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `8`
+* `NEW_VALUE` range: `0` - `9`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -827,6 +833,7 @@ Allowed values (`NEW_VALUE` value):
 * `6` - NRPN 7-bit
 * `7` - NPRN 8-bit
 * `8` - Control change 14-bit
+* `9` - DMX
 
 #### MIDI ID / LSB
 
@@ -843,11 +850,11 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - `7F`
 
-#### MIDI channel
+#### Channel
 
 * `SECTION` value: `4`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `1` - `10`
+* `NEW_VALUE` range: `1` - `200`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -933,14 +940,14 @@ List of sections (`SECTION` value):
 
 * `0` - Enabled/disabled
 * `1` - Invert state
-* `2` - Type
+* `2` - Message type
 * `3` - MIDI ID / LSB
 * `4` - MIDI ID / MSB
 * `5` - Lower CC limit / LSB
 * `6` - Lower CC limit / MSB
 * `7` - Upper CC limit / LSB
 * `8` - Upper CC limit / MSB
-* `9` - MIDI channel
+* `9` - Channel
 * `A` - Lower ADC offset
 * `B` - Upper ADC offset
 
@@ -976,11 +983,11 @@ Allowed values (`NEW_VALUE` value):
 * `0` - Disabled
 * `1` - Enabled
 
-#### Type
+#### Message type
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7`
+* `NEW_VALUE` range: `0` - `8`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -997,6 +1004,7 @@ Allowed values (`NEW_VALUE` value):
 * `5` - NRPN, 14-bit
 * `6` - Pitch Bend
 * `7` - Potentiometer with CC message, 14-bit
+* `8` - DMX
 
 #### MIDI ID / LSB
 
@@ -1094,11 +1102,11 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - `7F`
 
-#### MIDI channel
+#### Channel
 
 * `SECTION` value: `9`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `1` - `10`
+* `NEW_VALUE` range: `1` - `200`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -1152,7 +1160,7 @@ List of sections (`SECTION` value):
 * `3` - Activation note
 * `4` - RGB enabled/disabled
 * `5` - Control type
-* `6` - MIDI channel
+* `6` - Channel
 
 #### LED color testing
 
@@ -1286,11 +1294,11 @@ Allowed values (`NEW_VALUE` value):
 
 * `1` - `7F`
 
-#### MIDI channel
+#### Channel
 
 * `SECTION` value: `7`
 * `INDEX` range: `0` - `n` (max number of supported LEDs)
-* `NEW_VALUE` range: `1` - `10`
+* `NEW_VALUE` range: `1` - `200`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -1656,23 +1664,23 @@ User wants to find out MIDI ID for analog component 5.
 
 Like each response, this one is also a copy of the request. If data is requested from the board, the data starts after the copy of the request. In this case MIDI ID for analog component 5 is 5, therefore, last byte (before end byte) is 5.
 
-#### Example #2: Encoding mode for all encoders
+#### Example #2: Message type for all encoders
 
-User wants to find out encoding mode for all encoders.
+User wants to find out message type for all encoders.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: 0
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
-* `SECTION`: [Encoding mode](#encoding-mode) (`2`)
+* `SECTION`: [Message type](#message-type-1) (`2`)
 * `INDEX`: 0 (unused but required)
 * `NEW_VALUE`: 0 (unused but required)
 
 * Request: `F0 00 53 43 00 00 00 01 02 02 00 00 F7`
 * Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 F7`
 
-Response returned 8 values for 8 encoders. Since all encoders have default encoding mode set to 7Fh01h (`0`), all 8  values are `0`.
+Response returned 8 values for 8 encoders. Since all encoders have default message type set to 7Fh01h (`0`), all 8  values are `0`.
 
 #### Example #3: Notes for all buttons
 
@@ -1727,7 +1735,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Button](#button-configuration-block) (`1`)
-* `SECTION`: [MIDI message](#midi-message) (`1`)
+* `SECTION`: [Message type](#message-type) (`1`)
 * `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
 * `NEW_VALUE`: Program change (`1`)
 
@@ -1756,14 +1764,14 @@ User wants to configure button 36 to send program change event instead of note e
 * Request: `F0 00 53 43 00 00 00 00 03 03 00 05 00 00 F7`
 * Response: `F0 00 53 43 01 00 00 00 03 03 00 05 00 00 00 05 F7`
 
-#### Example #2: Encoding mode for all encoders
+#### Example #2: Message type for all encoders
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: 0
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
 * `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
-* `SECTION`: [Encoding mode](#encoding-mode) (`2`)
+* `SECTION`: [Message type](#message-type-1) (`2`)
 * `INDEX MSB`: 0 (unused but required)
 * `INDEX LSB`: 0 (unused but required)
 * `NEW_VALUE MSB`: 0 (unused but required)
@@ -1829,7 +1837,7 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Button](#button-configuration-block) (`1`)
-* `SECTION`: [MIDI message](#midi-message) (`1`)
+* `SECTION`: [Message type](#message-type) (`1`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `4`
 * `NEW_VALUE MSB`: `1`
