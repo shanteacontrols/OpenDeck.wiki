@@ -1,5 +1,12 @@
 DMX512 (just DMX in further text) is a standard for digital communication networks that are commonly used to control lighting and effects. Since DMX is a protocol based on asynchronous serial communication, it is supported by the OpenDeck firmware via UART peripheral on most boards. If unsure, check the [target](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory and see if `dmx` sub-key is specified under `uart` key in YAML configuration. If it is, it is supported by the target board.
 
+- [Hardware](#hardware)
+- [Controlling the DMX](#controlling-the-dmx)
+  * [On-board components](#on-board-components)
+  * [Raw SysEx](#raw-sysex)
+  * [OLA](#ola)
+    + [Ubuntu](#ubuntu)
+
 ## Hardware
 
 None of the currently supported OpenDeck boards feature the required DMX circuitry on-board, so it needs to be added manually. Required parts and schematics are available under [here](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck#5). Pinouts for each supported board can be found [here](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck#dmx).
