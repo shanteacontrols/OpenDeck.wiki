@@ -11,6 +11,7 @@
 * [LED control](https://github.com/paradajz/OpenDeck/wiki/LED-control)
 * [Presets](https://github.com/paradajz/OpenDeck/wiki/Presets)
 * [Configuring touchscreens](https://github.com/paradajz/OpenDeck/wiki/Configuring-touchscreens)
+* [DMX](DMX)
 * [Firmware update via bootloader](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader)
 
 **Advanced**
