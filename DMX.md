@@ -98,7 +98,7 @@ libmicrohttpd-dev \
 pkg-config
 ```
 
-Run the following commands from terminal to clone the OLA repository and compile it(select the entire block and paste in into terminal):
+Run the following commands from terminal to clone the OLA repository and compile it (select the entire block and paste in into terminal):
 
 ```
 git clone https://github.com/paradajz/ola.git && \
