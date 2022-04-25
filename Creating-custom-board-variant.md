@@ -43,7 +43,7 @@ Additional important key for MCU is `extClockMhz`. This key defines the value of
 * `16`
 * `25`
 
-Make sure to enter the actual value of crystal connected to the MCU. All STM32 boards, regardless of the value of external crystal run on system clock of 84 MHz.
+Make sure to enter the actual value of crystal connected to the MCU.
 
 Example to configure ATmega2560 MCU:
 
