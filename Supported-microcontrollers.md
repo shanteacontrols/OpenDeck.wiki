@@ -179,7 +179,7 @@ _Note: This MCU can only be used as USB link between the MCUs which don't suppor
 * 512kB of Flash memory (EEPROM memory is simulated within flash space)
 * 128kB of RAM
 * Supported interfaces:
-  * 3 UART channels
+  * 2 UART channels
   * 3 I2C channels
 
 ### UART pinout
@@ -187,8 +187,7 @@ _Note: This MCU can only be used as USB link between the MCUs which don't suppor
 | Channel | Rx  | Tx  | 
 |---------|-----|-----|
 | 0       | A10 | A9  | 
-| 1       | A3  | A2  | 
-| 2       | A12 | A11 | 
+| 1       | A3  | A2  |
 
 ### I2C pinout
 
