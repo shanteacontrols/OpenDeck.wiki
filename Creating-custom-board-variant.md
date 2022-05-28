@@ -69,7 +69,7 @@ Keys listed below can be used to define all MCU peripherals used on custom board
     * `components` - Total number of supported touchscreen component. Touchscreen component can be button, analog input and indicator, all at the same time. Integer.
 * `i2c` - Used to configure various supported I2C peripherals:
   * `display` - Used to specify that the board support I2C displays. If unused, don't specify at all. This key has the following sub-key:
-    * `channel` - Specifies I2C channel used for display transmitter. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
+    * `channel` - Specifies I2C channel used for display. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
 
 In the example below, USB is enabled, DIN MIDI is used on channel 2, display is used on I2C channel 0 and touchscreen and DMX are disabled:
 
