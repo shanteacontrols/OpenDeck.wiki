@@ -3,8 +3,6 @@
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Connecting components to OpenDeck](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck)
-  * Buttons
-    * opendeck3
 * [Recommended components and where to get them](https://github.com/paradajz/OpenDeck/wiki/Recommended-components-and-where-to-get-them)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
 
