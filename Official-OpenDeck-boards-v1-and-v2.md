@@ -25,7 +25,7 @@
 ## Quick overview
 
 * Power: USB B
-* MCU: STM32F405RG
+* MCU: ATmega32u4 (v1) or STM32F405RG (v2)
 * DIN MIDI: Yes
 * DMX: Yes [[1]](#1)
 * LED indicators: Yes
