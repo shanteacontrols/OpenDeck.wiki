@@ -3,7 +3,17 @@
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Supported components](https://github.com/paradajz/OpenDeck/wiki/Supported-components)
-* [Connecting components to OpenDeck](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck)
+* Connecting components to OpenDeck boards
+  * [Arduino Mega2560 / Meduino](https://github.com/paradajz/OpenDeck/wiki/arduino-mega-2560.md)
+  * [OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/opendeck-1-and-2.md)
+  * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/stm32f4-blackpill.md)
+  * [STM32F4VE](https://github.com/paradajz/OpenDeck/wiki/stm32f4ve.md)
+  * [STM32F4 Discovery](https://github.com/paradajz/OpenDeck/wiki/stm32f4discovery.md)
+  * [Teensy++ 2.0](https://github.com/paradajz/OpenDeck/wiki/teensy2pp.md)
+  * [TPyBoard](https://github.com/paradajz/OpenDeck/wiki/tpyboard.md)
+  * [Waveshare Core405R](https://github.com/paradajz/OpenDeck/wiki/waveshare-core405r.md)
+  * [Waveshare Core407I](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407i.md)
+  * [Waveshare Core407V](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407v.md)
 * [Recommended components and where to get them](https://github.com/paradajz/OpenDeck/wiki/Recommended-components-and-where-to-get-them)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
 
