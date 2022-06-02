@@ -12,7 +12,7 @@
   * [Teensy++ 2.0](https://github.com/paradajz/OpenDeck/wiki/Teensy---2.0)
   * [TPyBoard](https://github.com/paradajz/OpenDeck/wiki/TPyBoard)
   * [Waveshare Core405R](https://github.com/paradajz/OpenDeck/wiki/Waveshare-Core405R)
-  * [Waveshare Core407I](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407i)
+  * [Waveshare Core407I](https://github.com/paradajz/OpenDeck/wiki/Waveshare-Core407I)
   * [Waveshare Core407V](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407v)
 * [Recommended components and where to get them](https://github.com/paradajz/OpenDeck/wiki/Recommended-components-and-where-to-get-them)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
