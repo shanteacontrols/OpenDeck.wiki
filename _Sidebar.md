@@ -4,7 +4,7 @@
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Supported components](https://github.com/paradajz/OpenDeck/wiki/Supported-components)
 * Pinouts for supported boards
-  * [Adafruit ItsyBitsy nRF52840](https://github.com/paradajz/OpenDeck/wiki/Adafruit-ItsyBitsy-nRF52840)
+  * [Adafruit ItsyBitsy nRF52840 Express](https://github.com/paradajz/OpenDeck/wiki/Adafruit-ItsyBitsy-nRF52840)
   * [Arduino Mega2560](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560)
   * [nRF52840 DK](https://github.com/paradajz/OpenDeck/wiki/nRF52840-DK)
   * [Official OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/Official-OpenDeck-boards-v1-and-v2)
