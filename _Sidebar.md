@@ -6,7 +6,7 @@
 * Pinouts for supported boards
   * [Adafruit ItsyBitsy nRF52840 Express](https://github.com/paradajz/OpenDeck/wiki/Adafruit-ItsyBitsy-nRF52840-Express)
   * [Arduino Mega2560](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560)
-  * [Arduino Nano 33 BLE](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560)
+  * [Arduino Nano 33 BLE](https://github.com/paradajz/OpenDeck/wiki/Arduino-Nano-33-BLE)
   * [nRF52840 DK](https://github.com/paradajz/OpenDeck/wiki/nRF52840-DK)
   * [Official OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/Official-OpenDeck-boards-v1-and-v2)
   * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/STM32F4-Black-Pill)
