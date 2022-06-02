@@ -9,7 +9,7 @@
   * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/STM32F4-Black-Pill)
   * [STM32F4VE](https://github.com/paradajz/OpenDeck/wiki/STM32F4VE)
   * [STM32F4 Discovery](https://github.com/paradajz/OpenDeck/wiki/STM32F4-Discovery)
-  * [Teensy++ 2.0](https://github.com/paradajz/OpenDeck/wiki/teensy2pp)
+  * [Teensy++ 2.0](https://github.com/paradajz/OpenDeck/wiki/Teensy---2.0)
   * [TPyBoard](https://github.com/paradajz/OpenDeck/wiki/tpyboard)
   * [Waveshare Core405R](https://github.com/paradajz/OpenDeck/wiki/waveshare-core405r)
   * [Waveshare Core407I](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407i)
