@@ -4,7 +4,7 @@
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Supported components](https://github.com/paradajz/OpenDeck/wiki/Supported-components)
 * Connecting components to OpenDeck boards
-  * [Arduino Mega2560 / Meduino](https://github.com/paradajz/OpenDeck/wiki/arduino-mega-2560)
+  * [Arduino Mega2560 / Meduino](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560---Meduino)
   * [OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/opendeck-1-and-2)
   * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/stm32f4-blackpill)
   * [STM32F4VE](https://github.com/paradajz/OpenDeck/wiki/stm32f4ve)
