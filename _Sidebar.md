@@ -6,7 +6,7 @@
 * Connecting components to OpenDeck boards
   * [Arduino Mega2560 / Meduino](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560---Meduino)
   * [Official OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/Official-OpenDeck-boards-v1-and-v2)
-  * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/stm32f4-blackpill)
+  * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/STM32F4-Black-Pill)
   * [STM32F4VE](https://github.com/paradajz/OpenDeck/wiki/stm32f4ve)
   * [STM32F4 Discovery](https://github.com/paradajz/OpenDeck/wiki/stm32f4discovery)
   * [Teensy++ 2.0](https://github.com/paradajz/OpenDeck/wiki/teensy2pp)
