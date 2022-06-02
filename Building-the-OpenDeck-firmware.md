@@ -1,4 +1,4 @@
-This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/paradajz/OpenDeck/releases).
+This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/shanteacontrols/OpenDeck/releases).
 
 - [Getting the packages](#getting-the-packages)
   * [Ubuntu/WSL](#ubuntu-wsl)
@@ -60,10 +60,10 @@ source ~/.profile
 
 # Cloning OpenDeck repository
 
-OpenDeck repository uses [several Git sub-modules](https://github.com/paradajz/OpenDeck/tree/master/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
+OpenDeck repository uses [several Git sub-modules](https://github.com/shanteacontrols/OpenDeck/tree/master/modules). Therefore, running `git clone url` won't work since those sub-modules won't be cloned. Use the following command to clone an entire repository with sub-modules:
 
     cd && \
-    GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
+    GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/shanteacontrols/OpenDeck.git && \
     cd OpenDeck/src
 
 Several binaries are stored with [Git LFS](https://git-lfs.github.com/), but are not needed for the build, hence the `GIT_LFS_SKIP_SMUDGE` part.
@@ -212,4 +212,4 @@ SysEx file created: ./build/merged/mega2560/release/mega2560.sysex
 
 ```
 
-Build process creates binaries in `src/build` directory. Binaries in `TARGET/release/merged` (where `TARGET` is the target for which the firmware is compiled) directory are the ones which are flashed on boards, all other directories are intermediate. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
+Build process creates binaries in `src/build` directory. Binaries in `TARGET/release/merged` (where `TARGET` is the target for which the firmware is compiled) directory are the ones which are flashed on boards, all other directories are intermediate. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).

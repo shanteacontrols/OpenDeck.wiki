@@ -1,4 +1,4 @@
-This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/paradajz/OpenDeck/wiki/Sysex-Configuration) or using [Web configuration tool](https://config.shanteacontrols.com). 
+This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/shanteacontrols/OpenDeck/wiki/Sysex-Configuration) or using [Web configuration tool](https://config.shanteacontrols.com). 
 
 - [Global](#global)
   * [MIDI settings](#midi-settings)
@@ -269,11 +269,11 @@ Enables or disables RGB LED. Enabling RGB LED disables 3 single-color LEDs. All 
 
 ### Control type
 
-Specifies the mode in which LEDs are being controlled. See [LED control section](https://github.com/paradajz/OpenDeck/wiki/LED-control#midi-in-control) for more details.
+Specifies the mode in which LEDs are being controlled. See [LED control section](https://github.com/shanteacontrols/OpenDeck/wiki/LED-control#midi-in-control) for more details.
 
 ### Activation velocity
 
-Note velocity or CC value which will turn on single-color LED. By default this value is set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/paradajz/OpenDeck/wiki/LED-control) is used instead.
+Note velocity or CC value which will turn on single-color LED. By default this value is set to 127 for all LEDs. When RGB LEDs are used, [velocity table](https://github.com/shanteacontrols/OpenDeck/wiki/LED-control) is used instead.
 
 ### MIDI channel
 

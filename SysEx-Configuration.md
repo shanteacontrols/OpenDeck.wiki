@@ -485,7 +485,7 @@ This request will reboot the board into bootloader mode.
 * Request: `F0 00 53 43 00 00 55 F7`
 * Response: No response
 
-More info about bootloader mode and updating firmware on board can be found [here](https://github.com/paradajz/OpenDeck/wiki/Firmware-update-via-bootloader).
+More info about bootloader mode and updating firmware on board can be found [here](https://github.com/shanteacontrols/OpenDeck/wiki/Firmware-update-via-bootloader).
 
 #### Factory reset
 
@@ -564,7 +564,7 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * Display
 * Touchscreen
 
-Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
+Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
 
 ### Global block
 

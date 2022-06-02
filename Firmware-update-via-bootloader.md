@@ -37,7 +37,7 @@ Clicking on "Update firmware" will show file-picker using which a .sysex file co
 
 #### SysEx
 
-Check [bootloader mode section](https://github.com/paradajz/OpenDeck/wiki/SysEx-Configuration#bootloader-mode) in SysEx wiki page.
+Check [bootloader mode section](https://github.com/shanteacontrols/OpenDeck/wiki/SysEx-Configuration#bootloader-mode) in SysEx wiki page.
 
 ### Hardware-based entry
 

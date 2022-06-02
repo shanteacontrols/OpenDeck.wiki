@@ -144,7 +144,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
@@ -165,7 +165,7 @@ sudo apt install git
 
 _Note: M1 macs aren't tested._
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 
@@ -191,7 +191,7 @@ Common requirement for both Ubuntu and macOS when it comes to flashing AVR board
 
 ```
 cd && \
-GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/paradajz/OpenDeck.git && \
+GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/shanteacontrols/OpenDeck.git && \
 cd OpenDeck
 ```
 
@@ -239,7 +239,7 @@ Please wait...
 
 Type the path (location) of the binary you want to flash. 
 If you want to flash official binary from OpenDeck repository, go to the following link and
-download appropriate .hex file: https://github.com/paradajz/OpenDeck/releases
+download appropriate .hex file: https://github.com/shanteacontrols/OpenDeck/releases
 .hex file can be found in release assets.
 
 Tip: you can also drag .hex file to the terminal - path to the binary will be printed.
@@ -376,7 +376,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
@@ -390,7 +390,7 @@ sudo apt install dfu-util
 
 _Note: M1 macs aren't tested._
 
-_If the instructions [from this page](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
+_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
 It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
 

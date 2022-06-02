@@ -6,7 +6,7 @@ This section explains how the LEDs are controlled on OpenDeck boards. LEDs can b
 
 ## Control parameters
 
-See [this page](https://github.com/paradajz/OpenDeck/wiki/Configurable-features#led-block) for details.
+See [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#led-block) for details.
 
 ## Control modes
 

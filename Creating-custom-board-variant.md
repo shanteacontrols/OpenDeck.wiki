@@ -23,7 +23,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
 
 ## File location
 
-YAML descriptor file should be placed in [config/target](https://github.com/paradajz/OpenDeck/tree/master/config/target) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGET=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
+YAML descriptor file should be placed in [config/target](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGET=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
 
 ```
 ---
@@ -499,7 +499,7 @@ unused-io:
 
 ## Examples
 
-For examples of different configurations, check the [`config/target`](https://github.com/paradajz/OpenDeck/tree/master/config/target) directory in repository. For examples of schematics used in actual controllers, including the schematic of the official OpenDeck board, check the [`bin/sch`](https://github.com/shanteacontrols/OpenDeck/tree/master/bin/sch) directory.
+For examples of different configurations, check the [`config/target`](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in repository. For examples of schematics used in actual controllers, including the schematic of the official OpenDeck board, check the [`bin/sch`](https://github.com/shanteacontrols/OpenDeck/tree/master/bin/sch) directory.
 
 ## Building custom configuration
 
@@ -509,4 +509,4 @@ If the configuration is correctly specified, it can be built using the make buil
 
 __Important:__ Each time YAML file is changed, `make clean` should be re-issued so that everything is properly re-generated.
 
-Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate. For more information about building the firmware, check [Building OpenDeck code](https://github.com/paradajz/OpenDeck/wiki/Building-the-OpenDeck-firmware) wiki page. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/paradajz/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
+Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate. For more information about building the firmware, check [Building OpenDeck code](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) wiki page. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).

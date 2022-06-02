@@ -1,4 +1,4 @@
-Presets on OpenDeck can be used to toggle between multiple configurations. Single preset contains all the [configurable parameters](https://github.com/paradajz/OpenDeck/wiki/Configurable-features). The amount of available presets differs depending on the EEPROM size on board and the amount of configurable parameters.
+Presets on OpenDeck can be used to toggle between multiple configurations. Single preset contains all the [configurable parameters](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features). The amount of available presets differs depending on the EEPROM size on board and the amount of configurable parameters.
 
 In total, there are two options on OpenDeck related to presets functionality: the active preset and preset preservation.
 Active preset switches the active preset. Preset preservation controls whether or not the selected preset will be remebered once the board reboots. This is disabled by default, so the board will always start in preset 1.
