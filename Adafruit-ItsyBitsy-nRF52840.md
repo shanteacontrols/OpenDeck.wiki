@@ -63,12 +63,12 @@ Pinout is listed in [DMX](#dmx) section.
 
 | Button # | Pin 1 | Pin 1                 | Pin 2 | 
 |----------|-------|-----------------------|-------|
-| 8        | A0    | GND with 10k resistor | 3V    | 
-| 9        | A1    | GND with 10k resistor | 3V    | 
-| 10       | A2    | GND with 10k resistor | 3V    | 
-| 11       | A3    | GND with 10k resistor | 3V    | 
-| 12       | A4    | GND with 10k resistor | 3V    | 
-| 13       | A5    | GND with 10k resistor | 3V    |
+| 5        | A0    | GND with 10k resistor | 3V    | 
+| 6        | A1    | GND with 10k resistor | 3V    | 
+| 7        | A2    | GND with 10k resistor | 3V    | 
+| 8        | A3    | GND with 10k resistor | 3V    | 
+| 9        | A4    | GND with 10k resistor | 3V    | 
+| 10       | A5    | GND with 10k resistor | 3V    |
 
 ### Rotary encoders
 
