@@ -84,9 +84,9 @@ Pinout is listed in [DMX](#dmx) section.
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
 | 0         | B8    | GND   | B9     | 
-| 0         | B12   | GND   | B13    | 
-| 0         | B11   | GND   | B10    | 
-| 0         | C13   | GND   | B3     | 
+| 1         | B12   | GND   | B13    | 
+| 2         | B11   | GND   | B10    | 
+| 3         | C13   | GND   | B3     | 
 
 ### Potentiometers
 
@@ -137,7 +137,7 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | LED # | Anode | Cathode | 
 |-------|------ |---------| 
 | 0     | B14    | GND     | 
-| 0     | B15    | GND     | 
+| 1     | B15    | GND     | 
 
 ### RGB LEDs
 

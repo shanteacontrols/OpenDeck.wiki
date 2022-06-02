@@ -208,13 +208,13 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
 |------------|-------------|---------------|--------------|---------| 
 | 0          | B8          | E0            | B9           | GND     | 
-| 0          | E1          | B11           | E15          | GND     | 
-| 0          | E13         | E11           | E9           | GND     | 
-| 0          | E7          | C14           | E5           | GND     | 
-| 0          | E3          | B10           | E14          | GND     | 
-| 0          | E12         | E10           | E8           | GND     | 
-| 0          | B2          | C15           | C13          | GND     | 
-| 0          | E6          | E4            | E2           | GND     | 
+| 1          | E1          | B11           | E15          | GND     | 
+| 2          | E13         | E11           | E9           | GND     | 
+| 3          | E7          | C14           | E5           | GND     | 
+| 4          | E3          | B10           | E14          | GND     | 
+| 5          | E12         | E10           | E8           | GND     | 
+| 6          | B2          | C15           | C13          | GND     | 
+| 7          | E6          | E4            | E2           | GND     | 
 
 ### Displays
 
