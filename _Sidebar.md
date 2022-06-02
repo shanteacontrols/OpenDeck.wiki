@@ -3,7 +3,7 @@
 **Hardware**
 * [Supported microcontrollers](https://github.com/paradajz/OpenDeck/wiki/Supported-microcontrollers)
 * [Supported components](https://github.com/paradajz/OpenDeck/wiki/Supported-components)
-* Connecting components to OpenDeck boards
+* Pinouts for supported boards
   * [Arduino Mega2560 / Meduino](https://github.com/paradajz/OpenDeck/wiki/Arduino-Mega2560---Meduino)
   * [Official OpenDeck boards v1 and v2](https://github.com/paradajz/OpenDeck/wiki/Official-OpenDeck-boards-v1-and-v2)
   * [STM32F4 Black Pill](https://github.com/paradajz/OpenDeck/wiki/STM32F4-Black-Pill)
@@ -13,7 +13,7 @@
   * [TPyBoard](https://github.com/paradajz/OpenDeck/wiki/TPyBoard)
   * [Waveshare Core405R](https://github.com/paradajz/OpenDeck/wiki/Waveshare-Core405R)
   * [Waveshare Core407I](https://github.com/paradajz/OpenDeck/wiki/Waveshare-Core407I)
-  * [Waveshare Core407V](https://github.com/paradajz/OpenDeck/wiki/waveshare-core407v)
+  * [Waveshare Core407V](https://github.com/paradajz/OpenDeck/wiki/Waveshare-Core407V)
 * [Recommended components and where to get them](https://github.com/paradajz/OpenDeck/wiki/Recommended-components-and-where-to-get-them)
 * [LED indicators](https://github.com/paradajz/OpenDeck/wiki/LED-indicators)
 
