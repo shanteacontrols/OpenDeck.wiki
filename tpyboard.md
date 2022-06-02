@@ -1,4 +1,4 @@
-![](img/ws407i.jpg)
+![](img/tpyboard.jpg)
 
 - [Quick overview](#quick-overview)
 - [Notes](#notes)
