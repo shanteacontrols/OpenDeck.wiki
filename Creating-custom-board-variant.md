@@ -422,7 +422,7 @@ Complete configuration example of board which uses internal LEDs:
             index: 16
 ```
 
-_Note: same pins can be used for defining different traffic type indicators. 
+_Note: same pins can be used for defining different traffic type indicators._ 
 
 ## Analog
 
