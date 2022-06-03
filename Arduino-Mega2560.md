@@ -21,7 +21,7 @@
 
 * Power: USB B or Power jack 7-12V [[1]](#1), Mini USB [[2]](#2)
 * MCU: ATmega16u2 + ATmega2560
-* DIN MIDI: Yes [[2]](#2)
+* DIN MIDI: Yes [[3]](#3)
 * DMX: No
 * LED indicators: Yes
 * Digital inputs: 32
