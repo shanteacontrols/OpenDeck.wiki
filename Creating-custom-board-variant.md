@@ -12,6 +12,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
     + [Native](#native-1)
     + [Shift register](#shift-register-1)
     + [Matrix](#matrix-1)
+    + [MAX7219](#max7219)
   * [Internal LEDs](#internal-leds)
 - [Analog](#analog)
   * [Native](#native-2)
@@ -336,6 +337,41 @@ Complete configuration example of board which uses 6 rows / 8 columns LED matrix
           -
             port: "E"
             index: 5
+```
+
+#### MAX7219
+
+MAX7219 is a LED driver which can drive up to 64 LEDs individually. It's controlled via SPI, so it requires only 3 pins on MCU. The LED connections are arranged in 8 rows and 8 columns (matrix setup). A single resistor is used to control the current across all the connected LEDs. Recommended value is 10k. For more details on this driver, consult the [datasheet](https://datasheets.maximintegrated.com/en/ds/MAX7219-MAX7221.pdf).
+
+The following sub-keys are needed in this setup:
+
+* `pins` - Specifies pins on which MAX7219 driver is connected to MCU. Each pin has `port` and `index` keys. Required pins are the following:
+  * `data`
+  * `clock`
+  * `latch`
+
+Notes:
+
+* If your custom board uses both MAX7219 for LEDs and 74HC165 for inputs, the clock pins can be shared between the two.
+* MAX7219 supports 15 different brightness levels, however, the level is applied globally for all LEDs - individual brightness control is not possible. OpenDeck firmware currently hardcodes this level to 10 with no ability to configure it. This might change in the future firmware releases.
+
+Complete configuration example of board which uses MAX7219 driver:
+
+```
+  leds:
+    external:
+      type: "max7219"
+      invert: false
+      pins:
+        data:
+          port: "1"
+          index: 8
+        clock:
+          port: "0"
+          index: 4
+        latch:
+          port: "1"
+          index: 11
 ```
 
 ### Internal LEDs
