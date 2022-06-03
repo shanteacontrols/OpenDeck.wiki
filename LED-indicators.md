@@ -12,6 +12,10 @@ OpenDeck firmware supports usage of LED indicators integrated on board. There ar
 * UART output traffic indicator
   * Outgoing DIN MIDI data
   * Outgoing data for touchscreen (in passthrough mode only)
+* BLE input traffic indicator
+  * Incoming BLE MIDI data
+* BLE output traffic indicator
+  * Outgoing BLE MIDI data
 
 If the indicators are present on board and defined via [YAML descriptor](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant), they have the following behavior once the board has been powered on:
 
