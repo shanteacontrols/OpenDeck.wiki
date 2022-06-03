@@ -1,4 +1,4 @@
-OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file specifies what hardware the board uses, what is supported on board (displays, DIN MIDI, bootloader etc.) and which pins on MCU are used for what. This document will describe all available options when creating new board variant.
+OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file specifies what hardware the board uses, what is supported on board (displays, DIN MIDI, I/O etc.) and which pins on MCU are used for what. This document will describe all available options when creating new board variant.
 
 - [File location](#file-location)
 - [MCU](#mcu)
