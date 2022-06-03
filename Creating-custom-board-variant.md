@@ -381,11 +381,12 @@ Keys to configure internal LEDs go under `internal` key for LED configuration in
 If no internal LEDs are used on board, this section can be omitted. Otherwise, the following keys shall be set:
 
 * `present` - Specifies whether internal LEDs are used or nor. Boolean. If set to `true`, internal LEDs are used.
-* `pins` - Specifies pins on internal LEDs are connected. Pins are split into two groups:
-  * `din` - Specifies LEDs used to indicate UART traffic
+* `pins` - Specifies pins on internal LEDs are connected. Pins are split into several groups:
   * `usb` - Specifies LEDs used to indicate USB traffic
+  * `uart` - Specifies LEDs used to indicate UART traffic
+  * `ble` - Specifies LEDs used to indicate BLE traffic
 
-`din` and `usb` groups are futher split into following groups:
+Each group is further split into following groups:
   * `rx` - Defines LED used to indicate incoming traffic.
   * `tx` - Defines LED used to indicate outgoing traffic.
 
@@ -394,28 +395,34 @@ If no internal LEDs are used on board, this section can be omitted. Otherwise, t
 Complete configuration example of board which uses internal LEDs:
 
 ```
-leds:
-  internal:
-    present: true
-    invert: true
-    pins:
-      din:
-        rx:
-          port: "D"
-          index: 5
-        tx:
-          port: "B"
-          index: 0
-      usb:
-        rx:
-          port: "D"
-          index: 5
-        tx:
-          port: "B"
-          index: 
+  leds:
+    internal:
+      invert: true
+      pins:
+        usb:
+          rx:
+            port: "0"
+            index: 24
+          tx:
+            port: "0"
+            index: 16
+        uart:
+          rx:
+            port: "0"
+            index: 24
+          tx:
+            port: "0"
+            index: 16
+        ble:
+          rx:
+            port: "0"
+            index: 24
+          tx:
+            port: "0"
+            index: 16
 ```
 
-_Note: if the board only has 2 LEDs, `din` and `usb` groups should be configured to use the same pins._
+_Note: same pins can be used for defining different traffic type indicators. 
 
 ## Analog
 
