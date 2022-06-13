@@ -178,13 +178,6 @@ This board doesn't have DIN MIDI connectors so they have to be added with corres
 
 Touchscreen isn't supported on this board.
 
-
 ### DMX
 
-This board doesn't have DMX connector so it needs to be added with corresponding circuitry. Schematic is available [here](#2).
-
-| DMX     | Pin  |
-|---------|------|
-| +5V     | +5V  |
-| GND     | GND  |
-| Tx      | PD3  |
+DMX isn't supported on this board.
