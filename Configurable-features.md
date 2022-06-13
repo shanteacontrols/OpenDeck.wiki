@@ -99,6 +99,8 @@ The following are supported message types:
   * **Program change** - Sent on press only - button type is ignored.
   * **Program change, increment** - Every press of the button will increase the value of program for specified channel. Sent on press only - button type is ignored.
   * **Program change, decrement** - Every press of the button will decrease the value of program for specified channel. Sent on press only - button type is ignored.
+  * **Program change offset, increment** - Every press of the button will increase the value of internal program change offset. This offset is then applied to configured program for specific button or encoder, e.g. if button 0 sends Program Change 0 and offset is 1, the sent value will be 1 instead of configured 0. This option makes it possible to shuffle through entire program range with just few buttons. No message is sent - button type is ignored.
+  * **Program change offset, decrement** - Same behaviour as above, only the offset is decremented.
   * **CC** - Sent on press only - button type is ignored.
   * **CC with 0 reset** - Same as CC but on release (depending on button type) CC with value 0 will be sent.
   * **CC / 0 only** - Sends only configured controller number with value 0. Sent on press only - button type is ignored
@@ -258,6 +260,7 @@ This section is used to configure various global settings related to LEDs. Those
   * **Start-up animation** - Enables or disables start-up animation. If enabled, all LEDs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default.
   * **Fade time** - Sets LED fading time. Value can range from 0 to 10. Fade time is specified value multiplied by 10. This value is set to 0 by default, which means that fading is disabled. Note: Available only on official OpenDeck board v1.
   * **Blinking via MIDI clock** - When this option is enabled, MIDI clock messages are used to sync clock pulses to LED blinking speed. Once the MIDI clock stops, all LEDs stop blinking as well (they will stay at the last state there were in before the clock has stopped and will continue blinking if the MIDI clock starts again). When disabled, MIDI clock is ignored and timer is used to control the LED blinking.
+  * **Use MIDI Program Change Offset** - When enabled, current internal program change offset is added to configured LED activation ID if the LED control type is Program change. For example, if LED is configured to indicated Program 0, current offset is 1, program switches to 1 and this option is enabled, the LED will turn on. Useful when using only few LEDs to indicate larger program change range.
 
 ### Activation ID
 
