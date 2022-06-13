@@ -228,12 +228,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 ### Touchscreen
 
-| Screen  | Pin  |
-|---------|------|
-| Vcc     | +5V* |
-| GND     | GND  |
-| Rx      | 17   |
-| Tx      | 16   |
+Touchscreen isn't supported on this board.
 
 ### DMX
 
