@@ -62,10 +62,13 @@ This section allows configuration of several settings related to sending and rec
 * **Standard note off** - When enabled, standard MIDI note off will be sent. If disabled, note off is sent as note on event with velocity 0.
 * **Running status (DIN MIDI only)** - When enabled, MIDI traffic can be reduced. See [here](http://midi.teragonaudio.com/tech/midispec/run.htm) for more info. This setting can cause issues on older MIDI gear so it's best to leave it disabled. DIN MIDI state must be enabled in order to use this option.
 * **DIN MIDI** - When enabled, outgoing MIDI traffic will be sent to DIN MIDI out, and incoming messages will be processed.
+* **BLE MIDI** - When enabled, outgoing MIDI traffic will be sent via BLE interface, and incoming messages will be processed.
 * **DIN to DIN thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to DIN MIDI out.
 * **DIN to USB thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to USB MIDI out.
+* **DIN to BLE thru** - When enabled, all incoming traffic from DIN MIDI will be forwarded to USB BLE out.
 * **USB to DIN thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to DIN MIDI out.
 * **USB to USB thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to USB MIDI out.
+* **USB to BLE thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to BLE MIDI out.
 * **Use global MIDI channel** - When enabled, specified global MIDI channel will be used for all components. Individual channel settings for components will be ignored.
 * **Global MIDI channel** - Specifies global MIDI channel which will be used for all components if global channel usage is enabled. Accepted values are 1-17. Channel 17 is a special value indicating "omni" channel setting. When channel 17 is set, all outgoing MIDI traffic will be sent on each channel simultaneously (provided that the traffic is a channel message). As an example, buttons won't just send a single channel message on specific channel, but they will do so for each channel, that is, 16 messages will be sent. For incoming data, channel 17 is akin to ignoring the channel completely, e.g. LEDs will listen to messages on all channels if channel 17 is defined. This setting is ignored if components are configured to send DMX data.
 
