@@ -201,10 +201,10 @@ The command can be used on both Ubuntu and macOS.
 
 Default binaries for AVR boards provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) are named like this:
 
-* ATmega16u2: `mega16u2.hex`
-* ATmega2560: `mega2560.hex`
-* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.hex`
-* Teensy++ 2.0: `teensy2pp.hex`
+* ATmega16u2: `mega16u2.bin`
+* ATmega2560: `mega2560.bin`
+* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.bin`
+* Teensy++ 2.0: `teensy2pp.bin`
 
 Make sure to download the required binary (or binaries) before performing the next step.
 
@@ -239,47 +239,47 @@ Please wait...
 
 Type the path (location) of the binary you want to flash. 
 If you want to flash official binary from OpenDeck repository, go to the following link and
-download appropriate .hex file: https://github.com/shanteacontrols/OpenDeck/releases
-.hex file can be found in release assets.
+download appropriate .bin file: https://github.com/shanteacontrols/OpenDeck/releases
+.bin file can be found in release assets.
 
-Tip: you can also drag .hex file to the terminal - path to the binary will be printed.
-Path: '/home/paradajz/Downloads/mega16u2.hex'
+Tip: you can also drag .bin file to the terminal - path to the binary will be printed.
+Path: '/home/paradajz/Downloads/mega16u2.bin'
 Connect programmer to programming header on the board and then press enter.
 
 
-avrdude: AVR device initialized and ready to accept instructions
+avrdude: AVR device initialized and ready to accept instructions                                                           
+                                                                                                                           
+Reading | ################################################## | 100% 0.00s                                                  
+                                                                                                                           
+avrdude: Device signature = 0x1e9489 (probably m16u2)                                                                      
+avrdude: erasing chip                                                                                                      
+avrdude: reading input file "0xFF"                                                                                         
+avrdude: writing lock (1 bytes):                                                                                           
 
-Reading | ################################################## | 100% 0.00s
+Writing |                                                    | 0% 0.00s ***failed;                                         
+Writing | ################################################## | 100% 0.06s                                                  
 
-avrdude: Device signature = 0x1e9489 (probably m16u2)
-avrdude: erasing chip
-avrdude: reading input file "0xff"
-avrdude: writing lock (1 bytes):
+avrdude: 1 bytes of lock written                             
+avrdude: reading input file "0xF8"                           
+avrdude: writing efuse (1 bytes):                            
 
-Writing |                                                    | 0% 0.00s ***failed;  
-Writing | ################################################## | 100% 0.06s
+Writing | ################################################## | 100% 0.01s                                                  
 
-avrdude: 1 bytes of lock written
-avrdude: reading input file "0xf8"
-avrdude: writing efuse (1 bytes):
+avrdude: 1 bytes of efuse written                            
+avrdude: reading input file "0xD0"                           
+avrdude: writing hfuse (1 bytes):                            
 
-Writing | ################################################## | 100% 0.00s
+Writing | ################################################## | 100% 0.01s                                                  
 
-avrdude: 1 bytes of efuse written
-avrdude: reading input file "0xd0"
-avrdude: writing hfuse (1 bytes):
+avrdude: 1 bytes of hfuse written                            
+avrdude: reading input file "0xFF"                           
+avrdude: writing lfuse (1 bytes):                            
 
-Writing | ################################################## | 100% 0.00s
+Writing | ################################################## | 100% 0.00s                                                  
 
-avrdude: 1 bytes of hfuse written
-avrdude: reading input file "0xff"
-avrdude: writing lfuse (1 bytes):
+avrdude: 1 bytes of lfuse written                            
 
-Writing | ################################################## | 100% 0.00s
-
-avrdude: 1 bytes of lfuse written
-
-avrdude done.  Thank you.
+avrdude done.  Thank you.                                    
 
 
 avrdude: AVR device initialized and ready to accept instructions
@@ -290,23 +290,23 @@ avrdude: Device signature = 0x1e9489 (probably m16u2)
 avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
          To disable this feature, specify the -D option.
 avrdude: erasing chip
-avrdude: reading input file "/home/paradajz/Downloads/mega16u2.hex"
-avrdude: input file /home/paradajz/Downloads/mega16u2.hex auto detected as Intel Hex
-avrdude: writing flash (16226 bytes):
+avrdude: reading input file "/home/paradajz/Downloads/mega16u2.bin"
+avrdude: input file /home/paradajz/Downloads/mega16u2.bin auto detected as raw binary
+avrdude: writing flash (16358 bytes):
 
-Writing | ################################################## | 100% 2.14s
+Writing | ################################################## | 100% 3.90s
 
-avrdude: 16226 bytes of flash written
-avrdude: verifying flash memory against /home/paradajz/Downloads/mega16u2.hex:
-avrdude: load data flash data from input file /home/paradajz/Downloads/mega16u2.hex:
-avrdude: input file /home/paradajz/Downloads/mega16u2.hex auto detected as Intel Hex
-avrdude: input file /home/paradajz/Downloads/mega16u2.hex contains 16226 bytes
+avrdude: 16358 bytes of flash written
+avrdude: verifying flash memory against /home/paradajz/Downloads/mega16u2.bin:
+avrdude: load data flash data from input file /home/paradajz/Downloads/mega16u2.bin:
+avrdude: input file /home/paradajz/Downloads/mega16u2.bin auto detected as raw binary
+avrdude: input file /home/paradajz/Downloads/mega16u2.bin contains 16358 bytes
 avrdude: reading on-chip flash data:
 
-Reading | ################################################## | 100% 1.18s
+Reading | ################################################## | 100% 5.17s
 
 avrdude: verifying ...
-avrdude: 16226 bytes of flash verified
+avrdude: 16358 bytes of flash verified
 
 avrdude: safemode: Fuses OK (E:F8, H:D0, L:FF)
 
@@ -318,7 +318,7 @@ avrdude: AVR device initialized and ready to accept instructions
 Reading | ################################################## | 100% 0.00s
 
 avrdude: Device signature = 0x1e9489 (probably m16u2)
-avrdude: reading input file "0xef"
+avrdude: reading input file "0xEF"
 avrdude: writing lock (1 bytes):
 
 Writing |                                                    | 0% 0.00s ***failed;  
