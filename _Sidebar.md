@@ -33,4 +33,6 @@
 * [SysEx Configuration](https://github.com/shanteacontrols/OpenDeck/wiki/SysEx-Configuration)
 * [Building the OpenDeck firmware](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware)
 * [Flashing the OpenDeck firmware](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware)
+  * [Flashing AVR boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-AVR)
+  * [Flashing STM32 boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-STM32)
 * [Creating custom board variant](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant)
