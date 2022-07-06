@@ -2,9 +2,9 @@
 
 **Hardware**
 * [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers)
-  * [AVR](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-AVR)
-  * [STM32](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-STM32)
-  * [nRF](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-nRF)
+  * [AVR](https://github.com/shanteacontrols/OpenDeck/wiki/AVR)
+  * [STM32](https://github.com/shanteacontrols/OpenDeck/wiki/STM32)
+  * [nRF](https://github.com/shanteacontrols/OpenDeck/wiki/nRF)
   * [Raspberry Pi](https://github.com/shanteacontrols/OpenDeck/wiki/Raspberry-Pi)
 * [Supported components](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-components)
 * Pinouts for supported boards
