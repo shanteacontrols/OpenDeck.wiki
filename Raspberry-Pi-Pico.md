@@ -3,7 +3,6 @@
 - [Quick overview](#quick-overview)
 - [Notes](#notes)
   * [1](#1)
-  * [2](#2)
 - [Connections](#connections)
   * [Buttons](#buttons)
     + [Analog inputs](#analog-inputs)
