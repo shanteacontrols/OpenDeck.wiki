@@ -14,6 +14,7 @@
   * [nRF52840 DK](https://github.com/shanteacontrols/OpenDeck/wiki/nRF52840-DK)
   * [Official OpenDeck boards v1 and v2](https://github.com/shanteacontrols/OpenDeck/wiki/Official-OpenDeck-boards-v1-and-v2)
   * [Official OpenDeck board v3](https://github.com/shanteacontrols/OpenDeck/wiki/Official-OpenDeck-board-v3)
+  * [Raspberry Pi Pico](https://github.com/shanteacontrols/OpenDeck/wiki/Raspberry-Pi-Pico)
   * [STM32F4 Black Pill](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Black-Pill)
   * [STM32F4 Discovery](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Discovery)
   * [STM32F4VE](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4VE)
