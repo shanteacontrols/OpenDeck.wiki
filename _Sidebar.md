@@ -2,6 +2,9 @@
 
 **Hardware**
 * [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers)
+  * [AVR](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-AVR)
+  * [STM32](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-STM32)
+  * [nRF](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers-nRF)
 * [Supported components](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-components)
 * Pinouts for supported boards
   * [Adafruit ItsyBitsy nRF52840 Express](https://github.com/shanteacontrols/OpenDeck/wiki/Adafruit-ItsyBitsy-nRF52840-Express)
