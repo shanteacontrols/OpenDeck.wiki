@@ -8,30 +8,30 @@ Raspberry Pi Foundation currently offers RP2040 as their MCU offering which is s
 
 ### UART pinout
 
-RP2040 uses semi-flexible pin mapping for peripherals. The table below lists all possible pin combinations for two supported UART channels.
+RP2040 uses semi-flexible pin mapping for peripherals. The table below lists all possible pin combinations for supported UART channels.
 
-| Channel | Rx   | Tx   | 
-|---------|------|------|
-| 0       | GP1  | GP0  |
-| 0       | GP13 | GP12 |
-| 0       | GP17 | GP16 |
-| 1       | GP5  | GP4  |
-| 1       | GP9  | GP8  |
+| Rx   | Tx   | 
+|------|------|
+| GP1  | GP0  |
+| GP13 | GP12 |
+| GP17 | GP16 |
+| GP5  | GP4  |
+| GP9  | GP8  |
 
 ### I2C pinout
 
-RP2040 uses semi-flexible pin mapping for peripherals. The table below lists all possible pin combinations for two supported I2C channels.
+RP2040 uses semi-flexible pin mapping for peripherals. The table below lists all possible pin combinations for supported I2C channels.
 
-| Channel | SDA  | SCL  | 
-|---------|------|------|
-| 0       | GP0  | GP1  | 
-| 0       | GP8  | GP9  | 
-| 0       | GP12 | GP13 | 
-| 0       | GP20 | GP21 | 
-| 0       | GP16 | GP17 | 
-| 1       | GP2  | GP3  | 
-| 1       | GP6  | GP7  | 
-| 1       | GP10 | GP11 | 
-| 1       | GP14 | GP15 | 
-| 1       | GP26 | GP27 | 
-| 1       | GP18 | GP19 | 
+| SDA  | SCL  | 
+|------|------|
+| GP0  | GP1  | 
+| GP8  | GP9  | 
+| GP12 | GP13 | 
+| GP20 | GP21 | 
+| GP16 | GP17 | 
+| GP2  | GP3  | 
+| GP6  | GP7  | 
+| GP10 | GP11 | 
+| GP14 | GP15 | 
+| GP26 | GP27 | 
+| GP18 | GP19 | 
