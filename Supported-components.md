@@ -10,7 +10,6 @@ This page lists all possible components which are currently supported by the Ope
 - [Displays](#displays)
 - [DIN MIDI](#din-midi)
 - [Touchscreen](#touchscreen)
-- [DMX](#dmx)
 
 ## Buttons
 
@@ -103,11 +102,3 @@ OpenDeck supports all [Nextion](https://nextion.tech/datasheets/) touchscreens a
 Common feature for all supported touchscreens is that they interface with the microcontroller using UART, so only 2 data lines are required: Rx and Tx.
 
 __IMPORTANT: For screens larger than 5", regardless of manufacturer, use external power supply. Larger screens draw larger amounts of current which OpenDeck boards cannot provide by themselves. Smaller screens can usually be powered directly from the board if the board provides +5V pin. Always check the screen datasheet for power requirements. Most screens are operated from +5V, however some require larger voltage.__
-
-## DMX
-
-DMX is mostly used to conrol stage lighting. OpenDeck firmware can work with OLA software through `usb-serial` plugin in which case DMX signal control depends on the application used (such as QLC+) - provided that the application supports OLA. Alternatively, buttons, potentiometers, encoders and FSRs can be used to manipulate values on DMX channels directly. Usually, for smaller devices a 3-pin XLR connector is used, although the standard mandates 5-pin XLR.
-
-![](img/xlr_3pin.jpg)
-
-![](img/xlr_5pin.jpg)

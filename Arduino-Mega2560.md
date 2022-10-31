@@ -15,14 +15,12 @@
   * [Displays](#displays)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
-  * [DMX](#dmx)
 
 ## Quick overview
 
 * Power: USB B or Power jack 7-12V [[1]](#1), Mini USB [[2]](#2)
 * MCU: ATmega16u2 + ATmega2560
 * DIN MIDI: Yes [[3]](#3)
-* DMX: No
 * LED indicators: Yes
 * Digital inputs: 32
 * Digital outputs: 14
@@ -229,7 +227,3 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 ### Touchscreen
 
 Touchscreen isn't supported on this board.
-
-### DMX
-
-DMX isn't supported on this board.

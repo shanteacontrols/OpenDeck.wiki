@@ -3,7 +3,6 @@
 - [Quick overview](#quick-overview)
 - [Notes](#notes)
   * [1](#1)
-  * [2](#2)
 - [Connections](#connections)
   * [Buttons](#buttons)
     + [Analog inputs](#analog-inputs)
@@ -15,14 +14,12 @@
   * [Displays](#displays)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
-  * [DMX](#dmx)
 
 ## Quick overview
 
 * Power: Mini USB
 * MCU: AT90USB1286
 * DIN MIDI: Yes [[1]](#1)
-* DMX: Yes [[2]](#2)
 * LED indicators: No
 * Digital inputs: 16
 * Digital outputs: 16
@@ -38,14 +35,6 @@ This board doesn't have DIN MIDI connectors and required additional components s
 ![](img/sch_midi_5v.png)
 
 Pinout is listed in [DIN MIDI](#din-midi) section.
-
-### 2
-
-The following schematic should be used to add DMX output capability:
-
-![](img/dmx_sch.png)
-
-Pinout is listed in [DMX](#dmx) section.
 
 ## Connections
   
@@ -177,7 +166,3 @@ This board doesn't have DIN MIDI connectors so they have to be added with corres
 ### Touchscreen
 
 Touchscreen isn't supported on this board.
-
-### DMX
-
-DMX isn't supported on this board.

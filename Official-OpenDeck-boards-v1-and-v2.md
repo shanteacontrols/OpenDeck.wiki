@@ -1,8 +1,6 @@
 ![](img/opendeck2.png)
 
 - [Quick overview](#quick-overview)
-- [Notes](#notes)
-  * [1](#1)
 - [Connections](#connections)
   * [Buttons](#buttons)
     + [Analog inputs](#analog-inputs)
@@ -20,29 +18,17 @@
   * [Displays](#displays)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
-  * [DMX](#dmx)
 
 ## Quick overview
 
 * Power: USB B
 * MCU: ATmega32u4 (v1) or STM32F405RG (v2)
 * DIN MIDI: Yes
-* DMX: Yes [[1]](#1)
 * LED indicators: Yes
 * Digital inputs: 64
 * Digital outputs: 48
 * Analog inputs: 32
 * Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v2.0.1/OpenDeck-r2.0.1.pdf)
-
-## Notes
-
-### 1
-
-The following schematic should be used to add DMX output capability:
-
-![](img/dmx_sch.png)
-
-Pinout is listed in [DMX](#dmx) section.
 
 ## Connections
   
@@ -501,16 +487,4 @@ _Note: Not supported on v1 boards_
 | Vcc     | N/A (use external supply) |
 | GND     | CONN7 pin 3 (bottom)      |
 | Rx      | CONN7 pin 2 (middle)      |
-| Tx      | CONN7 pin 1 (top)         |
-
-### DMX
-
-_Note: Not supported on v1 boards_
-
-This board doesn't have DMX connector so it needs to be added with corresponding circuitry. Schematic is available [here](#1).
-
-| DMX     | Pin                       |
-|---------|---------------------------|
-| +3V     | +3V from analog headers   |
-| GND     | CONN7 pin 3 (bottom)      |
 | Tx      | CONN7 pin 1 (top)         |

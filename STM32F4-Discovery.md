@@ -15,14 +15,12 @@
   * [Displays](#displays)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
-  * [DMX](#dmx)
 
 ## Quick overview
 
 * Power: Mini USB [[1]](#1)
 * MCU: STM32F407VG
 * DIN MIDI: Yes [[2]](#2)
-* DMX: Yes [[3]](#3)
 * LED indicators: Yes
 * Digital inputs: 18
 * Digital outputs: 16
@@ -42,14 +40,6 @@ This board doesn't have DIN MIDI connectors and required additional components s
 ![](img/sch_midi_3v.png)
 
 Pinout is listed in [DIN MIDI](#din-midi) section.
-
-### 3
-
-The following schematic should be used to add DMX output capability:
-
-![](img/dmx_sch.png)
-
-Pinout is listed in [DMX](#dmx) section.
 
 ## Connections
   
@@ -188,13 +178,3 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 | GND     | GND  |
 | Rx      | PB10 |
 | Tx      | PB11 |
-
-### DMX
-
-This board doesn't have DMX connector so it needs to be added with corresponding circuitry. Schematic is available [here](#3).
-
-| DMX     | Pin  |
-|---------|------|
-| +3V     | +3V  |
-| GND     | GND  |
-| Tx      | PB10 |

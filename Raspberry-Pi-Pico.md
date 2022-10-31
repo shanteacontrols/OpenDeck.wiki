@@ -20,7 +20,6 @@
 * Power: Micro USB
 * MCU: RP2040
 * DIN MIDI: Yes [[1]](#1)
-* DMX: No
 * LED indicators: No
 * Digital inputs: 10
 * Digital outputs: 7

@@ -3,7 +3,6 @@ This section lists all possible configurable features on OpenDeck boards. All fe
 - [Global](#global)
   * [MIDI settings](#midi-settings)
   * [Presets](#presets)
-  * [DMX](#dmx)
 - [Buttons](#buttons)
   * [Type](#type)
   * [Message type](#message-type)
@@ -70,7 +69,7 @@ This section allows configuration of several settings related to sending and rec
 * **USB to USB thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to USB MIDI out.
 * **USB to BLE thru** - When enabled, all incoming traffic from USB MIDI will be forwarded to BLE MIDI out.
 * **Use global MIDI channel** - When enabled, specified global MIDI channel will be used for all components. Individual channel settings for components will be ignored.
-* **Global MIDI channel** - Specifies global MIDI channel which will be used for all components if global channel usage is enabled. Accepted values are 1-17. Channel 17 is a special value indicating "omni" channel setting. When channel 17 is set, all outgoing MIDI traffic will be sent on each channel simultaneously (provided that the traffic is a channel message). As an example, buttons won't just send a single channel message on specific channel, but they will do so for each channel, that is, 16 messages will be sent. For incoming data, channel 17 is akin to ignoring the channel completely, e.g. LEDs will listen to messages on all channels if channel 17 is defined. This setting is ignored if components are configured to send DMX data.
+* **Global MIDI channel** - Specifies global MIDI channel which will be used for all components if global channel usage is enabled. Accepted values are 1-17. Channel 17 is a special value indicating "omni" channel setting. When channel 17 is set, all outgoing MIDI traffic will be sent on each channel simultaneously (provided that the traffic is a channel message). As an example, buttons won't just send a single channel message on specific channel, but they will do so for each channel, that is, 16 messages will be sent. For incoming data, channel 17 is akin to ignoring the channel completely, e.g. LEDs will listen to messages on all channels if channel 17 is defined.
 
 ### Presets
 
@@ -78,12 +77,6 @@ This section contains the following parameters related to presets:
 
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
-
-### DMX
-
-This section currently has only one option for DMX:
-
-* **Enable** - Used to enable or disable DMX transmitter. Receiving isn't currently supported. DMX signals are constantly being transmitted through UART. Timing is done in firmware so it does not rely on PC. [Open Lighting Architecture (OLA)](https://www.openlighting.org/) plugin `usbserial` can be used to interface with OpenDeck since the firmware implements Enttec DMX USB Pro Widget API. See [DMX](https://github.com/shanteacontrols/OpenDeck/wiki/DMX) wiki page for more details.
 
 ## Buttons
 
@@ -123,7 +116,6 @@ The following are supported message types:
    * **Multi Value IncDec Note** - Similar to Multi Value IncReset Note mode - once the velocity reaches maximum value, next presses will decrement the value until 0 is reached. This is more akin to how the actual multi-position switches behave.  Sent on press only - button type is ignored.
    * **Multi Value IncReset CC** - Same as Multi Value IncReset Note, only CC message is sent instead of Note.
    * **Multi Value IncDec CC** - Same as Multi Value IncDec Note, only CC message is sent instead of Note.
-   * **DMX** - Used to change DMX channel value to a specific value.  Sent on press only - button type is ignored.
   
 
 ### MIDI ID
@@ -135,15 +127,14 @@ Each button can have assigned any MIDI ID between 0-127. By default, button has 
   * **MMC** - ID is MMC channel number
   * **Real Time** - ID is ignored
   * **Change OpenDeck preset** - ID is preset being activated when the button is pressed
-  * **DMX** - ID is ignored
 
 ### Value
 
-Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 1 and 127 for press (release velocity is always 0 and it isn't configurable). For DMX, the value is any number in 0-255 range.
+Each button can have assigned any MIDI velocity (for notes) or control value (for CC messages) between 1 and 127 for press (release velocity is always 0 and it isn't configurable).
 
 ### Channel
 
-Each button can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1. For DMX the range is 1-512.
+Each button can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1.
 
 ## Encoders
 
@@ -179,7 +170,6 @@ The following are supported message types:
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127), with positive increments by one in one direction, and negative in other.
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
   * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
-  * **DMX** - Changes the DMX value (0-255) for specified DMX channel with positive increments by one in one direction, and negative in other.
 
 ### MIDI ID
 
@@ -187,7 +177,7 @@ Each encoder can have assigned any MIDI ID between 0-127. By default, encoder ha
 
 ### Channel
 
-Each encoder can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1. For DMX the range is 1-512.
+Each encoder can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1.
 
 ### Pulses per step
 
@@ -227,7 +217,6 @@ The following are supported message types:
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
   * **Pitch Bend** - Type used to send pitch bend messages with 14-bit range (0-16383).
-  * **DMX** - Changes the DMX value (0-255) for specified DMX channel depending on applied voltage, that is, potentiometer position.
 
 ### MIDI ID
 
@@ -243,7 +232,7 @@ Default upper limit is 127. When any other upper limit is used, default range 0-
 
 ### Channel
 
-Each analog input can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1. For DMX the range is 1-512. 
+Each analog input can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, channel messages will be sent on all channels at once. Default value is channel 1.
 
 ### Lower ADC offset
 

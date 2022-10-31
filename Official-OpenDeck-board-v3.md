@@ -1,8 +1,6 @@
 ![](img/opendeck3.png)
 
 - [Quick overview](#quick-overview)
-- [Notes](#notes)
-  * [1](#1)
 - [Connections](#connections)
   * [Buttons](#buttons)
     + [Analog inputs](#analog-inputs)
@@ -14,25 +12,17 @@
   * [Displays](#displays)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
-  * [DMX](#dmx)
 
 ## Quick overview
 
 * Power: Micro USB (Arduino Nano 33 BLE) or USB C (Black Pill)
 * MCU: nRF52840 (Arduino Nano 33 BLE) or STM32F411CE (Black Pill)
 * DIN MIDI: Yes
-* DMX: Yes [[1]](#1)
 * LED indicators: Yes
 * Digital inputs: 128
 * Digital outputs: 64
 * Analog inputs: 64
 * Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.0.1/OpenDeck-r3.0.1.pdf)
-
-## Notes
-
-### 1
-
-The board includes all required DMX circuitry (including isolation) except the Mini XLR connector. The board is compatible with either [TRAPC3MX](https://hr.mouser.com/ProductDetail/502-TRAPC3MX) connector or with normal pin header with 2.54mm spacing.
 
 ## Connections
   
@@ -570,11 +560,3 @@ Board contains two DIN MIDI connectors labeled input and output.
 | GND     | Touchscreen connector pin GND |
 | Rx      | Touchscreen connector pin Rx  |
 | Tx      | Touchscreen connector pin Tx  |
-
-### DMX
-
-| DMX   | Pin   |
-|-------|-------|
-| A     | DMX A |
-| GND   | DMX G |
-| B     | DMX B |

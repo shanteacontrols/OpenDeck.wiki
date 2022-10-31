@@ -63,8 +63,6 @@ Keys listed below can be used to define all MCU peripherals used on custom board
 * `uart` - Used to configure various supported UART peripherals:
   * `dinMIDI` - Used to define whether or not the board has DIN MIDI connection. If unused, don't specify at all. This key has the following sub-key:
     * `channel` - Specifies UART channel used for DIN MIDI transmitter. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
-  * `dmx` - Used to define whether or not the board supports DMX transmitter. If unused, don't specify at all. This key has a single key:
-    * `channel` - Specifies UART channel used for DMX transmitter. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
   * `touchscreen` - Used to define whether or not the board supports UART touchscreen connection. If unused, don't specify at all. This key has the following sub-keys:
     * `channel` - Specifies UART channel on MCU on which touchscreen is connected to. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
     * `components` - Total number of supported touchscreen component. Touchscreen component can be button, analog input and indicator, all at the same time. Integer.
@@ -72,7 +70,7 @@ Keys listed below can be used to define all MCU peripherals used on custom board
   * `display` - Used to specify that the board support I2C displays. If unused, don't specify at all. This key has the following sub-key:
     * `channel` - Specifies I2C channel used for display. Integer. See [Supported microcontrollers](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) page for availability of specific channels for specified MCU.
 
-In the example below, USB is enabled, DIN MIDI is used on channel 2, display is used on I2C channel 0 and touchscreen and DMX are disabled:
+In the example below, USB is enabled, DIN MIDI is used on channel 2, display is used on I2C channel 0 and touchscreen is disabled:
 
 ```
   usb: true
@@ -84,7 +82,7 @@ In the example below, USB is enabled, DIN MIDI is used on channel 2, display is 
       channel: 0
 ```
 
-_Note: If DIN MIDI, DMX or touchscreen share the same UART channel, only one of those peripherals can be used at any given time._ I2C peripherals don't have this restriction as many peripherals can share the same channel.
+_Note: If DIN MIDI or touchscreen share the same UART channel, only one of those peripherals can be used at any given time._ I2C peripherals don't have this restriction as many peripherals can share the same channel.
 
 ## Buttons
 

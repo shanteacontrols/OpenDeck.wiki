@@ -31,7 +31,6 @@
 * [LED control](https://github.com/shanteacontrols/OpenDeck/wiki/LED-control)
 * [Presets](https://github.com/shanteacontrols/OpenDeck/wiki/Presets)
 * [Configuring touchscreens](https://github.com/shanteacontrols/OpenDeck/wiki/Configuring-touchscreens)
-* [DMX](DMX)
 * [Firmware update via bootloader](https://github.com/shanteacontrols/OpenDeck/wiki/Firmware-update-via-bootloader)
 
 **Advanced**

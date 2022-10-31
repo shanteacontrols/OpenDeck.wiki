@@ -44,8 +44,6 @@ Table of Contents
     + [Global block](#global-block)
       - [MIDI settings](#midi-settings)
       - [Presets](#presets)
-      - [DMX settings](#dmx-settings)
-      - [DMX channels](#dmx-channels)
     + [Button configuration block](#button-configuration-block)
       - [Type](#type)
       - [Message type](#message-type)
@@ -576,8 +574,6 @@ List of sections (`SECTION` value):
 * `0` - MIDI settings
 * `1` - Unused/reserved
 * `2` - Presets
-* `3` - DMX settings
-* `4` - DMX channels
 
 #### MIDI settings
 
@@ -622,32 +618,6 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
-
-#### DMX settings
-
-* `SECTION` value: `3`
-* `INDEX` range: `0` - `0`
-* `NEW_VALUE` range: Custom for each parameter
-* Default: `0`
-
-List of parameters (`INDEX` value):
-
-* `0` - Enable
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - Enable: `0`- `1`
-
-#### DMX channels
-
-* `SECTION` value: `4`
-* `INDEX` range: `1` - `200`
-* `NEW_VALUE` range: `0` - `FF`
-* Default: `0`
-
-List of parameters (`INDEX` value):
-
-* Each parameter represents a single DMX channel.
 
 ### Button configuration block
 
@@ -715,7 +685,6 @@ Allowed values (`NEW_VALUE` value):
 * `15` - Multi Value IncDec CC
 * `16` - Note off only
 * `17` - Control change with value 0 only
-* `18` - DMX
 
 #### MIDI ID
 
@@ -833,7 +802,6 @@ Allowed values (`NEW_VALUE` value):
 * `6` - NRPN 7-bit
 * `7` - NPRN 8-bit
 * `8` - Control change 14-bit
-* `9` - DMX
 
 #### MIDI ID / LSB
 
@@ -1004,7 +972,6 @@ Allowed values (`NEW_VALUE` value):
 * `5` - NRPN, 14-bit
 * `6` - Pitch Bend
 * `7` - Potentiometer with CC message, 14-bit
-* `8` - DMX
 
 #### MIDI ID / LSB
 
