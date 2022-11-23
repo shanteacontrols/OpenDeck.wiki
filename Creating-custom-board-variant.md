@@ -20,7 +20,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
   * [4051](#4051)
   * [Mux on mux](#mux-on-mux)
   * [A note on multiplexers](#a-note-on-multiplexers)
-- [Unused / fixed state pins](#unused-fixed-state-pins)
+- [Unused / fixed state pins](#unused--fixed-state-pins)
 - [Examples](#examples)
 - [Building custom configuration](#building-custom-configuration)
 
