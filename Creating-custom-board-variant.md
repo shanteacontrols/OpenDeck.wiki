@@ -18,7 +18,9 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
   * [Native](#native-2)
   * [4067](#4067)
   * [4051](#4051)
-- [Unused / fixed state pins](#unused--fixed-state-pins)
+  * [Mux on mux](#mux-on-mux)
+  * [A note on multiplexers](#a-note-on-multiplexers)
+- [Unused / fixed state pins](#unused-fixed-state-pins)
 - [Examples](#examples)
 - [Building custom configuration](#building-custom-configuration)
 
@@ -511,6 +513,49 @@ analog:
 ### 4051
 
 Exactly the same as [4067](#4067), but without `s3` pin being defined.
+
+### Mux on mux
+
+In this setup, one 4051 or 4067 multiplexer is used as an "controller" on which more multiplexers ("nodes") are connected. Analog output from each multiplexer node is connected to a input on controller multiplexer. This setup can be used on MCUs with very limited amount of analog inputs, such as RP2040. This setup requires only one analog pin, however, it requires 4 pins for select pins on 4067 multiplexer nodes and up to 4 pins for select pins on controller. At least 2 select pins need to be defined for controller multiplexer. Below is an example of circuit which uses a single 4051 multiplexer to control 4 4067 multiplexers.
+
+![](img/muxonmux.png)
+
+Example of configuration using this connection scheme:
+
+```
+  analog:
+    type: "muxonmux"
+    pins:
+      controller:
+        s0:
+          port: "0"
+          index: 26
+        s1:
+          port: "0"
+          index: 27
+        z:
+          port: "0"
+          index: 28
+      nodes:
+        s0:
+          port: "0"
+          index: 24
+        s1:
+          port: "0"
+          index: 25
+        s2:
+          port: "0"
+          index: 23
+        s3:
+          port: "0"
+          index: 22
+```
+
+### A note on multiplexers
+
+While most 4051/4067 multiplexers work with 3.3V signaling, some may not. In this case, their control pins need to be controlled with 5V and the multiplexer needs to be powered with 5V as well. Since 3V/3.3V systems such as STM32, nRF52 or RP2040 cannot output 5V, level translator might be required. Below is an example of circuit that can be used to convert 3V/3.3V Sx signals from MCU to 5V signals needed for multiplexer. The circuit uses 74HCT125 IC (not to be confused with 74HC125). **IMPORTANT: Even if circuit below is used, make sure never to connect analog signals to 5V if the MCU works with 3V/3.3V! Maximum voltage from analog signal should never go beyond the ADC reference voltage.**
+
+![](img/74HCT125.png)
 
 ## Unused / fixed state pins
 
