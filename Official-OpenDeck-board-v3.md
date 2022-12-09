@@ -1,5 +1,7 @@
 ![](img/opendeck3.png)
 
+![](https://raw.githubusercontent.com/shanteacontrols/website/master/images/opendeck3-header.png)
+
 - [Quick overview](#quick-overview)
 - [Connections](#connections)
   * [Buttons](#buttons)
@@ -15,14 +17,20 @@
 
 ## Quick overview
 
-* Power: Micro USB (Arduino Nano 33 BLE) or USB C (Black Pill)
-* MCU: nRF52840 (Arduino Nano 33 BLE) or STM32F411CE (Black Pill)
+* Power:
+  * v3.0: Micro USB (Arduino Nano 33 BLE) or USB C (Black Pill)
+  * v3.1: USB C
+* MCU:
+  * v3.0: nRF52840 (Arduino Nano 33 BLE) or STM32F411CE (Black Pill)
+  * v3.1: Raspberry Pi RP2040
 * DIN MIDI: Yes
 * LED indicators: Yes
 * Digital inputs: 128
 * Digital outputs: 64
 * Analog inputs: 64
-* Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.0.1/OpenDeck-r3.0.1.pdf)
+* Schematic:
+  * v3.0: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.0.1/OpenDeck-r3.0.1.pdf)
+  * v3.1: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.1.0/OpenDeck-r3.1.0.pdf)
 
 ## Connections
   
@@ -541,12 +549,14 @@ __Note 2: This board uses MAX7219 LED driver chip which doesn't support individu
 
 ### Displays
 
+_Note: On v3.0 boards, I2C connector is mislabeled. Label SCL is GND, label SDA is SCL and label GND is SDA. Label +3v3 is correct._
+
 | Signal | Display | Pin                    |
 |--------|---------|------------------------|
 | Vcc    | Vcc     | I2C connector pin +3V3 |
 | GND    | GND     | I2C connector pin GND  |
-| SDA    | SDA     | I2C connector pin SDA  |
 | SCL    | SCL     | I2C connector pin SCL  |
+| SDA    | SDA     | I2C connector pin SDA  |
 
 ### DIN MIDI
 
