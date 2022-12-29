@@ -76,3 +76,10 @@ All components below have been tested in various controllers and work well.
 * 4X1,2SW
   * Sources:
     * [Reichelt](https://www.reichelt.de/hr/en/fader-knob-for-rs60112-bl-knopf-4x1-2sw-p73945.html?&trstct=pos_0&nbc=1)
+
+### DIN MIDI connectors
+
+* 5-pin
+  * Sources:
+    * [Adafruit](https://www.adafruit.com/product/1134)
+    * [Mouser](https://hr.mouser.com/ProductDetail/Adafruit/1134?qs=GURawfaeGuCcC0%252BrNLxslQ%3D%3D)
