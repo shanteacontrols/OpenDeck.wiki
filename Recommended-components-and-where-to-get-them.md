@@ -83,3 +83,4 @@ All components below have been tested in various controllers and work well.
   * Sources:
     * [Adafruit](https://www.adafruit.com/product/1134)
     * [Mouser](https://hr.mouser.com/ProductDetail/Adafruit/1134?qs=GURawfaeGuCcC0%252BrNLxslQ%3D%3D)
+    * [eBay](https://www.ebay.com/itm/193908182611)
