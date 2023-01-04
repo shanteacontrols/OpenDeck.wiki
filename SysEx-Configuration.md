@@ -400,38 +400,9 @@ When converted to decimal system, firmware version (as of date of this writing) 
 
 This request will return UID of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
 
-* Arduino Leonardo
-  * `18 3A 4C 18`
-* Arduino Mega
-  * `09 10 00 12`
-* Arduino Mega 6mux
-  * `15 76 26 28`
-* Arduino Pro Micro
-  * `1B 6B 21 62`
-* Arduino Uno
-  * `69 43 0E 3F`
-* Teensy++ 2.0
-  * `70 0B 40 1E`
-* DubFocus v1
-  * `39 5C 6D 5D`
-* DubFocus 12
-  * `55 4A 6D 29`
-* DubFocus 16
-  * `3D 46 48 19`
-* OpenDeck v2
-  * `7A 38 29 13`
-* Bergamot
-  * `30 6A 6B 15`
-* STM32F4 Discovery
-  * `2B 13 44 7A`
-* Jamiel
-  * `7d 0C 6C 50`
-* Cardamom
-  * `63 52 36 30`
-
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 42 2B 13 44 7A F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 42 00 2B 00 13 00 44 00 7A F7`
+* Response / single byte protocol: `F0 00 53 43 01 00 42 byte1 byte2 byte3 byte4 F7`
+* Response / two byte protocol: `F0 00 53 43 01 00 42 high_byte1 low_byte1 high_byte2 low_byte2 high_byte3 low_byte3 high_byte4 low_byte4 F7`
 
 Response indicates that current board variant is STM32F4 Discovery.
 
