@@ -44,12 +44,15 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
-brew install bash srecord git git-lfs dasel gdb imagemagick binutils findutils coreutils unzip wget dfu-util ccache || \
+brew install bash srecord git git-lfs gdb imagemagick binutils findutils coreutils unzip wget dfu-util ccache || \
 git lfs install && \
 wget https://downloads.arduino.cc/arduino-1.8.19-macosx.zip -O arduino.zip && \
 unzip arduino.zip && \
 rm arduino.zip && \
 mv Arduino.app arduino-1.8.19 && \
+wget https://github.com/TomWright/dasel/releases/download/v1.27.3/dasel_darwin_amd64 && \
+chmod +x dasel_darwin_amd64 && \
+sudo mv dasel_darwin_amd64 /usr/local/bin/dasel && \
 wget https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu-rm/10.3-2021.10/gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
 tar -xf gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
 rm gcc-arm-none-eabi-10.3-2021.10-mac.tar.bz2 && \
