@@ -196,6 +196,7 @@ _Note 2: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0
 ### Rotary encoders
 
 Encoders are connected to same pin headers as buttons (IH1-IH8).
+
 _Note: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0-C7)._
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
