@@ -21,14 +21,17 @@
 
 ## Quick overview
 
-* Power: USB B
-* MCU: ATmega32u4 (v1) or STM32F405RG (v2)
+* Power: USB B (before v2.2) or USB C (v2.2 and above)
+* MCU:
+  * v1: ATmega32u4
+  * Before v2.2: STM32F405RG
+  * v2.2 and above: RP2040
 * DIN MIDI: Yes
 * LED indicators: Yes
 * Digital inputs: 64
 * Digital outputs: 48
 * Analog inputs: 32
-* Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v2.0.1/OpenDeck-r2.0.1.pdf)
+* Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/tree/master/bin/sch/opendeck)
 
 ## Connections
   
@@ -36,7 +39,7 @@
 
 Buttons are connected to pin headers marked IH1-IH8 on board.
 
-_Note: On the boards before revision v1.2.2. right side of pin header IH7 is labeled incorectly like this (top to bottom):_
+_Note 1: On the boards before revision v1.2.2. right side of pin header IH7 is labeled incorrectly like this (top to bottom):_
 
 _R5-R6-R5-R6-R5-R6-R5-R6_
 
@@ -44,6 +47,8 @@ _Correct labeling is this:_
 _R5-R6-R6-R5-R7-R8-R8-R7_
 
 _Thanks to Jazzy Gerard for reporting this!_
+
+_Note 2: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0-C7).
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
@@ -191,6 +196,7 @@ _Thanks to Jazzy Gerard for reporting this!_
 ### Rotary encoders
 
 Encoders are connected to same pin headers as buttons (IH1-IH8).
+_Note: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0-C7).
 
 | Encoder # | Pin 1 | Pin 2 | Pin 3 | 
 |-----------|-------|-------|-------| 
@@ -385,7 +391,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 
 LEDs are connected to pin headers marked OH1-OH8 on board.
 
-__Note: This board already contains resistors for LEDs, so external ones aren't required.__
+__Note 1: This board already contains resistors for LEDs, so external ones aren't required.__
 
 | LED # | Anode | Cathode | 
 |-------|-------|---------| 
