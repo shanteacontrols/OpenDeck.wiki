@@ -48,7 +48,7 @@ _R5-R6-R6-R5-R7-R8-R8-R7_
 
 _Thanks to Jazzy Gerard for reporting this!_
 
-_Note 2: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0-C7).
+_Note 2: On boards v2.2 and above, row/column numbering starts from 0 (R0-R7, C0-C7)._
 
 | Button # | Pin 1 | Pin 2 | 
 |----------|-------|-------| 
