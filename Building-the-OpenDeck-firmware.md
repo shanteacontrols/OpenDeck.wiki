@@ -19,7 +19,7 @@ Run the following commands from terminal to download the necessary packages (sel
 ```
 cd && \
 sudo apt-get update && \
-sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagick dfu-util ccache unzip bsdmainutils && \
+sudo apt-get install -y make srecord git git-lfs curl wget gcc g++ gdb imagemagick dfu-util ccache unzip bsdmainutils xz-utils && \
 wget https://github.com/TomWright/dasel/releases/download/v1.27.3/dasel_linux_amd64 && \
 chmod +x dasel_linux_amd64 && \
 sudo mv $(pwd)/dasel_linux_amd64 /usr/local/bin/dasel && \

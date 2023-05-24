@@ -9,6 +9,7 @@ Supported operating systems for flashing AVR boards are:
   * [Ubuntu](#ubuntu)
   * [macOS](#macos)
 - [Getting the binaries](#getting-the-binaries)
+- [Cloning OpenDeck repository](#cloning-OpenDeck-repository)
 - [Flashing via Arduino](#flashing-via-arduino)
   * [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
   * [Wiring](#wiring)
@@ -24,18 +25,6 @@ Supported operating systems for flashing AVR boards are:
 
 ## Required packages
 
-_If the OpenDeck repository is already cloned to your computer, skip this section._
-
-Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (select the entire block and paste in into terminal):
-
-```
-cd && \
-GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/shanteacontrols/OpenDeck.git && \
-cd OpenDeck
-```
-
-The command can be used on both Ubuntu and macOS.
-
 ### Ubuntu
 
 _If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
@@ -46,13 +35,13 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 cd && \
+sudo apt install -y git wget xz-utils && \
 wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
 tar -xf arduino.tar.xz && \
 rm arduino.tar.xz && \
 echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
-source ~/.bashrc && \
-sudo apt install git
+source ~/.bashrc
 ```
 
 ### macOS
@@ -76,6 +65,20 @@ echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/us
 sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.profile
 ```
+
+## Cloning OpenDeck repository
+
+_If the OpenDeck repository is already cloned to your computer, skip this section._
+
+Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (select the entire block and paste in into terminal):
+
+```
+cd && \
+GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/shanteacontrols/OpenDeck.git && \
+cd OpenDeck
+```
+
+The command can be used on both Ubuntu and macOS.
 
 ## Getting the binaries
 
