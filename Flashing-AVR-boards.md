@@ -2,12 +2,10 @@ Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki
 
 Supported operating systems for flashing AVR boards are:
 
-* Ubuntu 20.04
-* macOS 10.15+
+* Ubuntu 22.04
 
 - [Required packages](#required-packages)
   * [Ubuntu](#ubuntu)
-  * [macOS](#macos)
 - [Getting the binaries](#getting-the-binaries)
 - [Cloning OpenDeck repository](#cloning-OpenDeck-repository)
 - [Flashing via Arduino](#flashing-via-arduino)
@@ -29,7 +27,7 @@ Supported operating systems for flashing AVR boards are:
 
 _If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
 
-It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
+It is assumed here Ubuntu 22.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
@@ -42,28 +40,6 @@ rm arduino.tar.xz && \
 echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
 sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
 source ~/.bashrc
-```
-
-### macOS
-
-_Note: M1 macs aren't tested._
-
-_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
-
-It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
-
-Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
-
-```
-cd && \
-brew install bash findutils coreutils git || \
-wget https://downloads.arduino.cc/arduino-1.8.13-macosx.zip -O arduino.zip && \
-unzip arduino.zip && \
-rm arduino.zip && \
-mv Arduino.app arduino-1.8.13 && \
-echo "export PATH=$(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/bin:/usr/local/opt/binutils/bin:${PATH}" >> ~/.profile && \
-sudo cp $(pwd)/arduino-1.8.13/Contents/Java/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
-source ~/.profile
 ```
 
 ## Cloning OpenDeck repository
