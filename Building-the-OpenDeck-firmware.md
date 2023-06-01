@@ -1,7 +1,7 @@
 This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/shanteacontrols/OpenDeck/releases).
 
 - [Getting the packages](#getting-the-packages)
-  * [Ubuntu/WSL](#ubuntu-wsl)
+  * [Ubuntu](#ubuntu)
 - [Cloning OpenDeck repository](#cloning-opendeck-repository)
 - [Building the firmware](#building-the-firmware)
 
@@ -9,9 +9,9 @@ This document will explain how to build the OpenDeck firmware. Building the firm
 
 The commands listed below are used to install necessary packages for the build process of OpenDeck firmware.
 
-## Ubuntu/WSL
+## Ubuntu
 
-It is assumed here Ubuntu 22.04 is used, or alternatively, same version using Windows subsystem for Linux. Earlier versions are not supported, and newer versions aren't tested.
+It is assumed here Ubuntu 22.04 is used. Earlier versions are not supported, and newer versions aren't tested. Other distributions aren't officially supported.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
 
