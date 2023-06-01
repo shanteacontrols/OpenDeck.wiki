@@ -1,14 +1,12 @@
 Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) for details on which AVR microcontrollers are supported.
 
-Supported operating systems for flashing AVR boards are:
+Supported operating systems for flashing STM32 boards are:
 
-* Ubuntu 20.04
-* macOS 10.15+
+* Ubuntu 22.04
 * Windows 10+
 
 - [Required packages](#required-packages)
   * [Ubuntu](#ubuntu)
-  * [macOS](#macos)
   * [Windows](#windows)
 - [Getting the binaries](#getting-the-binaries)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
@@ -43,20 +41,6 @@ Run the following commands from terminal to download the necessary packages (sel
 
 ```
 sudo apt install dfu-util
-```
-
-### macOS
-
-_Note: M1 macs aren't tested._
-
-_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
-
-It is assumed here macOS Catalina or higher is used. Earlier versions are not supported. Run the following commands from terminal to download the necessary packages (assuming [Homebrew](https://brew.sh/) is installed).
-
-Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
-
-```
-brew install dfu-util
 ```
 
 ### Windows 
@@ -121,13 +105,11 @@ _Note: M1 macs aren't tested._
 
 Run the following command in your terminal:
 
- * macOS: `dfu-util -l`
- * Linux: `sudo dfu-util -l`
+ * `sudo dfu-util -l`
 
 When the board is in bootloader mode, output will look like following:
 
 ```
-paradajzs-MacBook-Pro:~ paradajz$ dfu-util -l
 dfu-util 0.10
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
@@ -146,7 +128,6 @@ Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=0, nam
 In case your output looks like this:
 
 ```
-paradajzs-MacBook-Pro:~ paradajz$ dfu-util -l
 dfu-util 0.10
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
@@ -163,8 +144,7 @@ repeat the bootloader mode procedure until you get the output as in first block.
 
 Once your output is correct, execute the following command:
 
- * macOS: `dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`
- * Linux: `sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`   
+ * `sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`   
 
 `blackpill411.bin` should be replaced by the correct location and name of compiled binary (eg. `~/Downloads/blackpill411.bin` or your own custom name). If you are running this command in the same directory where this binary is located, then the name of the binary is enough.
 
