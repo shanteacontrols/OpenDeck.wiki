@@ -589,10 +589,10 @@ For examples of different configurations, check the [`config/target`](https://gi
 
 ## Building custom configuration
 
-If the configuration is correctly specified, it can be built using the make build system. For example, if the configuration named `my_custom_conf.yml` exists in `config/target` directory, in order to build it, go into `src` directory and execute the following command:
+If the configuration is correctly specified, it can be built using the make build system. For example, if the configuration named `my_custom_conf.yml` exists in `config/target` directory, in order to build it,  execute the following command from the root directory of the repository:
 
     make TARGET=my_custom_conf
 
 __Important:__ Each time YAML file is changed, `make clean` should be re-issued so that everything is properly re-generated.
 
-Build process creates binaries in `src/build` directory. Binaries in `merged` directory are the ones which are flashed on boards, all other directories are intermediate. For more information about building the firmware, check [Building OpenDeck code](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) wiki page. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
+Build process creates binaries in `build` directory. For more information about building the firmware, check [Building OpenDeck code](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) wiki page. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
