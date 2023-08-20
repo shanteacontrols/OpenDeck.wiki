@@ -40,4 +40,5 @@
   * [Flashing AVR boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-AVR-boards)
   * [Flashing STM32 boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-STM32-boards)
   * [Flashing nRF boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-nRF-boards)
+  * [Flashing RP2040 boards](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-RP2040-boards)
 * [Creating custom board variant](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant)
