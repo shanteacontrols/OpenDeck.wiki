@@ -1345,7 +1345,6 @@ Allowed values (`NEW_VALUE` value):
   * `1` - Enabled
 * `1` - Touchscreen model:
   * `0` - Nextion
-  * `1` - Viewtech/Stone HMI
 * `2` - Touchscreen brightness:
   * `0` - 10%
   * `1` - 25%

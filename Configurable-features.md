@@ -306,7 +306,7 @@ This block is used to configure touchscreen connected to OpenDeck boards.
 This section has the following settings:
 
 * **Display enabled** - Specifies whether the usage of touchscreen is enabled or disabled.
-* **Touchscreen model** - Specifies touchscreen model/manufacturer. Nextion and Stone HMI/Viewtech are supported.
+* **Touchscreen model** - Specifies touchscreen model/manufacturer. Only Nextion is supported currently.
 * **Brightness** - Specifies touchscreen brightness. The following values are available:
   * 10%
   * 25%

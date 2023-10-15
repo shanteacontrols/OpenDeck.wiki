@@ -1,7 +1,6 @@
 OpenDeck firmware currently supports touchscreens from the following manufacturers:
 
 * Nextion
-* Stone HMI / Viewtech
 
 Both these manufacturers offer similar solutions. They have in common the fact that their touchscreens already come with graphics MCU so there is no need to perform heavy graphical processing in the firmware. The way these touchscreens are controlled is via simple serial commands. They also come with easy to use graphical user interface used to create touchscreen layout.
 
