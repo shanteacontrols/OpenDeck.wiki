@@ -26,7 +26,7 @@ OpenDeck firmware uses YAML files as descriptors of the entire board. YAML file 
 
 ## File location
 
-YAML descriptor file should be placed in [config/target](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in root OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGET=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
+YAML descriptor file should be placed in [config/target](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in root directory of the OpenDeck repository. The file name represents variant name and is also used in build process (`make TARGET=yaml_file_name_without_extension`). YAML files must start with three dashes followed by new line, eg.:
 
 ```
 ---
