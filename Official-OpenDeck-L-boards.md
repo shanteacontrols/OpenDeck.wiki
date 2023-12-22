@@ -452,6 +452,7 @@ Encoders are connected to same pin headers as buttons (IH1-IH16).
 LEDs are connected to pin headers marked OH1-OH8 on board.
 
 __Note 1: This board already contains resistors for LEDs, so external ones aren't required.__
+
 __Note 2: This board uses MAX7219 LED driver chip which doesn't support individual LED brightness control.__
 
 | LED # | Anode  | Cathode | 
