@@ -393,6 +393,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 LEDs are connected to pin headers marked OH1-OH8 on board.
 
 __Note 1: This board already contains resistors for LEDs, so external ones aren't required.__
+__Note 2: The M board variants using the MAX7219 LED driver chip (from v2.2 onwards) don't support individual LED brightness control.__
 
 | LED # | Anode | Cathode | 
 |-------|-------|---------| 
