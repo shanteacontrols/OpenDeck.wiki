@@ -125,7 +125,7 @@ A USB to serial device is needed in order to connect the touchscreen to the PC. 
 
 ![](img/CP2102.jpg)
 
-* If using OpenDeck board with supported CDC mode: follow the connection guide for your board [on this page](https://github.com/shanteacontrols/OpenDeck/wiki/Connecting-components-to-OpenDeck#touchscreen).
+* If using OpenDeck board with supported CDC mode: follow the connection guide for your board [on this page](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-components#touchscreen).
 
 ##### microSD
 
