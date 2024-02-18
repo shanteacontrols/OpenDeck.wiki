@@ -345,6 +345,7 @@ MAX7219 is a LED driver which can drive up to 64 LEDs individually. It's control
 
 The following sub-keys are needed in this setup:
 
+* `drivers` - Specifies the number of daisy chained MAX7219 drivers.
 * `pins` - Specifies pins on which MAX7219 driver is connected to MCU. Each pin has `port` and `index` keys. Required pins are the following:
   * `data`
   * `clock`
@@ -361,6 +362,7 @@ Complete configuration example of board which uses MAX7219 driver:
   leds:
     external:
       type: "max7219"
+      drivers: 1
       invert: false
       pins:
         data:
