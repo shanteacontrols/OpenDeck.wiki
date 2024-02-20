@@ -585,11 +585,13 @@ List of parameters (`INDEX` value):
 
 * `0` - Active preset
 * `1` - Preset preservation state
+* `2` - Force value refresh after preset change
 
 Allowed values (`NEW_VALUE` value):
 
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
+* `2` - Force value refresh after preset change: `0`- `1`
 
 ### Button configuration block
 
