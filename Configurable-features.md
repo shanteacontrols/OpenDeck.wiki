@@ -18,13 +18,15 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Channel](#channel-1)
   * [Pulses per step](#pulses-per-step)
   * [Remote CC sync](#remote-cc-sync)
+  * [Lower limit](#lower-limit)
+  * [Upper limit](#upper-limit)
 - [Analog](#analog)
   * [Enable/disable](#enabledisable-1)
   * [Invert](#invert-1)
   * [Message type](#message-type-2)
   * [MIDI ID](#midi-id-2)
-  * [Lower limit](#lower-limit)
-  * [Upper limit](#upper-limit)
+  * [Lower limit](#lower-limit-1)
+  * [Upper limit](#upper-limit-1)
   * [Channel](#channel-2)
   * [Lower ADC offset](#lower-adc-offset)
   * [Upper ADC offset](#upper-adc-offset)
@@ -77,6 +79,7 @@ This section contains the following parameters related to presets:
 
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
+* **Force value refresh after preset change** - If enabled, all components will resend their values once the preset is changed. Disabled by default.
 
 ## Buttons
 
