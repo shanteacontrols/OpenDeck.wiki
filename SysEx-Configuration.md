@@ -577,7 +577,7 @@ For parameter `E` (Global MIDI channel) `NEW_VALUE` range is `1` - `11`.
 #### Presets
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `1`
+* `INDEX` range: `0` - `2`
 * `NEW_VALUE` range: Custom for each parameter
 * Default: `0`
 
