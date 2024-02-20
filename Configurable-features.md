@@ -163,6 +163,7 @@ The following are supported message types:
 
   * **7Fh01h** - Sends CC message with value 1 in one direction, and value 127 in other direction.
   * **3Fh41h** - Sends CC message with value 63 in one direction, and value 65 in other direction.
+  * **Note** - Sends Note message with continuous range (0-127), with positive increments by one in one direction, and negative in other.
   * **Program change** - Increments program on current encoder channel in one direction, and decrements it in other direction.
   * **CC 7-bit** - Sends CC message with continuous range (0-127), with positive increments by one in one direction, and negative in other.
   * **CC 14-bit** - Also called "High resolution MIDI" in Ableton. Sends CC message with continuous range (0-16383), with positive increments by one in one direction, and negative in other. Sent as two CC messages with second having ID offset of 32 (ie. if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set lower than 96, otherwise no data will be sent.
