@@ -194,6 +194,14 @@ When enabled, received CC value will be assigned to encoder if the following cri
 
 Disabled by default for all encoders.
 
+### Lower limit
+
+Default lower limit is 0. Used only for continuous messages.
+
+### Upper limit
+
+Default upper limit is 127. Used only for continuous messages.
+
 ## Analog
 
 Analog block is used to configure components connected to analog section on OpenDeck boards.
