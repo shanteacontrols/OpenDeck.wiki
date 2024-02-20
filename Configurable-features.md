@@ -79,7 +79,7 @@ This section contains the following parameters related to presets:
 
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
-* **Force value refresh after preset change** - If enabled, all components will resend their values once the preset is changed. Disabled by default.
+* **Disable forced value refresh after preset change** - If disabled, all components will resend their values once the preset is changed. Disabled by default.
 
 ## Buttons
 
