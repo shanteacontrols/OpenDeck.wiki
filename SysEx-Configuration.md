@@ -549,8 +549,8 @@ List of sections (`SECTION` value):
 #### MIDI settings
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `4`
-* `NEW_VALUE` range: `0` - `1` with single exception for parameter `E`
+* `INDEX` range: `0` - `F`
+* `NEW_VALUE` range: `0` - `1` with a single exception for parameter `E`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -561,15 +561,16 @@ List of parameters (`INDEX` value):
 * `3` - DIN MIDI state
 * `4` - USB to DIN thru
 * `5` - USB to USB thru
-* `6` - Unused/reserved
+* `6` - USB to BLE thru
 * `7` - DIN to DIN thru
-* `8` - Unused/reserved
-* `9` - Unused/reserved
-* `A` - Unused/reserved
-* `B` - Unused/reserved
-* `C` - Unused/reserved
+* `8` - DIN to BLE thru
+* `9` - BLE MIDI state
+* `A` - BLE to DIN thru
+* `B` - BLE to USB thru
+* `C` - BLE to BLE thru
 * `D` - Use global MIDI channel
 * `E` - Global MIDI channel
+* `F` - Send MIDI clock (DIN only)
 
 For parameter `E` (Global MIDI channel) `NEW_VALUE` range is `1` - `11`.
 
@@ -623,7 +624,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `1`
 * `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `0` - `18`
+* `NEW_VALUE` range: `0` - `1C`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -656,6 +657,11 @@ Allowed values (`NEW_VALUE` value):
 * `15` - Multi Value IncDec CC
 * `16` - Note off only
 * `17` - Control change with value 0 only
+* `18` - Reserved
+* `19` - Program change offset, increment
+* `1A` - Program change offset, decrement
+* `1B` - BPM, increment
+* `1C` - BPM, decrement
 
 #### MIDI ID
 
@@ -755,7 +761,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `9`
+* `NEW_VALUE` range: `0` - `B`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -764,8 +770,8 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - 7Fh01h encoding
-* `1` - 3Fh41h encoding
+* `0` - Control change / 7Fh01h encoding
+* `1` - Control change / 3Fh41h encoding
 * `2` - Program change
 * `3` - Control change
 * `4` - Preset change
@@ -773,6 +779,9 @@ Allowed values (`NEW_VALUE` value):
 * `6` - NRPN 7-bit
 * `7` - NPRN 8-bit
 * `8` - Control change 14-bit
+* `9` - Control change / 41h01h ecoding
+* `A` - BPM
+* `B` - Note
 
 #### MIDI ID / LSB
 
