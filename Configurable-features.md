@@ -203,7 +203,7 @@ Default lower limit is 0. Used only for continuous messages.
 
 ### Upper limit
 
-Default upper limit is 127. Used only for continuous messages.
+Default upper limit is 127/16383 (depending on the message type). Used only for continuous messages.
 
 ## Analog
 
@@ -236,11 +236,11 @@ Each analog input can have assigned any MIDI ID between 0-127. By default, analo
 
 ### Lower limit
 
-Default lower limit is 0. When any other lower limit is used, default range 0-127 gets scaled.
+Default lower limit is 0. When any other lower limit is used, the range gets scaled.
 
 ### Upper limit
 
-Default upper limit is 127. When any other upper limit is used, default range 0-127 gets scaled.
+Default upper limit is 127/16383 (depending on the message type). When any other upper limit is used, the range gets scaled.
 
 ### Channel
 
