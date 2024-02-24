@@ -19,7 +19,7 @@ Start by cloning the OpenDeck repository:
 
 From the root repository directory, execute the following:
 
-  ./scripts/dev.sh
+    ./scripts/dev.sh
 
 This script will pull the latest container and after that, the container will be started in which it is possible to compile the firmware.
 
