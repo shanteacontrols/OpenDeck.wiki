@@ -3,7 +3,6 @@ Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki
 Supported operating systems for flashing AVR boards is Ubuntu only.
 
 - [Required packages](#required-packages)
-  * [Ubuntu](#ubuntu)
 - [Getting the binaries](#getting-the-binaries)
 - [Cloning OpenDeck repository](#cloning-OpenDeck-repository)
 - [Flashing via Arduino](#flashing-via-arduino)
@@ -20,8 +19,6 @@ Supported operating systems for flashing AVR boards is Ubuntu only.
 - [Flashing](#flashing)
 
 ## Required packages
-
-### Ubuntu
 
 It is assumed here Ubuntu 22.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
