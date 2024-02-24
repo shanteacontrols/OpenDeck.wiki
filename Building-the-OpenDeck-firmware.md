@@ -38,7 +38,7 @@ To compile the firmare for Arduino Mega2560 as an example, make sure the current
 If the command run was successful, output should look like the following:
 
 ```
-ubuntu@ed50d61b2810 ~/workspace/OpenDeck master
+ubuntu@opendeck ~/workspace/OpenDeck master
 > make TARGET=mega2560
 Generating CMake files
 Generating configuration for MCU: atmega2560
