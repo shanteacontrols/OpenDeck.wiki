@@ -1,6 +1,6 @@
 This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/shanteacontrols/OpenDeck/releases).
 
-- [Docker setup the packages](#docker-setup)
+- [Docker setup] (#docker-setup)
 - [Cloning the OpenDeck repository](#cloning-the-opendeck-repository)
 - [Starting the development environment](#starting-the-development-environment)
 - [Building the firmware](#building-the-firmware)
