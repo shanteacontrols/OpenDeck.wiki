@@ -7,7 +7,7 @@ This document will explain how to build the OpenDeck firmware. Building the firm
 
 # Docker setup
 
-The OpenDeck project already has all of its dependencies inside a Docker container. The container can either be pulled from GitHub (the default) or built locally. Before continuing, the host operating system should have Docker and Docker Compose installed. On Linux, make sure your user is in `docker` group so that Docker commands can be executed without sudo priviledges.
+The OpenDeck project already has all of its dependencies installed inside a Docker container. The container can either be pulled from GitHub (the default) or built locally. Before continuing, the host operating system should have Docker and Docker Compose installed. On Linux, make sure your user is in `docker` group so that Docker commands can be executed without sudo priviledges.
 
 # Cloning the OpenDeck repository
 
