@@ -1,8 +1,6 @@
 Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki/AVR) for details on which AVR microcontrollers are supported.
 
-Supported operating systems for flashing AVR boards are:
-
-* Ubuntu 22.04
+Supported operating systems for flashing AVR boards is Ubuntu only.
 
 - [Required packages](#required-packages)
   * [Ubuntu](#ubuntu)
@@ -25,8 +23,6 @@ Supported operating systems for flashing AVR boards are:
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
-
 It is assumed here Ubuntu 22.04 is used. Earlier versions are not supported, and newer versions aren't tested.
 
 Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
@@ -46,15 +42,12 @@ source ~/.bashrc
 
 _If the OpenDeck repository is already cloned to your computer, skip this section._
 
-Common requirement for both Ubuntu and macOS when it comes to flashing AVR boards is the presence of OpenDeck repository on your computer. `flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (select the entire block and paste in into terminal):
+`flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (select the entire block and paste in into terminal):
 
 ```
-cd && \
-GIT_LFS_SKIP_SMUDGE=1 git clone --recursive https://github.com/shanteacontrols/OpenDeck.git && \
+git clone https://github.com/shanteacontrols/OpenDeck.git && \
 cd OpenDeck
 ```
-
-The command can be used on both Ubuntu and macOS.
 
 ## Getting the binaries
 
@@ -147,7 +140,7 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory in OpenDeck repository is designed to guide the user through AVR flashing process. On Linux, the script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck repository directory):
+`flash.sh` script in `scripts` directory in OpenDeck repository is designed to guide the user through AVR flashing process. The script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck repository directory):
 
     ./scripts/flash.sh
 
@@ -158,12 +151,11 @@ Running the same command with sudo:
 Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
 
 ```
-paradajz@localhost ~/dev/git/OpenDeck master
+ubuntu@opendeck ~/workspace/OpenDeck master
 > ./scripts/flash.sh                                                                                               
 Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
 Port name usually has the following pattern, where X is number representing the port:                              
-    * Linux: ttyACMX (or ttyUSBX)                                                                                  
-    * macOS: cu.usbmodemXXX                                                                                       
+    * ttyACMX (or ttyUSBX)                                                                                
 If unsure, open Arduino IDE and check where your Arduino as an programmer is connected to under Tools/Port.        
 Port: ttyACM2                                                                                                      
 Please select AVR MCU you want to flash and then press enter:                                                      
