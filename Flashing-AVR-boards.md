@@ -2,60 +2,29 @@ Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki
 
 Supported operating systems for flashing AVR boards is Ubuntu only.
 
-- [Required packages](#required-packages)
-- [Getting the binaries](#getting-the-binaries)
-- [Cloning OpenDeck repository](#cloning-OpenDeck-repository)
+- [Prerequisites](#prerequisites)
 - [Flashing via Arduino](#flashing-via-arduino)
-  * [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
-  * [Wiring](#wiring)
-    + [Programmer board pins](#programmer-board-pins)
+  - [Loading the ArduinoISP sketch to programmer board](#loading-the-arduinoisp-sketch-to-programmer-board)
+  - [Wiring](#wiring)
+    - [Programmer board pins](#programmer-board-pins)
       - [Arduino Uno](#arduino-uno)
       - [Arduino Leonardo](#arduino-leonardo)
       - [Arduino Pro Micro](#arduino-pro-micro)
       - [Arduino Mega2560](#arduino-mega2560)
       - [Target board pins](#target-board-pins)
-      - [Arduino Mega2560](#arduino-mega2560-1)
+      - [Arduino Mega2560](#arduino-mega2560)
       - [Teensy++ 2.0](#teensy---20)
 - [Flashing](#flashing)
+  - [Arduino Mega](#arduino-mega)
+  - [Teensy++ 2.0](#teensy-20)
 
-## Required packages
+## Prerequisites
 
-It is assumed here Ubuntu 22.04 is used. Earlier versions are not supported, and newer versions aren't tested.
+Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section". On the host machine, ensure that your user account is in `dialout` group with the following command:
 
-Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
+    sudo usermod -a -G dialout $USER
 
-```
-cd && \
-sudo apt install -y git wget xz-utils && \
-wget https://downloads.arduino.cc/arduino-1.8.13-linux64.tar.xz -O arduino.tar.xz && \
-tar -xf arduino.tar.xz && \
-rm arduino.tar.xz && \
-echo "export PATH=$(pwd)/arduino-1.8.13/hardware/tools/avr/bin:${PATH}" >> ~/.bashrc && \
-sudo cp $(pwd)/arduino-1.8.13/hardware/tools/avr/etc/avrdude.conf /etc/avrdude.conf && \
-source ~/.bashrc
-```
-
-## Cloning OpenDeck repository
-
-_If the OpenDeck repository is already cloned to your computer, skip this section._
-
-`flash.sh` script is needed to flash the boards and that script is a part of OpenDeck repository. Use the following command to clone the repository (select the entire block and paste in into terminal):
-
-```
-git clone https://github.com/shanteacontrols/OpenDeck.git && \
-cd OpenDeck
-```
-
-## Getting the binaries
-
-Default binaries are provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) with the following naming:
-
-* ATmega16u2: `mega16u2.bin`
-* ATmega2560: `mega2560.bin`
-* ATmega2560 for use with [Mux Shield v2](https://mayhewlabs.com/products/mux-shield-2): `mega2560_muxsh2.bin`
-* Teensy++ 2.0: `teensy2pp.bin`
-
-Make sure to either download the required binary (or binaries) before performing the next step or to prepare your own if you are using [custom board definition](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant).
+This will ensure that serial ports can be accessed without root priviledges. Logout after executing this command for it to take the effect.
 
 ## Flashing via Arduino
 
@@ -137,129 +106,24 @@ Arduino Mega has two microcontrollers. Each microcontroller has its own programm
 
 ## Flashing
 
-`flash.sh` script in `scripts` directory in OpenDeck repository is designed to guide the user through AVR flashing process. The script should be run either with sudo or the current user should be added to the `dialout` group in order for read/write access to serial ports to work. To run the script, enter this command in terminal (make sure you're positioned in root OpenDeck repository directory):
+Once the development environment is ready, the firmware can be built and flashed.
 
-    ./scripts/flash.sh
+### Arduino Mega
 
-Running the same command with sudo:
+For the Mega board, first, connect the programmer to the ATmega16u2 MCU and then execute the following command inside the container:
 
-    sudo ./scripts/flash.sh
+`make flash TARGET=mega16u2 FLASH_TOOL=arduino PORT=ttyXYZ`
 
-Flashing of ATmega16u2 MCU on Arduino Mega board is shown below.
+Next, connect the programmer to the ATmega2560 MCU and then execute the following command inside the container:
 
-```
-ubuntu@opendeck ~/workspace/OpenDeck master
-> ./scripts/flash.sh                                                                                               
-Please type the serial port on which ArduinoISP is connected, without /dev/ part.                                  
-Port name usually has the following pattern, where X is number representing the port:                              
-    * ttyACMX (or ttyUSBX)                                                                                
-If unsure, open Arduino IDE and check where your Arduino as an programmer is connected to under Tools/Port.        
-Port: ttyACM2                                                                                                      
-Please select AVR MCU you want to flash and then press enter:                                                      
-     1  at90usb1286                                                                                                
-     2  atmega2560                                                                                                 
-     3  atmega16u2                                                                                                 
-Board number: 3                                                                                                  
-                                                                                                                   
-Please wait...                                                                                                     
+`make flash TARGET=mega2560 FLASH_TOOL=arduino PORT=ttyXYZ`
 
-Type the path (location) of the binary you want to flash. 
-If you want to flash official binary from OpenDeck repository, go to the following link and
-download appropriate .bin file: https://github.com/shanteacontrols/OpenDeck/releases
-.bin file can be found in release assets.
+Replace `ttyXYZ` with the port on which the Arduino programmer is connected. This is usually `ttyACM0`.
 
-Tip: you can also drag .bin file to the terminal - path to the binary will be printed.
-Path: '/home/paradajz/Downloads/mega16u2.bin'
-Connect programmer to programming header on the board and then press enter.
+The same procedure should be followed for the Arduino mega variant with the mux shield, just with different target name (`mega2560_muxsh2`).
 
+### Teensy++ 2.0
 
-avrdude: AVR device initialized and ready to accept instructions                                                           
-                                                                                                                           
-Reading | ################################################## | 100% 0.00s                                                  
-                                                                                                                           
-avrdude: Device signature = 0x1e9489 (probably m16u2)                                                                      
-avrdude: erasing chip                                                                                                      
-avrdude: reading input file "0xFF"                                                                                         
-avrdude: writing lock (1 bytes):                                                                                           
+Connect the programmer to the required pins and then execute the following command inside the container:
 
-Writing |                                                    | 0% 0.00s ***failed;                                         
-Writing | ################################################## | 100% 0.06s                                                  
-
-avrdude: 1 bytes of lock written                             
-avrdude: reading input file "0xF8"                           
-avrdude: writing efuse (1 bytes):                            
-
-Writing | ################################################## | 100% 0.01s                                                  
-
-avrdude: 1 bytes of efuse written                            
-avrdude: reading input file "0xD0"                           
-avrdude: writing hfuse (1 bytes):                            
-
-Writing | ################################################## | 100% 0.01s                                                  
-
-avrdude: 1 bytes of hfuse written                            
-avrdude: reading input file "0xFF"                           
-avrdude: writing lfuse (1 bytes):                            
-
-Writing | ################################################## | 100% 0.00s                                                  
-
-avrdude: 1 bytes of lfuse written                            
-
-avrdude done.  Thank you.                                    
-
-
-avrdude: AVR device initialized and ready to accept instructions
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: Device signature = 0x1e9489 (probably m16u2)
-avrdude: NOTE: "flash" memory has been specified, an erase cycle will be performed
-         To disable this feature, specify the -D option.
-avrdude: erasing chip
-avrdude: reading input file "/home/paradajz/Downloads/mega16u2.bin"
-avrdude: input file /home/paradajz/Downloads/mega16u2.bin auto detected as raw binary
-avrdude: writing flash (16358 bytes):
-
-Writing | ################################################## | 100% 3.90s
-
-avrdude: 16358 bytes of flash written
-avrdude: verifying flash memory against /home/paradajz/Downloads/mega16u2.bin:
-avrdude: load data flash data from input file /home/paradajz/Downloads/mega16u2.bin:
-avrdude: input file /home/paradajz/Downloads/mega16u2.bin auto detected as raw binary
-avrdude: input file /home/paradajz/Downloads/mega16u2.bin contains 16358 bytes
-avrdude: reading on-chip flash data:
-
-Reading | ################################################## | 100% 5.17s
-
-avrdude: verifying ...
-avrdude: 16358 bytes of flash verified
-
-avrdude: safemode: Fuses OK (E:F8, H:D0, L:FF)
-
-avrdude done.  Thank you.
-
-
-avrdude: AVR device initialized and ready to accept instructions
-
-Reading | ################################################## | 100% 0.00s
-
-avrdude: Device signature = 0x1e9489 (probably m16u2)
-avrdude: reading input file "0xEF"
-avrdude: writing lock (1 bytes):
-
-Writing |                                                    | 0% 0.00s ***failed;  
-Writing | ################################################## | 100% 0.06s
-
-avrdude: 1 bytes of lock written
-
-avrdude done.  Thank you.
-```
-
-During the flashing, avrdude can display error like this (it's also present in the example flashing above):
-
-    Writing |                                                    | 0% 0.00s ***failed;  
-    Writing | ################################################## | 100% 0.07s
-
-This error is misleading and can be safely ignored.
-
-If you get errors that target isn't responding, double check the wiring between the target board and programmer board.
+`make flash TARGET=teensy2pp FLASH_TOOL=arduino PORT=ttyXYZ`
