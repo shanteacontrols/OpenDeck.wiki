@@ -1,13 +1,16 @@
 This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/shanteacontrols/OpenDeck/releases).
 
-- [Docker setup](#docker-setup)
+- [Prerequisites](#prerequisites)
 - [Cloning the OpenDeck repository](#cloning-the-opendeck-repository)
 - [Starting the development environment](#starting-the-development-environment)
 - [Building the firmware](#building-the-firmware)
 
-# Docker setup
+## Prerequisites
 
-The OpenDeck project already has all of its dependencies installed inside a Docker container. The container can either be pulled from GitHub (the default) or built locally. Before continuing, the host operating system should have Docker and Docker Compose installed. On Linux, make sure your user is in `docker` group so that Docker commands can be executed without sudo priviledges.
+* Ensure you have `docker-ce` and `docker-compose` packages installed before continuing.
+* Ensure that your user account is in `docker` group so that `docker` command can be executed without root priviledges.
+
+[This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed.
 
 # Cloning the OpenDeck repository
 
