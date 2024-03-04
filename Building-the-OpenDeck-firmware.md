@@ -8,7 +8,7 @@ This document will explain how to build the OpenDeck firmware. Building the firm
 ## Prerequisites
 
 * Ensure you have `docker-ce` and `docker-compose` packages installed before continuing.
-* Ensure that your user account is in `docker` group so that `docker` command can be executed without root priviledges.
+* Ensure that your user account is in `docker` group so that `docker` command can be executed without root privileges.
 
 [This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed.
 
