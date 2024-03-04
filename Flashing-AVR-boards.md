@@ -24,7 +24,7 @@ Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the
 
     sudo usermod -a -G dialout $USER
 
-This will ensure that serial ports can be accessed without root priviledges. Logout after executing this command for it to take the effect.
+This will ensure that serial ports can be accessed without root privileges. Logout after executing this command for it to take the effect.
 
 ## Flashing via Arduino
 
