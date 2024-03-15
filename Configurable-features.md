@@ -80,6 +80,7 @@ This section contains the following parameters related to presets:
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
 * **Disable forced value refresh after preset change** - If disabled, all components will resend their values once the preset is changed. Disabled by default.
+* **Enable preset change with MIDI Program Change in** - When enabled, upon receiving MIDI Program Change message (on any interface and any channel) the board will change the preset to cooresponding program change value.
 
 ## Buttons
 
