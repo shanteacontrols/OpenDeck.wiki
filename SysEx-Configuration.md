@@ -577,7 +577,7 @@ For parameter `E` (Global MIDI channel) `NEW_VALUE` range is `1` - `11`.
 #### Presets
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `2`
+* `INDEX` range: `0` - `3`
 * `NEW_VALUE` range: Custom for each parameter
 * Default: `0`
 
@@ -586,12 +586,14 @@ List of parameters (`INDEX` value):
 * `0` - Active preset
 * `1` - Preset preservation state
 * `2` - Force value refresh after preset change
+* `3` - Enable preset change with MIDI Program Change in
 
 Allowed values (`NEW_VALUE` value):
 
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
 * `2` - Force value refresh after preset change: `0`- `1`
+* `3` - Enable preset change with MIDI Program Change in: `0`- `1`
 
 ### Button configuration block
 
