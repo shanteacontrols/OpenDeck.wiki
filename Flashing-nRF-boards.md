@@ -83,13 +83,9 @@ https://www.tindie.com/products/johnnywu/mini-daplink-debug-probe/
 
 It's likely that any other DAPLink board will work, but the one above is the only one tested.
 
-#### Programmer board pins
+#### Connecting DAPLink with the target board
 
-In order to flash the target board, two signals from DAPLink board need to be connected to the target board.
-
-#### Target board pins
-
-On both of these boards the required signals are exposed as pads, and not as pins, soldering is required. Both boards also use the same names for the exposed pads:
+In order to flash the target board, two signals from DAPLink board need to be connected to the target board. On both of these boards the required signals are exposed as pads, and not as pins, soldering is required. Both boards also use the same names for the exposed pads:
 
 | DAPLink Pin | Target Pin |
 |-------------|------------|
