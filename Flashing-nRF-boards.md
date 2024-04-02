@@ -133,7 +133,7 @@ The following command should be used to flash both boards:
 * `target`:
   * Arduino Nano 33 BLE: `nano33ble`
   * Adafruit ItsyBitsy nRF52840 Express: `af_ib_nrf52840`
-* `unique_id`: Replace with the actual probe ID, for instance: PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908` (ID from above)
+* `unique_id`: Replace with the actual probe ID, for instance: `PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908` (ID from above)
 
 Complete command examples with the probe ID from above:
 
