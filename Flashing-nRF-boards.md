@@ -4,13 +4,12 @@
   - [Flash](#flash)
 - [Flashing Arduino Nano 33 BLE and Adafruit ItsyBitsy nRF52840 Express](#flashing-arduino-nano-33-ble-and-adafruit-itsybitsy-nrf52840-express)
   - [Prerequisites](#prerequisites)
-    - [Programmer board pins](#programmer-board-pins)
+    - [Connecting DAPLink with the target board](#connecting-daplink-with-the-target-board)
       - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
       - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
   - [Flashing](#flashing)
     - [Getting the probe ID](#getting-the-probe-id)
-    - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
-    - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
+    - [Flash](#flash)
 
 ## Flashing nRF52840 DK (PCA10056)
 
