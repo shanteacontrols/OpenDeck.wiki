@@ -87,31 +87,22 @@ It's likely that any other DAPLink board will work, but the one above is the onl
 
 In order to flash the target board, two signals from DAPLink board need to be connected to the target board.
 
-##### Arduino Nano 33 BLE
+#### Target board pins
 
-The required signals on this board are located on the bottom side of the board:
+On both of these boards the required signals are exposed as pads, and not as pins, soldering is required. Both boards also use the same names for the exposed pads:
+
+| DAPLink Pin | Target Pin |
+|-------------|------------|
+| TCK / CK    | SWCLK      |
+| TMS / IO    | SWDIO      |
+
+##### Arduino Nano 33 BLE
 
 ![](https://europe1.discourse-cdn.com/arduino/original/4X/1/a/f/1af50cd45ad3c44e48e6dba9ec610827df68defc.jpeg)
 
-Note: since these signals are exposed as pads, and not as pins, soldering is required.
-
-| DAPLink Pin | Target Pin |
-|-------------|------------|
-| TCK / CK    | SWCLK      |
-| TMS / IO    | SWDIO      |
-
 ##### Adafruit ItsyBitsy nRF52840 Express
 
-The required signals on this board are located on the bottom side of the board:
-
 ![](https://cdn-learn.adafruit.com/assets/assets/000/087/066/medium640/adafruit_products_ItsynRF_Pinouts_Back_SWD.png?1579287786)
-
-Note: since these signals are exposed as pads, and not as pins, soldering is required.
-
-| DAPLink Pin | Target Pin |
-|-------------|------------|
-| TCK / CK    | SWCLK      |
-| TMS / IO    | SWDIO      |
 
 ### Flashing
 
@@ -136,22 +127,15 @@ The output can vary depending on the probe used, but usually looks similar to th
 
 The thing to note here is the Unique ID. Select it and copy it.
 
-#### Arduino Nano 33 BLE
+#### Flash
 
-Execute the following command inside the container:
+The following command should be used to flash both boards:
 
-`make flash TARGET=nano33ble FLASH_TOOL=pyocd PROBE_ID=unique_id`
+    make flash TARGET=target FLASH_TOOL=pyocd PROBE_ID=unique_id
 
-Replace the `unique_id` with the actual probe ID, for instance:
+`target` and `unique_id` need to be replaced:
 
-`make flash TARGET=nano33ble FLASH_TOOL=pyocd PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908`
-
-#### Adafruit ItsyBitsy nRF52840 Express
-
-Execute the following command inside the container:
-
-`make flash TARGET=af_ib_nrf52840 FLASH_TOOL=pyocd PROBE_ID=unique_id`
-
-Replace the `unique_id` with the actual probe ID, for instance:
-
-`make flash TARGET=af_ib_nrf52840 FLASH_TOOL=pyocd PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908`
+* `target`:
+  * Arduino Nano 33 BLE: nano33ble
+  * Adafruit ItsyBitsy nRF52840 Express: af_ib_nrf52840
+* `unique_id`: Replace with the actual probe ID, for instance: PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908` (id from above)
