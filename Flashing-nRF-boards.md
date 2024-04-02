@@ -101,7 +101,7 @@ In order to flash the target board, two signals from DAPLink board need to be co
 
 ### Flashing
 
-Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Make sure both the target and DAPLink boards are plugged into PC!
+Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Before continuing, make sure both the target and DAPLink boards are plugged into PC.
 
 #### Getting the probe ID
 
