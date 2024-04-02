@@ -89,11 +89,11 @@ In order to flash the target board, two signals from DAPLink board need to be co
 
 ##### Arduino Nano 33 BLE
 
-The required pins on this board are located on the bottom side of the board:
+The required signals on this board are located on the bottom side of the board:
 
 ![](https://europe1.discourse-cdn.com/arduino/original/4X/1/a/f/1af50cd45ad3c44e48e6dba9ec610827df68defc.jpeg)
 
-Note: since these pins are exposed as pads, and not as pins, soldering is required.
+Note: since these signals are exposed as pads, and not as pins, soldering is required.
 
 | DAPLink Pin | Target Pin |
 |-------------|------------|
@@ -102,11 +102,11 @@ Note: since these pins are exposed as pads, and not as pins, soldering is requir
 
 ##### Adafruit ItsyBitsy nRF52840 Express
 
-The required pins on this board are located on the bottom side of the board:
+The required signals on this board are located on the bottom side of the board:
 
 ![](https://cdn-learn.adafruit.com/assets/assets/000/087/066/medium640/adafruit_products_ItsynRF_Pinouts_Back_SWD.png?1579287786)
 
-Note: since these pins are exposed as pads, and not as pins, soldering is required.
+Note: since these signals are exposed as pads, and not as pins, soldering is required.
 
 | DAPLink Pin | Target Pin |
 |-------------|------------|
