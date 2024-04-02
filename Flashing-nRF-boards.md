@@ -70,7 +70,7 @@ _Adafruit ItsyBitsy nRF52840 Express:_
 
 ![](https://cdn-shop.adafruit.com/970x728/4481-08.jpg)
 
-These two boards are nearly identical so their flashing procedure is similar as well. Supported operating systems for flashing these boards is Ubuntu only.
+These two boards are nearly identical so their flashing procedure is similar as well. Supported operating system for flashing these boards is Ubuntu only.
 
 ### Prerequisites
 
@@ -154,4 +154,4 @@ Execute the following command inside the container:
 
 Replace the `unique_id` with the actual probe ID, for instance:
 
-`make flash TARGET=nano33ble FLASH_TOOL=pyocd PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908`
+`make flash TARGET=TARGET=af_ib_nrf52840 FLASH_TOOL=pyocd PROBE_ID=0700008138416c931431353236383648a5a5a5a597969908`
