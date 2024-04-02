@@ -1,4 +1,16 @@
-Supported operating systems for flashing nRF boards depend on the board being flashed.
+- [Flashing nRF52840 DK (PCA10056)](#flashing-nrf52840-dk-pca10056)
+  - [Install nRF Connect](#install-nrf-connect)
+  - [Getting the binary](#getting-the-binary)
+  - [Flash](#flash)
+- [Flashing Arduino Nano 33 BLE and Adafruit ItsyBitsy nRF52840 Express](#flashing-arduino-nano-33-ble-and-adafruit-itsybitsy-nrf52840-express)
+  - [Prerequisites](#prerequisites)
+    - [Programmer board pins](#programmer-board-pins)
+      - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
+      - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
+  - [Flashing](#flashing)
+    - [Getting the probe ID](#getting-the-probe-id)
+    - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
+    - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
 
 ## Flashing nRF52840 DK (PCA10056)
 
