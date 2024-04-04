@@ -1,7 +1,9 @@
-Supported operating systems for flashing STM32 boards are:
+Supported operating systems for flashing STM32 boards other than STM32F4 Discovery are:
 
 * Ubuntu 22.04
 * Windows 10+
+
+For STM32F4 Discovery board any operating system can be used. 
 
 - [Prerequisites](#prerequisites)
   * [Ubuntu](#ubuntu)
