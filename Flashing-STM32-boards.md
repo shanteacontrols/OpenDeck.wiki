@@ -29,6 +29,8 @@ Supported operating systems for flashing STM32 boards are:
 
 ## Prerequisites
 
+This section should be skipped if flashing [STM32F4 Discovery](#flashing-stm32f4-discovery-board) board. 
+
 ### Ubuntu
 
 Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section".
