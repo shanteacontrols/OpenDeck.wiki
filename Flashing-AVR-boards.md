@@ -125,3 +125,5 @@ The same procedure should be followed for the Arduino mega variant with the mux 
 Connect the programmer to the required pins and then execute the following command inside the container:
 
 `make flash TARGET=teensy2pp FLASH_TOOL=arduino PORT=ttyXYZ`
+
+Replace `ttyXYZ` with the port on which the Arduino programmer is connected. This is usually `ttyACM0`.
