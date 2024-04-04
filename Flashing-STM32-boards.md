@@ -10,7 +10,7 @@ Supported operating systems for flashing STM32 boards are:
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
   * [Bootloader mode](#bootloader-mode)
   * [Flashing](#flashing)
-    + [Ubuntu](#ubuntu-2)
+    + [Ubuntu](#ubuntu-1)
     + [Windows](#windows-1)
 - [Flashing Waveshare Core STM32 boards](#flashing-waveshare-core-stm32-boards)
   * [Preparation and bootloader mode](#preparation-and-bootloader-mode)
