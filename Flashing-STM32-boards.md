@@ -297,7 +297,7 @@ Once those pins are connected, connect the board to the computer and then remove
 
 ### Flashing
 
-This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
+This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
 
 ## Flashing TPyBoard board
 
@@ -315,4 +315,4 @@ Once those pins are connected, connect the board to the computer and then remove
 
 ### Flashing
 
-This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
+This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
