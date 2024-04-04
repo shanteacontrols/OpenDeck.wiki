@@ -271,7 +271,7 @@ Before plugging the Core boards to computer, make sure the jumpers on the board 
 
 ### Flashing
 
-These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#required-packages).
+These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
 
 ## Flashing STM32F4 Discovery board
 
@@ -279,7 +279,7 @@ These boards follow the same method of flashing like Black Pill boards. Because 
 
 ### Bootloader mode and flashing
 
-This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply downloaded binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 4 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Discovery#1).
+This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply download binary from previous step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 4 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Discovery#1).
 
 ## Flashing STM32F4VE board
 
