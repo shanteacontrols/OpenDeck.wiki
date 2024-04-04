@@ -112,11 +112,11 @@ For the Mega board, first, connect the programmer to the ATmega16u2 MCU and then
 
 `make flash TARGET=mega16u2 FLASH_TOOL=arduino PORT=ttyXYZ`
 
+Replace `ttyXYZ` with the port on which the Arduino programmer is connected. This is usually `ttyACM0` (also in the command below). 
+
 Next, connect the programmer to the ATmega2560 MCU and then execute the following command inside the container:
 
 `make flash TARGET=mega2560 FLASH_TOOL=arduino PORT=ttyXYZ`
-
-Replace `ttyXYZ` with the port on which the Arduino programmer is connected. This is usually `ttyACM0`.
 
 The same procedure should be followed for the Arduino mega variant with the mux shield, just with different target name (`mega2560_muxsh2`).
 
