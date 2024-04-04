@@ -205,8 +205,6 @@ Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
 Copyright 2010-2014 Tormod Volden and Stefan Schmidt
 This program is Free Software and has ABSOLUTELY NO WARRANTY
 Please report bugs to dfu-util@lists.gnumonks.org
-
-PS C:\Users\paradajz>
 ```
 
 repeat the bootloader mode procedure until you get the output as in first block.
