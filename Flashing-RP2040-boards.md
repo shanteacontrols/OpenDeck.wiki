@@ -1,5 +1,3 @@
-Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-microcontrollers) for details on which AVR microcontrollers are supported.
-
 Supported operating systems for flashing RP2040 boards are:
 
 * Ubuntu (any version)
