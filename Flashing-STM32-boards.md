@@ -125,7 +125,6 @@ Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
 
 Deducing device DFU version from functional descriptor length
 Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=0, name="UNKNOWN", serial="C8BCC8B0C70E"
-paradajzs-MacBook-Pro:~ paradajz$ 
 ```
 
 repeat the bootloader mode procedure until you get the output as in first block.
