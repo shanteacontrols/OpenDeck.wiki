@@ -10,7 +10,7 @@ Supported operating systems for flashing STM32 boards are:
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
   * [Bootloader mode](#bootloader-mode)
   * [Flashing](#flashing)
-    + [macOS and Linux](#macos-and-linux)
+    + [Ubuntu](#ubuntu-2)
     + [Windows](#windows-1)
 - [Flashing Waveshare Core STM32 boards](#flashing-waveshare-core-stm32-boards)
   * [Preparation and bootloader mode](#preparation-and-bootloader-mode)
@@ -89,9 +89,7 @@ To enter bootloader mode on these boards, follow this procedure:
 
 To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system. This tool uses `.bin` files to flash the firmware.
 
-#### macOS and Linux
-
-_Note: M1 macs aren't tested._
+#### Ubuntu
 
 Run the following command in your terminal:
 
