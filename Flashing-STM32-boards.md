@@ -3,7 +3,7 @@ Supported operating systems for flashing STM32 boards are:
 * Ubuntu 22.04
 * Windows 10+
 
-- [Required packages](#required-packages)
+- [Prerequisites](#prerequisites)
   * [Ubuntu](#ubuntu)
   * [Windows](#windows)
 - [Getting the binaries](#getting-the-binaries)
@@ -27,19 +27,11 @@ Supported operating systems for flashing STM32 boards are:
   * [Bootloader mode](#bootloader-mode-2)
   * [Flashing](#flashing-3)
 
-## Required packages
+## Prerequisites
 
 ### Ubuntu
 
-_If the instructions [from this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware#getting-the-packages) have already been followed and executed, this section should be skipped._
-
-It is assumed here Ubuntu 20.04 is used. Earlier versions are not supported, and newer versions aren't tested.
-
-Run the following commands from terminal to download the necessary packages (select the entire block and paste in into terminal):
-
-```
-sudo apt install dfu-util
-```
+Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section".
 
 ### Windows 
 
