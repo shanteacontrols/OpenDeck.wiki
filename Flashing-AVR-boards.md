@@ -1,5 +1,3 @@
-Check the [following Wiki page](https://github.com/shanteacontrols/OpenDeck/wiki/AVR) for details on which AVR microcontrollers are supported.
-
 Supported operating systems for flashing AVR boards is Ubuntu only.
 
 - [Prerequisites](#prerequisites)
