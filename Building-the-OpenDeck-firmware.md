@@ -7,6 +7,8 @@ This document will explain how to build the OpenDeck firmware. Building the firm
 
 ## Prerequisites
 
+The only officialy supporter operating system is Ubuntu 22.04. Most likely any other Linux distribution will work as long as the packages below are installed.
+
 * Ensure you have `docker-ce` and `docker-compose` packages installed before continuing.
 * Ensure that your user account is in `docker` group so that `docker` command can be executed without root privileges.
 
