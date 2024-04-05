@@ -1,15 +1,16 @@
+Supported operating system for flashing nRF boards is Ubuntu 22.04 only.
+
+- [Prerequisites](#prerequisites)
 - [Flashing nRF52840 DK (PCA10056)](#flashing-nrf52840-dk-pca10056)
-  - [Install nRF Connect](#install-nrf-connect)
-  - [Getting the binary](#getting-the-binary)
-  - [Flash](#flash)
 - [Flashing Arduino Nano 33 BLE and Adafruit ItsyBitsy nRF52840 Express](#flashing-arduino-nano-33-ble-and-adafruit-itsybitsy-nrf52840-express)
-  - [Prerequisites](#prerequisites)
-    - [Connecting DAPLink with the target board](#connecting-daplink-with-the-target-board)
-      - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
-      - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
+  - [Connecting DAPLink with the target board](#connecting-daplink-with-the-target-board)
+    - [Arduino Nano 33 BLE](#arduino-nano-33-ble)
+    - [Adafruit ItsyBitsy nRF52840 Express](#adafruit-itsybitsy-nrf52840-express)
   - [Flashing](#flashing)
-    - [Getting the probe ID](#getting-the-probe-id)
-    - [Flash](#flash)
+
+### Prerequisites
+
+Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section".
 
 ## Flashing nRF52840 DK (PCA10056)
 
@@ -17,47 +18,11 @@ nRF52840 DK (Development kit) is a development board from Nordic Semiconductor w
 
 ![](img/nRF52840_dk.jpg)
 
-Supported operating systems for flashing this board are:
+Start by plugging the board into PC via both micro USB ports.
 
-* Any Linux distribution supporting AppImage format
-* macOS 10.15+
-* Windows 10+
+Execute the following command in the container:
 
-### Install nRF Connect
-
-To flash this board, nRF Connect application is needed. It is available for download on [this link](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-desktop/Download#infotabs) for Linux, macOS and Windows.
-
-### Getting the binary
-
-Default binary is provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases). The file required for this board is `nrf52840dk.hex`. Make sure to either download the required binary before performing the next step or to prepare your own if you are using [custom board definition](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant).
-
-### Flash
-
-_Make sure the board is plugged into PC via both micro USB ports before proceeding._
-
-Open nRF Connect application.
-
-![](img/nrfconnect_1.png)
-
-Click `Install` for Programmer entry (if already installed the button reads as `Open` instead of `Install`)
-
-Once the installation is done, Programmer tool can be opened.
-
-![](img/nrfconnect_2.png)
-
-Click on Select device in the upper left corner.
-
-![](img/nrfconnect_3.png)
-
-Select nRF52840 DK.
-
-![](img/nrfconnect_4.png)
-
-Click on Add file and select `nrf52840.hex` file (or your own custom name).
-
-![](img/nrfconnect_5.png)
-
-Click on Erase & write. Flashing will take a while. Once it is done, a new OpenDeck USB device will appear on your PC.
+    make flash TARGET=nrf52840dk FLASH_TOOL=nrfjprog
 
 ## Flashing Arduino Nano 33 BLE and Adafruit ItsyBitsy nRF52840 Express
 
@@ -71,9 +36,7 @@ _Adafruit ItsyBitsy nRF52840 Express:_
 
 These two boards are nearly identical so their flashing procedure is similar as well. Supported operating system for flashing these boards is Ubuntu only.
 
-### Prerequisites
-
-Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section". In order to flash these boards, an external programmer is required. DAPLink can be used. DAPLink is any board supporting CMSIS-DAP debug protocol. An example board (and the one used for this guide) is this:
+ In order to flash these boards, an external programmer is required. DAPLink can be used. DAPLink is any board supporting CMSIS-DAP debug protocol. An example board (and the one used for this guide) is this:
 
 ![](https://cdn.tindiemedia.com/images/resize/iCh93sYVoV8wpTEYQPUnVJhRNIQ=/p/full-fit-in/2400x1600/i/143933/products/2022-05-17T01%3A33%3A12.198Z-%E4%B8%BB%E5%9B%BE1-1.jpg?1652728644)
 
@@ -101,11 +64,7 @@ In order to flash the target board, two signals from DAPLink board need to be co
 
 ### Flashing
 
-Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Before continuing, make sure both the target and DAPLink boards are plugged into PC.
-
-#### Getting the probe ID
-
-Once the programmer (probe) is connected, run the following command inside the OpenDeck container to get its ID:
+Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Before continuing, make sure both the target and DAPLink boards are plugged into PC. Once the programmer (probe) is connected, run the following command inside the OpenDeck container to get its ID:
 
     pyocd list
 
@@ -121,8 +80,6 @@ The output can vary depending on the probe used, but usually looks similar to th
 ```
 
 The thing to note here is the Unique ID. Select it and copy it.
-
-#### Flash
 
 The following command should be used to flash both boards:
 

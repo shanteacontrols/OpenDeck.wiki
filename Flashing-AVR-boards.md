@@ -1,4 +1,4 @@
-Supported operating systems for flashing AVR boards is Ubuntu 22.04 only.
+Supported operating system for flashing AVR boards is Ubuntu 22.04 only.
 
 - [Prerequisites](#prerequisites)
 - [Flashing via Arduino](#flashing-via-arduino)
