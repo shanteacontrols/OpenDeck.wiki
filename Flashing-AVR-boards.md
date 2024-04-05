@@ -18,26 +18,13 @@ Supported operating system for flashing AVR boards is Ubuntu 22.04 only.
 
 ## Prerequisites
 
-Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section". On the host machine, ensure that your user account is in `dialout` group with the following command:
-
-    sudo usermod -a -G dialout $USER
-
-This will ensure that serial ports can be accessed without root privileges. Logout after executing this command for it to take the effect.
-
-## Flashing via Arduino
-
-In order to program the supported AVR boards, another Arduino board can be used with ArduinoISP sketch loaded on it. Arduino loaded with ArduinoISP sketch serves as an *programmer* used to flash supported *target* board (this distinction will be used through the steps). Currently supported programmer Arduino boards are the following:
-
-* Arduino Uno
-* Arduino Leonardo
-* Arduino Pro Micro
-* Arduino Mega2560
-
-Even though Arduino Uno/Pro Micro/Leonardo can be used as an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
+Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section".
 
 ### Loading the ArduinoISP sketch to programmer board
 
 **Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the computer.**
+
+Any AVR-based Arduino board can be used as an programmer for the target board hosting the OpenDeck firmware (Arduino Mega, Uno, Pro Micro, Leonardo etc.). Even though Arduino Uno/Pro Micro/Leonardo can be used as an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
 
 To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from [official Arduino website](https://www.arduino.cc/en/software). Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
 
