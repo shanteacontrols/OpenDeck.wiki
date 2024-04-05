@@ -57,7 +57,7 @@ To enter bootloader mode on these boards, follow this procedure:
 5) Release BOOT0 button
 6) Run the following command in the container:
 
-    sudo dfu-util -l
+`sudo dfu-util -l`
 
 When the board is in bootloader mode, output will look like following:
 
