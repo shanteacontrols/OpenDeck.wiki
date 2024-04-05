@@ -12,7 +12,7 @@ The only officialy supported operating system is Ubuntu 22.04. Most likely any o
 * Ensure you have `docker-ce` and `docker-compose` packages installed before continuing.
 * Ensure that your user account is in `docker` group so that `docker` command can be executed without root privileges.
 
-[This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed.
+[This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed for Ubuntu 22.04.
 
 # Cloning the OpenDeck repository
 
