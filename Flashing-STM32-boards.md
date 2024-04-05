@@ -1,69 +1,36 @@
-Supported operating systems for flashing STM32 boards other than STM32F4 Discovery are:
-
-* Ubuntu 22.04
-* Windows 10+
-
-For STM32F4 Discovery board any operating system can be used. 
+Supported operating system for flashing STM32 boards other than STM32F4 Discovery is Ubuntu 22.04 only. For STM32F4 Discovery board any operating system can be used. 
 
 - [Prerequisites](#prerequisites)
-  * [Ubuntu](#ubuntu)
-  * [Windows](#windows)
-- [Getting the binaries](#getting-the-binaries)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
-  * [Bootloader mode](#bootloader-mode)
-  * [Flashing](#flashing)
-    + [Ubuntu](#ubuntu-1)
-    + [Windows](#windows-1)
+  - [Bootloader mode](#bootloader-mode)
+  - [Flashing](#flashing)
+    - [STM32F401CC Black Pill](#stm32f401cc-black-pill)
+    - [STM32F401CE Black Pill](#stm32f401ce-black-pill)
+    - [STM32F411 Black Pill](#stm32f411-black-pill)
 - [Flashing Waveshare Core STM32 boards](#flashing-waveshare-core-stm32-boards)
-  * [Preparation and bootloader mode](#preparation-and-bootloader-mode)
-    + [Waveshare Core405R](#waveshare-core405r)
-    + [Waveshare Core407I](#waveshare-core407i)
-    + [Waveshare Core407V](#waveshare-core407v)
-  * [Flashing](#flashing-1)
-- [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
-  * [Bootloader mode and flashing](#bootloader-mode-and-flashing)
+  - [Preparation and bootloader mode](#preparation-and-bootloader-mode)
+    - [Waveshare Core405R](#waveshare-core405r)
+    - [Waveshare Core407I](#waveshare-core407i)
+    - [Waveshare Core407V](#waveshare-core407v)
+  - [Flashing](#flashing)
+    - [Waveshare Core405R](#waveshare-core405r)
+    - [Waveshare Core407I](#waveshare-core407i)
+    - [Waveshare Core407V](#waveshare-core407v)
 - [Flashing STM32F4VE board](#flashing-stm32f4ve-board)
-  * [Bootloader mode](#bootloader-mode-1)
-  * [Flashing](#flashing-2)
+  - [Bootloader mode](#bootloader-mode)
+  - [Flashing](#flashing)
 - [Flashing TPyBoard board](#flashing-tpyboard-board)
-  * [Bootloader mode](#bootloader-mode-2)
-  * [Flashing](#flashing-3)
+  - [Bootloader mode](#bootloader-mode)
+  - [Flashing](#flashing)
+- [Flashing STM32F4 Discovery board](#flashing-stm32f4-discovery-board)
+  - [Bootloader mode](#bootloader-mode)
+  - [Flashing](#flashing)
 
 ## Prerequisites
 
 This section can be skipped if flashing [STM32F4 Discovery](#flashing-stm32f4-discovery-board) board. 
 
-### Ubuntu
-
 Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the-OpenDeck-firmware) up to the "Building the firmware section".
-
-### Windows 
-
-Download [Particle CLI tools](https://binaries.particle.io/cli/installer/windows/ParticleCLISetup.exe) which includes `dfu-util` for Windows and install it. More information on Particle CLI tools can be found on [this link](https://docs.particle.io/tutorials/developer-tools/cli/).
-
-Note: While installing this tool, it will look like it stopped responding for a while. Just leave it until it finishes - it takes a few minutes. At one point it will ask you to install some drivers. Click on yes.
-
-Connect the Black Pill board to your computer and enter [bootloader mode](#bootloader-mode). 
-
-Next, download [Zadig tool](https://zadig.akeo.ie/), install it and launch it. In dropdown, make sure STM32 BOOTLOADER is selected. If STM32 BOOTLOADER isn't available, repeat the bootloader mode procedure. If the tool displays (NONE) or anything other than the `libUSBK` under Driver, select `libUSBK` and click on Install driver. This will take a while.
-
-![](img/zadig.png)
-
-## Getting the binaries
-
-Default binaries are provided on [releases page](https://github.com/shanteacontrols/OpenDeck/releases) with the following naming:
-
-* STM32F401CC Black Pill: `blackpill401cc.bin`
-* STM32F401CE Black Pill: `blackpill401ce.bin`
-* STM32F411 Black Pill: `blackpill411.bin`
-* Waveshare Core405R: `ws_core405r.bin`
-* Waveshare Core407I: `ws_core407i.bin`
-* Waveshare Core407V: `ws_core407v.bin`
-* STM32F4 Discovery: `discovery.bin`
-* STM32F4VE: `stm32f4ve.bin`
-* TPyBoard: `tpyboard.bin`
-
-Make sure to either download the required binary (or binaries) before performing the next step or to prepare your own if you are using [custom board definition](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant).
 
 ## Flashing STM32 Black Pill boards
 
@@ -88,16 +55,9 @@ To enter bootloader mode on these boards, follow this procedure:
 3) While holding down BOOT0 button, press and hold NRST button for 1 second
 4) Release NRST button while still holding BOOT0 button for another 1 second
 5) Release BOOT0 button
+6) Run the following command in the container:
 
-### Flashing
-
-To flash these boards with built-in bootloader, `dfu-util` tool is used. The procedure on how to use it differs depending on used operating system. This tool uses `.bin` files to flash the firmware.
-
-#### Ubuntu
-
-Run the following command in your terminal:
-
- * `sudo dfu-util -l`
+    sudo dfu-util -l
 
 When the board is in bootloader mode, output will look like following:
 
@@ -133,122 +93,25 @@ Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=
 
 repeat the bootloader mode procedure until you get the output as in first block.
 
-Once your output is correct, execute the following command:
+### Flashing
 
- * `sudo dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin`   
+#### STM32F401CC Black Pill
 
-`blackpill411.bin` should be replaced by the correct location and name of compiled binary (eg. `~/Downloads/blackpill411.bin` or your own custom name). If you are running this command in the same directory where this binary is located, then the name of the binary is enough.
+Execute the following command in the container:
 
-Successful output will look like this:
+    make flash TARGET=blackpill401cc FLASH_TOOL=dfu
 
-```
-dfu-util 0.10
+#### STM32F401CE Black Pill
 
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2020 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to http://sourceforge.net/p/dfu-util/tickets/
+Execute the following command in the container:
 
-dfu-util: Warning: Invalid DFU suffix signature
-dfu-util: A valid DFU suffix will be required in a future dfu-util release!!!
-Opening DFU capable USB device...
-ID 0483:df11
-Run-time device DFU version 011a
-Claiming USB DFU Interface...
-Setting Alternate Setting #0 ...
-Determining device status: state = dfuERROR, status = 10
-dfuERROR, clearing status
-Determining device status: state = dfuIDLE, status = 0
-dfuIDLE, continuing
-DFU mode device DFU version 011a
-Device returned transfer size 2048
-DfuSe interface name: "Internal Flash  "
-Downloading element to address = 0x08000000, size = 198400
-Erase           [=========================] 100%       198400 bytes
-Erase    done.
-Download        [=========================] 100%       198400 bytes
-Download done.
-File downloaded successfully
-Transitioning to dfuMANIFEST state
-```
+    make flash TARGET=blackpill401ce FLASH_TOOL=dfu
 
-#### Windows
+#### STM32F411 Black Pill
 
-Open Windows Powershell and enter the following command in Powershell:
+Execute the following command in the container:
 
-    dfu-util -l
-
-When the board is in bootloader mode, output will look like following:
-
-```
-PS C:\Users\paradajz> dfu-util -l
-dfu-util 0.8
-
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2014 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to dfu-util@lists.gnumonks.org
-
-Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=3, name="@Device Feature/0xFFFF0000/01*004 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="319534513030"
-Found DFU: [0483:df11] ver=2200, devnum=3, cfg=1, intf=0, alt=0, name="@Internal Flash  /0x08000000/04*016Kg,01*064Kg,03*128Kg", serial="319534513030" 
-```
-
-In case your output looks like this:
-
-```
-PS C:\Users\paradajz> dfu-util -l
-dfu-util 0.8
-
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2014 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to dfu-util@lists.gnumonks.org
-```
-
-repeat the bootloader mode procedure until you get the output as in first block.
-
-Next, run the following command:
-
-    dfu-util -d 0483:df11 -a 0 -i 0 -s 0x8000000:leave -D blackpill411.bin  
-
-`blackpill411.bin` should be replaced by the correct location and name of compiled binary (eg. `C:\Users\paradajz\Downloads\blackpill411.bin` or your own custom name). If you are running this command in the same directory where this binary is located, then the name of the binary is enough.
-
-Successful output will look like this:
-
-```
-dfu-util 0.8
-
-Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
-Copyright 2010-2014 Tormod Volden and Stefan Schmidt
-This program is Free Software and has ABSOLUTELY NO WARRANTY
-Please report bugs to dfu-util@lists.gnumonks.org
-
-Invalid DFU suffix signature
-A valid DFU suffix will be required in a future dfu-util release!!!
-Opening DFU capable USB device...
-ID 0483:df11
-Run-time device DFU version 011a
-Claiming USB DFU Interface...
-Setting Alternate Setting #0 ...
-Determining device status: state = dfuERROR, status = 10
-dfuERROR, clearing status
-Determining device status: state = dfuIDLE, status = 0
-dfuIDLE, continuing
-DFU mode device DFU version 011a
-Device returned transfer size 2048
-DfuSe interface name: "Internal Flash  "
-Downloading to address = 0x08000000, size = 198400
-Download        [=========================] 100%       198400 bytes
-Download done.
-File downloaded successfully
-Transitioning to dfuMANIFEST state
-```
-
-You can verify that the procedure was successful by checking device manager under Sound category. If OpenDeck device appears, flashing was successful (the name of the device will differ depending on the board you have flashed).
-
-![](img/dev_mgr_opendeck.png)
+    make flash TARGET=blackpill411 FLASH_TOOL=dfu
 
 ## Flashing Waveshare Core STM32 boards
 
@@ -272,15 +135,23 @@ Before plugging the Core boards to computer, make sure the jumpers on the board 
 
 ### Flashing
 
-These boards follow the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
+#### Waveshare Core405R
 
-## Flashing STM32F4 Discovery board
+Execute the following command in the container:
 
-![](img/stm32f4discovery.jpg "STM32F4 Discovery")
+    make flash TARGET=ws_core405r FLASH_TOOL=dfu
 
-### Bootloader mode and flashing
+#### Waveshare Core407I
 
-This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. To flash the board, simply download the binary from [Getting the binaries](#getting-the-binaries) step to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 4 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Discovery#1).
+Execute the following command in the container:
+
+    make flash TARGET=ws_core407i FLASH_TOOL=dfu
+
+#### Waveshare Core407V
+
+Execute the following command in the container:
+
+    make flash TARGET=ws_core407v FLASH_TOOL=dfu
 
 ## Flashing STM32F4VE board
 
@@ -298,7 +169,9 @@ Once those pins are connected, connect the board to the computer and then remove
 
 ### Flashing
 
-This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
+Execute the following command in the container:
+
+    make flash TARGET=stm32f4ve FLASH_TOOL=dfu
 
 ## Flashing TPyBoard board
 
@@ -316,4 +189,18 @@ Once those pins are connected, connect the board to the computer and then remove
 
 ### Flashing
 
-This board follows the same method of flashing like Black Pill boards. Because of this, same procedure as for Black Pill boards can be followed starting from [this section](#prerequisites).
+Execute the following command in the container:
+
+    make flash TARGET=tpyboard FLASH_TOOL=dfu
+
+## Flashing STM32F4 Discovery board
+
+![](img/stm32f4discovery.jpg "STM32F4 Discovery")
+
+### Bootloader mode
+
+This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. The disk drive can then be used to flash the board.
+
+### Flashing
+
+To flash the board, simply download the binary from `discovery.bin` file from the [latest OpenDeck release](https://github.com/shanteacontrols/OpenDeck/releases/latest) to the drive. After a few seconds, the board will reboot and the integrated LEDs on board will flash 4 times, indicating that the firmware is loaded. To actually use the board as OpenDeck device, connect the micro USB cable to the board. More info about using this board without mini USB cable is available [here](https://github.com/shanteacontrols/OpenDeck/wiki/STM32F4-Discovery#1).
