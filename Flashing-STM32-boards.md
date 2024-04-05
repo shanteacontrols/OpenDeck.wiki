@@ -60,6 +60,8 @@ To enter bootloader mode on these boards, follow this procedure:
 When the board is in bootloader mode, output will look like following:
 
 ```
+(.venv) ubuntu@opendeck ~/workspace/OpenDeck master
+> sudo dfu-util -l
 dfu-util 0.10
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
@@ -78,6 +80,8 @@ Found DFU: [0483:df11] ver=2200, devnum=5, cfg=1, intf=0, path="6-4", alt=0, nam
 In case your output looks like this:
 
 ```
+(.venv) ubuntu@opendeck ~/workspace/OpenDeck master
+> sudo dfu-util -l
 dfu-util 0.10
 
 Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
