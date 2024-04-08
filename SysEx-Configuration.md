@@ -1229,6 +1229,7 @@ Allowed values (`NEW_VALUE` value):
 * `7` - Local / Note for LED state and LED blinking
 * `8` - MIDI in / CC for LED state and LED blinking
 * `9` - Local / CC for LED state and LED blinking
+* `10` - Static / constantly on
 
 #### Activation velocity
 
