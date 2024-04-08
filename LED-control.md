@@ -48,6 +48,7 @@ There are several modes which can be used to control the LEDs on OpenDeck boards
   * Incoming MIDI CC index equals to LED activation ID
   * Incoming MIDI CC value is any value which doesn't turn the LED off (see [Control values](#control-values))
 * Preset change (Single value) - In this mode, LED is turned on if the current preset matches the LED activation ID. Color for RGB LEDs in this mode can't be controlled. 
+* Static / constantly on - In this mode LED is constantly on from the moment the board is powered on and doesn't react to any local or remote events.
 
 ## Control values
 
