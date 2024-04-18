@@ -179,9 +179,13 @@ The following are supported message types:
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383), with positive increments by one in one direction, and negative in other.
   * **Change OpenDeck preset** - switches between OpenDeck presets with positive increments by one in one direction, and negative in other.
 
-### MIDI ID
+### MIDI ID 1
 
 Each encoder can have assigned any MIDI ID between 0-127. By default, encoder has same MIDI ID as its index (encoder 0 has ID 0, encoder 1 has ID 1 etc.).
+
+### MIDI ID 2
+
+Second MIDI ID used when the encoder is configured to send two messages, one for each direction.
 
 ### Channel
 
@@ -208,6 +212,10 @@ Default lower limit is 0. Used only for continuous messages.
 ### Upper limit
 
 Default upper limit is 127/16383 (depending on the message type). Used only for continuous messages.
+
+### Repeated value
+
+Note value to send when the encoder is configured in one of the fixed value modes.
 
 ## Analog
 
