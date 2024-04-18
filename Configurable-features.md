@@ -26,7 +26,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Enable/disable](#enabledisable-1)
   * [Invert](#invert-1)
   * [Message type](#message-type-2)
-  * [MIDI ID](#midi-id-2)
+  * [MIDI ID](#midi-id-3)
   * [Lower limit](#lower-limit-1)
   * [Upper limit](#upper-limit-1)
   * [Channel](#channel-2)
