@@ -20,6 +20,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Remote CC sync](#remote-cc-sync)
   * [Lower limit](#lower-limit)
   * [Upper limit](#upper-limit)
+  * [Repeated value](#repeated-value)
 - [Analog](#analog)
   * [Enable/disable](#enabledisable-1)
   * [Invert](#invert-1)
