@@ -24,9 +24,9 @@ Start by cloning the OpenDeck repository:
 
 From the root repository directory, execute the following:
 
-    ./scripts/dev.sh
+    code .
 
-This script will pull the latest container and after that, the container will be started in which it is possible to compile the firmware.
+This will open the repository in VSCode. Once it opens, it will prompt that you reload the repository inside the Docker container. Make sure to select reload option. This will start the procedure of downloading of Docker image.
 
 # Building the firmware
 
@@ -36,7 +36,7 @@ The following syntax must be used:
 
     make TARGET=<target>
 
-To compile the firmare for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck` (root directory of the repository). Next, run the following command:
+To compile the firmare for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck` (root directory of the repository). Next, run the following command in VSCode terminal:
 
     make TARGET=mega2560
 
