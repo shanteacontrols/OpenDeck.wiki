@@ -10,7 +10,7 @@ This document will explain how to build the OpenDeck firmware. Building the firm
 The only officialy supported operating systems are Ubuntu 22.04 and 24.04. Most likely any other Linux distribution will work as long as the following packages are installed:
 
 * `docker-ce`
-* Microsoft Visual Studio Code with [Remote Development extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack).
+* [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/setup/linux) with [Remote Development extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack).
 
 Also ensure that your user account is in `docker` group so that `docker` command can be executed without root privileges. [This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed for Ubuntu 22.04.
 
