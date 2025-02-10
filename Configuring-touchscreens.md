@@ -10,8 +10,7 @@ Currently supported features on these touchscreens are:
 
 - [Nextion editor](#nextion-editor)
   - [Upload to touchscreen](#upload-to-touchscreen)
-    - [USB to serial](#usb-to-serial)
-    - [microSD](#microsd)
+- [Enable Nextion in web interface](#enable-nextion-in-web-interface)
 
 ### Nextion editor
 
@@ -107,29 +106,7 @@ There is nothing else to configure in the editor for this feature to work.
 
 #### Upload to touchscreen
 
-Uploading can be done either via USB to serial converter or via microSD card.
-
-##### USB to serial
-
-Click on upload button in the toolbar.
-
-![](img/nextion_14.png)
-
-A new dialog will appear. COM port on which the touchscreen is connected should be selected. Set the baud rate to 38400.
-
-![](img/nextion_15.png)
-
-A USB to serial device is needed in order to connect the touchscreen to the PC. STM32-based OpenDeck boards (official OpenDeck boards, Black Pill boards, STM32F4Discovery) support CDC mode in which the board acts as serial bridge. AVR boards (Arduino Mega, Teensy++ 2.0) don't support CDC mode so you have to use USB to serial converter or microSD to flash the touchscreen. Note that the touchscreens work normally with AVR boards after they are flashed. CDC mode can be used to achieve communication with Nextion GUI and touchscreen and can be enabled via the Web interface. For other boards, recommended way of connecting the touchscreen to a serial port is using the CP2102 USB module, but any other TTL UART module will work as well.
-
-* If using USB to serial converter: Connect RX signal from touchscreen to TX pin on UART converter. Connect TX signal from touchscreen to RX pin on UART converter. Connect touchscreen to external power supply. Make sure touchscreen and converter share the same GND.
-
-![](img/CP2102.jpg)
-
-* If using OpenDeck board with supported CDC mode: follow the connection guide for your board [on this page](https://github.com/shanteacontrols/OpenDeck/wiki/Supported-components#touchscreen).
-
-##### microSD
-
-Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on `File` in toolbar, and then select `TFT file output`. Save the TFT file to microSD. Turn off your touchscreen, insert the card to the touchscreen, turn it on and wait until upload is finished. Once finished, turn off the touchscreen, remove the card and turn the touchscreen on again.
+Uploading should be done via microSD card. Use any microSD card with the maximum capacity of 16GB. If you have larger microSD card, create a single partition on in with maximum capacity of 16GB. Card must be formatted to FAT32 file system. Click on `File` in toolbar, and then select `TFT file output`. Save the TFT file to microSD. Turn off your touchscreen, insert the card to the touchscreen, turn it on and wait until upload is finished. Once finished, turn off the touchscreen, remove the card and turn the touchscreen on again.
 
 ### Enable Nextion in web interface
 
