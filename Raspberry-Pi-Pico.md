@@ -126,7 +126,7 @@ This board doesn't have DIN MIDI connectors so they have to be added to the boar
 
 | MIDI In | MIDI out | 
 |---------|----------|
-| GP0     | GP1      | 
+| GP1     | GP0      | 
 
 ### Touchscreen
 
