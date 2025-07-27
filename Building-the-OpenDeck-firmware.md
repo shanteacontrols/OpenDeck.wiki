@@ -26,7 +26,7 @@ From the root repository directory, execute the following:
 
     code .
 
-This will open the repository in VSCode. Once it opens, it will prompt that you reopen the repository inside the Docker container. Make sure to select `Reopen in Container` option. This will start the procedure of downloading of Docker image.
+This will open the repository in VSCode. Once it opens, it will prompt that you reopen the repository inside the Docker container. Make sure to select `Reopen in Container` option. This will start the procedure of downloading the Docker image.
 
 # Building the firmware
 
@@ -36,7 +36,7 @@ The following syntax must be used:
 
     make TARGET=<target>
 
-To compile the firmare for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck` (root directory of the repository). Next, run the following command in VSCode terminal:
+To compile the firmware for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck` (root directory of the repository). Next, run the following command in VSCode terminal:
 
     make TARGET=mega2560
 
