@@ -1,4 +1,4 @@
-This document will explain how to build the OpenDeck firmware. Building the firmware is needed only when creating own board variants since compiled binaries are the part of [OpenDeck releases](https://github.com/shanteacontrols/OpenDeck/releases).
+This document will explain how to build the OpenDeck firmware.
 
 - [Prerequisites](#prerequisites)
 - [Cloning the OpenDeck repository](#cloning-the-opendeck-repository)
