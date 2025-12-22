@@ -21,7 +21,7 @@
 
 ## Quick overview
 
-* Power: USB B (before v2.2) or USB C (v2.2 and above)
+* Power: USB-B (before v2.2) or USB-C (v2.2 and above)
 * MCU:
   * v1: ATmega32u4
   * Before v2.2: STM32F405RG

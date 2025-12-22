@@ -518,7 +518,7 @@ Exactly the same as [4067](#4067), but without `s3` pin being defined.
 
 ### Mux on mux
 
-In this setup, one 4051 or 4067 multiplexer is used as an "controller" on which more multiplexers ("nodes") are connected. Analog output from each multiplexer node is connected to a input on controller multiplexer. This setup can be used on MCUs with very limited amount of analog inputs, such as RP2040. This setup requires only one analog pin, however, it requires 4 pins for select pins on 4067 multiplexer nodes and up to 4 pins for select pins on controller. At least 2 select pins need to be defined for controller multiplexer. Below is an example of circuit which uses a single 4051 multiplexer to control 4 4067 multiplexers.
+In this setup, one 4051 or 4067 multiplexer is used as a "controller" on which more multiplexers ("nodes") are connected. Analog output from each multiplexer node is connected to an input on controller multiplexer. This setup can be used on MCUs with very limited amount of analog inputs, such as RP2040. This setup requires only one analog pin, however, it requires 4 pins for select pins on 4067 multiplexer nodes and up to 4 pins for select pins on controller. At least 2 select pins need to be defined for controller multiplexer. Below is an example of circuit which uses a single 4051 multiplexer to control 4 4067 multiplexers.
 
 ![](img/muxonmux.png)
 

@@ -24,9 +24,9 @@ Follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Building-the
 
 **Important: Before continuing, make sure that the target board you intend to program with the programmer board is not connected to the computer.**
 
-Any AVR-based Arduino board can be used as an programmer for the target board hosting the OpenDeck firmware (Arduino Mega, Uno, Pro Micro, Leonardo etc.). Even though Arduino Uno/Pro Micro/Leonardo can be used as an programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
+Any AVR-based Arduino board can be used as a programmer for the target board hosting the OpenDeck firmware (Arduino Mega, Uno, Pro Micro, Leonardo etc.). Even though Arduino Uno/Pro Micro/Leonardo can be used as a programmer which will load OpenDeck firmware to a supported target board, those boards cannot run OpenDeck firmware. The reason for this is that those boards lack the necessary resources required for the OpenDeck firmware to run (flash/RAM/EEPROM).
 
-To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from [official Arduino website](https://www.arduino.cc/en/software). Once the Arduino is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as an programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
+To start with, make sure Arduino IDE is installed first. Arduino IDE can be downloaded from [official Arduino website](https://www.arduino.cc/en/software). Once Arduino IDE is downloaded, installed and started, under `Tools>Board` select the board you are intending to use as a programmer (not the target board on which you will flash the firmware). Also make sure to select the right port on which the board is enumerated under `Tools>Port`. Next, under `File>Examples` select `11.ArduinoISP>ArduinoISP`. Upload the sketch to Arduino programmer board.
 
 ![](img/arduinoisp_01_sketch.jpg)
 
@@ -53,7 +53,7 @@ Pictures below have marked required signals on each supported programmer board.
 
 _Note 1: There is a difference in Reset signal on programmer board with Reset signal on target board! On all programmer boards pin 10 is used as Reset signal which then connects to actual Reset pin on target board._
 
-_Note 2: Arduino Mega2560 and Arduino Uno require extra 10µF capacitor between Reset pin and GND (as shown on the picture below) when used as programmer board. __Important: If you're using electrolytic capacitor like the one in the picture below, make sure to connect positive (longer) pin to to "Reset" and negative (shorter) to GND.___
+_Note 2: Arduino Mega2560 and Arduino Uno require extra 10µF capacitor between Reset pin and GND (as shown on the picture below) when used as programmer board. __Important: If you're using electrolytic capacitor like the one in the picture below, make sure to connect positive (longer) pin to "Reset" and negative (shorter) to GND.___
 
 ![](img/arduinoisp_02_cap.jpg "Capacitor between Reset and ground")
 
@@ -81,7 +81,7 @@ Pictures below have marked required signals on each supported target board.
 
 ##### Arduino Mega2560
 
-Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between computer and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
+Arduino Mega has two microcontrollers. Each microcontroller has its own programming header. The lower one in the picture below is for ATmega2560 which is the main MCU on Arduino Mega2560 board. Header in the upper right is for ATmega16u2. This MCU is responsible for USB communication between the computer and main MCU. **Both MCUs need to be flashed in order for OpenDeck firmware to work. If your board has ATmega8u2 as USB MCU or it uses chip like CH340 USB-to-serial, you cannot load OpenDeck firmware to that board.**
 
 ![](img/avr-target-mega2560.jpg)
 

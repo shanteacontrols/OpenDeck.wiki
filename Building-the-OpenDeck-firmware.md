@@ -7,7 +7,7 @@ This document will explain how to build the OpenDeck firmware.
 
 ## Prerequisites
 
-The only officialy supported operating systems are Ubuntu 22.04 and 24.04. Most likely any other Linux distribution will work as long as the following packages are installed:
+The only officially supported operating systems are Ubuntu 22.04 and 24.04. Most likely any other Linux distribution will work as long as the following packages are installed:
 
 * `docker-ce`
 * [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/setup/linux) with [Remote Development extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack).
@@ -40,7 +40,7 @@ To compile the firmware for Arduino Mega2560 as an example, make sure the curren
 
     make TARGET=mega2560
 
-If the command run was successful, output should look like the following:
+If the command ran successfully, output should look like the following:
 
 ```
 ubuntu@opendeck ~/workspace/OpenDeck master

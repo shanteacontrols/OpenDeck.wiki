@@ -17,7 +17,7 @@ Most OpenDeck boards have two ways of activating firmware update (bootloader) mo
 
 ### Software-based entry
 
-To reset the board into bootloader mode using software trigger, Web interface can be used. Alternative is sending special SysEx command directly to the board without Web interface.
+To reset the board into bootloader mode using software trigger, Web interface can be used. An alternative is sending special SysEx command directly to the board without Web interface.
 
 #### Web UI
 
@@ -45,16 +45,16 @@ Hardware-based bootloader entry can always be used even if OpenDeck firmware is 
 
 #### Official OpenDeck boards
 
-These board variants have two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with following steps:
+These boards have two-pin header marked BTLDR underneath MIDI out connector, on the far-left side of the board. The board can be rebooted into bootloader mode with the following steps:
 
-1) Unplug the board from PC
+1) Unplug the board from the computer
 2) Connect two pins on BTLDR header together
-3) Connect the board to PC
+3) Connect the board to the computer
 4) Verify that board is in bootloader mode (both integrated LEDs on board are turned on)
 5) After the board is in bootloader mode make sure pins on BTLDR header aren't connected anymore
 
 #### Arduino Mega
 
-Connect GND and MISO pins located on the ATmega2560 programming header together while the board is powered down. After the board is powered on, both RX and TX LEDs should be on. If they're not, manually reset the board by pressing the reset button once. Once both LEDs are on, make sure GND and MISO pins aren't connected together anymore. Two pins needed to enter bootloader mode are in red square on the picture below.
+Connect GND and MISO pins located on the ATmega2560 programming header together while the board is powered down. After the board is powered on, both RX and TX LEDs should be on. If they're not, manually reset the board by pressing the reset button once. Once both LEDs are on, make sure GND and MISO pins aren't connected together anymore. Two pins needed to enter bootloader mode are in the red square on the picture below.
 
 ![](img/arduino_mega_dfu_hw.jpg)

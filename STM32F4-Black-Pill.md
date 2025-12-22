@@ -17,7 +17,7 @@
 
 ## Quick overview
 
-* Power: USB C
+* Power: USB-C
 * MCU: STM32F401CE, STM32F401CC or STM32F411CE
 * DIN MIDI: Yes [[1]](#1)
 * LED indicators: No

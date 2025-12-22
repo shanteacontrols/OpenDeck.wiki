@@ -18,8 +18,8 @@
 ## Quick overview
 
 * Power:
-  * v3.0: Micro USB (Arduino Nano 33 BLE) or USB C (Black Pill)
-  * v3.1: USB C
+  * v3.0: Micro USB (Arduino Nano 33 BLE) or USB-C (Black Pill)
+  * v3.1: USB-C
 * MCU:
   * v3.0: nRF52840 (Arduino Nano 33 BLE) or STM32F411CE (Black Pill)
   * v3.1: Raspberry Pi RP2040

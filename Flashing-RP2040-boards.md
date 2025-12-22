@@ -25,8 +25,8 @@ Both Raspberry Pi Pico and XIAO RP2040 feature a reset button which can be used 
 
 To enter bootloader mode on these boards, follow this procedure:
 
-1) Unplug the board from the PC and hold reset button
-2) Connect the board to computer with USB cable
+1) Unplug the board from the computer and hold the reset button
+2) Connect the board to the computer with a USB cable
 3) A new disk drive named RPI-RP2 will appear
 4) Release the reset button
 

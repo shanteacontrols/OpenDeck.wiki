@@ -1,4 +1,4 @@
-Supported operating system for flashing STM32 boards other than STM32F4 Discovery is Ubuntu 22.04 only. For STM32F4 Discovery board any operating system can be used. 
+Supported operating system for flashing STM32 boards other than STM32F4 Discovery is Ubuntu 22.04 only. For STM32F4 Discovery board, any operating system can be used. 
 
 - [Prerequisites](#prerequisites)
 - [Flashing STM32 Black Pill boards](#flashing-stm32-black-pill-boards)
@@ -50,14 +50,14 @@ These boards have built-in bootloader which can be used to program them without 
 
 To enter bootloader mode on these boards, follow this procedure:
 
-1) Connect the board to computer with USB C cable
+1) Connect the board to the computer with a USB-C cable
 2) Hold down BOOT0 button
 3) While holding down BOOT0 button, press and hold NRST button for 1 second
 4) Release NRST button while still holding BOOT0 button for another 1 second
 5) Release BOOT0 button
 6) Run the following command in the container: `sudo dfu-util -l`
 
-When the board is in bootloader mode, output will look like following:
+When the board is in bootloader mode, output will look like the following:
 
 ```
 (.venv) ubuntu@opendeck ~/workspace/OpenDeck master
@@ -93,7 +93,7 @@ Deducing device DFU version from functional descriptor length
 Found Runtime: [05ac:8213] ver=0208, devnum=4, cfg=1, intf=3, path="6-6.1", alt=0, name="UNKNOWN", serial="C8BCC8B0C70E"
 ```
 
-repeat the bootloader mode procedure until you get the output as in first block.
+Repeat the bootloader mode procedure until you get the output as in first block.
 
 ### Flashing
 
@@ -121,7 +121,7 @@ Just like Black Pill boards, all supported Waveshare Core boards have built-in b
 
 ### Preparation and bootloader mode
 
-Before plugging the Core boards to computer, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. **Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position**.
+Before plugging the Core boards to the computer, make sure the jumpers on the board match with the picture for specific Core board (pictures below). All boards have a switch which is marked in red square on each picture. Pay close attention to it - when the switch is in `Flash` position, this means that the board boots whatever firmware is currently on the MCU. When the board is new, no firmware is loaded. Putting the switch in `System` position will make the board boot into DFU (Device Firmware Update) mode which will allow you to flash the board. **Before flashing, make sure the switch is in `System` position, but after flashing, the switch must be in `Flash` position**.
 
 #### Waveshare Core405R
 
@@ -201,7 +201,7 @@ Execute the following command in the container:
 
 ### Bootloader mode
 
-This board ships with mass-storage bootloader, which means that once it's plugged into computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. The disk drive can then be used to flash the board.
+This board ships with mass-storage bootloader, which means that once it's plugged into the computer via mini USB cable, it will show up as disk drive named `DIS_F407VG`. The disk drive can then be used to flash the board.
 
 ### Flashing
 

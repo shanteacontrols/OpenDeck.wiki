@@ -1,4 +1,4 @@
-This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/shanteacontrols/OpenDeck/wiki/Sysex-Configuration) or using [Web configuration tool](https://config.shanteacontrols.com). 
+This section lists all possible configurable features on OpenDeck boards. All features on OpenDeck boards are grouped into several blocks. Each block has one or more sections. Configuration can be done either via [SysEx configuration](https://github.com/shanteacontrols/OpenDeck/wiki/SysEx-Configuration) or using [Web configuration tool](https://config.shanteacontrols.com). 
 
 - [Global](#global)
   * [MIDI settings](#midi-settings)
@@ -82,7 +82,7 @@ This section contains the following parameters related to presets:
 * **Active preset** - Currently active preset.
 * **Preset preservation** - Controls whether or not active preset is preserved after the board is reset. Disabled by default (first preset will be always active on start-up).
 * **Disable forced value refresh after preset change** - If disabled, all components will resend their values once the preset is changed. Disabled by default.
-* **Enable preset change with MIDI Program Change in** - When enabled, upon receiving MIDI Program Change message (on any interface and any channel) the board will change the preset to cooresponding program change value.
+* **Enable preset change with MIDI Program Change in** - When enabled, upon receiving MIDI Program Change message (on any interface and any channel) the board will change the preset to corresponding program change value.
 
 ## Buttons
 
@@ -236,10 +236,10 @@ Potentiometers connected to OpenDeck boards send CC values 0-127, depending on t
 The following are supported message types:
 
   * **Control change (7-bit)** - Sends CC message with control value being 0-127 depending on applied voltage, that is, potentiometer position. This is default option.
-  * **Control change (14-bit)** - Also called "High resolution MIDI" in Ableton. Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (ie. if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
+  * **Control change (14-bit)** - Also called "High resolution MIDI" in Ableton. Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (i.e., if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Note** - Sends note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * **FSR** - Used for FSR sensors. This type sends note message with velocity being applied pressure on FSR (0-127).
-  * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, ie. if maximum number of buttons is 64, and analog input 0 (1 in web configurator) is configured as button, that button is configured in button block with button index 65 (or 66 in web configurator). Every other analog input setting is ignored once this option is enabled.
+  * **Button** - Acts like normal button. When analog input is set to this type, further configuration is done in button block with button index being last button index + analog input index, i.e., if maximum number of buttons is 64, and analog input 0 (1 in web configurator) is configured as button, that button is configured in button block with button index 65 (or 66 in web configurator). Every other analog input setting is ignored once this option is enabled.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
   * **Pitch Bend** - Type used to send pitch bend messages with 14-bit range (0-16383).

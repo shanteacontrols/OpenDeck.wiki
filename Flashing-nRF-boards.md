@@ -18,7 +18,7 @@ nRF52840 DK (Development kit) is a development board from Nordic Semiconductor w
 
 ![](img/nRF52840_dk.jpg)
 
-Start by plugging the board into PC via both micro USB ports.
+Start by plugging the board into the computer via both micro USB ports.
 
 Execute the following command in the container:
 
@@ -34,9 +34,9 @@ _Adafruit ItsyBitsy nRF52840 Express:_
 
 ![](https://cdn-shop.adafruit.com/970x728/4481-08.jpg)
 
-These two boards are nearly identical so their flashing procedure is similar as well. Supported operating system for flashing these boards is Ubuntu only.
+These two boards are nearly identical so their flashing procedure is similar. Supported operating system for flashing these boards is Ubuntu only.
 
- In order to flash these boards, an external programmer is required. DAPLink can be used. DAPLink is any board supporting CMSIS-DAP debug protocol. An example board (and the one used for this guide) is this:
+In order to flash these boards, an external programmer is required. DAPLink can be used. DAPLink is any board supporting CMSIS-DAP debug protocol. An example board (and the one used for this guide) is this:
 
 ![](https://cdn.tindiemedia.com/images/resize/iCh93sYVoV8wpTEYQPUnVJhRNIQ=/p/full-fit-in/2400x1600/i/143933/products/2022-05-17T01%3A33%3A12.198Z-%E4%B8%BB%E5%9B%BE1-1.jpg?1652728644)
 
@@ -64,7 +64,7 @@ In order to flash the target board, two signals from DAPLink board need to be co
 
 ### Flashing
 
-Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Before continuing, make sure both the target and DAPLink boards are plugged into PC. Once the programmer (probe) is connected, run the following command inside the OpenDeck container to get its ID:
+Once the development environment is ready and the pins between DAPLink board and target board are connected, the firmware can be built and flashed. Before continuing, make sure both the target and DAPLink boards are plugged into the computer. Once the programmer (probe) is connected, run the following command inside the OpenDeck container to get its ID:
 
     pyocd list
 
