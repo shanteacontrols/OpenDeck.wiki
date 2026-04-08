@@ -31,7 +31,7 @@
 * Digital inputs: 64
 * Digital outputs: 48
 * Analog inputs: 32
-* Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/tree/master/bin/sch/opendeck)
+* Schematic: [Link](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck)
 
 ## Connections
   

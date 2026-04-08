@@ -587,7 +587,7 @@ unused-io:
 
 ## Examples
 
-For examples of different configurations, check the [`config/target`](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in repository. For examples of schematics used in actual controllers, including the schematic of the official OpenDeck board, check the [`bin/sch`](https://github.com/shanteacontrols/OpenDeck/tree/master/bin/sch) directory.
+For examples of different configurations, check the [`config/target`](https://github.com/shanteacontrols/OpenDeck/tree/master/config/target) directory in repository. For examples of schematics used in actual controllers, including the schematic of the official OpenDeck board, check the [`sch`](https://github.com/shanteacontrols/OpenDeck/tree/master/sch) directory.
 
 ## Building custom configuration
 

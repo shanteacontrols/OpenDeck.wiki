@@ -29,8 +29,8 @@
 * Digital outputs: 64
 * Analog inputs: 64
 * Schematic:
-  * v3.0: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.0.1/OpenDeck-r3.0.1.pdf)
-  * v3.1: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/bin/sch/opendeck/v3.1.0/OpenDeck-r3.1.0.pdf)
+  * v3.0: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/sch/opendeck/v3.0.1/OpenDeck-r3.0.1.pdf)
+  * v3.1: [Link](https://github.com/shanteacontrols/OpenDeck/blob/master/sch/opendeck/v3.1.0/OpenDeck-r3.1.0.pdf)
 
 ## Connections
   
