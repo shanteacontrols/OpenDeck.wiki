@@ -1,175 +1,87 @@
-STM32 is a line of MCUs from ST. They are all based on 32-bit ARM architecture. OpenDeck currently supports most of the F4 family in STM32 line of MCUs. These MCUs don't have integrated EEPROM - instead, EEPROM emulation is used within their flash memory for storage of various configuration options.
+This page covers the STM32 targets supported by OpenDeck.
 
-- [STM32F405RG](#stm32f405rg)
-  * [UART pinout](#uart-pinout)
-  * [I2C pinout](#i2c-pinout)
-- [STM32F407VG](#stm32f407vg)
-  * [UART pinout](#uart-pinout-1)
-  * [I2C pinout](#i2c-pinout-1)
-- [STM32F401CE](#stm32f401ce)
-  * [UART pinout](#uart-pinout-2)
-  * [I2C pinout](#i2c-pinout-2)
-- [STM32F411CE](#stm32f411ce)
-  * [UART pinout](#uart-pinout-3)
-  * [I2C pinout](#i2c-pinout-3)
-- [STM32F407IG](#stm32f407ig)
-  * [UART pinout](#uart-pinout-4)
-  * [I2C pinout](#i2c-pinout-4)
-- [STM32F407VE](#stm32f407ve)
-  * [UART pinout](#uart-pinout-5)
-  * [I2C pinout](#i2c-pinout-5)
+- [Supported MCUs](#supported-mcus)
+- [Supported OpenDeck targets](#supported-opendeck-targets)
+- [Default peripheral mapping](#default-peripheral-mapping)
+  - [STM32F411CE](#stm32f411ce)
+  - [STM32F405RG](#stm32f405rg)
+  - [STM32F407VG](#stm32f407vg)
+  - [STM32F767ZI](#stm32f767zi)
+  - [STM32H563ZI](#stm32h563zi)
+  - [STM32H753ZI](#stm32h753zi)
 
-## STM32F405RG
+## Supported MCUs
 
-* 1024kB of Flash memory
-* 192kB of RAM
-* Supported interfaces:
-  * 6 UART channels
-  * 3 I2C channels
+OpenDeck currently supports the following MCUs from this family:
 
-### UART pinout
+* `STM32F405RG`
+* `STM32F407VG`
+* `STM32F411CE`
+* `STM32F767ZI`
+* `STM32H563ZI`
+* `STM32H753ZI`
 
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | A3  | A2  | 
-| 2       | B11 | B10 | 
-| 3       | A1  | A0  | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
+## Supported OpenDeck targets
 
-### I2C pinout
+| Board | MCU | Zephyr board | OpenDeck target | MIDI | OSC |
+|-------|-----|--------------|-----------------|------|-----|
+| STM32F4 Black Pill V3+ with populated external SPI flash | `STM32F411CE` | `blackpill_f411ce/stm32f411xe` | `blackpill411` | USB, DIN | No |
+| STM32F4 Discovery | `STM32F407VG` | `stm32f4_disco/stm32f407xx` | `discovery_f407g` | USB, DIN | No |
+| Waveshare Core405R | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `ws_core405r` | USB, DIN | No |
+| Official OpenDeck M board | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `opendeck2` | USB, DIN | No |
+| Official OpenDeck M board | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `opendeck21` | USB, DIN | No |
+| Bergamot | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `bergamot` | USB | No |
+| Rooibos | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `rooibos` | USB | No |
+| DubFocus16T | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `dubfocus16t` | USB | No |
+| Nucleo F767ZI | `STM32F767ZI` | `nucleo_f767zi/stm32f767xx` | `nucleo_f767zi` | DIN | Ethernet |
+| Nucleo H563ZI | `STM32H563ZI` | `nucleo_h563zi/stm32h563xx` | `nucleo_h563zi` | DIN | Ethernet |
+| Nucleo H753ZI | `STM32H753ZI` | `nucleo_h753zi/stm32h753xx` | `nucleo_h753zi` | DIN | Ethernet |
 
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | B11  | B10 | 
-| 2       | C9   | A8  | 
+## Default peripheral mapping
 
-## STM32F407VG
+The `Default pins` column lists current default pin assignments for
+enabled peripherals in `boards/zephyr` layer.
 
-* 1024kB of Flash memory
-* 192kB of RAM
-* Supported interfaces:
-  * 6 UART channels
-  * 3 I2C channels
+### `STM32F411CE`
 
-### UART pinout
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart1` | `TX=PA9`, `RX=PA10` | Limited, check datasheet |
+| I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
 
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | A3  | A2  | 
-| 2       | B11 | B10 | 
-| 3       | A1  | A0  | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
+### `STM32F405RG`
 
-### I2C pinout
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart1` | `TX=PA9`, `RX=PA10` | Limited, check datasheet |
+| UART | `uart5` | `TX=PC12`, `RX=PD2` | Limited, check datasheet |
+| UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
+| I2C | `i2c1` | `SCL=PB6`, `SDA=PB7` | Limited, check datasheet |
 
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | B11  | B10 | 
-| 2       | C9   | A8  | 
+### `STM32F407VG`
 
-## STM32F401CE
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart3` | `TX=PD8`, `RX=PD9` | Limited, check datasheet |
+| I2C | `i2c3` | `SCL=PA8`, `SDA=PC9` | Limited, check datasheet |
 
-* 512kB of Flash memory
-* 96kB of RAM
-* Supported interfaces:
-  * 3 UART channels
-  * 3 I2C channels
+### `STM32F767ZI`
 
-### UART pinout
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
+| I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
 
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | A3  | A2  | 
-| 2       | A12 | A11 | 
+### `STM32H563ZI`
 
-### I2C pinout
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
+| I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
 
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | B3   | B10 | 
-| 2       | B4   | A8  | 
+### `STM32H753ZI`
 
-## STM32F411CE
-
-* 512kB of Flash memory
-* 128kB of RAM
-* Supported interfaces:
-  * 2 UART channels
-  * 3 I2C channels
-
-### UART pinout
-
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | A3  | A2  |
-
-### I2C pinout
-
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | B3   | B10 | 
-| 2       | B4   | A8  | 
-
-## STM32F407IG
-
-* 1024kB of Flash memory
-* 192kB of RAM
-* Supported interfaces:
-  * 6 UART channels
-  * 3 I2C channels
-
-### UART pinout
-
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | D6  | D5  | 
-| 2       | B11 | B10 | 
-| 3       | C11 | C10 | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
-
-### I2C pinout
-
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | F0   | F1 | 
-| 2       | H8   | H7  | 
-
-## STM32F407VE
-
-* 512kB of Flash memory
-* 192kB of RAM
-* Supported interfaces:
-  * 6 UART channels
-  * 3 I2C channels
-
-### UART pinout
-
-| Channel | Rx  | Tx  | 
-|---------|-----|-----|
-| 0       | A10 | A9  | 
-| 1       | D6  | D5  | 
-| 2       | D9  | D8  | 
-| 3       | C11 | C10 | 
-| 4       | D2  | C12 | 
-| 5       | C7  | C6  | 
-
-### I2C pinout
-
-| Channel | SDA  | SCL | 
-|---------|------|-----|
-| 0       | B7   | B6  | 
-| 1       | B11  | B10 | 
-| 2       | C9   | A8  | 
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
+| I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |

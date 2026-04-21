@@ -1,27 +1,40 @@
-OpenDeck firmware supports usage of LED indicators integrated on board. There are several types of indicators:
+OpenDeck supports optional on-board LED indicators for transport traffic and
+boot state. There are several indicator types:
 
 * USB
   * Input:
     * Incoming MIDI data
-    * Incoming CDC data
   * Output:
     * Outgoing MIDI data
-    * Outgoing CDC data
-* UART
+* DIN
   * Input:
     * Incoming DIN MIDI data
-    * Incoming data from touchscreen (in passthrough mode only)
   * Output
     * Outgoing DIN MIDI data
-    * Outgoing data for touchscreen (in passthrough mode only)
 * BLE
   * Input:
     * Incoming BLE MIDI data
   * Output:
     * Outgoing BLE MIDI data
+* Network
+  * Input:
+    * Incoming network data
+  * Output:
+    * Outgoing network data
 
-If the indicators are present on board and defined via [YAML descriptor](https://github.com/shanteacontrols/OpenDeck/wiki/Creating-custom-board-variant), they have the following behavior once the board has been powered on:
+If the indicators are present on the target and enabled in the board configuration, they behave as follows:
 
-* All LED indicators switch on and off at the same time 3 times: OpenDeck firmware about to be loaded
-* All LED indicators are constantly on: OpenDeck bootloader is running. See [firmware update page](https://github.com/shanteacontrols/OpenDeck/wiki/Firmware-update-via-bootloader) for more information.
-* All LED indicators are blinking: Firmware update is in progress (since firmware v7.2.0)
+* Normal application boot:
+  * After the application finishes initialization, all indicators flash on and off 3 times.
+  * After that startup animation, indicators stay off until traffic is detected.
+* Application runtime:
+  * USB input/output, DIN input/output, BLE input/output, and network input/output indicators light briefly on matching traffic.
+* Active configuration session:
+  * While the Web configurator or SysEx configuration session is open, indicator behavior is inverted: traffic briefly turns the relevant indicator off instead of on.
+  * After the configuration session closes, the indicators are turned off and return to the original non-inverted behaviour.
+* Bootloader mode:
+  * When the board is in the bootloader mode, all indicators are turned on continuously.
+  * This happens for software bootloader requests, hardware bootloader requests, or when the application image is invalid.
+  * See [firmware update page](https://github.com/shanteacontrols/OpenDeck/wiki/Firmware-update-via-bootloader) for more information.
+* Firmware update in bootloader:
+  * Once a firmware update starts, all indicators blink together until the bootloader reboots into the application.

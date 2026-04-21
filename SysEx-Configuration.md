@@ -6,14 +6,16 @@ This document will explain in depth OpenDeck System Exclusive protocol and how t
 
 *Note 3: this documentation assumes the latest available firmware*
 
+*Note 4: current firmware uses the two-byte protocol variant only.*
+
 Table of Contents
 =================
 - [Message structure](#message-structure)
   * [`START` byte](#start-byte)
   * [Manufacturer bytes](#manufacturer-bytes)
-  * [`MESSAGE_STATUS` byte](#message_status-byte)
-  * [`MESSAGE_PART` byte](#message_part-byte)
-  * [`SPECIAL_REQUEST_ID`](#special_request_id)
+  * [`MESSAGE_STATUS` byte](#messagestatus-byte)
+  * [`MESSAGE_PART` byte](#messagepart-byte)
+  * [`SPECIAL_REQUEST_ID`](#specialrequestid)
   * [`WISH` byte](#wish-byte)
     + [`GET`](#get)
     + [`SET`](#set)
@@ -32,6 +34,7 @@ Table of Contents
     + [Custom requests](#custom-requests)
       - [Firmware version](#firmware-version)
       - [Hardware UID](#hardware-uid)
+      - [Serial number](#serial-number)
       - [Firmware version and hardware UID](#firmware-version-and-hardware-uid)
       - [Number of supported components](#number-of-supported-components)
       - [Reboot](#reboot)
@@ -39,12 +42,17 @@ Table of Contents
       - [Factory reset](#factory-reset)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
-      - [Backup](#backup)
+      - [Full backup](#full-backup)
+      - [Restore start](#restore-start)
+      - [Restore end](#restore-end)
   * [Configuration messages](#configuration-messages)
     + [Global block](#global-block)
       - [MIDI settings](#midi-settings)
-      - [Presets](#presets)
-    + [Button configuration block](#button-configuration-block)
+      - [System settings](#system-settings)
+      - [OSC settings](#osc-settings)
+      - [mDNS hostname](#mdns-hostname)
+      - [Configuration unlock](#configuration-unlock)
+    + [Switch configuration block](#switch-configuration-block)
       - [Type](#type)
       - [Message type](#message-type)
       - [MIDI ID](#midi-id)
@@ -54,46 +62,46 @@ Table of Contents
       - [Enable or disable](#enable-or-disable)
       - [Invert state](#invert-state)
       - [Message type](#message-type-1)
-      - [MIDI ID / LSB](#midi-id--lsb)
+      - [MIDI ID 1](#midi-id-1)
       - [Channel](#channel-1)
-      - [Pulses per step](#pulses-per-step)
       - [Acceleration](#acceleration)
-      - [MIDI ID / MSB](#midi-id--msb)
+      - [MIDI ID 2](#midi-id-2)
       - [Remote sync](#remote-sync)
     + [Analog configuration block](#analog-configuration-block)
       - [Enable or disable](#enable-or-disable-1)
       - [Invert](#invert)
       - [Message type](#message-type-2)
-      - [MIDI ID / LSB](#midi-id--lsb-1)
-      - [MIDI ID / MSB](#midi-id--msb-1)
-      - [Lower CC limit / LSB](#lower-cc-limit--lsb)
-      - [Lower CC limit / MSB](#lower-cc-limit--msb)
-      - [Upper CC limit / LSB](#upper-cc-limit--lsb)
-      - [Upper CC limit / MSB](#upper-cc-limit--msb)
+      - [MIDI ID](#midi-id-1)
+      - [Lower CC limit](#lower-cc-limit)
+      - [Upper CC limit](#upper-cc-limit)
       - [Channel](#channel-2)
       - [Lower ADC offset](#lower-adc-offset)
       - [Upper ADC offset](#upper-adc-offset)
-    + [LED configuration block](#led-configuration-block)
-      - [LED color testing](#led-color-testing)
-      - [LED blink testing](#led-blink-testing)
+    + [Output configuration block](#output-configuration-block)
+      - [Output state](#output-state)
+      - [Output pulse testing](#output-pulse-testing)
       - [Global settings](#global-settings)
       - [Activation ID](#activation-id)
-      - [RGB enable or disable](#rgb-enable-or-disable)
+      - [Reserved output section 2](#reserved-output-section-2)
       - [Control type](#control-type)
-      - [Activation velocity](#activation-velocity)
+      - [Activation value](#activation-value)
       - [Channel](#channel-3)
-    + [Display configuration block](#display-configuration-block)
-      - [Features](#features)
-      - [Settings](#settings)
+    + [I2C configuration block](#i2c-configuration-block)
+      - [Display settings](#display-settings)
+      - [APDS-9960 settings](#apds-9960-settings)
+      - [BNO085 settings](#bno085-settings)
+      - [CAP1188 settings](#cap1188-settings)
+      - [VL53L4CX settings](#vl53l4cx-settings)
+      - [VL53L5CX settings](#vl53l5cx-settings)
     + [Touchscreen configuration block](#touchscreen-configuration-block)
-      - [Settings](#settings-1)
+      - [Settings](#settings)
       - [X position](#x-position)
       - [Y position](#y-position)
       - [Width position](#width-position)
       - [Height position](#height-position)
-      - [Screen index of button/icon in on state](#screen-index-of-buttonicon-in-on-state)
-      - [Screen index of button/icon in off state](#screen-index-of-buttonicon-in-off-state)
-      - [Button changes screen](#button-changes-screen)
+      - [Screen index of touchscreen component/icon in on state](#screen-index-of-touchscreen-componenticon-in-on-state)
+      - [Screen index of touchscreen component/icon in off state](#screen-index-of-touchscreen-componenticon-in-off-state)
+      - [Touchscreen component changes screen](#touchscreen-component-changes-screen)
       - [Screen to switch to](#screen-to-switch-to)
   * [Component info messages](#component-info-messages)
   * [Status messages](#status-messages)
@@ -114,27 +122,19 @@ Table of Contents
     + [Read error](#read-error)
     + [UART allocation error](#uart-allocation-error)
 - [Configuration examples](#configuration-examples)
-  * [Single byte protocol variant](#single-byte-protocol-variant)
+  * [Two byte protocol variant](#two-byte-protocol-variant)
     + [GET command](#get-command)
       - [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5)
-      - [Example #2: Message type for all encoders](#example-2-encoding-mode-for-all-encoders)
-      - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons)
+      - [Example #2: Message type for all encoders](#example-2-message-type-for-all-encoders)
+      - [Example #3: MIDI IDs for all switches](#example-3-midi-ids-for-all-switches)
     + [SET command](#set-command)
-      - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on)
-      - [Example #2: Send program change on button 36](#example-2-send-program-change-on-button-36)
-  * [Two byte protocol variant](#two-byte-protocol-variant)
-    + [GET command](#get-command-1)
-      - [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5-1)
-      - [Example #2: Message type for all encoders](#example-2-encoding-mode-for-all-encoders-1)
-      - [Example #3: Notes for all buttons](#example-3-notes-for-all-buttons-1)
-    + [SET command](#set-command-1)
-      - [Example #1: Turn LED 1 on](#example-1-turn-led-1-on-1)
-      - [Example #2: Send program change on button 36](#example-2-send-program-change-on-button-36-1)
+      - [Example #1: Turn output 1 on](#example-1-turn-output-1-on)
+      - [Example #2: Send program change on switch 4](#example-2-send-program-change-on-switch-4)
       - [Example #3: Set upper CC limit to 4100 for potentiometer 5](#example-3-set-upper-cc-limit-to-4100-for-potentiometer-5)
 
 # Message structure
 
-System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on implementation. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and response (except for few messages which don't return anything). Below is a list of all possible SysEx bytes used on OpenDeck:
+System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on implementation. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_0`, `M_ID_1`, `M_ID_2`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and responses. Below is a list of all possible SysEx bytes used on OpenDeck:
 
 * `START`
 * `M_ID_0`
@@ -151,9 +151,9 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 * `NEW_VALUE*`
 * `STOP`
 
-_Note: depending on protocol configuration `INDEX` and `NEW_VALUE` values can be represented either by single or two bytes._
+_Note: current firmware uses two bytes for `INDEX` and `NEW_VALUE` values._
 
-Each response to a request is a copy of request with changed status byte and appended data before last byte if needed (depending on request).
+Each response to a request is a copy of the request with a changed status byte and appended data before the last byte if needed.
 
 ## `START` byte
 
@@ -167,25 +167,25 @@ Although not strictly required, most MIDI manufacturers which implement its own 
 2. `M_ID_1` value: `53`
 3. `M_ID_2` value: `43`
 
-If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond. Each message *must* contain those bytes after `START` byte. 
+If manufacturer bytes aren't specified (or they're wrong), OpenDeck won't respond. Each message *must* contain those bytes after `START` byte.
 
 ## `MESSAGE_STATUS` byte
 
-When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or specific error code if request was invalid. Exception is scenario when `WISH` byte is `BACKUP`. In that case, `MESSAGE_STATUS` byte is `0` in response if request was valid. See [here](#backup).
+When requesting data, `MESSAGE_STATUS` *always* needs to be set to `0`. When receiving response, that byte will change into `1` if request was valid, or a specific error code if request was invalid. One exception is a successful `BACKUP` response: in that case the response is intentionally reformatted to look like a `SET` request, so `MESSAGE_STATUS` remains `0`. See [here](#full-backup).
 
 ## `MESSAGE_PART` byte
 
-SysEx buffer takes relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to specified size. OpenDeck limits messages to 32 values. `START`, `M_ID_1`, `M_ID_2`, `M_ID_3`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 32-63 (numbering starts from 0), `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`) but only for following requests:
+SysEx buffer takes a relatively large amount of space in firmware. In order to reduce buffer size, messages are limited to a fixed size. OpenDeck limits messages to 32 values. `START`, `M_ID_0`, `M_ID_1`, `M_ID_2`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END` bytes do not count in. For instance, if a section has 64 parameters, and OpenDeck is configured to use 32 parameters per message, to access parameters 32-63 (numbering starts from 0), `MESSAGE_PART` byte needs to be set to 1 (parts start from `0`) but only for following requests:
 
    * `GET ALL`
    * `SET ALL`
    * `BACKUP ALL`
 
 If this byte is set to anything other than 0 when `AMOUNT` byte is `SINGLE`, even if the section has more parts, part error will be thrown. In single mode any parameter index can be specified.
- 
+
 For example, if user wants to retrieve all values for section which has 64 parameters, `GET ALL` request will return only values for parameters 0-31 if the message part is set to 0. If the byte is set to 1, it will return values for parameters 32-63. Same logic applies for backup and set requests.
 
-Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP`. In those cases, board will return values for all message parts. If the `MESSAGE_PART` is set to `7E`, board will also return values for all parts, but one additional ACK message will be sent to indicate the end of retrieval.
+Special `MESSAGE_PART` value can be set to `7F` when `WISH` byte is `GET` or `BACKUP`. In those cases, board will return values for all message parts. If the `MESSAGE_PART` is set to `7E`, board will also return values for all parts, but one additional ACK message will be sent to indicate the end of retrieval. These special `MESSAGE_PART` values are not valid for `SET ALL`.
 
 ## `SPECIAL_REQUEST_ID`
 
@@ -250,8 +250,8 @@ There are four types of SysEx messages on OpenDeck:
 
 1. Special requests
 2. Configuration messages
-4. Component info messages
-5. Status messages
+3. Component info messages
+4. Status messages
 
 ## Special requests
 
@@ -260,12 +260,12 @@ Special requests are split into two groups:
 1. Predefined requests
 2. Custom requests
 
-Predefined requests are part of the core protocol, while custom requests are used-defined and can differ depending on implementation. Both groups have the same message structure:
+Predefined requests are part of the core protocol, while custom requests are user-defined and can differ depending on implementation. Both groups have the same message structure:
 
 * `START`
+* `M_ID_0`
 * `M_ID_1`
 * `M_ID_2`
-* `M_ID_3`
 * `MESSAGE_STATUS`
 * `MESSAGE_PART`
 * `SPECIAL_REQUEST_ID`
@@ -288,6 +288,8 @@ There are four predefined requests:
 
 Before attempting to use SysEx messages to configure OpenDeck board, this message must be sent to board. Handshake request enables SysEx configuration.
 
+Current firmware accepts SysEx configuration through enabled configuration interfaces. Depending on the target, this can be USB MIDI, WebSockets, or both.
+
 * Request: `F0 00 53 43 00 00 01 F7`
 * Response: `F0 00 53 43 01 00 01 F7`
 
@@ -302,15 +304,14 @@ After the board responds to handshake request, user can continue with board conf
 
 `SPECIAL_REQUEST_ID` value : `2`
 
-Depending on how the protocol is configured, returned values and `INDEX` and `NEW_VALUE` values in requests can be composed of one or two bytes. In one-byte configuration, maximum value can be 127 due to limitations of SysEx. In two-byte configuration, maximum value is 16383 (14-bit maximum). Two-byte values are necessary when there are parameters with index larger than 127, or when certain value can be larger than 127. `2` is returned if board is configured to use two-byte protocol, otherwise, `1` is returned.
+Current firmware always uses two-byte values for `INDEX` and `NEW_VALUE`. Maximum value is 16383 (14-bit maximum), and this request currently always returns `2`.
 
 * Request: `F0 00 53 43 00 00 02 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 02 01 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 02 00 02 F7`
+* Response: `F0 00 53 43 01 00 02 00 02 F7`
 
-Returned data for each request starts after last request byte. In this case, there is only one value to be returned (`1` in single byte protocol and `2` in two byte protocol, composed of two bytes).
+Returned data for each request starts after last request byte. In this case, there is only one value to be returned: `2`, composed of two bytes.
 
-In case 2-byte protocol variant is used, the following decoding technique should be used:
+The following decoding technique should be used:
 
 * Wanted value: 10000
 * SysEx bytes: `4E 10`
@@ -364,8 +365,7 @@ void mergeTo14bit(uint16_t& value, uint8_t high, uint8_t low)
 Used to retrieve maximum number of parameter values per single SysEx message.
 
 * Request: `F0 00 53 43 00 00 03 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 03 20 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 03 00 20 F7`
+* Response: `F0 00 53 43 01 00 03 00 20 F7`
 
 Response returns 32 (`20` in hex notation) in this case.
 
@@ -375,12 +375,17 @@ Custom requests on OpenDeck board are:
 
 * Firmware version
 * Hardware UID
+* Serial number
 * Firmware version and hardware UID
 * Number of supported components
 * Reboot
 * Bootloader mode
 * Factory reset
 * Number of supported presets
+* Bootloader support
+* Full backup
+* Restore start
+* Restore end
 
 #### Firmware version
 
@@ -389,10 +394,9 @@ Custom requests on OpenDeck board are:
 This request will return firmware version currently running on board using three bytes. First byte is major version, second byte is minor version and third byte is revision.
 
 * Request: `F0 00 53 43 00 00 56 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 56 05 00 00 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 56 00 05 00 00 00 00 F7`
+* Response: `F0 00 53 43 01 00 56 00 05 00 00 00 00 F7`
 
-When converted to decimal system, firmware version (as of date of this writing) reads as v5.0.0.
+When converted to decimal system, firmware version in this example reads as v5.0.0.
 
 #### Hardware UID
 
@@ -400,11 +404,23 @@ When converted to decimal system, firmware version (as of date of this writing) 
 
 This request will return UID of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
 
+Unlike other custom requests, this one can be used even if SysEx handshake hasn't been performed yet.
+
 * Request: `F0 00 53 43 00 00 42 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 42 byte1 byte2 byte3 byte4 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 42 high_byte1 low_byte1 high_byte2 low_byte2 high_byte3 low_byte3 high_byte4 low_byte4 F7`
+* Response: `F0 00 53 43 01 00 42 high_byte1 low_byte1 high_byte2 low_byte2 high_byte3 low_byte3 high_byte4 low_byte4 F7`
 
 Response indicates that current board variant is STM32F4 Discovery.
+
+#### Serial number
+
+`SPECIAL_REQUEST_ID` value : `53`
+
+This request returns the MCU hardware serial number as raw bytes. Each returned byte is encoded as one two-byte SysEx value. The host should decode each value and treat the lower 8 bits as one serial-number byte.
+
+The serial number is used by the official configurator to verify and unlock configuration access on firmware which requires it. Unlike most custom requests, this request can be used even if SysEx handshake hasn't been performed yet.
+
+* Request: `F0 00 53 43 00 00 53 F7`
+* Response: `F0 00 53 43 01 00 53 byte0_high byte0_low byte1_high byte1_low ... F7`
 
 #### Firmware version and hardware UID
 
@@ -413,8 +429,7 @@ Response indicates that current board variant is STM32F4 Discovery.
 This request will return firmware version and hardware UID in one response.
 
 * Request: `F0 00 53 43 00 00 43 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 43 05 00 00 2B 13 44 7A F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 43 00 05 00 00 00 00 00 2B 00 13 00 44 00 7A F7`
+* Response: `F0 00 53 43 01 00 43 00 05 00 00 00 00 00 2B 00 13 00 44 00 7A F7`
 
 Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 
@@ -425,34 +440,33 @@ Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 This request is used to find out maximum number of supported components on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 4D 19 08 08 10 00 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 4D 00 19 00 08 00 08 00 10 00 00 F7`
+* Response: `F0 00 53 43 01 00 4D 00 19 00 08 00 08 00 10 00 00 F7`
 
-Returned values start after 6th byte, in following order (values for STM32F4 Discovery board):
+Returned values start after 6th byte, in following order:
 
-* Maximum number of buttons (25) - This represents sum of maximum number of digital inputs, analog inputs and touchscreen buttons.
-* Maximum number of encoders (8)
-* Maximum number of analog inputs (8)
-* Maximum number of LEDs (16) - This is sum of maximum number of physical LEDs and touchscreen buttons since they can be also used as indicators (in this case max number of touchscreen buttons is 0)
-* Maximum number of touchscreen buttons (0)
+* Maximum number of switches - This represents the sum of digital inputs, analog inputs that can be used as switches, and touchscreen switches.
+* Maximum number of encoders
+* Maximum number of analog inputs
+* Maximum number of outputs - This is the sum of physical outputs and touchscreen components that can be used as output indicators.
+* Maximum number of touchscreen components
 
 #### Reboot
 
 `SPECIAL_REQUEST_ID` value : `7F`
 
-This request will simply reboot the board.
+This request schedules an application reboot. Current firmware sends the ACK response first, then performs the reboot `1000 ms` later.
 
 * Request: `F0 00 53 43 00 00 7F F7`
-* Response: No response
+* Response: `F0 00 53 43 01 00 7F F7`
 
 #### Bootloader mode
 
 `SPECIAL_REQUEST_ID` value : `55`
 
-This request will reboot the board into bootloader mode.
+This request schedules a reboot into bootloader mode. Current firmware sends the ACK response first, then performs the reboot `1000 ms` later.
 
 * Request: `F0 00 53 43 00 00 55 F7`
-* Response: No response
+* Response: `F0 00 53 43 01 00 55 F7`
 
 More info about bootloader mode and updating firmware on board can be found [here](https://github.com/shanteacontrols/OpenDeck/wiki/Firmware-update-via-bootloader).
 
@@ -460,10 +474,10 @@ More info about bootloader mode and updating firmware on board can be found [her
 
 `SPECIAL_REQUEST_ID` value : `44`
 
-When this message is sent to board, the board will restore all configurable parameters back to default value and reboot cycle will be performed.
+When this message is sent to board, the board will restore all configurable parameters back to default values. Once the reset completes, the firmware sends the ACK response and schedules an application reboot `1000 ms` later.
 
 * Request: `F0 00 53 43 00 00 44 F7`
-* Response: No response
+* Response: `F0 00 53 43 01 00 44 F7`
 
 #### Number of supported presets
 
@@ -472,10 +486,9 @@ When this message is sent to board, the board will restore all configurable para
 This request is used to find out maximum number of supported presets on OpenDeck board.
 
 * Request: `F0 00 53 43 00 00 50 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 50 0A F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 50 00 0A F7`
+* Response: `F0 00 53 43 01 00 50 00 05 F7`
 
-In this example, response is 10, which means maximum number of supported presets is 10.
+In this example, response is 5, which means maximum number of supported presets is 5. Current firmware hardcodes this limit to reduce database storage requirements and RAM usage.
 
 #### Bootloader support
 
@@ -484,12 +497,11 @@ In this example, response is 10, which means maximum number of supported presets
 This request is used to find out whether the board supports bootloader.
 
 * Request: `F0 00 53 43 00 00 51 F7`
-* Response / single byte protocol: `F0 00 53 43 01 00 51 01 F7`
-* Response / two byte protocol: `F0 00 53 43 01 00 51 00 01 F7`
+* Response: `F0 00 53 43 01 00 51 00 01 F7`
 
 In this example, response is 1, which means the board supports bootloader.
 
-#### Backup
+#### Full backup
 
 `SPECIAL_REQUEST_ID` value : `1B`
 
@@ -499,20 +511,41 @@ This request is used to perform full backup of all stored parameters on board fo
 
 Response consists of the following messages:
 
-1) `F0 00 53 43 01 00 1B F7`
+1) `F0 00 53 43 00 00 1C F7`
 2) Messages formatted like `SET` messages with currently configured values. These messages can be then sent back to the board.
-3) `F0 00 53 43 01 00 1B F7`
+3) `F0 00 53 43 00 00 1D F7`
+4) `F0 00 53 43 01 00 1B F7`
+
+Current firmware backs up all presets and preserves the currently active preset while backup is running.
 
 Note: Full backup takes a while.
 
+#### Restore start
+
+`SPECIAL_REQUEST_ID` value : `1C`
+
+This request starts a restore session. In normal usage this marker is emitted automatically as the first frame of a full-backup stream, and the same frame should be sent back to the device before replaying the backed-up `SET` messages.
+
+* Request: `F0 00 53 43 00 00 1C F7`
+* Response: `F0 00 53 43 01 00 1C F7`
+
+#### Restore end
+
+`SPECIAL_REQUEST_ID` value : `1D`
+
+This request ends an active restore session. In normal usage this marker is emitted automatically near the end of a full-backup stream and should be replayed after all backed-up `SET` messages have been sent back to the device. Current firmware sends the ACK response and schedules an application reboot `1000 ms` later.
+
+* Request: `F0 00 53 43 00 00 1D F7`
+* Response: `F0 00 53 43 01 00 1D F7`
+
 ## Configuration messages
 
-OpenDeck board hosts large amount of configurable persistent parameters. Configuration messages are used to configure those parameters and they have the following structure: 
+OpenDeck board hosts large amount of configurable persistent parameters. Configuration messages are used to configure those parameters and they have the following structure:
 
 * `START`
 * `M_ID_0`
 * `M_ID_1`
-* `M_ID_1`
+* `M_ID_2`
 * `MESSAGE_STATUS`
 * `MESSAGE_PART`
 * `WISH`
@@ -521,30 +554,33 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 * `SECTION`
 * `INDEX`
 * `NEW_VALUE`
-* `STOP`
+* `END`
 
 `BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. The following blocks are available:
 
 * Global
-* Buttons
+* Switches
 * Encoders
 * Analog
-* LEDs
-* Display
+* Outputs
+* I2C
 * Touchscreen
 
-Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#encoding-type-section) document.
+Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features) document.
 
 ### Global block
 
 * `BLOCK` value: `0`
-* `SECTION` range: `0` - `3`
+* `SECTION` range: `0` - `5`
 
 List of sections (`SECTION` value):
 
 * `0` - MIDI settings
 * `1` - Unused/reserved
-* `2` - Presets
+* `2` - System settings
+* `3` - OSC settings
+* `4` - mDNS hostname bytes
+* `5` - Configuration unlock
 
 #### MIDI settings
 
@@ -574,7 +610,7 @@ List of parameters (`INDEX` value):
 
 For parameter `E` (Global MIDI channel) `NEW_VALUE` range is `1` - `11`.
 
-#### Presets
+#### System settings
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `3`
@@ -585,17 +621,117 @@ List of parameters (`INDEX` value):
 
 * `0` - Active preset
 * `1` - Preset preservation state
-* `2` - Force value refresh after preset change
+* `2` - Disable forced refresh after preset change
 * `3` - Enable preset change with MIDI Program Change in
 
 Allowed values (`NEW_VALUE` value):
 
 * `0` - Active preset: `0`- `n` (depends on number of supported presets)
 * `1` - Preset preservation state: `0`- `1`
-* `2` - Force value refresh after preset change: `0`- `1`
+* `2` - Disable forced refresh after preset change: `0`- `1`
 * `3` - Enable preset change with MIDI Program Change in: `0`- `1`
 
-### Button configuration block
+#### OSC settings
+
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `15`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: destination ports `9000`, listen port `9001`, other values `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Destination 1 IPv4 octet 0
+* `1` - Destination 1 IPv4 octet 1
+* `2` - Destination 1 IPv4 octet 2
+* `3` - Destination 1 IPv4 octet 3
+* `4` - Destination 1 port
+* `5` - Destination 2 IPv4 octet 0
+* `6` - Destination 2 IPv4 octet 1
+* `7` - Destination 2 IPv4 octet 2
+* `8` - Destination 2 IPv4 octet 3
+* `9` - Destination 2 port
+* `A` - Destination 3 IPv4 octet 0
+* `B` - Destination 3 IPv4 octet 1
+* `C` - Destination 3 IPv4 octet 2
+* `D` - Destination 3 IPv4 octet 3
+* `E` - Destination 3 port
+* `F` - Destination 4 IPv4 octet 0
+* `10` - Destination 4 IPv4 octet 1
+* `11` - Destination 4 IPv4 octet 2
+* `12` - Destination 4 IPv4 octet 3
+* `13` - Destination 4 port
+* `14` - Listen port
+* `15` - Restrict incoming packets to configured destination IPs
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Destination 1 IPv4 octet 0: `0`- `FF`
+* `1` - Destination 1 IPv4 octet 1: `0`- `FF`
+* `2` - Destination 1 IPv4 octet 2: `0`- `FF`
+* `3` - Destination 1 IPv4 octet 3: `0`- `FF`
+* `4` - Destination 1 port: `1`- `FFFF`
+* `5` - Destination 2 IPv4 octet 0: `0`- `FF`
+* `6` - Destination 2 IPv4 octet 1: `0`- `FF`
+* `7` - Destination 2 IPv4 octet 2: `0`- `FF`
+* `8` - Destination 2 IPv4 octet 3: `0`- `FF`
+* `9` - Destination 2 port: `1`- `FFFF`
+* `A` - Destination 3 IPv4 octet 0: `0`- `FF`
+* `B` - Destination 3 IPv4 octet 1: `0`- `FF`
+* `C` - Destination 3 IPv4 octet 2: `0`- `FF`
+* `D` - Destination 3 IPv4 octet 3: `0`- `FF`
+* `E` - Destination 3 port: `1`- `FFFF`
+* `F` - Destination 4 IPv4 octet 0: `0`- `FF`
+* `10` - Destination 4 IPv4 octet 1: `0`- `FF`
+* `11` - Destination 4 IPv4 octet 2: `0`- `FF`
+* `12` - Destination 4 IPv4 octet 3: `0`- `FF`
+* `13` - Destination 4 port: `1`- `FFFF`
+* `14` - Listen port: `1`- `FFFF`
+* `15` - Restrict incoming packets to configured destination IPs: `0`- `1`
+
+#### mDNS hostname
+
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `3F`
+* `NEW_VALUE` range: `0` - `FF`
+* Default: all bytes `0`
+
+This section stores a custom mDNS hostname as bytes, including a terminating `0` byte. If the stored hostname is empty, unterminated, starts or ends with `-`, or contains characters other than letters, numbers, and `-`, firmware ignores it and uses the generated default hostname instead.
+
+#### Configuration unlock
+
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `3`
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: none
+
+This is a hidden runtime-only section used by firmware that requires configuration verification. It is not stored in the database and is skipped during full backup.
+
+The official configurator performs the following flow:
+
+1. Open the SysEx configuration session with the handshake request.
+2. Read firmware version with custom request `56`.
+3. For firmware versions which require verification, read the serial number with custom request `53`.
+4. Verify the serial number in the configurator.
+5. Derive a four-word unlock token from the raw serial-number bytes.
+6. Send four `SET SINGLE` messages to Global section `5`, with indexes `0`, `1`, `2`, and `3` in order.
+
+The unlock token is derived with 32-bit FNV-1a:
+
+* Offset basis: `2166136261`
+* Prime: `16777619`
+* Seed A: `opendeck-config-unlock-v1-a`
+* Seed B: `opendeck-config-unlock-v1-b`
+
+For each seed, hash the ASCII seed bytes first, then the raw serial-number bytes returned by request `53`. Split each 32-bit hash into two 14-bit words:
+
+* word 0: `hash_a & 0x3FFF`
+* word 1: `(hash_a >> 14) & 0x3FFF`
+* word 2: `hash_b & 0x3FFF`
+* word 3: `(hash_b >> 14) & 0x3FFF`
+
+Each word is sent as `NEW_VALUE` for the matching index. If any word is missing, out of order, or does not match the firmware-derived token, firmware keeps configuration locked and returns a SysEx error.
+
+### Switch configuration block
 
 * `BLOCK` value: `1`
 * `SECTION` range: `0` - `4`
@@ -611,13 +747,13 @@ List of sections (`SECTION` value):
 #### Type
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `INDEX` range: `0` - `n` (max number of supported switches)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the button
+* Each parameter represents the index of the switch
 
 Allowed values (`NEW_VALUE` value):
 
@@ -627,20 +763,20 @@ Allowed values (`NEW_VALUE` value):
 #### Message type
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `0` - `1C`
+* `INDEX` range: `0` - `n` (max number of supported switches)
+* `NEW_VALUE` range: `0` - `1D`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the button
+* Each parameter represents the index of the switch
 
 Allowed values (`NEW_VALUE` value):
 
 * `0` - Notes
 * `1` - Program change
 * `2` - Control change
-* `3` - Control change with reset to 0 on button release
+* `3` - Control change with reset to 0 on switch release
 * `4` - MMC Stop
 * `5` - MMC Play
 * `6` - MMC Record
@@ -666,17 +802,18 @@ Allowed values (`NEW_VALUE` value):
 * `1A` - Program change offset, decrement
 * `1B` - BPM, increment
 * `1C` - BPM, decrement
+* `1D` - MMC Play/Stop
 
 #### MIDI ID
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n` (max number of supported buttons)
+* `INDEX` range: `0` - `n` (max number of supported switches)
 * `NEW_VALUE` range: `0` - `7F`
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the button
+* Each parameter represents the index of the switch
 
 Allowed values (`NEW_VALUE` value):
 
@@ -685,13 +822,13 @@ Allowed values (`NEW_VALUE` value):
 #### Value
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `1` - `FF`
+* `INDEX` range: `0` - `n` (max number of supported switches)
+* `NEW_VALUE` range: `1` - `7F`
 * Default: `7F`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the button
+* Each parameter represents the index of the switch
 
 Allowed values (`NEW_VALUE` value):
 
@@ -700,34 +837,38 @@ Allowed values (`NEW_VALUE` value):
 #### Channel
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n` (max number of supported buttons)
-* `NEW_VALUE` range: `1` - `200`
+* `INDEX` range: `0` - `n` (max number of supported switches)
+* `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the button
+* Each parameter represents the index of the switch
 
 Allowed values (`NEW_VALUE` value):
 
-* `1` - `10`
+* `1` - `11`
 
 ### Encoder configuration block
 
 * `BLOCK` value: `2`
-* `SECTION` range: `0` - `8`
+* `SECTION` range: `0` - `C`
 
 List of sections (`SECTION` value):
 
 * `0` - Enabled/disabled
 * `1` - Invert state
 * `2` - Message type
-* `3` - MIDI ID / LSB
+* `3` - MIDI ID 1
 * `4` - Channel
-* `5` - Pulses per step
+* `5` - Unused/reserved
 * `6` - Acceleration
-* `7` - MIDI ID / MSB
+* `7` - Unused/reserved
 * `8` - Remote sync
+* `9` - Lower value limit
+* `A` - Upper value limit
+* `B` - Repeated value
+* `C` - MIDI ID 2
 
 #### Enable or disable
 
@@ -765,7 +906,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `SECTION` value: `2`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `B`
+* `NEW_VALUE` range: `0` - `E`
 * Default: `0`
 
 List of parameters (`INDEX` value):
@@ -781,17 +922,20 @@ Allowed values (`NEW_VALUE` value):
 * `4` - Preset change
 * `5` - Pitch bend
 * `6` - NRPN 7-bit
-* `7` - NPRN 8-bit
+* `7` - NRPN 14-bit
 * `8` - Control change 14-bit
 * `9` - Control change / 41h01h ecoding
 * `A` - BPM
 * `B` - Note
+* `C` - Note with fixed value, both directions
+* `D` - Note with fixed value, one direction sends 0
+* `E` - Two note mode
 
-#### MIDI ID / LSB
+#### MIDI ID 1
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
+* `NEW_VALUE` range: `0` - `3FFF`
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
@@ -800,13 +944,13 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - `7F`
+* `0` - `3FFF`
 
 #### Channel
 
 * `SECTION` value: `4`
 * `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `1` - `200`
+* `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -815,22 +959,13 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - `10`
+* `1` - `11`
 
-#### Pulses per step
+#### Unused/reserved
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `2` - `4`
-* Default: `4`
 
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the encoder
-
-Allowed values (`NEW_VALUE` value):
-
-* `2` - `4`
+This section is reserved for compatibility and should not be used with current firmware.
 
 #### Acceleration
 
@@ -850,22 +985,11 @@ Allowed values (`NEW_VALUE` value):
 * `2` - Medium
 * `3` - Fast
 
-#### MIDI ID / MSB
-
-*Note: this section is unavailable in two-byte protocol variant.*
+#### Unused/reserved
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
-* `NEW_VALUE` range: `0` - `7F`
-* Default: `0`
 
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the encoder
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `7F`
+This section is reserved for compatibility and should not be used with current firmware.
 
 #### Remote sync
 
@@ -883,22 +1007,52 @@ Allowed values (`NEW_VALUE` value):
 * `0` - Disabled
 * `1` - Enabled
 
+Remote sync supports continuous 7-bit CC and Pitch Bend encoder modes. For CC, the incoming controller ID must match the encoder's MIDI ID 1. Pitch Bend has no controller ID and is matched by channel only.
+
+#### Lower value limit
+
+* `SECTION` value: `9`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: `0`
+
+#### Upper value limit
+
+* `SECTION` value: `A`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: `3FFF`
+
+#### Repeated value
+
+* `SECTION` value: `B`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: `0`
+
+#### MIDI ID 2
+
+* `SECTION` value: `C`
+* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: `0`
+
 ### Analog configuration block
 
 * `BLOCK` value: `3`
-* `SECTION` range: `0` - `8`
+* `SECTION` range: `0` - `B`
 
 List of sections (`SECTION` value):
 
 * `0` - Enabled/disabled
 * `1` - Invert state
 * `2` - Message type
-* `3` - MIDI ID / LSB
-* `4` - MIDI ID / MSB
-* `5` - Lower CC limit / LSB
-* `6` - Lower CC limit / MSB
-* `7` - Upper CC limit / LSB
-* `8` - Upper CC limit / MSB
+* `3` - MIDI ID
+* `4` - Unused/reserved
+* `5` - Lower CC limit
+* `6` - Unused/reserved
+* `7` - Upper CC limit
+* `8` - Unused/reserved
 * `9` - Channel
 * `A` - Lower ADC offset
 * `B` - Upper ADC offset
@@ -948,20 +1102,21 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - Potentiometer with CC message, 7-bit
+* `0` - Potentiometer with control change message, 7-bit
 * `1` - Potentiometer with note message
 * `2` - FSR
-* `3` - Button
+* `3` - Switch
 * `4` - NRPN, 7-bit
 * `5` - NRPN, 14-bit
 * `6` - Pitch Bend
-* `7` - Potentiometer with CC message, 14-bit
+* `7` - Potentiometer with control change message, 14-bit
+* `8` - Reserved
 
-#### MIDI ID / LSB
+#### MIDI ID
 
 * `SECTION` value: `3`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
+* `NEW_VALUE` range: `0` - `3FFF`
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
@@ -970,30 +1125,19 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - `7F`
+* `0` - `3FFF`
 
-#### MIDI ID / MSB
-
-*Note: this section is unavailable in two-byte protocol variant.*
+#### Unused/reserved
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
-* Default: 0
 
-List of parameters (`INDEX` value):
+This section is reserved for compatibility and should not be used with current firmware.
 
-* Each parameter represents the index of the analog component
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `7F`
-
-#### Lower CC limit / LSB
+#### Lower CC limit
 
 * `SECTION` value: `5`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
+* `NEW_VALUE` range: `0` - `3FFF`
 * Default: 0
 
 List of parameters (`INDEX` value):
@@ -1002,31 +1146,20 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - `7F`
+* `0` - `3FFF`
 
-#### Lower CC limit / MSB
-
-*Note: this section is unavailable in two-byte protocol variant.*
+#### Unused/reserved
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
-* Default: 0
 
-List of parameters (`INDEX` value):
+This section is reserved for compatibility and should not be used with current firmware.
 
-* Each parameter represents the index of the analog component
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `7F`
-
-#### Upper CC limit / LSB
+#### Upper CC limit
 
 * `SECTION` value: `7`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
-* Default: `7F` in single byte protocol variant or `0` - `3FFF` in two byte variant
+* `NEW_VALUE` range: `0` - `3FFF`
+* Default: `3FFF`
 
 List of parameters (`INDEX` value):
 
@@ -1034,30 +1167,19 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - `7F`
+* `0` - `3FFF`
 
-#### Upper CC limit / MSB
-
-*Note: this section is unavailable in two-byte protocol variant.*
+#### Unused/reserved
 
 * `SECTION` value: `8`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `0` - `7F`
-* Default: `0`
 
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the analog component
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `7F`
+This section is reserved for compatibility and should not be used with current firmware.
 
 #### Channel
 
 * `SECTION` value: `9`
 * `INDEX` range: `0` - `n` (max number of supported analog components)
-* `NEW_VALUE` range: `1` - `200`
+* `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
 List of parameters (`INDEX` value):
@@ -1066,7 +1188,7 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `1` - `10`
+* `1` - `11`
 
 #### Lower ADC offset
 
@@ -1098,57 +1220,48 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - `64`
 
-### LED configuration block
+### Output configuration block
 
 * `BLOCK` value: `4`
-* `SECTION` range: `0` - `6`
+* `SECTION` range: `0` - `7`
 
 List of sections (`SECTION` value):
 
-* `0` - LED color testing
-* `1` - LED blink testing
+* `0` - Output state
+* `1` - Output pulse testing
 * `2` - Global settings
-* `3` - Activation note
-* `4` - RGB enabled/disabled
+* `3` - Activation ID
+* `4` - Reserved output section 2
 * `5` - Control type
-* `6` - Channel
+* `6` - Activation value
+* `7` - Channel
 
-#### LED color testing
-
-*Note: this is not persistent setting*
+#### Output state
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
-* `NEW_VALUE` range: `0` - `7`
-
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the LED
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - Off (no color)
-* `1` - Red
-* `2` - Green
-* `3` - Yellow
-* `4` - Blue
-* `5` - Magenta
-* `6` - Cyan
-* `7` - White
-
-When testing single color LED, color setting is ignored. When using `GET` message in this section for single color LED, Red color is returned (value `1`).
-
-#### LED blink testing
-
-*Note: this is not persistent setting. LED must be turned on for this setting to take any effect.*
-
-* `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `INDEX` range: `0` - `n` (max number of supported outputs)
 * `NEW_VALUE` range: `0` - `1`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the LED
+* Each parameter represents the index of the output
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Off
+* `1` - On
+
+#### Output pulse testing
+
+*Note: this is not persistent setting. Output must be turned on for this setting to take any effect.*
+
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `NEW_VALUE` range: `0` - `1`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of the output
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1158,89 +1271,81 @@ Allowed values (`NEW_VALUE` value):
 #### Global settings
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `2`
+* `INDEX` range: `0` - `3`
 * `NEW_VALUE` range: Custom for each parameter
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* `0` - Blink with MIDI clock
-* `1` - Fade speed
+* `0` - Pulse with MIDI clock
+* `1` - Unused/reserved
 * `2` - Enable startup animation
+* `3` - Use MIDI program offset
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - Blink with MIDI clock: `0`- `1`
-* `1` - Fade speed: `0`- `A`
+* `0` - Pulse with MIDI clock: `0`- `1`
+* `1` - Unused/reserved
 * `2` - Enable startup animation: `0`- `1`
+* `3` - Use MIDI program offset: `0`- `1`
 
 #### Activation ID
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `INDEX` range: `0` - `n` (max number of supported outputs)
 * `NEW_VALUE` range: `0` - `7F`
 * Default: Incrementing (value matches parameter index)
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the LED
+* Each parameter represents the index of the output
 
 Allowed values (`NEW_VALUE` value):
 
 * `0` - `7F`
 
-#### RGB enable or disable
+#### Reserved output section 2
 
-*Note: Even though number of supported RGB LEDs is total number of LEDs divided by 3, this command takes as an argument single-color LED index.*
+This section is reserved for compatibility with older configurators.
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
-* `NEW_VALUE` range: `0` - `1`
-* Default: `0`
-
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the LED
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `1`
+* Reserved/unused
 
 #### Control type
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
-* `NEW_VALUE` range: `0` - `9`
+* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `NEW_VALUE` range: `0` - `A`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the LED
+* Each parameter represents the index of the output
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - MIDI in / Note for LED state, CC for LED blinking
-* `1` - Local / Note for LED state, no blinking
-* `2` - MIDI in / CC for LED state, Note for LED blinking
-* `3` - Local / CC for LED state, no blinking
-* `4` - MIDI in / Program change for LED state, no blinking
-* `5` - Local / Program change for LED state, no blinking
-* `6` - MIDI in / Note for LED state and LED blinking
-* `7` - Local / Note for LED state and LED blinking
-* `8` - MIDI in / CC for LED state and LED blinking
-* `9` - Local / CC for LED state and LED blinking
-* `10` - Static / constantly on
+* `0` - MIDI in / Note for output state, CC for output pulsing
+* `1` - Local / Note for output state, no pulsing
+* `2` - MIDI in / CC for output state, Note for output pulsing
+* `3` - Local / CC for output state, no pulsing
+* `4` - Program change for output state, no pulsing
+* `5` - Preset
+* `6` - MIDI in / Note for output level and output pulsing
+* `7` - Local / Note for output level and output pulsing
+* `8` - MIDI in / CC for output level and output pulsing
+* `9` - Local / CC for output level and output pulsing
+* `A` - Static / constantly on
 
-#### Activation velocity
+#### Activation value
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
+* `INDEX` range: `0` - `n` (max number of supported outputs)
 * `NEW_VALUE` range: `1` - `7F`
 * Default: `7F`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the LED
+* Each parameter represents the index of the output
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1249,77 +1354,242 @@ Allowed values (`NEW_VALUE` value):
 #### Channel
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n` (max number of supported LEDs)
-* `NEW_VALUE` range: `1` - `200`
+* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the LED
+* Each parameter represents the index of the output
 
 `SECTION` value: `7`
 
 Allowed values (`NEW_VALUE` value):
 
-* `1` - `10`
+* `1` - `11`
 
-### Display configuration block
+### I2C configuration block
 
 * `BLOCK` value: `5`
-* `SECTION` range: `0` - `1`
+* `SECTION` range: `0` - `5`
 
 List of sections (`SECTION` value):
 
-* `0` - Features
-* `1` - Settings
+* `0` - Display settings
+* `1` - APDS-9960 settings
+* `2` - BNO085 settings
+* `3` - CAP1188 settings
+* `4` - VL53L4CX settings
+* `5` - VL53L5CX settings
 
-#### Features
+#### Display settings
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `4`
-* `NEW_VALUE` range: `0` - `1`
-* Default: `0`
-
-List of parameters (`INDEX` value):
-
-* `0` - Enable display
-* `1` - Welcome message on startup
-* `2` - SW/HW version info on startup
-* `3` - Alternate MIDI display
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - `1`
-
-#### Settings
-
-* `SECTION` value: `1`
-* `INDEX` range: `0` - `3`
+* `INDEX` range: `0` - `6`
 * `NEW_VALUE` range: Custom for each parameter
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* `0` - Display controller
-* `1` - Display resolution
-* `2` - MIDI event time
-* `3` - Octave normalization value
-* `4` - I2C address
+* `0` - SW/HW version info on startup
+* `1` - Display controller
+* `2` - Display resolution
+* `3` - MIDI event time
+* `4` - Alternate MIDI display
+* `5` - Octave normalization value
+* `6` - Reserved
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - Display controller:
+* `0` - SW/HW version info on startup: `0` - `1`
+* `1` - Display controller:
   * `0` - Invalid
   * `1` - SSD1306
-* `1` - Display resolution:
+* `2` - Display resolution:
   * `0` - Invalid
   * `1` - 128x64
   * `2` - 128x32
-* `2` - MIDI event time: `1`- `5`
-* `3` - Octave normalization value: `0` - `7F`
-* `4` - I2C address. Valid addresses are:
-  * `0x78`
-  * `0x7A`
+* `3` - MIDI event time
+* `4` - Alternate MIDI display
+* `5` - Octave normalization value
+* `6` - Reserved: `0`
+
+#### APDS-9960 settings
+
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `8`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: proximity/gesture mode `0`, gesture inversion `0`, ambient light `0`, RGB `0`, proximity gain `2`, ambient/RGB gain `1`, lower proximity value `0`, upper proximity value `255`
+
+List of parameters (`INDEX` value):
+
+* `0` - Proximity/gesture mode
+* `1` - Invert left/right gestures
+* `2` - Invert up/down gestures
+* `3` - Enable ambient light output
+* `4` - Enable RGB output
+* `5` - Proximity gain
+* `6` - Ambient/RGB gain
+* `7` - Lower proximity value
+* `8` - Upper proximity value
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Proximity/gesture mode:
+  * `0` - Disabled
+  * `1` - Proximity
+  * `2` - Gesture
+* `1` - Invert left/right gestures: `0` - `1`
+* `2` - Invert up/down gestures: `0` - `1`
+* `3` - Enable ambient light output: `0` - `1`
+* `4` - Enable RGB output: `0` - `1`
+* `5` - Proximity gain:
+  * `0` - 1x
+  * `1` - 2x
+  * `2` - 4x
+  * `3` - 8x
+* `6` - Ambient/RGB gain:
+  * `0` - 1x
+  * `1` - 4x
+  * `2` - 16x
+  * `3` - 64x
+* `7` - Lower proximity value: `0` - `255`
+* `8` - Upper proximity value: `0` - `255`
+
+#### BNO085 settings
+
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `5`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Enable quaternion output
+* `1` - Enable Euler output
+* `2` - Enable gyroscope output
+* `3` - Enable linear acceleration output
+* `4` - Enable gravity output
+* `5` - Smoothing
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Enable quaternion output: `0` - `1`
+* `1` - Enable Euler output: `0` - `1`
+* `2` - Enable gyroscope output: `0` - `1`
+* `3` - Enable linear acceleration output: `0` - `1`
+* `4` - Enable gravity output: `0` - `1`
+* `5` - Smoothing:
+  * `0` - Off
+  * `1` - Light
+  * `2` - Medium
+  * `3` - Heavy
+
+Smoothing applies to gyroscope, linear acceleration, and gravity output. Quaternion and Euler orientation output is sent unsmoothed.
+
+#### CAP1188 settings
+
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `0`
+* `NEW_VALUE` range: `0` - `2`
+* Default: `1`
+
+List of parameters (`INDEX` value):
+
+* `0` - Sensitivity
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Sensitivity:
+  * `0` - Low
+  * `1` - Medium
+  * `2` - High
+
+#### VL53L4CX settings
+
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `6`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: distance mm `0`, distance normalized `0`, smoothing `3`, tracking area `0`, distance mode `0`, distance normalized input min `0`, distance normalized input max `6000`
+
+List of parameters (`INDEX` value):
+
+* `0` - Enable distance mm output
+* `1` - Enable distance normalized output
+* `2` - Smoothing
+* `3` - Tracking area
+* `4` - Distance mode
+* `5` - Distance normalized input min
+* `6` - Distance normalized input max
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Enable distance mm output: `0` - `1`
+* `1` - Enable distance normalized output: `0` - `1`
+* `2` - Smoothing:
+  * `0` - Off
+  * `1` - Light
+  * `2` - Medium
+  * `3` - Heavy
+* `3` - Tracking area:
+  * `0` - Narrow
+  * `1` - Medium
+  * `2` - Wide
+  * `3` - Full
+* `4` - Distance mode:
+  * `0` - Medium
+  * `1` - Long
+* `5` - Distance normalized input min: `0` - `6000`
+* `6` - Distance normalized input max: `0` - `6000`
+
+#### VL53L5CX settings
+
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `8`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: output rate `1`, other values `0`
+
+List of parameters (`INDEX` value):
+
+* `0` - Resolution
+* `1` - Smoothing
+* `2` - Output mode
+* `3` - Distance input min
+* `4` - Distance input max
+* `5` - Invert X
+* `6` - Invert Y
+* `7` - Rotation
+* `8` - Output rate
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Resolution:
+  * `0` - 8x8
+  * `1` - 4x4
+* `1` - Smoothing:
+  * `0` - Off
+  * `1` - Light
+  * `2` - Medium
+  * `3` - Heavy
+* `2` - Output mode:
+  * `0` - Disabled
+  * `1` - Grid
+  * `2` - Nearest
+  * `3` - Centroid
+  * `4` - Presence
+* `3` - Distance input min: `0` - `4000`
+* `4` - Distance input max: `0` - `4000`
+* `5` - Invert X: `0` - `1`
+* `6` - Invert Y: `0` - `1`
+* `7` - Rotation:
+  * `0` - 0 degrees
+  * `1` - 90 degrees
+  * `2` - 180 degrees
+  * `3` - 270 degrees
+* `8` - Output rate:
+  * `0` - Low
+  * `1` - Normal
+  * `2` - High
 
 ### Touchscreen configuration block
 
@@ -1333,9 +1603,9 @@ List of sections (`SECTION` value):
 * `2` - Y position
 * `3` - Width
 * `4` - Height
-* `5` - Screen index of button/icon in on state
-* `6` - Screen index of button/icon in off state
-* `7` - Button changes screen
+* `5` - Screen index of touchscreen component/icon in on state
+* `6` - Screen index of touchscreen component/icon in off state
+* `7` - Touchscreen component changes screen
 * `8` - Screen to switch to
 
 #### Settings
@@ -1350,6 +1620,7 @@ List of parameters (`INDEX` value):
 * `1` - Touchscreen model
 * `2` - Touchscreen brightness
 * `3` - Initial screen
+* `4` - Unused/reserved
 
 Allowed values (`NEW_VALUE` value):
 
@@ -1371,56 +1642,64 @@ Allowed values (`NEW_VALUE` value):
 #### X position
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `400` (set depending on screen resolution)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `NEW_VALUE` range: depends on the configured touchscreen model and active display resolution
 * Default: `0`
+
+This value is stored in the touchscreen coordinate space. Current firmware does not apply one universal SysEx range check for X coordinates because valid values depend on the configured touchscreen/display setup.
 
 #### Y position
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `258` (set depending on screen resolution)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `NEW_VALUE` range: depends on the configured touchscreen model and active display resolution
 * Default: `0`
+
+This value is stored in the touchscreen coordinate space. Current firmware does not apply one universal SysEx range check for Y coordinates because valid values depend on the configured touchscreen/display setup.
 
 #### Width position
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `400` (set depending on screen resolution)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `NEW_VALUE` range: `0` - `1024`
 * Default: `0`
+
+Width uses the same coordinate space as the touchscreen model. Practical values still depend on the configured display resolution.
 
 #### Height position
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
-* `NEW_VALUE` range: `0` - `258` (set depending on screen resolution)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `NEW_VALUE` range: `0` - `600`
 * Default: `0`
 
-#### Screen index of button/icon in on state
+Height uses the same coordinate space as the touchscreen model. Practical values still depend on the configured display resolution.
+
+#### Screen index of touchscreen component/icon in on state
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
 
-#### Screen index of button/icon in off state
+#### Screen index of touchscreen component/icon in off state
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
 
-#### Button changes screen
+#### Touchscreen component changes screen
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
 #### Screen to switch to
 
 * `SECTION` value: `8`
-* `INDEX` range: `0` - `n`  (max number of supported buttons on touchscreen)
+* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
 
@@ -1442,9 +1721,9 @@ Component info messages have similar structure to special requests:
 `MESSAGE_STATUS` is always `1`(`ACK`).
 `SPECIAL_MESSAGE_ID` value: `49`.
 
-`BLOCK` is the block ID of component that is sending MIDI data - button (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
+`BLOCK` is the block ID of component that is sending MIDI data - switch (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
 
-`INDEX` is the component ID. Depending on protocol variant, `INDEX` is either 1 or 2 bytes long.
+`INDEX` is the component ID. Current firmware always uses 2 bytes for `INDEX`.
 
 Unlike all other special messages, this message isn't sent to board - it's received from the board. This message is sent when SysEx configuration is enabled. It's used primarily for identifying component sending MIDI data.
 
@@ -1455,8 +1734,7 @@ User has enabled analog input 1 (index 0).
 
 When user moves potentiometer (default option for analog input), `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled analog input 1 (index 0).
 
-* Component info message / single byte protocol: `F0 00 53 43 01 00 49 03 00 F7`
-* Component info message / two byte protocol: `F0 00 53 43 01 00 49 03 00 00 F7`
+* Component info message: `F0 00 53 43 01 00 49 03 00 00 F7`
 
 This doesn't seem useful at first, but let's take a look at another example:
 
@@ -1466,7 +1744,7 @@ User wants to set CC number for potentiometer 1 (index 0) to 5.
 
 Now, potentiometer sends CC 5. If the board was already enclosed (easy access isn't possible) and user wants to change CC for that potentiometer again, cable from potentiometer would had to be tracked to board. When SysEx is turned on, component info message sends the component ID.
 
-The process is the same for buttons and encoders.
+The process is the same for switches and encoders.
 
 ## Status messages
 
@@ -1587,108 +1865,6 @@ This error is returned when UART peripheral sharing the channel with other UART 
 
 # Configuration examples
 
-## Single byte protocol variant
-
-### GET command
-
-*Note: All `GET` examples assume default board configuration.*
-
-#### Example #1: MIDI ID for analog component 5
-
-User wants to find out MIDI ID for analog component 5.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `0`
-* `WISH`: `GET` (`0`)
-* `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id-lsb-1) (`3`)
-* `INDEX`: `5`
-* `NEW_VALUE`: `0` (unused but required)
-
-* Request: `F0 00 53 43 00 00 00 00 03 03 05 00 F7`
-* Response: `F0 00 53 43 01 00 00 00 03 03 05 00 05 F7`
-
-Like each response, this one is also a copy of the request. If data is requested from the board, the data starts after the copy of the request. In this case MIDI ID for analog component 5 is 5, therefore, last byte (before end byte) is 5.
-
-#### Example #2: Message type for all encoders
-
-User wants to find out message type for all encoders.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: 0
-* `WISH`: `GET` (`0`)
-* `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Encoder](#encoder-configuration-block) (`2`)
-* `SECTION`: [Message type](#message-type-1) (`2`)
-* `INDEX`: 0 (unused but required)
-* `NEW_VALUE`: 0 (unused but required)
-
-* Request: `F0 00 53 43 00 00 00 01 02 02 00 00 F7`
-* Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 F7`
-
-Response returned 8 values for 8 encoders. Since all encoders have default message type set to 7Fh01h (`0`), all 8  values are `0`.
-
-#### Example #3: Notes for all buttons
-
-User wants to get notes for all buttons. Official OpenDeck board supports 96 buttons (64 on digital inputs and 32 on analog). Since there can only be 32 parameters per message, user has two options. First one is to simply send two GET ALL requests, one with `MESSAGE_PART` set to `0`, second with same byte set to `1` and third with `MESSAGE_PART` being `2`. Second option is to set `MESSAGE_PART` byte to special value, `7F`. In that case, board will keep returning messages for selected section until all parameters are sent.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `7F`
-* `WISH`: `GET` (`0`)
-* `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Buttons](#button-configuration-block) (`1`)
-* `SECTION`: [MIDI ID](#midi-id) (`2`)
-* `INDEX`: 0 (unused but required)
-* `NEW_VALUE`: 0 (unused but required)
-
-* Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 F7`
-* Response 1: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F F7`
-* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
-* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
-
-If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
-
-* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 00 F7`
-
-Once this message has been received, the stream of messages is finished.
-
-### SET command
-
-#### Example #1: Turn LED 1 on
-
-User wants to turn LED 1 (index 0) on.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `1`
-* `WISH`: `SET` (`1`)
-* `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [LED color testing](#led-color-testing) (`5`)
-* `INDEX`: `0` (LED 1)
-* `NEW_VALUE`: `1`
-
-`NEW_VALUE` represents LED color. This example assumes that we're trying to turn single-color LED on so any value between 1 and 7 will turn the LED on (see [LED color testing](#led-color-testing)). To turn LED off, value `0` needs to be specified.
-
-* Request: `F0 00 53 43 00 00 01 00 04 05 00 01 F7`
-* Response: `F0 00 53 43 01 00 01 00 04 05 00 01 F7`
-
-#### Example #2: Send program change on button 36
-
-User wants to configure button 36 to send program change event instead of note event.
-
-* `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `1`
-* `WISH`: `SET` (`1`)
-* `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Button](#button-configuration-block) (`1`)
-* `SECTION`: [Message type](#message-type) (`1`)
-* `INDEX`: `4` (index 0 in second message part is button index 32, 4 is 36)
-* `NEW_VALUE`: Program change (`1`)
-
-* Request: `F0 00 53 43 00 01 01 00 01 01 04 01 F7`
-* Response: `F0 00 53 43 01 01 01 00 01 01 04 01 F7`
-
 ## Two byte protocol variant
 
 ### GET command
@@ -1702,11 +1878,11 @@ User wants to configure button 36 to send program change event instead of note e
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id-lsb-1) (`3`)
+* `SECTION`: [MIDI ID](#midi-id-1) (`3`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `0` (unused but required)
-* `NEW_VALUE MSB`: `0` (unused but required)
+* `NEW_VALUE LSB`: `0` (unused but required)
 
 * Request: `F0 00 53 43 00 00 00 00 03 03 00 05 00 00 F7`
 * Response: `F0 00 53 43 01 00 00 00 03 03 00 05 00 00 00 05 F7`
@@ -1727,13 +1903,13 @@ User wants to configure button 36 to send program change event instead of note e
 * Request: `F0 00 53 43 00 00 00 01 02 02 00 00 00 00 F7`
 * Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
 
-#### Example #3: Notes for all buttons
+#### Example #3: MIDI IDs for all switches
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `7F`
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Buttons](#button-configuration-block) (`1`)
+* `BLOCK`: [Switches](#switch-configuration-block) (`1`)
 * `SECTION`: [MIDI ID](#midi-id) (`2`)
 * `INDEX MSB`: 0 (unused but required)
 * `INDEX LSB`: 0 (unused but required)
@@ -1741,9 +1917,6 @@ User wants to configure button 36 to send program change event instead of note e
 * `NEW_VALUE LSB`: 0 (unused but required)
 
 * Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 00 F7`
-
-* Response 2: `F0 00 53 43 00 7F 00 01 01 02 00 00 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F F7`
-* Response 3: `F0 00 53 43 00 7F 00 01 01 02 00 00 40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F F7`
 
 * Response 1: `F0 00 53 43 01 00 00 01 01 02 00 00 00 00 00 00 00 01 00 02 00 03 00 04 00 05 00 06 00 07 00 08 00 09 00 0A 00 0B 00 0C 00 0D 00 0E 00 0F 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 18 00 19 00 1A 00 1B 00 1C 00 1D 00 1E 00 1F F7`
 
@@ -1753,58 +1926,58 @@ User wants to configure button 36 to send program change event instead of note e
 
 If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
 
-* Response 4: `F0 00 53 43 01 7F 00 01 01 02 00 00 00 00 00 00 F7`
+* Response 4: `F0 00 53 43 01 7E 00 01 01 02 00 00 00 00 00 00 F7`
 
 Once this message has been received, the stream of messages is finished.
 
 ### SET command
 
-#### Example #1: Turn LED 1 on
+#### Example #1: Turn output 1 on
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `1`
+* `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [LEDs](#led-configuration-block) (`4`)
-* `SECTION`: [LED color testing](#led-color-testing) (`0`)
-* `INDEX MSB`: `0` (LED 1)
-* `INDEX LSB`: `0` (LED 1)
+* `BLOCK`: [Outputs](#output-configuration-block) (`4`)
+* `SECTION`: [Control type](#control-type) (`5`)
+* `INDEX MSB`: `0` (output 1)
+* `INDEX LSB`: `0` (output 1)
 * `NEW_VALUE MSB`: `0`
-* `NEW_VALUE LSB`: `1`
+* `NEW_VALUE LSB`: `A` (Static / constantly on)
 
-* Request: `F0 00 53 43 00 00 01 00 04 00 00 00 00 01 F7`
-* Response: `F0 00 53 43 01 00 01 00 04 00 00 00 00 01 F7`
+* Request: `F0 00 53 43 00 00 01 00 04 05 00 00 00 0A F7`
+* Response: `F0 00 53 43 01 00 01 00 04 05 00 00 00 0A F7`
 
-#### Example #2: Send program change on button 36
+#### Example #2: Send program change on switch 4
 
-User wants to configure button 36 to send program change event instead of note event.
+User wants to configure switch 4 to send program change event instead of note event.
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `1`
+* `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Button](#button-configuration-block) (`1`)
+* `BLOCK`: [Switch](#switch-configuration-block) (`1`)
 * `SECTION`: [Message type](#message-type) (`1`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `4`
 * `NEW_VALUE MSB`: `1`
 * `NEW_VALUE LSB`: `1`
 
-* Request: `F0 00 53 43 00 01 01 00 01 01 00 04 00 01 F7`
-* Response: `F0 00 53 43 01 01 01 00 01 01 00 04 00 01 F7`
+* Request: `F0 00 53 43 00 00 01 00 01 01 00 04 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 00 01 01 00 04 00 01 F7`
 
 #### Example #3: Set upper CC limit to 4100 for potentiometer 5
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
-* `MESSAGE_PART`: `1`
+* `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [Lower CC limit / LSB](#lower-cc-limit-lsb) (`3`)
+* `SECTION`: [Upper CC limit](#upper-cc-limit) (`7`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `32`
 * `NEW_VALUE LSB`: `4`
 
-* Request: `F0 00 53 43 00 00 01 00 03 03 00 05 32 04 F7`
-* Response: `F0 00 53 43 01 00 01 00 03 03 00 05 32 04 F7`
+* Request: `F0 00 53 43 00 00 01 00 03 07 00 05 20 04 F7`
+* Response: `F0 00 53 43 01 00 01 00 03 07 00 05 20 04 F7`

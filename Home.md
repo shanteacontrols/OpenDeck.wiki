@@ -1,7 +1,27 @@
-OpenDeck is a platform suited both for prototyping and developing custom MIDI controllers with an easy-to-use web configurator. The platform uses class-compliant USB MIDI which makes it compatible with any MIDI software on any OS. The main part of the platform is the board on which various components used to build a MIDI controller can be connected.
+OpenDeck is a platform for building interactive control and sensing devices using MIDI and OSC. From USB MIDI DJ controllers and DAW control surfaces to Ethernet-connected OSC nodes, sensor interfaces and media installations, OpenDeck supports a wide range of hardware projects.
 
-OpenDeck firmware is compatible with [official OpenDeck board](https://www.tindie.com/products/paradajz/opendeck-diy-midi-platform/), as well as various other boards, some of them shown in the picture below.
+This wiki documents supported hardware, configuration options, firmware flashing and advanced integration details.
 
-![](img/boards.jpg)
+## Hardware
 
-To get started with OpenDeck, check the sidebar on the right containing a list of available pages in this wiki.
+- [Supported microcontrollers](Supported-microcontrollers)
+- [Supported boards](Supported-boards)
+- [Supported components](Supported-components)
+- [Recommended components and where to get them](Recommended-components-and-where-to-get-them)
+- [LED indicators](LED-indicators)
+
+## Configuration and usage
+
+- [Configurable features](Configurable-features)
+- [Output control](Output-control)
+- [OSC](OSC)
+- [Presets](Presets)
+- [Timing and latency](Timing-and-latency)
+- [Configuring touchscreens](Configuring-touchscreens)
+- [Firmware update via bootloader](Firmware-update-via-bootloader)
+
+## Advanced
+
+- [SysEx Configuration](SysEx-Configuration)
+- [Building the OpenDeck firmware](Building-the-OpenDeck-firmware)
+- [Creating custom board variant](Creating-custom-board-variant)

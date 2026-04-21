@@ -1,6 +1,6 @@
 All components below have been tested in various controllers and work well.
 
-## Buttons
+## Switches / buttons
 
 * Omron B3W-9002-R1R
   * Notes:
@@ -34,7 +34,7 @@ All components below have been tested in various controllers and work well.
     * No center detent
     * PCB mount
     * Plastic
-    * D shaft 
+    * D shaft
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C2P)
 * Alps RK09D1130C3C
@@ -42,7 +42,7 @@ All components below have been tested in various controllers and work well.
     * With center detent
     * PCB mount
     * Plastic
-    * D shaft 
+    * D shaft
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09D1130C3C)
 * Alps RK09L1140A2U
@@ -50,7 +50,7 @@ All components below have been tested in various controllers and work well.
     * No center detent
     * Panel mount
     * Metal
-    * D shaft 
+    * D shaft
   * Sources:
     * [Mouser](https://hr.mouser.com/ProductDetail/688-RK09L1140A2U)
 

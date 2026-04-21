@@ -1,180 +1,191 @@
-![](img/stm32f4discovery.jpg)
+![](img/boards/discovery_f407g.webp)
 
 - [Quick overview](#quick-overview)
-- [Notes](#notes)
-  * [1](#1)
-  * [2](#2)
 - [Connections](#connections)
-  * [Buttons](#buttons)
+  * [Switches](#switches)
     + [Analog inputs](#analog-inputs)
   * [Rotary encoders](#rotary-encoders)
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
-  * [Single-color LEDs](#single-color-leds)
-  * [RGB LEDs](#rgb-leds)
-  * [Displays](#displays)
+  * [PWM outputs](#pwm-outputs)
+  * [Traffic indicators](#traffic-indicators)
+  * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
+  * [Bootloader switch](#bootloader-switch)
+- [Flashing](#flashing)
+- [Notes](#notes)
 
 ## Quick overview
 
-* Power: Mini USB [[1]](#1)
+* OpenDeck target name: `discovery_f407g`
+* Power: Mini USB
 * MCU: STM32F407VG
-* DIN MIDI: Yes [[2]](#2)
-* LED indicators: Yes
-* Digital inputs: 18
-* Digital outputs: 16
+* MIDI: USB, DIN
+* OSC: No
+* Traffic indicators: 4
+* Digital inputs: 21
+* Outputs: 16 (PWM / level control)
 * Analog inputs: 7
-* Schematic: [Link](https://www.st.com/content/ccc/resource/technical/document/user_manual/70/fe/4a/3f/e7/e1/4f/7d/DM00039084.pdf/files/DM00039084.pdf/jcr:content/translations/en.DM00039084.pdf)
-
-## Notes
-
-### 1
-
-Normally, this board is powered via mini USB connector present on board, while micro USB connector is used only for USB communication. To use only single micro USB for both power and USB communication, PA9 pin should be connected to any 5V pin on board only if OpenDeck firmware is loaded on the board first to avoid damaging the board.
-
-### 2
-
-This board doesn't have DIN MIDI connectors and required additional components so those have to be added to board in order to be used. The following schematic should be used:
-
-![](img/sch_midi_3v.png)
-
-Pinout is listed in [DIN MIDI](#din-midi) section.
+* Board docs: [ST STM32F4 Discovery](https://www.st.com/en/evaluation-tools/stm32f4discovery.html)
+* Buy links:
+  * [Mouser](https://hr.mouser.com/ProductDetail/STMicroelectronics/STM32F407G-DISC1?qs=mKNKSX85ZJejxc9JOGT45A%3D%3D)
+  * [TME](https://www.tme.eu/hr/details/stm32f407g-disc1/startni-setovi-za-sust-stm/stmicroelectronics/)
 
 ## Connections
-  
-### Buttons
 
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 0        | PC5   | GND   | 
-| 1        | PE7   | GND   | 
-| 2        | PE9   | GND   | 
-| 3        | PE11  | GND   | 
-| 4        | PE13  | GND   | 
-| 5        | PE15  | GND   | 
-| 6        | PD9   | GND   | 
-| 7        | PD11  | GND   | 
-| 8        | PE8   | GND   | 
-| 9        | PE10  | GND   | 
-| 10       | PE12  | GND   | 
-| 11       | PE14  | GND   | 
-| 12       | PB12  | GND   | 
-| 13       | PD10  | GND   | 
-| 14       | PC8   | GND   | 
-| 15       | PC6   | GND   | 
-| 16       | PC11  | GND   | 
-| 17       | PA15  | GND   | 
+Pinout to use as an reference to pins in later sections:
+
+![](img/pinouts/discovery_f407g.webp)
+
+### Switches
+
+| Switch # | Pin 1 | Pin 2 |
+|----------|-------|-------|
+| 0        | PC5   | GND   |
+| 1        | PE7   | GND   |
+| 2        | PE15  | GND   |
+| 3        | PC6   | GND   |
+| 4        | PD11  | GND   |
+| 5        | PE8   | GND   |
+| 6        | PE10  | GND   |
+| 7        | PE12  | GND   |
+| 8        | PB12  | GND   |
+| 9        | PD10  | GND   |
+| 10       | PC11  | GND   |
+| 11       | PE4   | GND   |
+| 12       | PE2   | GND   |
+| 13       | PB13  | GND   |
+| 14       | PD7   | GND   |
+| 15       | PD3   | GND   |
+| 16       | PC13  | GND   |
+| 17       | PD6   | GND   |
+| 18       | PD2   | GND   |
+| 19       | PD0   | GND   |
+| 20       | PD1   | GND   |
 
 #### Analog inputs
 
-| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+| Switch # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
-| 18       | PA1   | GND with 10k resistor | 3V    | 
-| 19       | PA2   | GND with 10k resistor | 3V    | 
-| 20       | PA3   | GND with 10k resistor | 3V    | 
-| 21       | PB0   | GND with 10k resistor | 3V    | 
-| 22       | PB1   | GND with 10k resistor | 3V    | 
-| 23       | PC1   | GND with 10k resistor | 3V    | 
-| 24       | PC2   | GND with 10k resistor | 3V    | 
-| 25       | PC4   | GND with 10k resistor | 3V    | 
+| 21       | PA2   | GND with 10k resistor | 3V    |
+| 22       | PA3   | GND with 10k resistor | 3V    |
+| 23       | PB0   | GND with 10k resistor | 3V    |
+| 24       | PB1   | GND with 10k resistor | 3V    |
+| 25       | PC1   | GND with 10k resistor | 3V    |
+| 26       | PC2   | GND with 10k resistor | 3V    |
+| 27       | PC4   | GND with 10k resistor | 3V    |
 
 ### Rotary encoders
 
-| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------|-------|-------|-------| 
-| 0         | PC5   | GND   | PE7    | 
-| 1         | PE9   | GND   | PE11   | 
-| 2         | PE13  | GND   | PE15   | 
-| 3         | PD9   | GND   | PD9    | 
-| 4         | PD11  | GND   | PD11   | 
-| 5         | PE8   | GND   | PE10   | 
-| 6         | PE12  | GND   | PD10   | 
-| 7         | PC8   | GND   | PC6    | 
-| 8         | PC11  | GND   | PA15   | 
+| Encoder # | Pin 1 | Pin 2 | Pin 3 |
+|-----------|-------|-------|-------|
+| 0         | PC5   | GND   | PE7   |
+| 1         | PE15  | GND   | PC6   |
+| 2         | PD11  | GND   | PE8   |
+| 3         | PE10  | GND   | PE12  |
+| 4         | PB12  | GND   | PD10  |
+| 5         | PC11  | GND   | PE4   |
+| 6         | PE2   | GND   | PB13  |
+| 7         | PD7   | GND   | PD3   |
+| 8         | PC13  | GND   | PD6   |
+| 9         | PD2   | GND   | PD0   |
 
 ### Potentiometers
 
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 0               | 3V    | PA2   | GND   | 
-| 1               | 3V    | PA3   | GND   | 
-| 2               | 3V    | PB0   | GND   | 
-| 3               | 3V    | PB1   | GND   | 
-| 4               | 3V    | PC1   | GND   | 
-| 5               | 3V    | PC2   | GND   | 
-| 6               | 3V    | PC4   | GND   | 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 |
+|-----------------|-------|-------|-------|
+| 0               | 3V    | PA2   | GND   |
+| 1               | 3V    | PA3   | GND   |
+| 2               | 3V    | PB0   | GND   |
+| 3               | 3V    | PB1   | GND   |
+| 4               | 3V    | PC1   | GND   |
+| 5               | 3V    | PC2   | GND   |
+| 6               | 3V    | PC4   | GND   |
 
 ### FSRs
 
-| FSR # | Pin 1 | Pin 2 | Pin 2               | 
-|-------|-------|------|----------------------| 
-| 0     | 3V    | PA1  | GND with 1k resistor | 
-| 1     | 3V    | PA2  | GND with 1k resistor | 
-| 2     | 3V    | PA3  | GND with 1k resistor | 
-| 3     | 3V    | PB0  | GND with 1k resistor | 
-| 4     | 3V    | PB1  | GND with 1k resistor | 
-| 5     | 3V    | PC1  | GND with 1k resistor | 
-| 6     | 3V    | PC2  | GND with 1k resistor | 
-| 7     | 3V    | PC4  | GND with 1k resistor | 
+| FSR # | Pin 1 | Pin 2 | Pin 2                |
+|-------|-------|-------|----------------------|
+| 0     | 3V    | PA2   | GND with 1k resistor |
+| 1     | 3V    | PA3   | GND with 1k resistor |
+| 2     | 3V    | PB0   | GND with 1k resistor |
+| 3     | 3V    | PB1   | GND with 1k resistor |
+| 4     | 3V    | PC1   | GND with 1k resistor |
+| 5     | 3V    | PC2   | GND with 1k resistor |
+| 6     | 3V    | PC4   | GND with 1k resistor |
 
-### Single-color LEDs
+### PWM outputs
 
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
+__Note: current-limiting resistors for LEDs are required in order to avoid damage to the board.__
 
-| LED # | Anode | Cathode | 
-|-------|------ |---------| 
-| 0     | PE6   | GND     | 
-| 1     | PE4   | GND     | 
-| 2     | PE2   | GND     | 
-| 3     | PE0   | GND     | 
-| 4     | PB8   | GND     | 
-| 5     | PB4   | GND     | 
-| 6     | PD7   | GND     | 
-| 7     | PD3   | GND     | 
-| 8     | PD1   | GND     | 
-| 9     | PC13  | GND     | 
-| 10    | PE5   | GND     | 
-| 11    | PB7   | GND     | 
-| 12    | PB5   | GND     | 
-| 13    | PD6   | GND     | 
-| 14    | PD2   | GND     | 
-| 15    | PD0   | GND     | 
+| Output # | Anode | Cathode |
+|----------|-------|---------|
+| 0        | PE9   | GND     |
+| 1        | PE11  | GND     |
+| 2        | PE13  | GND     |
+| 3        | PE14  | GND     |
+| 4        | PA15  | GND     |
+| 5        | PA1   | GND     |
+| 6        | PB4   | GND     |
+| 7        | PB5   | GND     |
+| 8        | PB7   | GND     |
+| 9        | PB8   | GND     |
+| 10       | PC8   | GND     |
+| 11       | PE5   | GND     |
+| 12       | PE6   | GND     |
+| 13       | PB14  | GND     |
+| 14       | PB15  | GND     |
+| 15       | PB11  | GND     |
 
-### RGB LEDs
+### Traffic indicators
 
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
+| Indicator | LED |
+|-----------|-----|
+| USB input | LD5 red / PD14 |
+| USB output | LD4 green / PD12 |
+| DIN input | LD6 blue / PD15 |
+| DIN output | LD3 orange / PD13 |
 
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 0          | PE6         | PE4           | PE2          | GND     | 
-| 1          | PE0         | PB8           | PB4          | GND     | 
-| 2          | PD7         | PD3           | PD1          | GND     | 
-| 3          | PC13        | PE5           | PB7          | GND     | 
-| 4          | PB5         | PD6           | PD2          | GND     | 
+### I2C
 
-### Displays
-
-| Signal | Display | Pin         |
-|--------|---------|-------------|
-| Vcc    | Vcc     | +5V         |
-| GND    | GND     | GND         |
-| SDA    | SDA     | PC9         |
-| SCL    | SCL     | PA8         |
+| Signal | Pin |
+|--------|-----|
+| Vcc    | 5V  |
+| GND    | GND |
+| SDA    | PC9 |
+| SCL    | PA8 |
 
 ### DIN MIDI
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#2).
+This board doesn't have DIN MIDI connectors, so they have to be added to the
+board with the corresponding circuitry. Use this schematic:
 
-| MIDI In | MIDI out | 
+![](img/sch_midi_3v.png)
+
+| MIDI In | MIDI out |
 |---------|----------|
-| PB11    | PB10     | 
+| PD9     | PD8      |
 
 ### Touchscreen
 
-| Screen  | Pin  |
-|---------|------|
-| Vcc     | +5V* |
-| GND     | GND  |
-| Rx      | PB10 |
-| Tx      | PB11 |
+| Screen | Pin |
+|--------|-----|
+| Vcc    | 5V  |
+| GND    | GND |
+| Rx     | PD8 |
+| Tx     | PD9 |
+
+### Bootloader switch
+
+Hold OpenDeck switch 0 / `PC5` low while resetting or powering the board to
+enter the OpenDeck bootloader.
+
+## Flashing
+
+To flash this board with the OpenDeck firmware, go to the [OpenDeck configurator](https://config.shanteacontrols.com/#/flash/discovery_f407g) and follow the instructions.
+
+## Notes
+
+DIN MIDI and touchscreen use the same UART pins on this board, so only one of
+them can be enabled at a time.

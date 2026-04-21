@@ -1,21 +1,52 @@
-nRF is a line of MCUs from Nordic Semiconductor, popular due to the integrated Bluetooth radio. OpenDeck currently supports just nRF52840 MCU based on 32-bit ARM architecture. This MCU doesn't have integrated EEPROM - instead, EEPROM emulation is used within their flash memory for storage of various configuration options.
+This page covers the nRF targets supported by OpenDeck.
 
-- [nRF52840](#nrf52840)
-  * [UART pinout](#uart-pinout)
-  * [I2C pinout](#i2c-pinout)
+- [Supported MCUs](#supported-mcus)
+- [Supported OpenDeck targets](#supported-opendeck-targets)
+- [Default peripheral mapping](#default-peripheral-mapping)
+  - [nRF52840](#nrf52840)
+  - [nRF5340](#nrf5340)
 
-## nRF52840
+## Supported MCUs
 
-* 1024kB of Flash memory
-* 256kB of RAM
-* Supported interfaces:
-  * 2 UART channels
-  * 2 I2C channels
+OpenDeck currently supports the following MCUs from this family:
 
-### UART pinout
+* `nRF52840`
+* `nRF5340`
 
-UART pins can be assigned to any available pin on MCU.
+## Supported OpenDeck targets
 
-### I2C pinout
+| Board | MCU | Zephyr board | OpenDeck target | MIDI | OSC |
+|-------|-----|--------------|-----------------|------|-----|
+| Arduino Nano 33 BLE | `nRF52840` | `arduino_nano_33_ble/nrf52840` | `arduino_nano_33_ble` | USB, DIN, BLE | No |
+| nRF52840 DK | `nRF52840` | `nrf52840dk/nrf52840` | `nrf52840dk` | USB, DIN, BLE | No |
+| nRF5340 DK | `nRF5340` | `nrf5340dk/nrf5340/cpuapp` | `nrf5340dk` | USB, DIN, BLE | No |
 
-I2C pins can be assigned to any available pin on MCU.
+## Default peripheral mapping
+
+The `Default pins` column lists current default pin assignments for
+enabled peripherals in `boards/zephyr` layer.
+
+### `nRF52840`
+
+#### `arduino_nano_33_ble/nrf52840`
+
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `uart0` | `TX=P1.03` (`D0`), `RX=P1.10` (`D1`) | Any pin |
+| I2C | `i2c0` | `SDA=P0.31` (`A4`), `SCL=P0.02` (`A5`) | Any pin |
+
+#### `nrf52840dk/nrf52840`
+
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `uart1` | `TX=P1.2`, `RX=P1.1` | Any pin |
+| I2C | `i2c0` | `SDA=P0.26`, `SCL=P0.27` | Any pin |
+
+### `nRF5340`
+
+#### `nrf5340dk/nrf5340/cpuapp`
+
+| Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
+|------------|--------------|----------|-------------|
+| UART | `uart2` | `TX=P1.01`, `RX=P1.00` | Any pin |
+| I2C | `i2c1` | `SDA=P1.02`, `SCL=P1.03` | Any pin |

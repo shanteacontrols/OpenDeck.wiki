@@ -1,51 +1,51 @@
-![](img/pico.png)
+![](img/boards/pico.webp)
 
 - [Quick overview](#quick-overview)
-- [Notes](#notes)
-  * [1](#1)
 - [Connections](#connections)
-  * [Buttons](#buttons)
+  * [Switches](#switches)
     + [Analog inputs](#analog-inputs)
   * [Rotary encoders](#rotary-encoders)
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
-  * [Single-color LEDs](#single-color-leds)
-  * [RGB LEDs](#rgb-leds)
-  * [Displays](#displays)
+  * [PWM outputs](#pwm-outputs)
+  * [Traffic indicators](#traffic-indicators)
+  * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
   * [Touchscreen](#touchscreen)
+  * [Bootloader switch](#bootloader-switch)
+- [Flashing](#flashing)
 
 ## Quick overview
 
+* OpenDeck target name: `pico`
 * Power: Micro USB
 * MCU: RP2040
-* DIN MIDI: Yes [[1]](#1)
-* LED indicators: No
+* MIDI: USB, DIN
+* OSC: No
+* Traffic indicators: 1
 * Digital inputs: 10
-* Digital outputs: 7
+* Outputs: 7 (PWM / level control)
 * Analog inputs: 3
-* Schematic: [Link](https://datasheets.raspberrypi.com/pico/RPi-Pico-R3-PUBLIC-20200119.zip)
-
-## Notes
-
-### 1
-
-This board doesn't have DIN MIDI connectors and required additional components so those have to be added to board in order to be used. The following schematic should be used:
-
-![](img/sch_midi_3v.png)
-
-Pinout is listed in [DIN MIDI](#din-midi) section.
+* Board docs: [Raspberry Pi Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+* Buy links:
+  * [Adafruit](https://www.adafruit.com/product/4864)
+  * [Mouser](https://hr.mouser.com/ProductDetail/Raspberry-Pi/SC0915?qs=T%252BzbugeAwjgnLi4azxXVFA%3D%3D)
+  * [TME](https://www.tme.eu/hr/details/sc0915/raspberry-pi-ugradeni-sustavi/raspberry-pi/raspberry-pi-pico/)
 
 ## Connections
-  
-### Buttons
 
-| Button # | Pin 1 | Pin 2 | 
-|----------|-------|-------| 
-| 0        | GP2   | GND   | 
-| 1        | GP3   | GND   | 
-| 2        | GP6   | GND   | 
-| 3        | GP7   | GND   | 
+Pinout to use as an reference to pins in later sections:
+
+![](img/pinouts/pico.webp)
+
+### Switches
+
+| Switch # | Pin 1 | Pin 2 |
+|----------|-------|-------|
+| 0        | GP2   | GND   |
+| 1        | GP3   | GND   |
+| 2        | GP6   | GND   |
+| 3        | GP7   | GND   |
 | 4        | GP8   | GND   |
 | 5        | GP9   | GND   |
 | 6        | GP10  | GND   |
@@ -55,84 +55,95 @@ Pinout is listed in [DIN MIDI](#din-midi) section.
 
 #### Analog inputs
 
-| Button # | Pin 1 | Pin 1                 | Pin 2 | 
+| Switch # | Pin 1 | Pin 1                 | Pin 2 |
 |----------|-------|-----------------------|-------|
-| 10       | GP26  | GND with 10k resistor | 3V    | 
-| 11       | GP27  | GND with 10k resistor | 3V    | 
+| 10       | GP26  | GND with 10k resistor | 3V    |
+| 11       | GP27  | GND with 10k resistor | 3V    |
 | 12       | GP28  | GND with 10k resistor | 3V    |
 
 ### Rotary encoders
 
-| Encoder # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------|-------|-------|-------| 
-| 0         | GP2   | GND   | GP3   | 
-| 1         | GP6   | GND   | GP7   | 
-| 2         | GP8   | GND   | GP9   | 
-| 3         | GP10  | GND   | GP11  | 
-| 4         | GP12  | GND   | GP13  | 
+| Encoder # | Pin 1 | Pin 2 | Pin 3 |
+|-----------|-------|-------|-------|
+| 0         | GP2   | GND   | GP3   |
+| 1         | GP6   | GND   | GP7   |
+| 2         | GP8   | GND   | GP9   |
+| 3         | GP10  | GND   | GP11  |
+| 4         | GP12  | GND   | GP13  |
 
 ### Potentiometers
 
-| Potentiometer # | Pin 1 | Pin 2 | Pin 3 | 
-|-----------------|-------|-------|-------| 
-| 0               | 3V    | GP26  | GND   | 
-| 1               | 3V    | GP27  | GND   | 
-| 2               | 3V    | GP28  | GND   | 
+| Potentiometer # | Pin 1 | Pin 2 | Pin 3 |
+|-----------------|-------|-------|-------|
+| 0               | 3V    | GP26  | GND   |
+| 1               | 3V    | GP27  | GND   |
+| 2               | 3V    | GP28  | GND   |
 
 ### FSRs
 
-| FSR # | Pin 1 | Pin 2 | Pin 2               | 
-|-------|-------|------|----------------------| 
-| 0     | 3V    | GP26 | GND with 1k resistor | 
-| 1     | 3V    | GP27 | GND with 1k resistor | 
-| 2     | 3V    | GP28 | GND with 1k resistor |
+| FSR # | Pin 1 | Pin 2 | Pin 2                |
+|-------|-------|-------|----------------------|
+| 0     | 3V    | GP26  | GND with 1k resistor |
+| 1     | 3V    | GP27  | GND with 1k resistor |
+| 2     | 3V    | GP28  | GND with 1k resistor |
 
-### Single-color LEDs
+### PWM outputs
 
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
+__Note: current-limiting resistors for LEDs are required in order to avoid damage to the board.__
 
-| LED # | Anode | Cathode | 
-|-------|------ |---------| 
-| 0     | GP14  | GND     | 
-| 1     | GP15  | GND     | 
-| 2     | GP22  | GND     | 
-| 3     | GP21  | GND     | 
-| 4     | GP20  | GND     | 
-| 5     | GP19  | GND     | 
-| 6     | GP18  | GND     | 
+| Output # | Anode | Cathode |
+|----------|-------|---------|
+| 0        | GP14  | GND     |
+| 1        | GP15  | GND     |
+| 2        | GP22  | GND     |
+| 3        | GP21  | GND     |
+| 4        | GP20  | GND     |
+| 5        | GP19  | GND     |
+| 6        | GP18  | GND     |
 
-### RGB LEDs
+### Traffic indicators
 
-__Note: current-limiting resistors are required in order to avoid damage to the board.__
+| Indicator | LED |
+|-----------|-----|
+| USB input | GP25 |
+| USB output | GP25 |
+| DIN input | GP25 |
+| DIN output | GP25 |
 
-| RGB LED #  | Anode (Red) | Anode (Green) | Anode (Blue) | Cathode | 
-|------------|-------------|---------------|--------------|---------| 
-| 0          | GP14        | GP15          | GP22         | GND     | 
-| 1          | GP21        | GP20          | GP19         | GND     | 
+### I2C
 
-
-### Displays
-
-| Signal | Display | Pin         |
-|--------|---------|-------------|
-| Vcc    | Vcc     | +3V         |
-| GND    | GND     | GND         |
-| SDA    | SDA     | GP16        |
-| SCL    | SCL     | GP17        |
+| Signal | Pin |
+|--------|-----|
+| Vcc    | 3V  |
+| GND    | GND |
+| SDA    | GP16 |
+| SCL    | GP17 |
 
 ### DIN MIDI
 
-This board doesn't have DIN MIDI connectors so they have to be added to the board with corresponding circuitry. Schematic is available [here](#1).
+This board doesn't have DIN MIDI connectors, so they have to be added to the
+board with the corresponding circuitry. Use this schematic:
 
-| MIDI In | MIDI out | 
+![](img/sch_midi_3v.png)
+
+| MIDI In | MIDI out |
 |---------|----------|
-| GP1     | GP0      | 
+| GP1     | GP0      |
 
 ### Touchscreen
 
-| Screen  | Pin  |
-|---------|------|
-| Vcc     | +5V* |
-| GND     | GND  |
-| Rx      | GP5  |
-| Tx      | GP4  |
+| Screen | Pin |
+|--------|-----|
+| Vcc    | 5V  |
+| GND    | GND |
+| Rx     | GP5 |
+| Tx     | GP4 |
+
+### Bootloader switch
+
+Hold OpenDeck switch 0 / `GP2` low while resetting or powering the board to
+enter the OpenDeck bootloader.
+
+## Flashing
+
+To flash this board with the OpenDeck firmware, go to the [OpenDeck configurator](https://config.shanteacontrols.com/#/flash/pico) and follow the instructions.

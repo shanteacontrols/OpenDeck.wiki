@@ -1,89 +1,152 @@
-This document will explain how to build the OpenDeck firmware.
+This page describes the current OpenDeck firmware build flow.
 
 - [Prerequisites](#prerequisites)
-- [Cloning the OpenDeck repository](#cloning-the-opendeck-repository)
-- [Starting the development environment](#starting-the-development-environment)
-- [Building the firmware](#building-the-firmware)
+- [Cloning the Repository](#cloning-the-repository)
+- [Starting the Development Environment](#starting-the-development-environment)
+- [Selecting a Target](#selecting-a-target)
+- [Building the Firmware](#building-the-firmware)
+- [Build Outputs](#build-outputs)
 
 ## Prerequisites
 
-The only officially supported operating systems are Ubuntu 22.04 and 24.04. Most likely any other Linux distribution will work as long as the following packages are installed:
+The officially supported host environments are Ubuntu 22.04 and 24.04 with:
 
 * `docker-ce`
-* [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/setup/linux) with [Remote Development extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack).
+* [Visual Studio Code](https://code.visualstudio.com/docs/setup/linux)
+* the [Remote Development extension pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack)
 
-Also ensure that your user account is in `docker` group so that `docker` command can be executed without root privileges. [This guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-22-04) can be followed for Ubuntu 22.04.
+Also ensure that your user account is in the `docker` group so that Docker commands can run without `sudo`.
 
-# Cloning the OpenDeck repository
+## Cloning the Repository
 
-Start by cloning the OpenDeck repository:
+Clone the repository:
 
-    git clone https://github.com/shanteacontrols/OpenDeck.git
-
-# Starting the development environment
-
-From the root repository directory, execute the following:
-
-    code .
-
-This will open the repository in VSCode. Once it opens, it will prompt that you reopen the repository inside the Docker container. Make sure to select `Reopen in Container` option. This will start the procedure of downloading the Docker image.
-
-# Building the firmware
-
-The firmware can be compiled for several targets. To see which targets are available, open `config/target` directory in root directory of repository.
-
-The following syntax must be used:
-
-    make TARGET=<target>
-
-To compile the firmware for Arduino Mega2560 as an example, make sure the current directory is `OpenDeck` (root directory of the repository). Next, run the following command in VSCode terminal:
-
-    make TARGET=mega2560
-
-If the command ran successfully, output should look like the following:
-
-```
-ubuntu@opendeck ~/workspace/OpenDeck master
-> make TARGET=mega2560
-Generating CMake files
-Generating configuration for MCU: atmega2560
-Generating project-specific configuration for MCU: atmega2560
-Generating configuration for target: mega2560
-Generating HW test config...
--- The C compiler identification is GNU 7.3.0
--- The CXX compiler identification is GNU 7.3.0
--- Detecting C compiler ABI info
--- Detecting C compiler ABI info - done
--- Check for working C compiler: /opendeck-deps/arduino/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc - skipped
--- Detecting C compile features
--- Detecting C compile features - done
--- Detecting CXX compiler ABI info
--- Detecting CXX compiler ABI info - done
--- Check for working CXX compiler: /opendeck-deps/arduino/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-g++ - skipped
--- Detecting CXX compile features
--- Detecting CXX compile features - done
--- The ASM compiler identification is GNU
--- Found assembler: /opendeck-deps/arduino/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin/avr-gcc
--- Configuring done (3.4s)
--- Generating done (0.0s)
--- Build files have been written to: /home/ubuntu/workspace/OpenDeck/build/mega2560/release
-[91/92] Linking CXX executable application.elf
-Memory region         Used Size  Region Size  %age Used
-            text:       70236 B       256 KB     26.79%
-            data:        5065 B      65024 B      7.79%
-          eeprom:          0 GB        64 KB      0.00%
-            fuse:          0 GB          3 B      0.00%
-            lock:          0 GB         1 KB      0.00%
-       signature:          0 GB         1 KB      0.00%
- user_signatures:          0 GB         1 KB      0.00%
-Converting elf file to hex
-Appending firmware metadata to hex file
-Adding firmware CRC at the end of application flash
-Converting hex file to bin
-[92/92] Generating merged.hex, merged.bin
--- Merging all firmware binary files into a single hex file
--- Appending: /home/ubuntu/workspace/OpenDeck/build/mega2560/release/application.elf.hex
--- Converting merged hex file to bin
+```sh
+git clone https://github.com/shanteacontrols/OpenDeck.git
+cd OpenDeck
 ```
 
-Build process creates binaries in `build` directory. For instructions on how to flash compiled binary to the board, follow [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Flashing-the-OpenDeck-firmware).
+## Starting the Development Environment
+
+From the repository root, run:
+
+```sh
+code .
+```
+
+VSCode will offer to reopen the repository in the devcontainer. Choose `Reopen in Container`.
+
+The devcontainer is the supported build environment and contains the Zephyr toolchain plus the extra tools used by this repository.
+
+## Selecting a Target
+
+OpenDeck firmware is built for an OpenDeck `TARGET`.
+
+Targets are defined under:
+
+```text
+app/boards/opendeck/
+```
+
+Examples of current targets include:
+
+* `pico`
+* `pico2`
+* `discovery_f407g`
+* `blackpill411`
+* `nrf52840dk`
+* `nrf5340dk`
+* `opendeck31`
+* `lilygo_t_eth_elite`
+
+Each target selects:
+
+* the OpenDeck hardware topology from `app/boards/opendeck/<target>/`
+* the underlying Zephyr board layer declared by that target's `firmware.overlay`
+
+More details on this split are documented in [app/boards/README.md](https://github.com/shanteacontrols/OpenDeck/blob/main/app/boards/README.md).
+
+## Building the Firmware
+
+From the repository root inside the devcontainer, run:
+
+```sh
+make TARGET=<target>
+```
+
+Example:
+
+```sh
+make TARGET=pico
+```
+
+This build uses Zephyr sysbuild and produces:
+
+* the main OpenDeck application image
+* the OpenDeck bootloader image
+* a signed application image
+* merged `hex` and `bin` release artifacts
+* merged `uf2` artifacts on UF2-capable targets
+* a wrapped `dfu.bin` application payload for bootloader-based firmware updates
+
+If the build succeeds, the resulting files are placed under the target-specific build directory described below.
+
+## Build Outputs
+
+Build artifacts are generated under:
+
+```text
+build/app/<preset>/<build-type>/<target>/
+```
+
+For normal release builds this is usually:
+
+```text
+build/app/default/release/<target>/
+```
+
+`default` is the build preset and `release` is the default build type. If you
+explicitly switch either one, the corresponding path component changes.
+
+OpenDeck first builds the raw Zephyr application, then lets MCUboot signing
+produce the application image used for updates. MCUboot remains responsible for
+validating the signed image before it is started. The OpenDeck `dfu.bin` wrapper
+adds a small OpenDeck DFU header and footer around that signed payload so the
+application and bootloader can reject packages for the wrong target or malformed
+transfers before writing them.
+
+Important outputs are:
+
+* `merged.hex`
+  * merged bootloader + signed application image
+* `merged.bin`
+  * binary form of the merged bootloader + signed application image
+* `merged.uf2`
+  * merged bootloader + signed application image in UF2 form, generated on UF2-capable targets
+* `app/zephyr/zephyr.signed.bin`
+  * signed application binary used as the DFU payload
+* `app/dfu.bin`
+  * contains a DFU header, `app/zephyr/zephyr.signed.bin`, and a DFU footer
+
+Raw Zephyr outputs inside nested image directories are intermediate artifacts.
+For example, `app/zephyr/zephyr.bin` is the raw application image without the
+MCUboot signature used by the update flow.
+
+If you want to collect release artifacts from multiple targets into one directory, use:
+
+```sh
+./scripts/copy_release_binaries.sh
+```
+
+That helper copies the available merged outputs and `dfu.bin` payloads into a
+flat `release/` directory:
+
+* `<target>.hex`
+* `<target>.bin`
+* `<target>.uf2`, when a merged UF2 image exists
+* `<target>.dfu.bin`
+
+UF2 release files are copied only from `merged.uf2`; raw Zephyr UF2 outputs are
+not copied because they do not represent the full OpenDeck release image.
+
+For instructions on flashing the generated firmware to a board, see the relevant flashing page in the wiki.

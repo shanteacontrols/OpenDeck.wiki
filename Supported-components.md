@@ -1,49 +1,49 @@
 This page lists all possible components which are currently supported by the OpenDeck firmware. Depending on the board variant, some of the listed components may or may not be supported.
 
-- [Buttons](#buttons)
-  * [Using buttons on analog inputs](#using-buttons-on-analog-inputs)
+- [Switches](#switches)
+  * [Using switches on analog inputs](#using-switches-on-analog-inputs)
 - [Rotary encoders](#rotary-encoders)
 - [Potentiometers](#potentiometers)
 - [FSRs](#fsrs)
-- [Single-color LEDs](#single-color-leds)
-- [RGB LEDs](#rgb-leds)
+- [Digital outputs](#digital-outputs)
 - [Displays](#displays)
+- [Sensors](#sensors)
 - [DIN MIDI](#din-midi)
 - [Touchscreen](#touchscreen)
 
-## Buttons
+## Switches
 
-Button is a very simple device which has only two states: on or off. Two of the most common types of switches are momentary and sliding. Momentary is in "on" state while button is pressed. Upon release, state becomes "off". Sliding or "latching" will stay in same state until it's pressed or moved again. Note that momentary buttons can be configured to act as latching ones using Web interface (or raw SysEx).
+A switch is a very simple device which has only two states: on or off. Two of the most common types are momentary push buttons and sliding/toggle switches. A momentary switch is in the "on" state while it is pressed. Upon release, the state becomes "off". A sliding or "latching" switch stays in the same state until it is pressed or moved again. Note that momentary switches can be configured to act as latching ones using the Web interface (or raw SysEx).
 
 ![](img/tactile_switch.png)
 
-Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides. Note that button pins are interchangeable and can be connected in any order.
+Momentary switches usually have two or four pins. In four-pin configuration, two pins close to each other are actually duplicates, so there are really only two pins. When connecting, use any two pins from opposite sides. Note that switch pins are interchangeable and can be connected in any order.
 
 ![](img/slide_switch.jpg)
 
-Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, button will have different state when in left or right position.
+Slide switches usually have 3 pins. Only two pins should be connected: middle and any pin from edge. Depending on which border pin is connected, the switch will have different state when in left or right position.
 
-### Using buttons on analog inputs
+### Using switches on analog inputs
 
-Additional buttons on all boards with OpenDeck firmware can be connected to analog inputs. Note that analog input has to be configured as digital input in Web interface (or via raw SysEx) in order to connect button to it. Button pin connected to signal pin should be also connected to GND via 10k resistor to avoid jumping of values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
+Additional switches on all boards with OpenDeck firmware can be connected to analog inputs. Note that an analog input has to be configured as a switch in the Web interface (or via raw SysEx) in order to use it this way. The switch pin connected to the signal pin should also be connected to GND through a 10k resistor to avoid jumping values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
 
 ![](img/button_to_analog_input.png)
 
 ## Rotary encoders
 
-Rotary encoder is a device which converts motion into a certain code (usually [Gray code](https://en.wikipedia.org/wiki/Gray_code)). Rotary encoder outputs two signals, called A and B. Those signals are 90 degree out of phase. This is called [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, encoder acts like two buttons with rapid state-switching, so in order to connect encoders on OpenDeck boards, digital inputs are used. Note that encoders, unlike buttons, cannot be connected to analog inputs. Encoder also must be enabled using Web interface (or via raw SysEx). Two inputs are needed to connect single encoder. Rotary encoder has three pins: A and B (left and right or 1 and 3) and ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed - the only thing that changes in that case is the direction of the encoder. 
+A rotary encoder is a device which converts motion into a certain code, usually [Gray code](https://en.wikipedia.org/wiki/Gray_code). A rotary encoder outputs two signals, called A and B. Those signals are 90 degrees out of phase. This is called a [quadrature signal](http://www.robotoid.com/appnotes/images/quad-encoding-waveform.png). Basically, an encoder acts like two switches with rapid state switching, so digital inputs are used to connect encoders on OpenDeck boards. Note that encoders, unlike switches, cannot be connected to analog inputs. The encoder must also be enabled using the Web interface (or via raw SysEx). Two inputs are needed to connect a single encoder. A rotary encoder has three pins: A and B (left and right or 1 and 3) and a ground connection in the middle (pin 2). Note that pins 1 and 3 can be reversed; the only thing that changes in that case is the direction of the encoder.
 
 ![](img/rotary_encoder.jpg)
 
 ## Potentiometers
 
-Potentiometer is a variable resistor. Depending on its position, resistance across potentiometer terminals changes which forms voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometer.
+A potentiometer is a variable resistor. Depending on its position, the resistance across the potentiometer terminals changes, which forms a voltage divider. Two of the most common potentiometer types are rotary and sliding potentiometers.
 
 ![](img/rotary_potentiometer.jpg)
 
 ![](img/slide_potentiometer.jpg)
 
-Potentiometer has three pins. On rotary potentiometers, left and right pin need to be connected to positive voltage source and ground. Those connections can be reversed, but potentiometer will change direction in that case. Middle pin is the signal. On sliding and other kinds of potentiometers, refer to datasheet to find the pinout. Recommended resistance for potentiometers on OpenDeck boards is 10k. Note that any analog input must first be enabled via Web interface (or via raw SysEx) because they are all disabled by default. Make sure that all analog inputs which don't have anything connected to them are disabled in order to avoid the board sending lots of junk values due to the floating state of unconnected input.
+A potentiometer has three pins. On rotary potentiometers, the left and right pins need to be connected to a positive voltage source and ground. Those connections can be reversed, but the potentiometer direction changes in that case. The middle pin is the signal. On sliding and other kinds of potentiometers, refer to the datasheet to find the pinout. The recommended resistance for potentiometers on OpenDeck boards is 10k. Note that any analog input must first be enabled via the Web interface (or via raw SysEx) because they are all disabled by default. Make sure that all analog inputs which do not have anything connected to them are disabled in order to avoid the board sending lots of junk values due to the floating state of an unconnected input.
 
 ## FSRs
 
@@ -51,24 +51,18 @@ FSR stands for Force Sensitive Resistor. It is a special kind of resistor which 
 
 ![](img/fsr.jpg)
 
-While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to FSR type in Web interface (or via raw SysEx). In that case, FSR will act as a button, with velocity being initial pressure on FSR.
-FSR requires 1k resistor connected between ground and signal pin, the same way as [button connected to analog input](img/button_to_analog_input.png). While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
+While FSR can be used as standard potentiometer, it is recommended to set analog input on which FSR is connected to FSR type in Web interface (or via raw SysEx). In that case, FSR will act as a pressure-sensitive note source, with velocity being initial pressure on FSR.
+FSR requires 1k resistor connected between ground and signal pin, the same way as [switch connected to analog input](img/button_to_analog_input.png). While not necessary, it is also recommended to connect external 10nF capacitor between FSR signal and ground for increased stability.
 
-## Single-color LEDs
+## Digital outputs
 
-Single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
+Digital outputs are outputs controlled by OpenDeck. They are commonly used with single-color LEDs, but can also drive other output hardware if the board electronics are suitable for the connected load. On the hardware not supporting PWM, any level above `0%` is treated as on.
+
+A single-color LED is a simple component which emits light when voltage is applied through anode and cathode.
 
 ![](img/led.jpg)
 
 Anode is usually longer of the two LED pins and cathode is shorter leg. All LED colors are supported.
-
-## RGB LEDs
-
-RGB LED is a combination of three LEDs. Different combinations of three colors are used to produce a new color. In order to use RGB LED, it must first be [enabled using software](https://github.com/shanteacontrols/OpenDeck/wiki/SysEx-Configuration#rgb-enable-or-disable). Note that RGB LEDs come in two configurations: one is common cathode and other is common anode. OpenDeck board supports only common cathode LEDs. In common cathode configuration, the longest LED pin connects to ground, while other three connect to positive voltage source. 
-
-![](img/rgb_led.jpg)
-
-RGB LEDs have four pins.
 
 ## Displays
 
@@ -84,12 +78,67 @@ OpenDeck firmware currently supports the following OLED displays via I2C interfa
 
 Note that only one display can be connected at the time.
 
+## Sensors
+
+OpenDeck firmware supports various I2C sensors for OSC output. Sensor
+support is intended for network-enabled boards where OSC is available.
+Each sensor connects to the I2C pins. For pinouts refer to the specific
+board in this wiki.
+
+### APDS-9960
+
+APDS-9960 is a proximity, ambient light, RGB color, and gesture sensor.
+
+Supported OSC outputs:
+
+* Proximity
+* Ambient light
+* RGB
+* Gesture
+
+### BNO085
+
+BNO085 is a 9-DOF IMU with on-chip sensor fusion.
+
+Supported OSC outputs:
+
+* Quaternion
+* Euler angles
+* Gyroscope
+* Linear acceleration
+* Gravity
+
+### CAP1188
+
+CAP1188 is an 8-channel capacitive touch sensor. OpenDeck publishes each touch
+input as an OSC on/off state.
+
+### VL53L4CX
+
+VL53L4CX is a single-zone time-of-flight distance sensor.
+
+Supported OSC outputs:
+
+* Raw distance in millimeters
+* Calibrated normalized distance
+
+### VL53L5CX
+
+VL53L5CX is a multi-zone time-of-flight distance sensor. OpenDeck supports both
+4x4 and 8x8 ranging modes.
+
+Supported OSC outputs:
+
+* Distance grid rows
+* Nearest zone
+* Centroid
+* Presence
+
 ## DIN MIDI
 
 DIN MIDI uses a classic 5-pin round DIN connector. Many musical instruments feature the connector.
 
 ![](img/din_midi.jpg)
-
 
 ## Touchscreen
 
