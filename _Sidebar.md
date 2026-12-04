@@ -58,7 +58,8 @@
 
 **Configuration and usage**
 * [Configurable features](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features)
-* [Output control](https://github.com/shanteacontrols/OpenDeck/wiki/Output-control)
+* [Basic output control](https://github.com/shanteacontrols/OpenDeck/wiki/Basic-output-control)
+* [LED strips](https://github.com/shanteacontrols/OpenDeck/wiki/LED-strips)
 * [OSC](https://github.com/shanteacontrols/OpenDeck/wiki/OSC)
 * [Presets](https://github.com/shanteacontrols/OpenDeck/wiki/Presets)
 * [Timing and latency](https://github.com/shanteacontrols/OpenDeck/wiki/Timing-and-latency)

@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -94,12 +95,14 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 |----------|-------|---------|
 | 0        | PA8   | GND     |
 | 1        | PA15  | GND     |
-| 2        | PB3   | GND     |
+| 2        | PB7   | GND     |
 | 3        | PB4   | GND     |
-| 4        | PB5   | GND     |
+| 4        | PB10  | GND     |
 | 5        | PB6   | GND     |
-| 6        | PB7   | GND     |
-| 7        | PB10  | GND     |
+
+### LED strip
+
+LED strip on this target is not supported due to lack of RAM.
 
 ### Traffic indicators
 

@@ -24,9 +24,10 @@ is required for the target to build.
   - [Metadata](#metadata)
 - [Component Nodes](#component-nodes)
   - [Switches](#switches)
-  - [Outputs](#outputs)
+  - [Basic outputs](#basic-outputs)
+  - [LED strips](#led-strips)
   - [Analog Inputs](#analog-inputs)
-  - [DIN MIDI](#din-midi)
+  - [Transports](#transports)
   - [I2C Bus](#i2c-bus)
   - [Touchscreen](#touchscreen)
   - [Traffic Indicators](#traffic-indicators)
@@ -80,7 +81,7 @@ The matching board layer handles the low-level MCU/board setup needed to host th
 * pinctrl groups and low-level peripheral setup
 * board-level Kconfig shared by all targets using that Zephyr board
 
-For the full board-layer layout, see [app/boards/README.md](https://github.com/shanteacontrols/OpenDeck/blob/main/app/boards/README.md).
+For the full board-layer layout, see [app/boards/README.md](https://github.com/shanteacontrols/OpenDeck/blob/master/app/boards/README.md).
 
 So in practice, you mostly describe parts of the target inside `firmware.overlay`
 using blocks such as `opendeck-switches { ... }` or `opendeck-outputs { ... }`.
@@ -328,7 +329,7 @@ overlay depend on the selected board layer.
 
 Examples from this repository:
 
-* RP2040-based targets such as `pico2` and `opendeck31` use `&gpio0`:
+* RP2040-based targets such as `pico` and `opendeck31` use `&gpio0`:
 
 ```dts
 native-gpios =
@@ -624,7 +625,7 @@ Possible keys for `opendeck,switches`:
   * enable encoder support derived from the switch topology
   * each encoder uses two switch inputs
 * `index-remap`
-  * optional physical-to-logical switch remap table
+  * optional logical-to-physical switch remap table
 
 ### Native switches
 
@@ -653,10 +654,10 @@ native-gpios =
 
 If the hardware already has external pull-ups, simply omit `GPIO_PULL_UP`.
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
-* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/bergamot))
+* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/bergamot))
 * `blackpill411`
 * `discovery_f407g`
 * `grand_central_m4`
@@ -666,7 +667,7 @@ Targets using this:
 * `nucleo_h753zi`
 * `pico`
 * `pico2`
-* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/rooibos))
+* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/rooibos))
 * `teensy4`
 * `teensy41`
 * `ws_core405r`
@@ -686,9 +687,9 @@ opendeck_switches: opendeck-switches {
 };
 ```
 
-Targets using this:
+Example targets:
 
-* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/dubfocus))
+* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/dubfocus))
 
 ### Matrix switches
 
@@ -728,17 +729,17 @@ encoders;
 
 Targets using matrix switches with native rows:
 
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 
 Targets using matrix switches with shift-register rows:
 
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 
-## Outputs
+## Basic outputs
 
-Outputs are described with `opendeck,outputs`.
+Basic outputs are described with `opendeck,outputs`.
 
 Supported modes are:
 
@@ -751,7 +752,7 @@ Supported modes are:
 Possible keys for `opendeck,outputs`:
 
 * `mode`
-  * one of `native`, `shift-register`, `matrix`, `max7219`
+  * one of `native`, `pwm`, `shift-register`, `matrix`, `max7219`
 * `native-gpios`
   * direct GPIO outputs for native output topology
 * `pwms`
@@ -775,7 +776,7 @@ Possible keys for `opendeck,outputs`:
 * `drivers`
   * number of MAX7219 drivers
 * `index-remap`
-  * optional physical-to-logical output remap table
+  * optional logical-to-physical output remap table
 
 ### Native outputs
 
@@ -797,7 +798,7 @@ native-gpios =
     <&gpio0 15 GPIO_ACTIVE_LOW>;
 ```
 
-Targets using this:
+Example targets:
 
 * `teensy4`
 * `teensy41`
@@ -826,7 +827,7 @@ with alternate-function pinmuxing, that usually means defining reusable pinctrl
 groups in the board layer and enabling the specific PWM controller used by the
 target in `app/boards/opendeck/<target>/firmware.overlay`.
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `blackpill411`
@@ -906,9 +907,9 @@ opendeck_outputs: opendeck-outputs {
 };
 ```
 
-Targets using this:
+Example targets:
 
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 
 ### MAX7219 outputs
 
@@ -923,14 +924,29 @@ opendeck_outputs: opendeck-outputs {
 };
 ```
 
-Targets using this:
+Example targets:
 
-* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/dubfocus))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/dubfocus))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 
 Touchscreen-driven output components are counted from the `opendeck-touchscreen` node.
+
+## LED strips
+
+The OpenDeck firmware overlay selects the strip device defined in the Zephyr board layer. For example, the Pico target uses:
+
+```dts
+opendeck_strips: opendeck-strips {
+    compatible = "opendeck,strips";
+    strip = <&strip0>;
+};
+```
+
+* `strip` selects the Zephyr LED strip device. Its `chain-length` sets the board’s maximum pixel count.
+* The strip device’s `color-mapping` selects the factory pixel format. Supported orders are GRB, RGB, GRBW, RGBW and WRGB. Each preset can override this in the configurator.
+* An optional `chain-length` on `opendeck_strips` sets the factory length for each preset. For example, `chain-length = <16>;` starts each preset with 16 pixels. Omitting it uses the device maximum. The configurator accepts lengths from 1 through that maximum.
 
 ## Analog Inputs
 
@@ -979,7 +995,7 @@ Possible keys for `opendeck,analog`:
 * `node-s3-gpios`
   * node mux selector S3 for `muxonmux`
 * `index-remap`
-  * optional physical-to-logical analog remap table
+  * optional logical-to-physical analog remap table
 
 ### Native analog
 
@@ -996,7 +1012,7 @@ opendeck_analog: opendeck-analog {
 };
 ```
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `blackpill411`
@@ -1031,14 +1047,14 @@ opendeck_analog: opendeck-analog {
 };
 ```
 
-Targets using this:
+Example targets:
 
-* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/bergamot))
-* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/dubfocus))
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/rooibos))
+* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/bergamot))
+* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/dubfocus))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/rooibos))
 
 ### Mux-on-mux analog
 
@@ -1058,9 +1074,9 @@ opendeck_analog: opendeck-analog {
 };
 ```
 
-Targets using this:
+Example targets:
 
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 
 ### ADC channel note
 
@@ -1114,7 +1130,7 @@ opendeck_transports: opendeck-transports {
 };
 ```
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `blackpill411`
@@ -1123,11 +1139,12 @@ Targets using this:
 * `nrf52840dk`
 * `nrf5340dk`
 * `nucleo_f767zi`
+* `nucleo_h563zi`
 * `nucleo_h753zi`
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 * `pico`
 * `pico2`
 * `teensy4`
@@ -1153,7 +1170,7 @@ provided in the target's `firmware.overlay`, for example:
 
 * `bus = <&i2cX>;`
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `blackpill411`
@@ -1163,10 +1180,9 @@ Targets using this:
 * `nrf5340dk`
 * `nucleo_f767zi`
 * `nucleo_h753zi`
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 * `pico`
 * `pico2`
 * `teensy4`
@@ -1195,10 +1211,10 @@ normally be provided in the target's `firmware.overlay`, for example:
 
 * `uart = <&uartX>;`
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
-* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/bergamot))
+* `bergamot` ([sch/bergamot](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/bergamot))
 * `blackpill411`
 * `discovery_f407g`
 * `grand_central_m4`
@@ -1206,13 +1222,12 @@ Targets using this:
 * `nrf5340dk`
 * `nucleo_f767zi`
 * `nucleo_h753zi`
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 * `pico`
 * `pico2`
-* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/rooibos))
+* `rooibos` ([sch/rooibos](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/rooibos))
 * `teensy4`
 * `teensy41`
 * `ws_core405r`
@@ -1237,6 +1252,8 @@ Possible keys for `opendeck,traffic-indicators`:
   * GPIO driving the network incoming traffic indicator
 * `network-out-gpios`
   * GPIO driving the network outgoing traffic indicator
+* `network-up-gpios`
+  * GPIO indicating that the board has an IPv4 address
 
 ```dts
 opendeck_traffic_indicators: opendeck-traffic-indicators {
@@ -1256,17 +1273,17 @@ Define only the indicators that actually exist.
 The same GPIO can also be reused for multiple indicator functions if the target
 intentionally shares one LED between them.
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `discovery_f407g`
 * `grand_central_m4`
 * `nrf52840dk`
 * `nrf5340dk`
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 * `pico`
 * `pico2`
 * `teensy4`
@@ -1309,20 +1326,20 @@ opendeck_traffic_indicators: opendeck-traffic-indicators {
 };
 ```
 
-Targets using this:
+Example targets:
 
 * `arduino_nano_33_ble`
 * `blackpill411`
-* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/dubfocus))
+* `dubfocus16t` ([sch/dubfocus](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/dubfocus))
 * `grand_central_m4`
 * `nrf52840dk`
 * `nrf5340dk`
 * `nucleo_f767zi`
 * `nucleo_h753zi`
-* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
-* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/main/sch/opendeck))
+* `opendeck2` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck21` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck22` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
+* `opendeck31` ([sch/opendeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck))
 * `pico`
 
 # Additional Nodes
@@ -1338,7 +1355,7 @@ Possible keys for `opendeck,tests`:
 
 * `host`
   * enable this target for host-based test execution
-* `hw`
+* `hardware`
   * enable this target for hardware-backed test execution
 
 Possible keys for `opendeck,bulk-build`:
@@ -1347,7 +1364,7 @@ Possible keys for `opendeck,bulk-build`:
   * include this target in bulk firmware build runs launched by helper scripts
 * `host-test`
   * include this target in bulk host test runs launched by helper scripts
-* `hw-test`
+* `hardware-test`
   * include this target in bulk hardware test runs launched by helper scripts
 * `lint`
   * include this target in bulk lint runs launched by helper scripts
@@ -1356,14 +1373,14 @@ Possible keys for `opendeck,bulk-build`:
 opendeck_tests: opendeck-tests {
     compatible = "opendeck,tests";
     host;
-    hw;
+    hardware;
 };
 
 opendeck_bulk_build: opendeck-bulk-build {
     compatible = "opendeck,bulk-build";
     app;
     host-test;
-    hw-test;
+    hardware-test;
     lint;
 };
 ```

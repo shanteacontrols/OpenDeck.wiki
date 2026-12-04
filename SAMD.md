@@ -28,4 +28,5 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `sercom0` | `TX=PB24`, `RX=PB25` | Limited, check datasheet |
 | UART | `sercom6` | `TX=PC13`, `RX=PC12` | Limited, check datasheet |
+| LED strip (SPI with DMA) | `sercom4` | `DOUT=PB15` (D38) | Limited, check datasheet |
 | I2C | `sercom3` | `SDA=PB20`, `SCL=PB21` | Limited, check datasheet |

@@ -13,9 +13,9 @@ Table of Contents
 - [Message structure](#message-structure)
   * [`START` byte](#start-byte)
   * [Manufacturer bytes](#manufacturer-bytes)
-  * [`MESSAGE_STATUS` byte](#messagestatus-byte)
-  * [`MESSAGE_PART` byte](#messagepart-byte)
-  * [`SPECIAL_REQUEST_ID`](#specialrequestid)
+  * [`MESSAGE_STATUS` byte](#message_status-byte)
+  * [`MESSAGE_PART` byte](#message_part-byte)
+  * [`SPECIAL_REQUEST_ID`](#special_request_id)
   * [`WISH` byte](#wish-byte)
     + [`GET`](#get)
     + [`SET`](#set)
@@ -42,6 +42,7 @@ Table of Contents
       - [Factory reset](#factory-reset)
       - [Number of supported presets](#number-of-supported-presets)
       - [Bootloader support](#bootloader-support)
+      - [Staged update support](#staged-update-support)
       - [Full backup](#full-backup)
       - [Restore start](#restore-start)
       - [Restore end](#restore-end)
@@ -52,7 +53,7 @@ Table of Contents
       - [OSC settings](#osc-settings)
       - [mDNS hostname](#mdns-hostname)
       - [Configuration unlock](#configuration-unlock)
-    + [Switch configuration block](#switch-configuration-block)
+    + [Basic input configuration block](#basic-input-configuration-block)
       - [Type](#type)
       - [Message type](#message-type)
       - [MIDI ID](#midi-id)
@@ -71,13 +72,13 @@ Table of Contents
       - [Enable or disable](#enable-or-disable-1)
       - [Invert](#invert)
       - [Message type](#message-type-2)
-      - [MIDI ID](#midi-id-1)
+      - [MIDI ID](#analog-midi-id)
       - [Lower CC limit](#lower-cc-limit)
       - [Upper CC limit](#upper-cc-limit)
       - [Channel](#channel-2)
       - [Lower ADC offset](#lower-adc-offset)
       - [Upper ADC offset](#upper-adc-offset)
-    + [Output configuration block](#output-configuration-block)
+    + [Basic output configuration block](#basic-output-configuration-block)
       - [Output state](#output-state)
       - [Output pulse testing](#output-pulse-testing)
       - [Global settings](#global-settings)
@@ -103,6 +104,13 @@ Table of Contents
       - [Screen index of touchscreen component/icon in off state](#screen-index-of-touchscreen-componenticon-in-off-state)
       - [Touchscreen component changes screen](#touchscreen-component-changes-screen)
       - [Screen to switch to](#screen-to-switch-to)
+    + [LED strips configuration block](#led-strips-configuration-block)
+      - [Test color](#test-color)
+      - [Global settings](#global-settings-1)
+      - [Activation ID](#activation-id-1)
+      - [Control type](#control-type-1)
+      - [Activation value](#activation-value-1)
+      - [Channel](#channel-4)
   * [Component info messages](#component-info-messages)
   * [Status messages](#status-messages)
     + [Request](#request)
@@ -126,15 +134,15 @@ Table of Contents
     + [GET command](#get-command)
       - [Example #1: MIDI ID for analog component 5](#example-1-midi-id-for-analog-component-5)
       - [Example #2: Message type for all encoders](#example-2-message-type-for-all-encoders)
-      - [Example #3: MIDI IDs for all switches](#example-3-midi-ids-for-all-switches)
+      - [Example #3: MIDI IDs for all basic inputs](#example-3-midi-ids-for-all-basic-inputs)
     + [SET command](#set-command)
-      - [Example #1: Turn output 1 on](#example-1-turn-output-1-on)
+      - [Example #1: Turn basic output 0 on](#example-1-turn-basic-output-0-on)
       - [Example #2: Send program change on switch 4](#example-2-send-program-change-on-switch-4)
       - [Example #3: Set upper CC limit to 4100 for potentiometer 5](#example-3-set-upper-cc-limit-to-4100-for-potentiometer-5)
 
 # Message structure
 
-System Exclusive (in further text: SysEx) is a special part of MIDI protocol. All MIDI messages except SysEx have defined length and each byte has specific meaning. In SysEx messages, the only defined bytes are `START` (`F0`) and `END` (`F7`). Any bytes in-between `START` and `END` are arbitrary and meaning of message depends purely on implementation. This is the reason most MIDI controllers which implement some kind of user-configuration use custom SysEx messages to configure the device in question. OpenDeck also implements custom protocol based on SysEx messages for its configuration. SysEx messages on OpenDeck differ from type to type, however, they all have several bytes in common. Those bytes are `START`, `M_ID_0`, `M_ID_1`, `M_ID_2`, `MESSAGE_STATUS`, `MESSAGE_PART` and `END`. This applies to both requests and responses. Below is a list of all possible SysEx bytes used on OpenDeck:
+OpenDeck configuration messages use MIDI System Exclusive (SysEx). Each message starts with `F0 00 53 43` (SysEx start and the OpenDeck manufacturer ID) and ends with `F7`. The data bytes between them are seven-bit values. The fields below are used in requests and responses:
 
 * `START`
 * `M_ID_0`
@@ -149,7 +157,7 @@ System Exclusive (in further text: SysEx) is a special part of MIDI protocol. Al
 * `SECTION`
 * `INDEX*`
 * `NEW_VALUE*`
-* `STOP`
+* `END`
 
 _Note: current firmware uses two bytes for `INDEX` and `NEW_VALUE` values._
 
@@ -271,7 +279,7 @@ Predefined requests are part of the core protocol, while custom requests are use
 * `SPECIAL_REQUEST_ID`
 * `END`
 
-Values returned as a result of special requests are hardcoded and cannot be changed during runtime (no `SET` or `BACKUP` is available).
+A special request has its own request ID and takes no `WISH` byte. Its reply can depend on the current preset.
 
 ### Predefined requests
 
@@ -383,6 +391,7 @@ Custom requests on OpenDeck board are:
 * Factory reset
 * Number of supported presets
 * Bootloader support
+* Staged update support
 * Full backup
 * Restore start
 * Restore end
@@ -404,12 +413,10 @@ When converted to decimal system, firmware version in this example reads as v5.0
 
 This request will return UID of OpenDeck board. UID is composed of four bytes and it's used to uniquely identify board variant.
 
-Unlike other custom requests, this one can be used even if SysEx handshake hasn't been performed yet.
+Like the serial number request, this one can be used even if SysEx handshake hasn't been performed yet.
 
 * Request: `F0 00 53 43 00 00 42 F7`
 * Response: `F0 00 53 43 01 00 42 high_byte1 low_byte1 high_byte2 low_byte2 high_byte3 low_byte3 high_byte4 low_byte4 F7`
-
-Response indicates that current board variant is STM32F4 Discovery.
 
 #### Serial number
 
@@ -437,18 +444,19 @@ Response indicates firmware version v5.0.0 and STM32F4 Discovery board.
 
 `SPECIAL_REQUEST_ID` value : `4D`
 
-This request is used to find out maximum number of supported components on OpenDeck board.
+This request is used to find out the component counts on the board for the current preset.
 
 * Request: `F0 00 53 43 00 00 4D F7`
-* Response: `F0 00 53 43 01 00 4D 00 19 00 08 00 08 00 10 00 00 F7`
+* Response: `F0 00 53 43 01 00 4D 00 19 00 08 00 08 00 10 00 00 00 00 F7`
 
-Returned values start after 6th byte, in following order:
+The six counts follow the request ID (`4D`), starting at byte offset 7. Each count occupies two bytes, in this order:
 
-* Maximum number of switches - This represents the sum of digital inputs, analog inputs that can be used as switches, and touchscreen switches.
+* Maximum number of basic inputs - This is the sum of digital input slots, analog input slots and touchscreen component slots.
 * Maximum number of encoders
 * Maximum number of analog inputs
-* Maximum number of outputs - This is the sum of physical outputs and touchscreen components that can be used as output indicators.
+* Maximum number of basic outputs - This is the sum of physical outputs and touchscreen components that can be used as output indicators.
 * Maximum number of touchscreen components
+* Active strip chain length for this preset (zero on boards without strips)
 
 #### Reboot
 
@@ -474,7 +482,7 @@ More info about bootloader mode and updating firmware on board can be found [her
 
 `SPECIAL_REQUEST_ID` value : `44`
 
-When this message is sent to board, the board will restore all configurable parameters back to default values. Once the reset completes, the firmware sends the ACK response and schedules an application reboot `1000 ms` later.
+The board acknowledges the request, then starts the factory reset after `500 ms`. When the database finishes restoring the defaults, the firmware schedules a reboot `1000 ms` later.
 
 * Request: `F0 00 53 43 00 00 44 F7`
 * Response: `F0 00 53 43 01 00 44 F7`
@@ -500,6 +508,17 @@ This request is used to find out whether the board supports bootloader.
 * Response: `F0 00 53 43 01 00 51 00 01 F7`
 
 In this example, response is 1, which means the board supports bootloader.
+
+#### Staged update support
+
+`SPECIAL_REQUEST_ID` value : `52`
+
+After opening the SysEx connection, use this request to check whether the running application can receive a staged firmware update.
+
+* Request: `F0 00 53 43 00 00 52 F7`
+* Response: `F0 00 53 43 01 00 52 00 01 F7`
+
+The last value before `F7` is `00 01` when staged updates are supported and `00 00` otherwise.
 
 #### Full backup
 
@@ -559,12 +578,13 @@ OpenDeck board hosts large amount of configurable persistent parameters. Configu
 `BLOCK` byte determines which part of the board user wants to configure. This byte comes after `AMOUNT` byte. The following blocks are available:
 
 * Global
-* Switches
+* Basic inputs
 * Encoders
 * Analog
-* Outputs
+* Basic outputs
 * I2C
 * Touchscreen
+* LED strips
 
 Each block has its own sections for precise determination of parameter user wants to configure. Section is determined with `SECTION` byte. Inside section, `INDEX` byte must be specified to determine parameter user wants to manipulate, unless `AMOUNT` byte is `ALL`, in which case this byte needs to be set to `0`. If `WISH` byte is `SET`, `NEW_VALUE` must be specified to set new value to selected parameter, otherwise it needs to be set to `0`. For more detailed description of specific options, see the [Configurable features](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features) document.
 
@@ -587,7 +607,7 @@ List of sections (`SECTION` value):
 * `SECTION` value: `0`
 * `INDEX` range: `0` - `F`
 * `NEW_VALUE` range: `0` - `1` with a single exception for parameter `E`
-* Default: `0`
+* Default: `1` for the global MIDI channel (index `E` below), `0` for the other settings
 
 List of parameters (`INDEX` value):
 
@@ -669,23 +689,23 @@ Allowed values (`NEW_VALUE` value):
 * `1` - Destination 1 IPv4 octet 1: `0`- `FF`
 * `2` - Destination 1 IPv4 octet 2: `0`- `FF`
 * `3` - Destination 1 IPv4 octet 3: `0`- `FF`
-* `4` - Destination 1 port: `1`- `FFFF`
+* `4` - Destination 1 port: `1`- `3FFF`
 * `5` - Destination 2 IPv4 octet 0: `0`- `FF`
 * `6` - Destination 2 IPv4 octet 1: `0`- `FF`
 * `7` - Destination 2 IPv4 octet 2: `0`- `FF`
 * `8` - Destination 2 IPv4 octet 3: `0`- `FF`
-* `9` - Destination 2 port: `1`- `FFFF`
+* `9` - Destination 2 port: `1`- `3FFF`
 * `A` - Destination 3 IPv4 octet 0: `0`- `FF`
 * `B` - Destination 3 IPv4 octet 1: `0`- `FF`
 * `C` - Destination 3 IPv4 octet 2: `0`- `FF`
 * `D` - Destination 3 IPv4 octet 3: `0`- `FF`
-* `E` - Destination 3 port: `1`- `FFFF`
+* `E` - Destination 3 port: `1`- `3FFF`
 * `F` - Destination 4 IPv4 octet 0: `0`- `FF`
 * `10` - Destination 4 IPv4 octet 1: `0`- `FF`
 * `11` - Destination 4 IPv4 octet 2: `0`- `FF`
 * `12` - Destination 4 IPv4 octet 3: `0`- `FF`
-* `13` - Destination 4 port: `1`- `FFFF`
-* `14` - Listen port: `1`- `FFFF`
+* `13` - Destination 4 port: `1`- `3FFF`
+* `14` - Listen port: `1`- `3FFF`
 * `15` - Restrict incoming packets to configured destination IPs: `0`- `1`
 
 #### mDNS hostname
@@ -731,7 +751,7 @@ For each seed, hash the ASCII seed bytes first, then the raw serial-number bytes
 
 Each word is sent as `NEW_VALUE` for the matching index. If any word is missing, out of order, or does not match the firmware-derived token, firmware keeps configuration locked and returns a SysEx error.
 
-### Switch configuration block
+### Basic input configuration block
 
 * `BLOCK` value: `1`
 * `SECTION` range: `0` - `4`
@@ -747,13 +767,13 @@ List of sections (`SECTION` value):
 #### Type
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported switches)
+* `INDEX` range: `0` - `n` (number of basic inputs minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the switch
+* Each parameter represents the index of the basic input
 
 Allowed values (`NEW_VALUE` value):
 
@@ -763,13 +783,13 @@ Allowed values (`NEW_VALUE` value):
 #### Message type
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported switches)
+* `INDEX` range: `0` - `n` (number of basic inputs minus one)
 * `NEW_VALUE` range: `0` - `1D`
 * Default: `0`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the switch
+* Each parameter represents the index of the basic input
 
 Allowed values (`NEW_VALUE` value):
 
@@ -807,13 +827,13 @@ Allowed values (`NEW_VALUE` value):
 #### MIDI ID
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n` (max number of supported switches)
+* `INDEX` range: `0` - `n` (number of basic inputs minus one)
 * `NEW_VALUE` range: `0` - `7F`
-* Default: Incrementing (value matches parameter index)
+* Default: Incrementing from `0`. Digital inputs, analog inputs used as switches, and touchscreen buttons each start at `0`.
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the switch
+* Each parameter represents the index of the basic input
 
 Allowed values (`NEW_VALUE` value):
 
@@ -822,13 +842,13 @@ Allowed values (`NEW_VALUE` value):
 #### Value
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported switches)
+* `INDEX` range: `0` - `n` (number of basic inputs minus one)
 * `NEW_VALUE` range: `1` - `7F`
 * Default: `7F`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the switch
+* Each parameter represents the index of the basic input
 
 Allowed values (`NEW_VALUE` value):
 
@@ -837,13 +857,13 @@ Allowed values (`NEW_VALUE` value):
 #### Channel
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n` (max number of supported switches)
+* `INDEX` range: `0` - `n` (number of basic inputs minus one)
 * `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
 List of parameters (`INDEX` value):
 
-* Each parameter represents the index of the switch
+* Each parameter represents the index of the basic input
 
 Allowed values (`NEW_VALUE` value):
 
@@ -873,7 +893,7 @@ List of sections (`SECTION` value):
 #### Enable or disable
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -889,7 +909,7 @@ Allowed values (`NEW_VALUE` value):
 #### Invert state
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -905,7 +925,7 @@ Allowed values (`NEW_VALUE` value):
 #### Message type
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `E`
 * Default: `0`
 
@@ -934,7 +954,7 @@ Allowed values (`NEW_VALUE` value):
 #### MIDI ID 1
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: Incrementing (value matches parameter index)
 
@@ -949,7 +969,7 @@ Allowed values (`NEW_VALUE` value):
 #### Channel
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
@@ -970,7 +990,7 @@ This section is reserved for compatibility and should not be used with current f
 #### Acceleration
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3`
 * Default: `0`
 
@@ -994,7 +1014,7 @@ This section is reserved for compatibility and should not be used with current f
 #### Remote sync
 
 * `SECTION` value: `8`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -1012,28 +1032,28 @@ Remote sync supports continuous 7-bit CC and Pitch Bend encoder modes. For CC, t
 #### Lower value limit
 
 * `SECTION` value: `9`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: `0`
 
 #### Upper value limit
 
 * `SECTION` value: `A`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: `3FFF`
 
 #### Repeated value
 
 * `SECTION` value: `B`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: `0`
 
 #### MIDI ID 2
 
 * `SECTION` value: `C`
-* `INDEX` range: `0` - `n` (max number of supported encoders)
+* `INDEX` range: `0` - `n` (number of supported encoders minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: `0`
 
@@ -1060,7 +1080,7 @@ List of sections (`SECTION` value):
 #### Enable or disable
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -1076,7 +1096,7 @@ Allowed values (`NEW_VALUE` value):
 #### Invert
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
@@ -1092,7 +1112,7 @@ Allowed values (`NEW_VALUE` value):
 #### Message type
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `8`
 * Default: `0`
 
@@ -1112,12 +1132,12 @@ Allowed values (`NEW_VALUE` value):
 * `7` - Potentiometer with control change message, 14-bit
 * `8` - Reserved
 
-#### MIDI ID
+#### Analog MIDI ID
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
-* Default: Incrementing (value matches parameter index)
+* Default: Incrementing from `0`. Analog input 0 gets MIDI ID 0, input 1 gets MIDI ID 1, and so on.
 
 List of parameters (`INDEX` value):
 
@@ -1136,7 +1156,7 @@ This section is reserved for compatibility and should not be used with current f
 #### Lower CC limit
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: 0
 
@@ -1157,7 +1177,7 @@ This section is reserved for compatibility and should not be used with current f
 #### Upper CC limit
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `3FFF`
 * Default: `3FFF`
 
@@ -1178,7 +1198,7 @@ This section is reserved for compatibility and should not be used with current f
 #### Channel
 
 * `SECTION` value: `9`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
@@ -1193,7 +1213,7 @@ Allowed values (`NEW_VALUE` value):
 #### Lower ADC offset
 
 * `SECTION` value: `A`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `64`
 * Default: `0`
 
@@ -1208,7 +1228,7 @@ Allowed values (`NEW_VALUE` value):
 #### Upper ADC offset
 
 * `SECTION` value: `B`
-* `INDEX` range: `0` - `n` (max number of supported analog components)
+* `INDEX` range: `0` - `n` (number of supported analog components minus one)
 * `NEW_VALUE` range: `0` - `64`
 * Default: `0`
 
@@ -1220,7 +1240,7 @@ Allowed values (`NEW_VALUE` value):
 
 * `0` - `64`
 
-### Output configuration block
+### Basic output configuration block
 
 * `BLOCK` value: `4`
 * `SECTION` range: `0` - `7`
@@ -1239,7 +1259,7 @@ List of sections (`SECTION` value):
 #### Output state
 
 * `SECTION` value: `0`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `INDEX` range: `0` - `n` (number of supported outputs minus one)
 * `NEW_VALUE` range: `0` - `1`
 
 List of parameters (`INDEX` value):
@@ -1253,20 +1273,9 @@ Allowed values (`NEW_VALUE` value):
 
 #### Output pulse testing
 
-*Note: this is not persistent setting. Output must be turned on for this setting to take any effect.*
-
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
-* `NEW_VALUE` range: `0` - `1`
 
-List of parameters (`INDEX` value):
-
-* Each parameter represents the index of the output
-
-Allowed values (`NEW_VALUE` value):
-
-* `0` - Disabled
-* `1` - Enabled
+This legacy section has no pulse-test handler in the current firmware. To test pulsing, enable **Pulse with MIDI clock**, use a Multi value mapping and send a pulsing MIDI value followed by MIDI Clock ticks. See [Control values](Basic-output-control#control-values).
 
 #### Global settings
 
@@ -1292,9 +1301,9 @@ Allowed values (`NEW_VALUE` value):
 #### Activation ID
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `INDEX` range: `0` - `n` (number of supported outputs minus one)
 * `NEW_VALUE` range: `0` - `7F`
-* Default: Incrementing (value matches parameter index)
+* Default: Incrementing from `0` for physical outputs. Touchscreen outputs start again at `0`.
 
 List of parameters (`INDEX` value):
 
@@ -1314,9 +1323,9 @@ This section is reserved for compatibility with older configurators.
 #### Control type
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `INDEX` range: `0` - `n` (number of supported outputs minus one)
 * `NEW_VALUE` range: `0` - `A`
-* Default: `0`
+* Default: `0` (MIDI in / Note, Single value)
 
 List of parameters (`INDEX` value):
 
@@ -1324,23 +1333,23 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `0` - MIDI in / Note for output state, CC for output pulsing
-* `1` - Local / Note for output state, no pulsing
-* `2` - MIDI in / CC for output state, Note for output pulsing
-* `3` - Local / CC for output state, no pulsing
-* `4` - Program change for output state, no pulsing
+* `0` - MIDI in / Note (Single value)
+* `1` - Local / Note (Single value)
+* `2` - MIDI in / CC (Single value)
+* `3` - Local / CC (Single value)
+* `4` - Program change
 * `5` - Preset
-* `6` - MIDI in / Note for output level and output pulsing
-* `7` - Local / Note for output level and output pulsing
-* `8` - MIDI in / CC for output level and output pulsing
-* `9` - Local / CC for output level and output pulsing
+* `6` - MIDI in / Note (Multi value)
+* `7` - Local / Note (Multi value)
+* `8` - MIDI in / CC (Multi value)
+* `9` - Local / CC (Multi value)
 * `A` - Static / constantly on
 
 #### Activation value
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
-* `NEW_VALUE` range: `1` - `7F`
+* `INDEX` range: `0` - `n` (number of supported outputs minus one)
+* `NEW_VALUE` range: `0` - `7F`
 * Default: `7F`
 
 List of parameters (`INDEX` value):
@@ -1349,12 +1358,12 @@ List of parameters (`INDEX` value):
 
 Allowed values (`NEW_VALUE` value):
 
-* `1` - `7F`
+* `0` - `7F`
 
 #### Channel
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n` (max number of supported outputs)
+* `INDEX` range: `0` - `n` (number of supported outputs minus one)
 * `NEW_VALUE` range: `1` - `11`
 * Default: `1`
 
@@ -1642,7 +1651,7 @@ Allowed values (`NEW_VALUE` value):
 #### X position
 
 * `SECTION` value: `1`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: depends on the configured touchscreen model and active display resolution
 * Default: `0`
 
@@ -1651,7 +1660,7 @@ This value is stored in the touchscreen coordinate space. Current firmware does 
 #### Y position
 
 * `SECTION` value: `2`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: depends on the configured touchscreen model and active display resolution
 * Default: `0`
 
@@ -1660,7 +1669,7 @@ This value is stored in the touchscreen coordinate space. Current firmware does 
 #### Width position
 
 * `SECTION` value: `3`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `1024`
 * Default: `0`
 
@@ -1669,7 +1678,7 @@ Width uses the same coordinate space as the touchscreen model. Practical values 
 #### Height position
 
 * `SECTION` value: `4`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `600`
 * Default: `0`
 
@@ -1678,30 +1687,139 @@ Height uses the same coordinate space as the touchscreen model. Practical values
 #### Screen index of touchscreen component/icon in on state
 
 * `SECTION` value: `5`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
 
 #### Screen index of touchscreen component/icon in off state
 
 * `SECTION` value: `6`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
 
 #### Touchscreen component changes screen
 
 * `SECTION` value: `7`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `1`
 * Default: `0`
 
 #### Screen to switch to
 
 * `SECTION` value: `8`
-* `INDEX` range: `0` - `n`  (max number of supported touchscreen components)
+* `INDEX` range: `0` - `n` (number of supported touchscreen components minus one)
 * `NEW_VALUE` range: `0` - `15`
 * Default: `0`
+
+### LED strips configuration block
+
+* `BLOCK` value: `7`
+* `SECTION` range: `0` - `5`
+
+List of sections (`SECTION` value):
+
+* `0` - Test color
+* `1` - Global settings
+* `2` - Activation ID
+* `3` - Control type
+* `4` - Activation value
+* `5` - Channel
+
+Pixel indices start at zero. In the ranges below, `n` is the board’s maximum chain length minus one. A bulk read of sections `2`–`5` returns one value per supported pixel. For example, a board with capacity for 128 pixels and a preset chain length of 16 returns 128 activation IDs. The [number of supported components request](#number-of-supported-components) reports 16 active pixels.
+
+#### Test color
+
+* `SECTION` value: `0`
+* `INDEX` range: `0` - `n` for reads. Writes are limited to the active chain length minus one.
+* `NEW_VALUE` range: `0` - `7`
+
+List of parameters (`INDEX` value):
+
+* Each parameter represents the index of a pixel. A write changes its color immediately. The test color is not stored in the preset.
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - Off
+* `1` - Red
+* `2` - Green
+* `3` - Yellow
+* `4` - Blue
+* `5` - Magenta
+* `6` - Cyan
+* `7` - White
+
+A read returns the stored palette color, including during the dark phase of a MIDI pulse. It returns `8` for a custom RGB color or `0` for zero brightness and for pixels outside the active chain.
+
+#### Global settings
+
+* `SECTION` value: `1`
+* `INDEX` range: `0` - `5`
+* `NEW_VALUE` range: Custom for each parameter
+* Default: `0` for indices `0`–`2`. The board defines the default chain length, maximum chain length and default pixel format.
+
+List of parameters (`INDEX` value):
+
+* `0` - Pulse with MIDI clock
+* `1` - Enable startup animation
+* `2` - Use MIDI program offset
+* `3` - Active chain length for this preset
+* `4` - Maximum chain length supported by the board (read-only)
+* `5` - Pixel format for this preset
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - `2` - `0` disabled, `1` enabled
+* `3` - `1` through the maximum chain length returned at index `4`
+* `4` - Read-only. A write returns [Not supported](#not-supported-error).
+* `5` - `0` GRB, `1` RGB, `2` GRBW, `3` RGBW, `4` WRGB
+
+#### Activation ID
+
+* `SECTION` value: `2`
+* `INDEX` range: `0` - `n` (pixel index)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: Pixel index modulo 128
+
+#### Control type
+
+* `SECTION` value: `3`
+* `INDEX` range: `0` - `n` (pixel index)
+* `NEW_VALUE` range: `0` - `A`
+* Default: `6`
+
+Allowed values (`NEW_VALUE` value):
+
+* `0` - MIDI in / Note (Single value)
+* `1` - Local / Note (Single value)
+* `2` - MIDI in / CC (Single value)
+* `3` - Local / CC (Single value)
+* `4` - Program change
+* `5` - Preset
+* `6` - MIDI in / Note (Multi value)
+* `7` - Local / Note (Multi value)
+* `8` - MIDI in / CC (Multi value)
+* `9` - Local / CC (Multi value)
+* `A` - Static / constantly on
+
+#### Activation value
+
+* `SECTION` value: `4`
+* `INDEX` range: `0` - `n` (pixel index)
+* `NEW_VALUE` range: `0` - `7F`
+* Default: `7F`
+
+#### Channel
+
+* `SECTION` value: `5`
+* `INDEX` range: `0` - `n` (pixel index)
+* `NEW_VALUE` range: `1` - `11`
+* Default: `1`
+
+Allowed values (`NEW_VALUE` value):
+
+* `1` - `10` - MIDI channels 1 through 16
+* `11` - Omni
 
 ## Component info messages
 
@@ -1721,7 +1839,7 @@ Component info messages have similar structure to special requests:
 `MESSAGE_STATUS` is always `1`(`ACK`).
 `SPECIAL_MESSAGE_ID` value: `49`.
 
-`BLOCK` is the block ID of component that is sending MIDI data - switch (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
+`BLOCK` is the block ID of component that is sending MIDI data - basic input (`1`), encoder (`2`), analog (`3`) or touchscreen component (`6`).
 
 `INDEX` is the component ID. Current firmware always uses 2 bytes for `INDEX`.
 
@@ -1730,7 +1848,7 @@ Unlike all other special messages, this message isn't sent to board - it's recei
 Let's take a look at following scenario:
 
 User has enabled analog input 1 (index 0).
-* Request: `F0 00 53 43 00 00 01 00 03 00 00 01 F7`
+* Request: `F0 00 53 43 00 00 01 00 03 00 00 00 00 01 F7`
 
 When user moves potentiometer (default option for analog input), `BLOCK` byte in Component info message will be `3`, since that is analog block ID, and `INDEX` byte will be 0, since user has enabled analog input 1 (index 0).
 
@@ -1740,7 +1858,7 @@ This doesn't seem useful at first, but let's take a look at another example:
 
 User wants to set CC number for potentiometer 1 (index 0) to 5.
 
-* Request: `F0 00 53 43 00 00 01 00 03 03 00 05 F7`
+* Request: `F0 00 53 43 00 00 01 00 03 03 00 00 00 05 F7`
 
 Now, potentiometer sends CC 5. If the board was already enclosed (easy access isn't possible) and user wants to change CC for that potentiometer again, cable from potentiometer would had to be tracked to board. When SysEx is turned on, component info message sends the component ID.
 
@@ -1748,7 +1866,7 @@ The process is the same for switches and encoders.
 
 ## Status messages
 
-Each request sent to board receives response (except for factory reset and reboot requests). When board sends response, it sets `MESSAGE_STATUS` byte to value `1` if request was valid (or `0` if `WISH` byte is `BACKUP`), or other value if request was invalid. `MESSAGE_STATUS` has 13 possible states:
+An accepted request normally receives an ACK (`01`), including reboot and factory reset requests. Backup data uses request status (`00`) so it can be replayed as a SET. Status bytes below are hexadecimal.
 
 * `0` - Request
 * `1` - Response/ACK (request is valid)
@@ -1765,7 +1883,7 @@ Each request sent to board receives response (except for factory reset and reboo
 * `C` - Write error
 * `D` - Not supported error
 * `E` - Read error
-* `80` - UART allocation error
+* `50` - UART allocation error
 
 ### Request
 
@@ -1789,7 +1907,7 @@ This error happens when `MESSAGE_STATUS` isn't `REQUEST` (`0`) in request.
 
 Code: `03`
 
-This error is returned when request is correct, but handshake request hasn't been sent to board (or SysEx connection has been closed).
+This status means the request requires an open configuration session. Protected operations can also return it when configuration is locked.
 
 ### Wish error
 
@@ -1837,7 +1955,7 @@ This error is returned when `NEW_VALUE` is incorrect.
 
 Error code: `0B`
 
-This error is returned when request is too short.
+The request length does not match the length expected for that operation.
 
 ### Write error
 
@@ -1859,7 +1977,7 @@ This error is returned when the reading of requested index fails.
 
 ### UART allocation error
 
-* Response: `80`
+* Response: `50`
 
 This error is returned when UART peripheral sharing the channel with other UART peripheral cannot be enabled because the other peripheral is already initialized.
 
@@ -1878,7 +1996,7 @@ This error is returned when UART peripheral sharing the channel with other UART 
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `SINGLE` (`0`)
 * `BLOCK`: [Analog](#analog-configuration-block) (`3`)
-* `SECTION`: [MIDI ID](#midi-id-1) (`3`)
+* `SECTION`: [MIDI ID](#analog-midi-id) (`3`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
 * `NEW_VALUE MSB`: `0` (unused but required)
@@ -1903,18 +2021,20 @@ This error is returned when UART peripheral sharing the channel with other UART 
 * Request: `F0 00 53 43 00 00 00 01 02 02 00 00 00 00 F7`
 * Response: `F0 00 53 43 01 00 00 01 02 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 F7`
 
-#### Example #3: MIDI IDs for all switches
+#### Example #3: MIDI IDs for all basic inputs
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `7F`
 * `WISH`: `GET` (`0`)
 * `AMOUNT`: `ALL` (`1`)
-* `BLOCK`: [Switches](#switch-configuration-block) (`1`)
+* `BLOCK`: [Basic inputs](#basic-input-configuration-block) (`1`)
 * `SECTION`: [MIDI ID](#midi-id) (`2`)
 * `INDEX MSB`: 0 (unused but required)
 * `INDEX LSB`: 0 (unused but required)
 * `NEW_VALUE MSB`: 0 (unused but required)
 * `NEW_VALUE LSB`: 0 (unused but required)
+
+This example assumes one digital group with 96 inputs and no other basic input groups.
 
 * Request: `F0 00 53 43 00 7F 00 01 01 02 00 00 00 00 F7`
 
@@ -1924,29 +2044,29 @@ This error is returned when UART peripheral sharing the channel with other UART 
 
 * Response 3: `F0 00 53 43 01 02 00 01 01 02 00 00 00 00 00 40 00 41 00 42 00 43 00 44 00 45 00 46 00 47 00 48 00 49 00 4A 00 4B 00 4C 00 4D 00 4E 00 4F 00 50 00 51 00 52 00 53 00 54 00 55 00 56 00 57 00 58 00 59 00 5A 00 5B 00 5C 00 5D 00 5E 00 5F F7`
 
-If the `MESSAGE_PART` is set to value `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
+If `MESSAGE_PART` is set to `7E`, same three messages will be sent, however, one extra message containing the copy of the original request will be sent with the status byte set to `ACK`:
 
-* Response 4: `F0 00 53 43 01 7E 00 01 01 02 00 00 00 00 00 00 F7`
+* Response 4: `F0 00 53 43 01 7E 00 01 01 02 00 00 00 00 F7`
 
 Once this message has been received, the stream of messages is finished.
 
 ### SET command
 
-#### Example #1: Turn output 1 on
+#### Example #1: Turn basic output 0 on
 
 * `MESSAGE_STATUS`: `0` ([Request](#request))
 * `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Outputs](#output-configuration-block) (`4`)
-* `SECTION`: [Control type](#control-type) (`5`)
-* `INDEX MSB`: `0` (output 1)
-* `INDEX LSB`: `0` (output 1)
+* `BLOCK`: [Basic outputs](#basic-output-configuration-block) (`4`)
+* `SECTION`: [Output state](#output-state) (`0`)
+* `INDEX MSB`: `0`
+* `INDEX LSB`: `0`
 * `NEW_VALUE MSB`: `0`
-* `NEW_VALUE LSB`: `A` (Static / constantly on)
+* `NEW_VALUE LSB`: `1`
 
-* Request: `F0 00 53 43 00 00 01 00 04 05 00 00 00 0A F7`
-* Response: `F0 00 53 43 01 00 01 00 04 05 00 00 00 0A F7`
+* Request: `F0 00 53 43 00 00 01 00 04 00 00 00 00 01 F7`
+* Response: `F0 00 53 43 01 00 01 00 04 00 00 00 00 01 F7`
 
 #### Example #2: Send program change on switch 4
 
@@ -1956,11 +2076,11 @@ User wants to configure switch 4 to send program change event instead of note ev
 * `MESSAGE_PART`: `0`
 * `WISH`: `SET` (`1`)
 * `AMOUNT`: `SINGLE` (`0`)
-* `BLOCK`: [Switch](#switch-configuration-block) (`1`)
+* `BLOCK`: [Basic inputs](#basic-input-configuration-block) (`1`)
 * `SECTION`: [Message type](#message-type) (`1`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `4`
-* `NEW_VALUE MSB`: `1`
+* `NEW_VALUE MSB`: `0`
 * `NEW_VALUE LSB`: `1`
 
 * Request: `F0 00 53 43 00 00 01 00 01 01 00 04 00 01 F7`
@@ -1976,8 +2096,8 @@ User wants to configure switch 4 to send program change event instead of note ev
 * `SECTION`: [Upper CC limit](#upper-cc-limit) (`7`)
 * `INDEX MSB`: `0`
 * `INDEX LSB`: `5`
-* `NEW_VALUE MSB`: `32`
-* `NEW_VALUE LSB`: `4`
+* `NEW_VALUE MSB`: `20`
+* `NEW_VALUE LSB`: `04`
 
 * Request: `F0 00 53 43 00 00 01 00 03 07 00 05 20 04 F7`
 * Response: `F0 00 53 43 01 00 01 00 03 07 00 05 20 04 F7`

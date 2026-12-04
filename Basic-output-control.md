@@ -1,4 +1,4 @@
-This section explains how outputs are controlled on OpenDeck boards. Outputs are often LEDs, but the same control block can also be used for other output hardware supported by the board. Outputs can be controlled using received MIDI messages, via locally generated events from connected components on the board, or via OSC.
+This section explains how basic outputs are controlled on OpenDeck boards. Outputs are often LEDs, but the same control block can also be used for other output hardware supported by the board. Outputs can be controlled using received MIDI messages, via locally generated events from connected components on the board, or via OSC.
 
 - [Control parameters](#control-parameters)
 - [MIDI channel matching](#midi-channel-matching)
@@ -9,7 +9,7 @@ This section explains how outputs are controlled on OpenDeck boards. Outputs are
 
 ## Control parameters
 
-See [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#outputs) for details.
+See [this page](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#basic-outputs) for details.
 
 ## MIDI channel matching
 
@@ -41,9 +41,9 @@ There are several modes which can be used to control outputs on OpenDeck boards.
   * Local MIDI channel equals to the effective output channel
   * Local MIDI CC index equals to output activation ID
   * Local MIDI CC value equals to output activation value
-* Program change (Single value) - In this mode, Program Change messages are used to control output state. Output activation value is ignored in this mode. Level and pulse control are not possible in this mode. In this mode, both MIDI in and locally generated Program Change messages are used so that the output state stays in sync. If the global **Use MIDI Program Change Offset** option is enabled, the configured activation ID is offset before matching. Output is turned on in this mode if the following is true:
+* Program change (Single value) - In this mode, Program Change messages are used to control output state. Output activation value is ignored in this mode. Level and pulse control are not possible in this mode. In this mode, both MIDI in and locally generated Program Change messages are used so that the output state stays in sync. If **Use MIDI Program Change Offset** is enabled under **Basic outputs**, the configured activation ID is offset before matching. Output is turned on in this mode if the following is true:
   * MIDI channel equals to the effective output channel
-  * MIDI program value equals to output activation ID
+  * MIDI program value equals the activation ID after any offset is applied
 * MIDI In: Note (Multi value) - In this mode, notes are used to control output level and pulse speed. Output is controlled in this mode if the following is true:
   * Incoming MIDI channel equals to the effective output channel
   * Incoming MIDI Note equals to output activation ID
@@ -60,26 +60,37 @@ There are several modes which can be used to control outputs on OpenDeck boards.
   * Local MIDI channel equals to the effective output channel
   * Local MIDI CC index equals to output activation ID
   * Local MIDI CC value is converted to output level (see [Control values](#control-values))
-* Preset (Single value) - In this mode, the output is turned on if the current preset matches the output activation ID. Activation value is ignored. If the global **Use MIDI Program Change Offset** option is enabled, the configured activation ID is offset before matching.
-* Static / constantly on - In this mode the output is constantly on from the moment the board is powered on and doesn't react to local or remote events.
+* Preset (Single value) - In this mode, the output is turned on if the current preset matches the output activation ID. Activation value is ignored. If **Use MIDI Program Change Offset** is enabled under **Basic outputs**, the configured activation ID is offset before matching.
+* Static / constantly on - The output turns on at power-up or when you select this mode. It ignores MIDI notes, CCs and Program Changes. Switching to a preset that uses Static leaves the output off.
 
 ## Control values
 
 This section is valid for all `Multi value` control modes.
 
-The received MIDI value is always scaled from `0`-`127` into an output level from `0%` to `100%`.
+Basic outputs and LED strip pixels share the following Note velocity and CC value table. Values `0–15` turn the output off. For other values, single-color outputs use the brightness and pulse speed of the entry. An [LED strip pixel](LED-strips) also uses the color in the column heading.
 
-Pulse speed is selected separately from the same MIDI value:
+The cells are the MIDI values to send. With **Pulse with MIDI clock** enabled, the pulse interval is the number of incoming clock ticks per toggle. With the switch disabled, the output holds the selected brightness.
 
-| MIDI values | Pulse speed / timer | Pulse speed / MIDI clock |
-|-------------|---------------------|--------------------------|
-| `0`-`15`    | None                | None                     |
-| `16`-`19`, `32`-`35`, `48`-`51`, `64`-`67`, `80`-`83`, `96`-`99`, `112`-`115` | 1000 ms | Whole note (48 pulses) |
-| `20`-`23`, `36`-`39`, `52`-`55`, `68`-`71`, `84`-`87`, `100`-`103`, `116`-`119` | 500 ms | 1/2 note (24 pulses) |
-| `24`-`27`, `40`-`43`, `56`-`59`, `72`-`75`, `88`-`91`, `104`-`107`, `120`-`123` | 250 ms | 1/4 note (12 pulses) |
-| `28`-`31`, `44`-`47`, `60`-`63`, `76`-`79`, `92`-`95`, `108`-`111`, `124`-`127` | None | None |
+| Clocks per toggle | Brightness | Red | Green | Yellow | Blue | Magenta | Cyan | White |
+|---|---|---|---|---|---|---|---|---|
+| 48 | 25% | 16 | 32 | 48 | 64 | 80 | 96 | 112 |
+| 48 | 50% | 17 | 33 | 49 | 65 | 81 | 97 | 113 |
+| 48 | 75% | 18 | 34 | 50 | 66 | 82 | 98 | 114 |
+| 48 | 100% | 19 | 35 | 51 | 67 | 83 | 99 | 115 |
+| 24 | 25% | 20 | 36 | 52 | 68 | 84 | 100 | 116 |
+| 24 | 50% | 21 | 37 | 53 | 69 | 85 | 101 | 117 |
+| 24 | 75% | 22 | 38 | 54 | 70 | 86 | 102 | 118 |
+| 24 | 100% | 23 | 39 | 55 | 71 | 87 | 103 | 119 |
+| 12 | 25% | 24 | 40 | 56 | 72 | 88 | 104 | 120 |
+| 12 | 50% | 25 | 41 | 57 | 73 | 89 | 105 | 121 |
+| 12 | 75% | 26 | 42 | 58 | 74 | 90 | 106 | 122 |
+| 12 | 100% | 27 | 43 | 59 | 75 | 91 | 107 | 123 |
+| Steady | 25% | 28 | 44 | 60 | 76 | 92 | 108 | 124 |
+| Steady | 50% | 29 | 45 | 61 | 77 | 93 | 109 | 125 |
+| Steady | 75% | 30 | 46 | 62 | 78 | 94 | 110 | 126 |
+| Steady | 100% | 31 | 47 | 63 | 79 | 95 | 111 | 127 |
 
-Examples: MIDI value `20` sets the output level from value `20` and selects the `500 ms` pulse speed. MIDI value `31` sets the output level from value `31` and does not pulse.
+For example, values `31` (red) and `47` (green) both set a single-color output to a steady 100%. Value `27` also selects 100%, with a toggle every 12 incoming clocks when pulsing is enabled.
 
 On hardware not supporting PWM, any level above `0%` is usually treated as on. On PWM-capable output hardware, the level can be used as a duty percentage.
 

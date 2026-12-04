@@ -7,6 +7,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -23,7 +24,8 @@
 * OSC: Ethernet
 * Traffic indicators: 1
 * Digital inputs: 5
-* Outputs: 3 (PWM / level control)
+* Basic outputs: 2 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 0
 * Board docs: [LILYGO T-ETH-Elite](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/)
 * Buy links:
@@ -68,7 +70,10 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 |----------|-------|---------|
 | 0        | GPIO8 | GND     |
 | 1        | GPIO6 | GND     |
-| 2        | GPIO7 | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **GPIO1** on **J1 pin 12**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

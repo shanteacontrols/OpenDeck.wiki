@@ -13,7 +13,8 @@ This wiki documents supported hardware, configuration options, firmware flashing
 ## Configuration and usage
 
 - [Configurable features](Configurable-features)
-- [Output control](Output-control)
+- [Basic output control](Basic-output-control)
+- [LED strips](LED-strips)
 - [OSC](OSC)
 - [Presets](Presets)
 - [Timing and latency](Timing-and-latency)

@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -25,7 +26,8 @@
 * OSC: No
 * Traffic indicators: 2
 * Digital inputs: 9
-* Outputs: 5 (PWM / level control)
+* Basic outputs: 4 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 3
 * Board docs: [Adafruit Metro RP2040](https://learn.adafruit.com/adafruit-metro-rp2040)
 * Buy links:
@@ -91,10 +93,13 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 | Output # | Anode | Cathode |
 |----------|-------|---------|
 | 0        | GP8   | GND     |
-| 1        | GP9   | GND     |
+| 1        | GP12  | GND     |
 | 2        | GP10  | GND     |
 | 3        | GP11  | GND     |
-| 4        | GP12  | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **GP9**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

@@ -7,6 +7,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -24,7 +25,8 @@
 * OSC: Ethernet
 * Traffic indicators: 0
 * Digital inputs: 3
-* Outputs: 2 (PWM / level control)
+* Basic outputs: 1 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 0
 * Board docs: [Olimex ESP32-POE](https://github.com/OLIMEX/ESP32-POE/blob/master/DOCUMENTS/ESP32-POE-user-manual.pdf)
 * Buy links:
@@ -64,8 +66,11 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 
 | Output # | Anode | Cathode |
 |----------|-------|---------|
-| 0        | GPIO32 | GND     |
-| 1        | GPIO33 | GND     |
+| 0        | GPIO33 | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **GPIO32** on **EXT2 pin 6**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

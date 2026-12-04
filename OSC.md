@@ -1,4 +1,4 @@
-OpenDeck can expose supported physical I/O over [OSC](https://opensoundcontrol.stanford.edu/) on network-enabled targets. OSC support is intentionally small: OpenDeck sends the current state of configured inputs and accepts simple incoming messages for output levels and state refresh. Higher-level behavior such as scenes, macros, routing, and automation is expected to live in the receiving AV, lighting, industrial, or show-control software.
+OpenDeck can expose supported physical I/O over [OSC](https://opensoundcontrol.stanford.edu/) on network-enabled targets. OSC support is intentionally small: OpenDeck sends the current state of configured inputs and accepts simple incoming messages for output levels, strip pixel colors and state refresh. Higher-level behavior such as scenes, macros, routing, and automation is expected to live in the receiving AV, lighting, industrial, or show-control software.
 
 - [Configuration](#configuration)
 - [Discovery](#discovery)
@@ -18,8 +18,8 @@ Sensor-specific OSC outputs are configured in the I2C configuration block.
 | Setting | Description |
 |---------|-------------|
 | Destination 1-4 IPv4 address | Remote IPv4 addresses used for outgoing OSC packets. A destination set to `0.0.0.0` is disabled. |
-| Destination 1-4 port | Remote UDP ports used for outgoing OSC packets. Default is `9000`. Valid range is `1`-`65535`. |
-| Listen port | Local UDP port used for incoming OSC packets. Default is `9001`. Valid range is `1`-`65535`. Changing this setting restarts the OSC listen socket. |
+| Destination 1-4 port | Remote UDP ports used for outgoing OSC packets. Default is `9000`. Configurable range is `1`–`16383`. |
+| Listen port | Local UDP port used for incoming OSC packets. Default is `9001`. Configurable range is `1`–`16383`. Changing this setting restarts the OSC listen socket. |
 | Restrict incoming to destination IP | When enabled, incoming OSC packets are accepted only from configured destination IPv4 addresses. |
 
 Outgoing OSC packets are sent to every configured destination. If all
@@ -67,6 +67,12 @@ OpenDeck also advertises OSC with mDNS/DNS-SD:
 | TXT | `type=osc` |
 | Port | Configured OSC listen port, default `9001` |
 
+To find the board’s IP address and OSC listen port from Linux on the same local network, run:
+
+```sh
+avahi-browse -rt _opendeck-osc._udp
+```
+
 ## Outgoing messages
 
 OpenDeck publishes I/O state using zero-based component indexes.
@@ -75,10 +81,11 @@ OpenDeck publishes I/O state using zero-based component indexes.
 
 | Address | Argument | Description |
 |---------|----------|-------------|
-| `/opendeck/switch/<index>` | `int32` | Digital switch state, `0` or `1`. |
+| `/opendeck/switch/<index>` | `int32` | Basic input state, `0` or `1`. |
 | `/opendeck/encoder/<index>` | `int32` | Value produced by the configured encoder mode. |
 | `/opendeck/analog/<index>` | `float32` | Normalized analog value, `0.0` to `1.0`. |
 | `/opendeck/output/<index>` | `int32` | Output level feedback, `0` to `100` percent. |
+| `/opendeck/strip/<index>` | 4 × `int32` (`,iiii`) | On refresh, each pixel in the active chain reports red, green, blue (0–255 each) and brightness (0–100 percent). During the dark phase of a pulse, brightness is zero and the RGB values are preserved. |
 
 Touchscreen buttons are published through the same `/opendeck/switch/<index>`
 path as physical switches.
@@ -138,12 +145,15 @@ input maximum to exclude background surfaces for installation-style use.
 
 ## Incoming messages
 
-OpenDeck currently accepts output control and refresh messages.
+OpenDeck accepts the following messages as well as the [discovery request](#discovery).
 
 | Address | Argument | Description |
 |---------|----------|-------------|
 | `/opendeck/output/<index>` | `int32` | Sets output level, `0` to `100` percent. Values below `0` are clamped to `0`; values above `100` are clamped to `100`. |
+| `/opendeck/strip/<index>` | 4 × `int32` (`,iiii`) | Sets red, green, blue (0–255 each) and brightness (0–100 percent) on one active pixel. Pixel 0 is the first LED. |
 | `/opendeck/refresh` | none | Requests a forced refresh of current component state. |
+
+For example, `/opendeck/strip/0 0 0 255 25` sets the first pixel to blue at 25% brightness. This command replaces any MIDI pulse on that pixel with the requested steady color and brightness. The receiver clamps each argument to its range. Use pixel indices from zero through the preset’s chain length minus one. See [LED strips](LED-strips).
 
 Encoder OSC is currently outbound-only. Incoming `/opendeck/encoder/<index>` messages are not accepted and cannot be used to synchronize an encoder's cached value.
 
@@ -171,7 +181,3 @@ It can also be requested explicitly with:
 ## Notes and limitations
 
 OSC support is not a full configuration or preset-management API. Configuration remains available through the Web configurator and SysEx.
-
-OSC output control always uses levels. On plain digital output hardware, any
-level above `0` is treated as on by the hardware backend. On PWM-capable output
-hardware, the level is used as duty percentage.

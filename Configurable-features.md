@@ -5,7 +5,7 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [OSC settings](#osc-settings)
   * [mDNS hostname](#mdns-hostname)
   * [Presets](#presets)
-- [Switches](#switches)
+- [Basic inputs](#basic-inputs)
   * [Type](#type)
   * [MIDI message type](#midi-message-type)
   * [MIDI ID](#midi-id)
@@ -33,12 +33,19 @@ This section lists all possible configurable features on OpenDeck boards. All fe
   * [Channel](#channel-2)
   * [Lower ADC offset](#lower-adc-offset)
   * [Upper ADC offset](#upper-adc-offset)
-- [Outputs](#outputs)
+- [Basic outputs](#basic-outputs)
   * [Global parameters](#global-parameters)
   * [Activation ID](#activation-id)
   * [Control type](#control-type)
   * [Activation value](#activation-value)
   * [MIDI channel](#midi-channel)
+- [LED strips](#led-strips)
+  * [Strip settings](#strip-settings)
+  * [Pixel color](#pixel-color)
+  * [MIDI activation ID](#midi-activation-id)
+  * [MIDI control type](#midi-control-type)
+  * [MIDI activation value](#midi-activation-value)
+  * [MIDI channel](#midi-channel-1)
 - [I2C](#i2c)
   * [Display](#display)
   * [APDS-9960](#apds-9960)
@@ -96,6 +103,14 @@ This section allows configuration of OSC on network-enabled targets. See [OSC](h
 
 Network-enabled targets publish an mDNS name. By default, OpenDeck builds this from the `opendeck` prefix, hardware target name, and serial number. The default name is used if custom one isn't configured, but only in application. In bootloader mode, default name is always used since the bootloader has no access to application configuration. Custom hostnames may contain letters, numbers, and hyphens, and must not start or end with a hyphen.
 
+To find a board from a Linux computer on the same local network, run:
+
+```sh
+avahi-browse -rt _opendeck._tcp
+```
+
+The resolved entry shows the board’s `hostname`, IP `address`, and `port`. Use the hostname or IP address to connect in the configurator. If the board is in bootloader mode, run `avahi-browse -rt _opendeck-dfu._tcp` instead.
+
 ### Presets
 
 This section contains the following parameters related to presets:
@@ -108,9 +123,9 @@ This section contains the following parameters related to presets:
 Current firmware supports up to 5 presets. The limit is hardcoded to reduce
 database memory requirements and RAM usage, especially on smaller boards.
 
-## Switches
+## Basic inputs
 
-Switches block is used to configure digital switches connected to OpenDeck boards. A switch can be a push button, toggle switch, footswitch, or any other digital input that reports on/off state.
+The **Basic inputs** block configures on/off controls such as push buttons, toggle switches and footswitches. The configurator lists digital inputs first, followed by analog inputs and then touchscreen buttons. To use an analog input here, enable it and select **Switch** in the **Analog** block.
 
 ### Type
 
@@ -152,7 +167,7 @@ The following are supported message types:
 
 ### MIDI ID
 
-Each switch can have assigned any MIDI ID between 0-127. By default, a switch has same MIDI ID as its index (switch 0 has ID 0, switch 1 has ID 1 etc.). This ID represents different value depending on message type:
+Each switch can have assigned any MIDI ID between 0-127. Default MIDI IDs start at 0 in each basic input group (digital inputs, analog inputs and touchscreen components). This ID represents different value depending on message type:
   * **Notes** - ID is MIDI note number
   * **Program change** - ID is MIDI program number
   * **CC** - ID is MIDI CC number
@@ -268,7 +283,7 @@ The following are supported message types:
   * **Control change (14-bit)** - Also called "High resolution MIDI" in Ableton. Sends CC message with continuous range (0-16383) depending on applied voltage, that is, potentiometer position. Sent as two CC messages with second having ID offset of 32 (i.e., if CC ID is set to 0, second message will have CC ID set to 32). When used, ID must be set to lower than 96, otherwise no data will be sent.
   * **Note** - Sends note message with velocity being 0-127 depending on applied voltage, that is, potentiometer position.
   * **FSR** - Used for FSR sensors. This type sends note message with velocity being applied pressure on FSR (0-127).
-  * **Switch** - Acts like a normal switch. When analog input is set to this type, further switch behavior is configured in the switch block after the physical digital switches, i.e., if maximum number of digital switches is 64, and analog input 0 (1 in web configurator) is configured as switch, that switch is configured in the switch block with index 64 (or 65 in web configurator). MIDI-specific analog settings are ignored once this option is enabled.
+  * **Switch** - Configure the on/off behavior in [Basic inputs](#basic-inputs), under **Analog inputs**. For example, on a board with 64 digital inputs, analog input 0 is basic input 64. MIDI-specific analog settings are ignored in this mode.
   * **NRPN/7-bit** - This message type is sent as three CC messages with first two being NRPN number (0-16383) and third one being CC value (0-127).
   * **NRPN/14-bit** - This message type is sent as four CC messages with first two being NRPN number (0-16383) and last two being CC value (0-16383).
   * **Pitch Bend** - Type used to send pitch bend messages with 14-bit range (0-16383).
@@ -297,34 +312,66 @@ Specifies lower offset percentage (0-100) which is used to calculate minimum ADC
 
 Specifies upper offset percentage (0-100) which is used to calculate maximum ADC value upon which MIDI values will be based. Useful for inputs which cannot reach maximum ADC value. If for example, the board has nominal ADC range 0-4095, setting this value to 10 will calculate MIDI values based on 0-3685 range (assuming the lower offset is 0), that is, upper 10% of ADC range will be cut off. Set to 0 by default.
 
-## Outputs
+## Basic outputs
 
 This block is used to configure digital outputs connected to OpenDeck boards. Outputs are often LEDs, but the same firmware block can also drive other loads such as relays, as long as the board electronics support the connected hardware.
 
 ### Global parameters
 
 This section is used to configure various global settings related to outputs. Those settings are:
-  * **Start-up animation** - Enables or disables start-up animation. If enabled, all outputs will slowly fade in, stay on for 2 seconds, and then slowly fade out when board is powered on. This option is disabled by default. This is mainly useful for LED outputs.
-  * **Pulse via MIDI clock** - When this option is enabled, MIDI clock messages are used to sync output pulsing. Once the MIDI clock stops, all outputs stop pulsing as well. When disabled, MIDI clock is ignored and a timer is used to control pulsing.
-  * **Use MIDI Program Change Offset** - When enabled, current internal program change offset is added to configured output activation ID if the output control type is Program change. For example, if output is configured to indicate Program 0, current offset is 1, program switches to 1 and this option is enabled, the output will turn on. Useful when using only few outputs to indicate larger program change range.
+  * **Start-up animation** - At startup, all outputs turn on for one second. The physical outputs then turn off in index order, on in reverse order, and off again in index order, with 35 ms between outputs. Disabled by default.
+  * **Pulse with MIDI clock** - When enabled, incoming MIDI Clock messages advance output pulsing. If the clock stops, each output holds its current phase. Turning the option off restores each output to its set level and disables pulsing.
+  * **Use MIDI Program Change Offset** - When enabled, current internal program change offset is added to configured output activation ID in **Program change** and **Preset** modes. For example, if output is configured to indicate Program 0, current offset is 1, program switches to 1 and this option is enabled, the output will turn on. Useful when using only few outputs to indicate larger program change range.
 
 ### Activation ID
 
-Sets activation ID (Note, CC number or program value) which will control the output.
+Selects the note number, CC number, program number or zero-based preset index (0–127), depending on the control type.
 
 ### Control type
 
-Specifies the mode in which outputs are being controlled. See [Output control section](https://github.com/shanteacontrols/OpenDeck/wiki/Output-control#control-modes) for more details.
+Basic outputs default to **MIDI in / Note (Single value)**. See [Basic output control section](https://github.com/shanteacontrols/OpenDeck/wiki/Basic-output-control#control-modes) for more details.
 
 ### Activation value
 
 Note velocity or CC value which turns on an output when the selected control type matches one exact MIDI value. This applies to Note and CC control types marked as `Single value` in the output control page. By default this value is set to 127 for all outputs.
 
-In `Multi value` Note and CC control types, this setting is ignored. The received MIDI value is scaled into an output level from `0%` to `100%` instead.
+In `Multi value` Note and CC control types, this setting is ignored. The received MIDI value selects brightness and pulse speed from the [output control table](Basic-output-control#control-values).
 
 ### MIDI channel
 
-Each output can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, incoming MIDI channel will be ignored while global MIDI channel usage is disabled. When **Use global MIDI channel** is enabled, the global channel replaces the output channel completely, including its omni setting. Default value is channel 1.
+Each output can have assigned any MIDI channel for MIDI messages (1-17). Channel 17 is "omni" channel. If "omni" channel is specified, incoming MIDI channel will be ignored while global MIDI channel usage is disabled. When **Use global MIDI channel** is enabled, the global channel replaces the output channel completely, including its omni setting. Default value is channel 1. **Preset** and **Static / constantly on** do not use a MIDI channel.
+
+## LED strips
+
+Strip settings apply to the whole chain for the current preset. Select a pixel to test its color or change its MIDI mapping. Pixel 0 is the first LED connected to the board.
+
+### Strip settings
+
+* **Chain length** — Set the number of connected pixels, from 1 to the board’s maximum. A length of 16 makes pixels 0–15 available in the configurator. Changing the length turns all pixels off.
+* **Pixel format** — Select the wire order for this preset. Choose GRB or RGB for three-channel strips, or GRBW, RGBW or WRGB for strips with a white emitter. Changing the format resends the current pixel colors and brightness in the new order.
+* [**Pulse with MIDI clock**](#global-parameters) — Same behavior as for basic outputs.
+* **Start-up animation** — At power-on, the whole chain lights red, then green, then blue at 25% brightness before showing the preset’s initial pixel states.
+* [**Use MIDI Program Change Offset**](#global-parameters) — Same behavior as for basic outputs.
+
+### Pixel color
+
+Under **Test**, select Red, Green, Yellow, Blue, Magenta, Cyan or White to light the pixel immediately at full brightness. Select **Off** to clear it. **Custom color** appears as a read-only value when the pixel has an RGB color outside the test palette. Testing leaves the pixel’s MIDI mapping intact.
+
+### MIDI activation ID
+
+See [Activation ID under Basic outputs](#activation-id).
+
+### MIDI control type
+
+Pixels use the same [control types as basic outputs](#control-type) and default to **MIDI in / Note (Multi value)**. On a strip, **Multi value** also selects the pixel color. The other modes use white when the pixel is on. See the [strip MIDI value table](LED-strips#midi-control).
+
+### MIDI activation value
+
+See [Activation value under Basic outputs](#activation-value).
+
+### MIDI channel
+
+See [MIDI channel under Basic outputs](#midi-channel).
 
 ## I2C
 

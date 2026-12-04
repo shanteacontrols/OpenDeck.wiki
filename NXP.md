@@ -29,3 +29,4 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `lpuart4` | `TX=pin 8`, `RX=pin 7` | Limited, check datasheet |
 | I2C | `lpi2c4` | `SCL=pin 24`, `SDA=pin 25` | Limited, check datasheet |
+| LED strip (UART with eDMA) | `lpuart7` | `TX=pin 29` | Limited, check datasheet |

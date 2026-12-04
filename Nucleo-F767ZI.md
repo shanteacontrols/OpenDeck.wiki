@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -26,6 +27,7 @@
 * Traffic indicators: 2
 * Digital inputs: 52
 * Outputs: 14 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 17
 * Board docs: [ST Nucleo F767ZI](https://www.st.com/en/evaluation-tools/nucleo-f767zi.html)
 * Buy links:
@@ -209,6 +211,10 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 12       | PD15  | GND     |
 | 13       | PB15  | GND     |
 
+### LED strip
+
+Connect DIN on the first pixel to **D27 / PB2** on **CN10 pin 15**. Connect the strip ground to the board ground.
+
 ### Traffic indicators
 
 The current `nucleo_f767zi` target maps transport traffic indicators to the
@@ -218,8 +224,6 @@ on-board user LEDs:
 |-----------|-----|
 | DIN input | LD1 / PB0 |
 | DIN output | LD2 / PB7 |
-| BLE input | LD1 / PB0 |
-| BLE output | LD2 / PB7 |
 | Network input | LD1 / PB0 |
 | Network output | LD2 / PB7 |
 

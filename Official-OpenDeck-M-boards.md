@@ -13,7 +13,7 @@
   * [FSRs](#fsrs)
     + [Before v2.0](#before-v20-2)
     + [v2.0 and above](#v20-and-above-2)
-  * [PWM outputs](#pwm-outputs)
+  * [Basic outputs](#basic-outputs)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -26,13 +26,13 @@
 * Power: USB-B (before v2.2) or USB-C (v2.2 and above)
 * MCU:
   * v1: ATmega32u4
-  * Before v2.2: STM32F405RG
+  * v2.0 and v2.1: STM32F405RG
   * v2.2 and above: RP2040
 * MIDI: USB, DIN
 * OSC: No
 * Traffic indicators: 2
 * Digital inputs: 64
-* Outputs: 48 (PWM / level control)
+* Outputs: 48 (on/off)
 * Analog inputs: 32
 * Board docs: [OpenDeck](https://github.com/shanteacontrols/OpenDeck/tree/master/sch/opendeck)
 * Buy links: Out of production
@@ -396,7 +396,7 @@ _Note: On OpenDeck boards before v2.0 only 16 3v3/GND connections are available 
 | 30    | Any AH left pin with 1k resistor | AH4-6 middle pin | Any AH right pin |
 | 31    | Any AH left pin with 1k resistor | AH4-7 middle pin | Any AH right pin |
 
-### PWM outputs
+### Basic outputs
 
 LEDs are connected to pin headers marked OH1-OH8 on board.
 
@@ -467,7 +467,7 @@ status LEDs:
 
 ### I2C
 
-_Note: Not supported on v1 boards_
+The current firmware enables this connector on the `opendeck21` and `opendeck22` targets.
 
 | Signal | Pin                                   |
 |--------|---------------------------------------|
@@ -482,7 +482,7 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Touchscreen
 
-_Note: Not supported on v1 boards_
+The current firmware enables this connector on the `opendeck21` and `opendeck22` targets.
 
 | Screen  | Pin                       |
 |---------|---------------------------|

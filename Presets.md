@@ -23,7 +23,7 @@ OpenDeck exposes four preset-related system settings:
 Preset preservation is disabled by default, so after power-up the board starts in preset `0` unless that behavior is changed.
 
 - [Switching Presets](#switching-presets)
-  * [Switches](#switches)
+  * [Basic inputs](#basic-inputs)
   * [Encoders](#encoders)
   * [Incoming MIDI Program Change](#incoming-midi-program-change)
   * [SysEx or Web Configuration](#sysex-or-web-configuration)
@@ -35,10 +35,9 @@ Preset preservation is disabled by default, so after power-up the board starts i
 
 Multiple paths can activate a different preset on OpenDeck.
 
-### Switches
+### Basic inputs
 
-If a switch MIDI message type is configured as **Preset change**, that switch's
-MIDI ID becomes the target preset index which will be activated on press.
+In **Basic inputs**, set **MIDI message type** to **Preset Change** and select the target **Preset**. Pressing the input activates that preset.
 
 If that index is outside the supported preset range for the current board, the request is ignored.
 
@@ -66,24 +65,23 @@ error.
 
 ## What Happens On Preset Change
 
-When the active preset changes, the firmware publishes a preset-change event
-immediately and then schedules a staged forced refresh after `500 ms`.
+When you switch presets, OpenDeck applies the new settings immediately:
 
-If multiple preset changes happen before that delay expires, OpenDeck collapses
-them into one staged refresh for the latest selected preset.
+* The OLED shows the new preset number.
+* If the preset enables the touchscreen, it opens the preset’s initial screen and uses its brightness setting.
+* Basic outputs turn off, then any preset indicators that match the new preset turn on.
+* LED strips use the new chain length, pixel format and pixel mappings. Static pixels and matching preset indicators light white. Other pixels start off.
 
-Unless **Disable forced refresh after preset change** is enabled, the current firmware refreshes:
+By default, OpenDeck waits 500 ms after the switch, then sends the current control values. Turn on **Disable forced refresh after preset change** to skip this step. The preset still takes effect immediately.
 
-* digital buttons resend their current state
-* enabled analog inputs republish their current value
-* enabled encoders republish the current value for the modes that support refresh
-* LED outputs re-apply their current state
-* the display updates its preset indicator
-* the touchscreen layer reinitializes if needed and refreshes its visible state
+During the refresh:
 
-The forced refresh is staged in chunks of up to 16 components, with a short
-delay between chunks, so larger targets do not emit one giant burst in a single
-scheduler run.
+* Digital buttons resend their current state.
+* Enabled analog inputs resend their current value.
+* Enabled encoders resend their current value if their mode supports refresh.
+* On OSC-enabled targets, basic outputs report their visible levels. Each active strip pixel reports its color and visible brightness.
+
+If you switch presets again within those 500 ms, the wait starts over. OpenDeck sends values for the last preset you selected, in batches of up to 16 components.
 
 ## Preset Indication
 

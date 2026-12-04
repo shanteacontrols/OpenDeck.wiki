@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -21,11 +22,12 @@
 * OpenDeck target name: `nucleo_h753zi`
 * Power: USB
 * MCU: STM32H753ZI
-* MIDI: DIN
+* MIDI: USB, DIN
 * OSC: Ethernet
 * Traffic indicators: 2
 * Digital inputs: 48
-* Outputs: 16 (PWM / level control)
+* Outputs: 15 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 19
 * Board docs: [ST Nucleo H753ZI](https://www.st.com/en/evaluation-tools/nucleo-h753zi.html)
 * Buy links:
@@ -58,7 +60,7 @@
 | 17        | PD10  | GND   |
 | 18        | PD11  | GND   |
 | 19        | PE0   | GND   |
-| 20        | PE2   | GND   |
+| 20        | PA15  | GND   |
 | 21        | PE3   | GND   |
 | 22        | PE4   | GND   |
 | 23        | PE7   | GND   |
@@ -125,7 +127,7 @@
 | 7         | PD5   | GND   | PD6   |
 | 8         | PD7   | GND   | PD10  |
 | 9         | PD11  | GND   | PE0   |
-| 10         | PE2   | GND   | PE3   |
+| 10         | PA15  | GND   | PE3   |
 | 11         | PE4   | GND   | PE7   |
 | 12         | PE8   | GND   | PE10  |
 | 13         | PE12  | GND   | PE15  |
@@ -209,7 +211,10 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 12       | PD15  | GND     |
 | 13       | PB15  | GND     |
 | 14       | PE5   | GND     |
-| 15       | PE6   | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **PE6**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 
@@ -220,8 +225,8 @@ on-board user LEDs:
 |-----------|-----|
 | DIN input | LD1 / PB0 |
 | DIN output | LD2 / PE1 |
-| BLE input | LD1 / PB0 |
-| BLE output | LD2 / PE1 |
+| USB input | LD1 / PB0 |
+| USB output | LD2 / PE1 |
 | Network input | LD1 / PB0 |
 | Network output | LD2 / PE1 |
 

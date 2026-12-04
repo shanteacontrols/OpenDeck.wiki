@@ -7,7 +7,7 @@
   * [Rotary encoders](#rotary-encoders)
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
-  * [PWM outputs](#pwm-outputs)
+  * [Basic outputs](#basic-outputs)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -23,7 +23,7 @@
 * OSC: No
 * Traffic indicators: 2
 * Digital inputs: 128
-* Outputs: 64 (PWM / level control)
+* Outputs: 64 (on/off)
 * Analog inputs: 64
 * Board docs: [OpenDeck r3.1.2](https://github.com/shanteacontrols/OpenDeck/blob/master/sch/opendeck/v3.1.x/OpenDeck-r3.1.2.pdf)
 * Buy links:
@@ -102,7 +102,7 @@ Buttons are connected to pin headers marked IH1-IH16 on board.
 | 62       | C6    | R7    |
 | 63       | C7    | R7    |
 | 64       | C0    | R8    |
-| 64       | C1    | R8    |
+| 65       | C1    | R8    |
 | 66       | C2    | R8    |
 | 67       | C3    | R8    |
 | 68       | C4    | R8    |
@@ -174,7 +174,7 @@ Buttons are connected to pin headers marked IH1-IH16 on board.
 | 129      | Any AH left pin with 1k resistor  | AH1-1 middle pin | Any AH right pin |
 | 130      | Any AH left pin with 1k resistor  | AH1-2 middle pin | Any AH right pin |
 | 131      | Any AH left pin with 1k resistor  | AH1-3 middle pin | Any AH right pin |
-| 131      | Any AH left pin with 1k resistor  | AH1-4 middle pin | Any AH right pin |
+| 132      | Any AH left pin with 1k resistor  | AH1-4 middle pin | Any AH right pin |
 | 133      | Any AH left pin with 1k resistor  | AH1-5 middle pin | Any AH right pin |
 | 134      | Any AH left pin with 1k resistor  | AH1-6 middle pin | Any AH right pin |
 | 135      | Any AH left pin with 1k resistor  | AH1-7 middle pin | Any AH right pin |
@@ -273,7 +273,7 @@ Encoders are connected to same pin headers as buttons (IH1-IH16).
 | 29        | R6    | C5    | R7    |
 | 30        | R6    | C6    | R7    |
 | 31        | R6    | C7    | R7    |
-| 31        | R8    | C0    | R9    |
+| 32        | R8    | C0    | R9    |
 | 33        | R8    | C1    | R9    |
 | 34        | R8    | C2    | R9    |
 | 35        | R8    | C3    | R9    |
@@ -444,7 +444,7 @@ Encoders are connected to same pin headers as buttons (IH1-IH16).
 | 62    | Any AH left pin with 1k resistor | AH8-6 middle pin | Any AH right pin |
 | 63    | Any AH left pin with 1k resistor | AH8-7 middle pin | Any AH right pin |
 
-### PWM outputs
+### Basic outputs
 
 LEDs are connected to pin headers marked OH1-OH8 on board.
 
@@ -453,69 +453,69 @@ __Note: This board already contains resistors for LEDs, so external ones aren't 
 | Output # | Anode  | Cathode |
 |-------|--------|---------|
 | 0     | OH1-0+ | OH1-0-  |
-| 0     | OH1-1+ | OH1-1-  |
-| 0     | OH1-2+ | OH1-2-  |
-| 0     | OH1-3+ | OH1-3-  |
-| 0     | OH1-4+ | OH1-4-  |
-| 0     | OH1-5+ | OH1-5-  |
-| 0     | OH1-6+ | OH1-6-  |
-| 0     | OH1-7+ | OH1-7-  |
-| 0     | OH2-0+ | OH2-0-  |
-| 0     | OH2-1+ | OH2-1-  |
-| 0     | OH2-2+ | OH2-2-  |
-| 0     | OH2-3+ | OH2-3-  |
-| 0     | OH2-4+ | OH2-4-  |
-| 0     | OH2-5+ | OH2-5-  |
-| 0     | OH2-6+ | OH2-6-  |
-| 0     | OH2-7+ | OH2-7-  |
-| 0     | OH3-0+ | OH3-0-  |
-| 0     | OH3-1+ | OH3-1-  |
-| 0     | OH3-2+ | OH3-2-  |
-| 0     | OH3-3+ | OH3-3-  |
-| 0     | OH3-4+ | OH3-4-  |
-| 0     | OH3-5+ | OH3-5-  |
-| 0     | OH3-6+ | OH3-6-  |
-| 0     | OH3-7+ | OH3-7-  |
-| 0     | OH4-0+ | OH4-0-  |
-| 0     | OH4-1+ | OH4-1-  |
-| 0     | OH4-2+ | OH4-2-  |
-| 0     | OH4-3+ | OH4-3-  |
-| 0     | OH4-4+ | OH4-4-  |
-| 0     | OH4-5+ | OH4-5-  |
-| 0     | OH4-6+ | OH4-6-  |
-| 0     | OH4-7+ | OH4-7-  |
-| 0     | OH5-0+ | OH5-0-  |
-| 0     | OH5-1+ | OH5-1-  |
-| 0     | OH5-2+ | OH5-2-  |
-| 0     | OH5-3+ | OH5-3-  |
-| 0     | OH5-4+ | OH5-4-  |
-| 0     | OH5-5+ | OH5-5-  |
-| 0     | OH5-6+ | OH5-6-  |
-| 0     | OH5-7+ | OH5-7-  |
-| 0     | OH6-0+ | OH6-0-  |
-| 0     | OH6-1+ | OH6-1-  |
-| 0     | OH6-2+ | OH6-2-  |
-| 0     | OH6-3+ | OH6-3-  |
-| 0     | OH6-4+ | OH6-4-  |
-| 0     | OH6-5+ | OH6-5-  |
-| 0     | OH6-6+ | OH6-6-  |
-| 0     | OH6-7+ | OH6-7-  |
-| 0     | OH7-0+ | OH7-0-  |
-| 0     | OH7-1+ | OH7-1-  |
-| 0     | OH7-2+ | OH7-2-  |
-| 0     | OH7-3+ | OH7-3-  |
-| 0     | OH7-4+ | OH7-4-  |
-| 0     | OH7-5+ | OH7-5-  |
-| 0     | OH7-6+ | OH7-6-  |
-| 0     | OH7-7+ | OH7-7-  |
-| 0     | OH8-0+ | OH8-0-  |
-| 0     | OH8-1+ | OH8-1-  |
-| 0     | OH8-2+ | OH8-2-  |
-| 0     | OH8-3+ | OH8-3-  |
-| 0     | OH8-4+ | OH8-4-  |
-| 0     | OH8-5+ | OH8-5-  |
-| 0     | OH8-6+ | OH8-6-  |
-| 0     | OH8-7+ | OH8-7-  |
+| 1     | OH1-1+ | OH1-1-  |
+| 2     | OH1-2+ | OH1-2-  |
+| 3     | OH1-3+ | OH1-3-  |
+| 4     | OH1-4+ | OH1-4-  |
+| 5     | OH1-5+ | OH1-5-  |
+| 6     | OH1-6+ | OH1-6-  |
+| 7     | OH1-7+ | OH1-7-  |
+| 8     | OH2-0+ | OH2-0-  |
+| 9     | OH2-1+ | OH2-1-  |
+| 10    | OH2-2+ | OH2-2-  |
+| 11    | OH2-3+ | OH2-3-  |
+| 12    | OH2-4+ | OH2-4-  |
+| 13    | OH2-5+ | OH2-5-  |
+| 14    | OH2-6+ | OH2-6-  |
+| 15    | OH2-7+ | OH2-7-  |
+| 16    | OH3-0+ | OH3-0-  |
+| 17    | OH3-1+ | OH3-1-  |
+| 18    | OH3-2+ | OH3-2-  |
+| 19    | OH3-3+ | OH3-3-  |
+| 20    | OH3-4+ | OH3-4-  |
+| 21    | OH3-5+ | OH3-5-  |
+| 22    | OH3-6+ | OH3-6-  |
+| 23    | OH3-7+ | OH3-7-  |
+| 24    | OH4-0+ | OH4-0-  |
+| 25    | OH4-1+ | OH4-1-  |
+| 26    | OH4-2+ | OH4-2-  |
+| 27    | OH4-3+ | OH4-3-  |
+| 28    | OH4-4+ | OH4-4-  |
+| 29    | OH4-5+ | OH4-5-  |
+| 30    | OH4-6+ | OH4-6-  |
+| 31    | OH4-7+ | OH4-7-  |
+| 32    | OH5-0+ | OH5-0-  |
+| 33    | OH5-1+ | OH5-1-  |
+| 34    | OH5-2+ | OH5-2-  |
+| 35    | OH5-3+ | OH5-3-  |
+| 36    | OH5-4+ | OH5-4-  |
+| 37    | OH5-5+ | OH5-5-  |
+| 38    | OH5-6+ | OH5-6-  |
+| 39    | OH5-7+ | OH5-7-  |
+| 40    | OH6-0+ | OH6-0-  |
+| 41    | OH6-1+ | OH6-1-  |
+| 42    | OH6-2+ | OH6-2-  |
+| 43    | OH6-3+ | OH6-3-  |
+| 44    | OH6-4+ | OH6-4-  |
+| 45    | OH6-5+ | OH6-5-  |
+| 46    | OH6-6+ | OH6-6-  |
+| 47    | OH6-7+ | OH6-7-  |
+| 48    | OH7-0+ | OH7-0-  |
+| 49    | OH7-1+ | OH7-1-  |
+| 50    | OH7-2+ | OH7-2-  |
+| 51    | OH7-3+ | OH7-3-  |
+| 52    | OH7-4+ | OH7-4-  |
+| 53    | OH7-5+ | OH7-5-  |
+| 54    | OH7-6+ | OH7-6-  |
+| 55    | OH7-7+ | OH7-7-  |
+| 56    | OH8-0+ | OH8-0-  |
+| 57    | OH8-1+ | OH8-1-  |
+| 58    | OH8-2+ | OH8-2-  |
+| 59    | OH8-3+ | OH8-3-  |
+| 60    | OH8-4+ | OH8-4-  |
+| 61    | OH8-5+ | OH8-5-  |
+| 62    | OH8-6+ | OH8-6-  |
+| 63    | OH8-7+ | OH8-7-  |
 
 
 ### Traffic indicators
@@ -547,12 +547,14 @@ Board contains two DIN MIDI connectors labeled input and output.
 
 ### Touchscreen
 
-| Screen  | Pin                           |
-|---------|-------------------------------|
-| Vcc     | N/A (use external supply)     |
-| GND     | Touchscreen connector pin GND |
-| Rx      | Touchscreen connector pin Rx  |
-| Tx      | Touchscreen connector pin Tx  |
+Connect the touchscreen to J3. The board supports 64 touchscreen components.
+
+| Screen | J3 connection |
+|--------|---------------|
+| Vcc    | Use an external supply |
+| GND    | Pin 1 (GND) |
+| RX     | Pin 3 (board TX, GP4) |
+| TX     | Pin 2 (board RX, GP5) |
 
 ### Bootloader switch
 

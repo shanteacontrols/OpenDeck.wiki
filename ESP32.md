@@ -35,6 +35,7 @@ enabled peripherals in `boards/zephyr` layer.
 | Peripheral type | Zephyr peripheral name | Default pins | Remappable? |
 |------------|--------------|----------|-------------|
 | I2C | `i2c0` | `SDA=GPIO4`, `SCL=GPIO5` | Limited, check datasheet |
+| LED strip (I2S with DMA) | `i2s0` | `DOUT=GPIO32` | Limited, check datasheet |
 
 ### `ESP32-S3`
 
@@ -42,3 +43,4 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `uart1` | `TX=GPIO40`, `RX=GPIO41` | Limited, check datasheet |
 | I2C | `i2c0` | `SDA=GPIO47`, `SCL=GPIO48` | Limited, check datasheet |
+| LED strip (I2S with DMA) | `i2s0` | `DOUT=GPIO1` | Limited, check datasheet |

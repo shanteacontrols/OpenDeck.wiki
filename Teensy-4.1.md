@@ -7,7 +7,8 @@
   * [Rotary encoders](#rotary-encoders)
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
-  * [PWM outputs](#pwm-outputs)
+  * [Basic outputs](#basic-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -25,7 +26,8 @@
 * OSC: No
 * Traffic indicators: 1
 * Digital inputs: 9
-* Outputs: 10 (PWM / level control)
+* Basic outputs: 9 (on/off)
+* LED strip: up to 128 pixels
 * Analog inputs: 16
 * Board docs: [Teensy 4.1](https://www.pjrc.com/store/teensy41.html)
 * Buy links:
@@ -125,14 +127,14 @@ Pinout to use as an reference to pins in later sections:
 | 14    | 3V    | 40    | GND with 1k resistor |
 | 15    | 3V    | 41    | GND with 1k resistor |
 
-### PWM outputs
+### Basic outputs
 
 __Note: current-limiting resistors for LEDs are required in order to avoid damage to the board.__
 
 | Output # | Anode | Cathode |
 |----------|-------|---------|
 | 0        | 28    | GND     |
-| 1        | 29    | GND     |
+| 1        | 37    | GND     |
 | 2        | 30    | GND     |
 | 3        | 31    | GND     |
 | 4        | 32    | GND     |
@@ -140,7 +142,10 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 | 6        | 34    | GND     |
 | 7        | 35    | GND     |
 | 8        | 36    | GND     |
-| 9        | 37    | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **pin 29**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

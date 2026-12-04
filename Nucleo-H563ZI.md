@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -21,11 +22,12 @@
 * OpenDeck target name: `nucleo_h563zi`
 * Power: USB
 * MCU: STM32H563ZI
-* MIDI: DIN
+* MIDI: USB, DIN
 * OSC: Ethernet
 * Traffic indicators: 2
 * Digital inputs: 47
 * Outputs: 14 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 13
 * Board docs: [ST Nucleo H563ZI](https://www.st.com/en/evaluation-tools/nucleo-h563zi.html)
 * Buy links:
@@ -189,6 +191,10 @@ __Note: current-limiting resistors are required in order to avoid damage to the 
 | 12       | PE5   | GND     |
 | 13       | PE6   | GND     |
 
+### LED strip
+
+Connect DIN on the first pixel to **PF9**. Connect the strip ground to the board ground.
+
 ### Traffic indicators
 
 The current `nucleo_h563zi` target maps transport traffic indicators to the
@@ -198,8 +204,8 @@ on-board user LEDs:
 |-----------|-----|
 | DIN input | LD1 / PB0 |
 | DIN output | LD2 / PF4 |
-| BLE input | LD1 / PB0 |
-| BLE output | LD2 / PF4 |
+| USB input | LD1 / PB0 |
+| USB output | LD2 / PF4 |
 | Network input | LD1 / PB0 |
 | Network output | LD2 / PF4 |
 

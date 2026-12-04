@@ -7,6 +7,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -23,7 +24,8 @@
 * OSC: Ethernet
 * Traffic indicators: 0
 * Digital inputs: 4
-* Outputs: 5 (PWM / level control)
+* Basic outputs: 4 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 0
 * Board docs: [Waveshare ESP32-S3-ETH](https://www.waveshare.com/wiki/ESP32-S3-ETH)
 * Buy links:
@@ -63,13 +65,16 @@ Analog inputs are not enabled on this target.
 
 __Note: current-limiting resistors for LEDs are required in order to avoid damage to the board.__
 
-| Output # | Anode | Cathode |
-|----------|-------|---------|
-| 0        | GPIO33 | GND    |
-| 1        | GPIO34 | GND    |
-| 2        | GPIO35 | GND    |
-| 3        | GPIO36 | GND    |
-| 4        | GPIO37 | GND    |
+| Output # | Anode  | Cathode |
+|----------|--------|---------|
+| 0        | GPIO18 | GND     |
+| 1        | GPIO2  | GND     |
+| 2        | GPIO15 | GND     |
+| 3        | GPIO38 | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **GPIO1** on **header pin 25**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

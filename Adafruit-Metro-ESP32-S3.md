@@ -7,6 +7,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -24,7 +25,8 @@
 * OSC: No
 * Traffic indicators: 2
 * Digital inputs: 12
-* Outputs: 5 (PWM / level control)
+* Basic outputs: 4 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 0
 * Board docs: [Adafruit Metro ESP32-S3](https://learn.adafruit.com/adafruit-metro-esp32-s3)
 * Buy links:
@@ -51,7 +53,7 @@ Pinout to use as an reference to pins in later sections:
 | 8        | GPIO16 | GND  |
 | 9        | GPIO17 | GND  |
 | 10       | GPIO18 | GND  |
-| 11       | GPIO1  | GND  |
+| 11       | GPIO9  | GND  |
 
 ### Rotary encoders
 
@@ -62,7 +64,7 @@ Pinout to use as an reference to pins in later sections:
 | 2         | GPIO6  | GND  | GPIO7  |
 | 3         | GPIO14 | GND  | GPIO15 |
 | 4         | GPIO16 | GND  | GPIO17 |
-| 5         | GPIO18 | GND  | GPIO1  |
+| 5         | GPIO18 | GND  | GPIO9  |
 
 ### Potentiometers
 
@@ -79,10 +81,13 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 | Output # | Anode | Cathode |
 |----------|-------|---------|
 | 0        | GPIO8  | GND    |
-| 1        | GPIO9  | GND    |
+| 1        | GPIO12 | GND    |
 | 2        | GPIO10 | GND    |
 | 3        | GPIO11 | GND    |
-| 4        | GPIO12 | GND    |
+
+### LED strip
+
+Connect DIN on the first pixel to **A5 / GPIO1**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 

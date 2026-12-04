@@ -8,6 +8,7 @@
   * [Potentiometers](#potentiometers)
   * [FSRs](#fsrs)
   * [PWM outputs](#pwm-outputs)
+  * [LED strip](#led-strip)
   * [Traffic indicators](#traffic-indicators)
   * [I2C](#i2c)
   * [DIN MIDI](#din-midi)
@@ -24,7 +25,8 @@
 * OSC: No
 * Traffic indicators: 1
 * Digital inputs: 10
-* Outputs: 7 (PWM / level control)
+* Basic outputs: 6 (PWM / level control)
+* LED strip: up to 128 pixels
 * Analog inputs: 3
 * Board docs: [Raspberry Pi Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
 * Buy links:
@@ -99,7 +101,10 @@ __Note: current-limiting resistors for LEDs are required in order to avoid damag
 | 3        | GP21  | GND     |
 | 4        | GP20  | GND     |
 | 5        | GP19  | GND     |
-| 6        | GP18  | GND     |
+
+### LED strip
+
+Connect DIN on the first pixel to **GP18**. Connect the strip ground to the board ground.
 
 ### Traffic indicators
 
@@ -136,8 +141,8 @@ board with the corresponding circuitry. Use this schematic:
 |--------|-----|
 | Vcc    | 5V  |
 | GND    | GND |
-| Rx     | GP5 |
-| Tx     | GP4 |
+| Rx     | GP4 |
+| Tx     | GP5 |
 
 ### Bootloader switch
 

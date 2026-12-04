@@ -20,7 +20,7 @@ The values below describe OpenDeck firmware timing. They do not include host-sid
 | I2C loop sleep | `1 ms` | Applies to I2C display/peripheral processing. |
 | Zephyr timeslice | `10 ms` | Used when multiple same-priority preemptive threads are ready. |
 | MIDI thread priority | `0` | Higher priority than the I/O scan threads. |
-| Digital, analog, output, I2C, touchscreen, and system work priority | `1` | Lower priority than MIDI processing. |
+| Digital, analog, I2C, touchscreen, OSC receive/send, and system workqueue priority | `1` | Lower priority than MIDI processing. |
 | Switch debounce depth | `8 samples` | A switch must be stable for 8 consecutive digital scans. |
 | BLE MIDI connection interval request | `7.5 ms` | BLE timing also depends on the central device accepting/maintaining the interval. |
 
@@ -91,12 +91,12 @@ The table below is extrapolated from the target devicetree topology. It shows wo
 |---|---|---:|---:|---:|
 | `arduino_nano_33_ble` | native | 12 | `5 us` | `60 us` |
 | `bergamot` | mux | 32 | `5.33 us` | `171 us` |
-| `blackpill411` | native | 16 | `4.67 us` | `75 us` |
+| `blackpill411` | native | 8 | `4.67 us` | `37 us` |
 | `discovery_f407g` | native | 14 | `5.33 us` | `75 us` |
 | `dubfocus16t` | mux | 160 | `5.33 us` | `853 us` |
 | `grand_central_m4` | native | 32 | `5.0 us` | `160 us` |
 | `metro_rp2040` | native | 6 | `4.0 us` | `24 us` |
-| `nrf52840dk` | native | 16 | `5 us` | `80 us` |
+| `nrf52840dk` | native | 12 | `5 us` | `60 us` |
 | `nrf5340dk` | native | 12 | `5 us` | `60 us` |
 | `nucleo_f767zi` | native | 34 | `4.15 us` | `141 us` |
 | `nucleo_h753zi` | native | 38 | `4.33 us` | `165 us` |

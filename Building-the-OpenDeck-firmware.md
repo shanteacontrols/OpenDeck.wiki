@@ -64,7 +64,7 @@ Each target selects:
 * the OpenDeck hardware topology from `app/boards/opendeck/<target>/`
 * the underlying Zephyr board layer declared by that target's `firmware.overlay`
 
-More details on this split are documented in [app/boards/README.md](https://github.com/shanteacontrols/OpenDeck/blob/main/app/boards/README.md).
+More details on this split are documented in [app/boards/README.md](https://github.com/shanteacontrols/OpenDeck/blob/master/app/boards/README.md).
 
 ## Building the Firmware
 
@@ -112,8 +112,7 @@ OpenDeck first builds the raw Zephyr application, then lets MCUboot signing
 produce the application image used for updates. MCUboot remains responsible for
 validating the signed image before it is started. The OpenDeck `dfu.bin` wrapper
 adds a small OpenDeck DFU header and footer around that signed payload so the
-application and bootloader can reject packages for the wrong target or malformed
-transfers before writing them.
+receiver can check the target in the header and validate the transfer when it receives the footer.
 
 Important outputs are:
 

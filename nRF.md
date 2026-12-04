@@ -34,6 +34,7 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `uart0` | `TX=P1.03` (`D0`), `RX=P1.10` (`D1`) | Any pin |
 | I2C | `i2c0` | `SDA=P0.31` (`A4`), `SCL=P0.02` (`A5`) | Any pin |
+| LED strip (SPIM with EasyDMA) | `spi2` | `MOSI=P1.08` (D12), `SCK=P0.13` (D13) | See Nordic pin recommendations |
 
 #### `nrf52840dk/nrf52840`
 
@@ -41,6 +42,7 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `uart1` | `TX=P1.2`, `RX=P1.1` | Any pin |
 | I2C | `i2c0` | `SDA=P0.26`, `SCL=P0.27` | Any pin |
+| LED strip (SPIM with EasyDMA) | `spi2` | `MOSI=P1.00` (P24 pin 16), `SCK=P0.05` | See Nordic pin recommendations |
 
 ### `nRF5340`
 
@@ -50,3 +52,4 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `uart2` | `TX=P1.01`, `RX=P1.00` | Any pin |
 | I2C | `i2c1` | `SDA=P1.02`, `SCL=P1.03` | Any pin |
+| LED strip (SPIM with EasyDMA) | `spi3` | `MOSI=P1.15` (D13), `SCK=P0.12` (TRACECLK) | See Nordic pin recommendations |

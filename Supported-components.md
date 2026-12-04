@@ -6,6 +6,7 @@ This page lists all possible components which are currently supported by the Ope
 - [Potentiometers](#potentiometers)
 - [FSRs](#fsrs)
 - [Digital outputs](#digital-outputs)
+- [LED strips](#led-strips)
 - [Displays](#displays)
 - [Sensors](#sensors)
 - [DIN MIDI](#din-midi)
@@ -25,7 +26,7 @@ Slide switches usually have 3 pins. Only two pins should be connected: middle an
 
 ### Using switches on analog inputs
 
-Additional switches on all boards with OpenDeck firmware can be connected to analog inputs. Note that an analog input has to be configured as a switch in the Web interface (or via raw SysEx) in order to use it this way. The switch pin connected to the signal pin should also be connected to GND through a 10k resistor to avoid jumping values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
+Additional switches on all boards with OpenDeck firmware can be connected to analog inputs. In the configurator, enable the analog input and set its type to **Switch**, then configure its action in [Basic inputs](https://github.com/shanteacontrols/OpenDeck/wiki/Configurable-features#basic-inputs). The same settings are available through SysEx. The switch pin connected to the signal pin should also be connected to GND through a 10k resistor to avoid jumping values. See the schematic below (note: depending on the board, one of the pins will be connected either to +3V or +5V).
 
 ![](img/button_to_analog_input.png)
 
@@ -63,6 +64,10 @@ A single-color LED is a simple component which emits light when voltage is appli
 ![](img/led.jpg)
 
 Anode is usually longer of the two LED pins and cathode is shorter leg. All LED colors are supported.
+
+## LED strips
+
+WS2812-compatible RGB and RGBW strips chain individually addressable pixels on a single data pin. See [LED strips](LED-strips) for wiring and configuration.
 
 ## Displays
 

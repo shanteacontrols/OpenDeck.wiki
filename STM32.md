@@ -34,8 +34,8 @@ OpenDeck currently supports the following MCUs from this family:
 | Rooibos | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `rooibos` | USB | No |
 | DubFocus16T | `STM32F405RG` | `weact_stm32f405_core/stm32f405xx` | `dubfocus16t` | USB | No |
 | Nucleo F767ZI | `STM32F767ZI` | `nucleo_f767zi/stm32f767xx` | `nucleo_f767zi` | DIN | Ethernet |
-| Nucleo H563ZI | `STM32H563ZI` | `nucleo_h563zi/stm32h563xx` | `nucleo_h563zi` | DIN | Ethernet |
-| Nucleo H753ZI | `STM32H753ZI` | `nucleo_h753zi/stm32h753xx` | `nucleo_h753zi` | DIN | Ethernet |
+| Nucleo H563ZI | `STM32H563ZI` | `nucleo_h563zi/stm32h563xx` | `nucleo_h563zi` | USB, DIN | Ethernet |
+| Nucleo H753ZI | `STM32H753ZI` | `nucleo_h753zi/stm32h753xx` | `nucleo_h753zi` | USB, DIN | Ethernet |
 
 ## Default peripheral mapping
 
@@ -71,6 +71,7 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
 | I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
+| LED strip | `spi3` (DMA1) | `DIN=PB2` (D27), `SCK=PB3` (D23) | Limited, check datasheet |
 
 ### `STM32H563ZI`
 
@@ -78,6 +79,7 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
 | I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
+| LED strip | `spi5` (GPDMA1) | `DIN=PF9` (D63), `SCK=PF7` (D62) | Limited, check datasheet |
 
 ### `STM32H753ZI`
 
@@ -85,3 +87,4 @@ enabled peripherals in `boards/zephyr` layer.
 |------------|--------------|----------|-------------|
 | UART | `usart6` | `TX=PC6`, `RX=PC7` | Limited, check datasheet |
 | I2C | `i2c1` | `SCL=PB8`, `SDA=PB9` | Limited, check datasheet |
+| LED strip | `spi4` (DMA1) | `DIN=PE6` (D59), `SCK=PE2` | Limited, check datasheet |
